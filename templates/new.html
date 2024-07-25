@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ESE Analysis Results</title>
+</head>
+<body>
+    <h1>ESE Analysis Results</h1>
+    <h2>Percentages of students meeting/exceeding target for each CO:</h2>
+    <ul>
+        {% for co in co_order %}
+            {% if co in co_percentages %}
+                <li>{{ co }}: {{ co_percentages[co] }}%</li>
+            {% else %}
+                <li>{{ co }}: No data available</li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+    <h2>Levels for each CO based on the percentage:</h2>
+    <ul>
+        {% for co in co_order %}
+            {% if co in co_levels %}
+                <li>{{ co }}: Level {{ co_levels[co] }}</li>
+            {% else %}
+                <li>{{ co }}: No data available</li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</body>
+</html>

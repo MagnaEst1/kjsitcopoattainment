@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" type="text/css" href="at.css">
+
+  <title>Test 2 Attainment</title>
+
+</head>
+<body>
+<h1>Test 2 Attainment</h1>
+
+<form method="post" action="ese.php" enctype="multipart/form-data">
+  <input type="file" name="excel_file" accept=".xlsx">
+  <label for="pattern">Select Test Pattern:</label>
+  <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
+    <option value="Pattern 1">Pattern 1 (30 marks)</option>
+    <option value="Pattern 2">Pattern 2 (20 marks)</option>
+  </select>
+
+  <h2>Target Values (Percentages):</h2>
+  <label for="targetValue">Target Value:</label>
+  <input type="number" name="targetValue" id="targetValue" min="0" max="100" required>
+  <br>
+  
+  <label for="upperRange">Upper Range:</label>
+  <input type="number" name="upperRange" id="upperRange" min="0" max="100" required>
+  <br>
+  
+  <label for="lowerRange">Lower Range:</label>
+  <input type="number" name="lowerRange" id="lowerRange" min="0" max="100" required>
+  <br>
+  
+
+  
+<input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
+<input type="submit" value="Calculate Attainment Level">
+</form>
+
+<div id="result"></div>
+
+</body>
+</html>

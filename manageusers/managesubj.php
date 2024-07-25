@@ -1,0 +1,123 @@
+    <?php
+
+    // Database connection parameters
+    $servername = "localhost";
+    $username = "root";
+    $password = "magnathegreat";
+    $dbname = "ngs1";
+
+    // Create connection
+    $conn = new mysqli($servername, $username, $password, $dbname);
+
+    // Check connection
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    // Handle add subject request
+    if (isset($_POST["add_subject"])) {
+        $subject_name = $_POST["subject_name"];
+        $department_id = $_POST["department_id"];
+        $semester_id = $_POST["semester_id"];
+
+        // Insert subject into the database
+        $sql = "INSERT INTO subjects (subject_name, department_id, semester_id) VALUES ('$subject_name', '$department_id', '$semester_id')";
+
+        if ($conn->query($sql) === TRUE) {
+            echo "Subject added successfully!";
+        } else {
+            echo "Error: " . $sql . "<br>" . $conn->error;
+        }
+    }
+
+    // Handle remove subject request
+    if (isset($_POST["remove_subject"])) {
+        $subject_id = $_POST["subject_id"];
+
+        // Delete subject from the database
+        $sql = "DELETE FROM subjects WHERE subject_id = '$subject_id'";
+
+        if ($conn->query($sql) === TRUE) {
+            echo "Subject removed successfully!";
+        } else {
+            echo "Error: " . $sql . "<br>" . $conn->error;
+        }
+    }
+
+    // Retrieve subjects from the database
+    $sql = "SELECT * FROM subjects";
+    $result = $conn->query($sql);
+
+    // Display subjects in a table
+    // Display subjects in a table
+    echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"deptstyle.css\"></head>";
+    echo "<h2>Subjects</h2>";
+    echo "<table border='1' id=\"department-table\" >";
+    echo "<tr><th>Subject ID</th><th>Subject Name</th><th>Department</th><th>Semester</th><th>Actions</th></tr>";
+
+    if ($result->num_rows > 0) {
+        // Output data of each row
+        while($row = $result->fetch_assoc()) {
+            $department_id = $row["department_id"];
+            $sql_dept = "SELECT department_name FROM departments WHERE id = '$department_id'";
+            $result_dept = $conn->query($sql_dept);
+            $dept_row = $result_dept->fetch_assoc();
+            $department_name = $dept_row["department_name"];
+
+            echo "<tr>";
+            echo "<td>" . $row["subject_id"] . "</td>";
+            echo "<td>" . $row["subject_name"] . "</td>";
+            echo "<td>" . $department_name . "</td>";
+            echo "<td>" . $row["semester_id"] . "</td>";
+            echo "<td>";
+            echo "<form method='POST'>";
+            echo "<input type='hidden' name='subject_id' value='" . $row["subject_id"] . "'>";
+            echo "<input type='submit' name='remove_subject' value='Remove'>";
+            echo "</form>";
+            echo "</td>";
+            echo "</tr>";
+        }
+    } else {
+        echo "<tr><td colspan='5'>No subjects found.</td></tr>";
+    }
+    echo "</table>";// Display form for adding a new subject
+    echo "<h2>Add Subject</h2>";
+echo "<form method='POST'>";
+echo "<div id=\"box\">";
+echo "Subject Name: <input type='text' name='subject_name'><br>";
+echo "Department: <select name='department_id'>";
+echo "</div>";
+
+// Retrieve departments from the database
+$sql = "SELECT * FROM departments";
+$result = $conn->query($sql);
+
+if ($result->num_rows > 0) {
+    // Output data of each row
+    while($row = $result->fetch_assoc()) {
+        echo "<option value='". $row["id"]. "'>". $row["department_name"]. "</option>";
+    }
+}
+
+echo "</select><br>";
+echo "Semester: <select name='semester_id'>";
+
+// Retrieve semesters from the database
+$sql = "SELECT * FROM semesters";
+$result = $conn->query($sql);
+
+if ($result->num_rows > 0) {
+    // Output data of each row
+    while($row = $result->fetch_assoc()) {
+        echo "<option value='". $row["semester_id"]. "'>". $row["semester_name"]. "</option>";
+    }
+}
+
+echo "</select><br>";
+echo "<input type='submit' name='add_subject' value='Add'>";
+echo "</form>";
+
+
+    $conn->close();
+
+    ?>
