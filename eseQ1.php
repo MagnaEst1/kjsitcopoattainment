@@ -38,12 +38,6 @@ $targetValueQ6 = (float) $_POST['targetValueQ1'];
 $targetValueQ7 = (float) $_POST['targetValueQ1'];
 $targetValueQ8 = (float) $_POST['targetValueQ1'];
 
-$upperRangeQ6 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ6 = (float) $_POST['lowerRangeQ1'];
-$upperRangeQ7 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ7 = (float) $_POST['lowerRangeQ1'];
-$upperRangeQ8 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ8 = (float) $_POST['lowerRangeQ1'];
 $upperRangeQ1 = (float) $_POST['upperRangeQ1'];
 $lowerRangeQ1 = (float) $_POST['lowerRangeQ1'];
 $upperRangeQ2 = (float) $_POST['upperRangeQ1'];
@@ -54,21 +48,14 @@ $upperRangeQ4 = (float) $_POST['upperRangeQ1'];
 $lowerRangeQ4 = (float) $_POST['lowerRangeQ1'];
 $upperRangeQ5 = (float) $_POST['upperRangeQ1'];
 $lowerRangeQ5 = (float) $_POST['lowerRangeQ1'];
-//$upperRangeQ2 = (float) $_POST['upperRangeQ2'];
-//$lowerRangeQ2 = (float) $_POST['lowerRangeQ2'];
-//$upperRangeQ3 = (float) $_POST['upperRangeQ3'];
-//$lowerRangeQ3 = (float) $_POST['lowerRangeQ3'];
-//$upperRangeQ4 = isset($_POST['upperRangeQ4']) ? (float) $_POST['upperRangeQ4'] : null;
-//$lowerRangeQ4 = isset($_POST['lowerRangeQ4']) ? (float) $_POST['lowerRangeQ4'] : null;
-//$upperRangeQ5 = isset($_POST['upperRangeQ5']) ? (float) $_POST['upperRangeQ5'] : null;
-//$lowerRangeQ5 = isset($_POST['lowerRangeQ5']) ? (float) $_POST['lowerRangeQ5'] : null;
+$upperRangeQ6 = (float) $_POST['upperRangeQ1'];
+$lowerRangeQ6 = (float) $_POST['lowerRangeQ1'];
+$upperRangeQ7 = (float) $_POST['upperRangeQ1'];
+$lowerRangeQ7 = (float) $_POST['lowerRangeQ1'];
+$upperRangeQ8 = (float) $_POST['upperRangeQ1'];
+$lowerRangeQ8 = (float) $_POST['lowerRangeQ1'];
 
-$pattern = $_POST['pattern']; // Get the selected pattern from the form
-//setcookie('pattern', $pattern, time() + 3600);
-// Step 1: Read the Excel data into a PHPSpreadsheet object
-//$reader = new Xlsx();
-//$spreadsheet = $reader->load('copod1.xlsx'); // Update the path to your file
-//$worksheet = $spreadsheet->getActiveSheet();
+//$pattern = $_POST['pattern']; // Get the selected pattern from the form
 
 if (isset($_FILES['excel_file'])) {
     $file_tmp = $_FILES['excel_file']['tmp_name'];
@@ -102,14 +89,14 @@ if (isset($_FILES['excel_file'])) {
 // Step 3: Calculate the number of students meeting or exceeding target for each question
 
 
-$marksQ1 = $worksheet->rangeToArray('B:B'); 
-$marksQ2 = $worksheet->rangeToArray('C:C'); 
-$marksQ3 = $worksheet->rangeToArray('D:D'); 
-$marksQ4 = $worksheet->rangeToArray('E:E'); 
-$marksQ5 = $worksheet->rangeToArray('F:F'); 
-$marksQ6 = $worksheet->rangeToArray('G:G');
-$marksQ7 = $worksheet->rangeToArray('H:H');
-$marksQ8 = $worksheet->rangeToArray('I:I');
+$marksQ1 = $worksheet->rangeToArray('B2:B' . $worksheet->getHighestRow()); 
+$marksQ2 = $worksheet->rangeToArray('C2:C' . $worksheet->getHighestRow()); 
+$marksQ3 = $worksheet->rangeToArray('D2:D' . $worksheet->getHighestRow()); 
+$marksQ4 = $worksheet->rangeToArray('E2:E' . $worksheet->getHighestRow()); 
+$marksQ5 = $worksheet->rangeToArray('F2:F' . $worksheet->getHighestRow()); 
+$marksQ6 = $worksheet->rangeToArray('G2:G' . $worksheet->getHighestRow());
+$marksQ7 = $worksheet->rangeToArray('H2:H' . $worksheet->getHighestRow());
+$marksQ8 = $worksheet->rangeToArray('I2:I' . $worksheet->getHighestRow());
 
 $q1AboveTarget = 0;
 $q2AboveTarget = 0;
@@ -165,7 +152,7 @@ foreach ($marksQ8 as $cell) {
 
 
 // Step 4: Calculate the percentage of students meeting or exceeding target for each question
-$numStudents = $worksheet->getHighestRow();
+$numStudents = $worksheet->getHighestRow() - 1;
 $percentageQ1 = ($q1AboveTarget / $numStudents) * 100;
 $percentageQ2 = ($q2AboveTarget / $numStudents) * 100;
 $percentageQ3 = ($q3AboveTarget / $numStudents) * 100;
@@ -252,7 +239,7 @@ foreach ($coLevels as $co => $data) {
 echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
 echo $result;
 echo "<br><br>";
-echo "<button onclick=\"location.href='at1.html'\">Continue</button>";
+echo "<button onclick=\"location.href='eseQ2.html'\">Continue</button>";
 echo " ";
 echo "<button onclick=\"history.go(-1)\">Back</button>";
 
