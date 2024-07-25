@@ -3,19 +3,13 @@
 <html>
 <head>
   <title>Change Password</title>
-  <style>
-    /* Center the container */
-    .container {
-        font-family: Proxima Nova, sans-serif;
-      width: 50%;
-      margin: 40px auto;
-      text-align: center;
-    }
-  </style>
+  <link rel="stylesheet" href="chngpswrd.css">
 </head>
 <body>
+<img src="kjsieit-logo.svg" class="logo1">
+<img src="somaiyatrust.svg" class="logo2">
   <div class="container">
-    <h1>Change Password</h1>
+    <h1 id="title">Change Password</h1>
     <form action="change_password.php" method="post">
       <label for="user_id">Select User:</label>
       <select id="user_id" name="user_id">
@@ -47,14 +41,14 @@
       <br><br>
       <label for="new_password">New Password:</label>
       <input type="password" id="new_password" name="new_password">
-      <button type="button" onclick="togglePassword('new_password')">Show Password</button>
+      <button type="button" id="butt" onclick="togglePassword('new_password')">Show Password</button>
       <span id="password-error" style="color: red;"></span>
       <br><br>
       <label for="confirm_password">Confirm Password:</label>
       <input type="password" id="confirm_password" name="confirm_password">
-      <button type="button" onclick="togglePassword('confirm_password')">Show Password</button>
+      <button type="button" id="butt" onclick="togglePassword('confirm_password')">Show Password</button>
       <br><br>
-      <input type="submit" name="submit" value="Change Password">
+      <input type="submit" id="butt" name="submit" value="Change Password">
     </form>
 
     <?php

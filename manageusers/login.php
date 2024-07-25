@@ -2,6 +2,10 @@
 
 
 <?php
+
+include 'header.php';
+
+
 // Get form data
 $username = $_POST['email'];
 $password = $_POST['password'];
@@ -96,7 +100,7 @@ if ($result->num_rows > 0) {
 				</div>
 				<script>
 					setTimeout(function() {
-						window.location.href = "dashboard.html";
+						window.location.href = "xyz.html";
 					}, 2000); // redirect after 2 seconds
 				</script>
 			</body>

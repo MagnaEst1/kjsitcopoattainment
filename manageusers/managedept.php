@@ -70,7 +70,7 @@ if (!$result) {
 <form method="post">
   <label for="department_name">Department Name:</label>
   <input type="text" id="department_name" name="department_name" required>
-  <input type="submit" name="add_department" value="Add Department">
+  <input type="submit" id="butt" name="add_department" value="Add Department">
 </form>
 </div>
 <div class="glassmorphism-box remove-dept-box">
@@ -88,7 +88,7 @@ if (!$result) {
     }
     ?>
   </select>
-  <input type="submit" name="remove_department" value="Remove Department">
+  <input type="submit" id="butt" name="remove_department" value="Remove Department">
 </form>
   </div>
 <h2>Departments</h2>

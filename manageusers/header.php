@@ -6,10 +6,10 @@
 <html>
 <head>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Proxima+Nova:wght@400;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 
 body {
-            font-family: Proxima Nova, sans-serif;
+            font-family: "Fira Sans Condensed", sans-serif;
         }
         .logos {
     display: flex;
@@ -90,7 +90,7 @@ body {
             visibility: hidden; /* Hide by default */
         }
         .header a:hover::before {
-            color: red;
+            color: #a50c22;
             width: 100%;
             visibility: visible; /* Show on hover */
         }
@@ -193,7 +193,7 @@ body {
                 <span></span>
             </li>
             <li><a href="home.php">Home</a></li>
-            <li><a href="logout.php">Logout</a></li>
+            <li><a href="login.php">Login</a></li>
             <li><a href="home.php">Home</a></li>
             <li><a href="home.php">Home</a></li>
             <li><a href="home.php">Home</a></li>

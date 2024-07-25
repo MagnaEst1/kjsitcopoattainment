@@ -84,7 +84,7 @@
     echo "<h2>Add Subject</h2>";
 echo "<form method='POST'>";
 echo "<div id=\"box\">";
-echo "Subject Name: <input type='text' name='subject_name'><br>";
+echo "Subject Name: <input type='text' name='subject_name' ><br>";
 echo "Department: <select name='department_id'>";
 echo "</div>";
 
@@ -114,7 +114,7 @@ if ($result->num_rows > 0) {
 }
 
 echo "</select><br>";
-echo "<input type='submit' name='add_subject' value='Add'>";
+echo "<input type='submit' name='add_subject' value='Add' id='butt'>";
 echo "</form>";
 
 

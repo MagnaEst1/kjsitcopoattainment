@@ -7,6 +7,7 @@ if (!$con) {
     die("Connection failed: ". mysqli_connect_error());
 }
 
+
 // Get departments and semesters from database
 $departments_sql = "SELECT * FROM departments";
 $semesters_sql = "SELECT * FROM semesters";
@@ -26,6 +27,7 @@ $department_id = isset($_POST["department"]) ? $_POST["department"] : '';
 $semester_id = isset($_POST["semester"]) ? $_POST["semester"] : '';
 
 // Create dropdown menus
+
 echo "<form method='POST'>";
 echo "<label>Department:</label>";
 echo "<select name='department' onchange='this.form.submit()'>";
