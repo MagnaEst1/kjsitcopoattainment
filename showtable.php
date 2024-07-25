@@ -57,7 +57,6 @@ echo "<input type='submit' value='Show columns'>";
 echo "</form>";
 
 // If the form is submitted, show the columns for the selected Common_ID
-// If the form is submitted, show the columns for the selected Common_ID
 if (isset($_POST['common_id'])) {
     $common_id = $_POST['common_id'];
     $sql = "SELECT * FROM co_levels WHERE Common_ID = '$common_id'";
