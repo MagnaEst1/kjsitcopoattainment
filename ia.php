@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   echo "Level for Question: $level";
   $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
   
-  echo "<button onclick=\"location.href='eseQ1.html?run_query=true'\">Continue</button>";
+  echo "<button onclick=\"location.href='eseQ1.html'\">Continue</button>";
 
   echo " ";
 echo "<button onclick=\"history.go(-1)\">Back</button>";

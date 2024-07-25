@@ -247,7 +247,7 @@ $common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
 setcookie('common_id', $common_id, time() + 18000);
 foreach ($coLevels as $co => $data) {
     $averageLevel = $data['sum'] / $data['count'];
-    $sql = "INSERT INTO co_levels (Common_ID, CO, TT1_Level) VALUES ('$common_id', '$co', '$averageLevel')";
+    $sql = "INSERT INTO co_levelsese (Common_ID, CO, ESEQ1) VALUES ('$common_id', '$co', '$averageLevel')";
     mysqli_query($conn, $sql);
 }
 
