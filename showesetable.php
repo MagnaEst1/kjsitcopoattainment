@@ -90,10 +90,13 @@ while ($row = mysqli_fetch_assoc($result)) {
     $count++;
 }
 
-$average = $sum / $count;
+if ($count > 0) {
+    $average = $sum / $count;
+    echo "The average is: $average <br>";
+} else {
+    echo "No data available to calculate average.";
+}
 
-echo "The average is: $average <br>";
-
-echo "<button onclick=\"location.href='.php'\">Continue</button>";
+echo "<button onclick=\"location.href='showtable.php?run_query=true'\">Continue</button>";
 mysqli_close($conn);
 ?>

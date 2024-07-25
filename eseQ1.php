@@ -203,12 +203,6 @@ foreach ($coPercentages as $co => $data) {
 
 echo $result;
 
-    $result = "Percentages of students meeting/exceeding target:<br>";
-$result .= "Question 1a: " . number_format($percentageQ1, 0) . "%<br>";
-$result .= "Question 1b: " . number_format($percentageQ2, 0) . "%<br>";
-$result .= "Question 2: " . number_format($percentageQ3, 0) . "%<br>";
-$result .= "Question 3: " . number_format($percentageQ4, 0) . "%<br>";
-
 $coLevels = array();
 $levelValues = array('levelQ1', 'levelQ2', 'levelQ3', 'levelQ4', 'levelQ5','levelQ6','levelQ7','levelQ8');
 
@@ -243,8 +237,7 @@ echo "<button onclick=\"location.href='eseQ2.html'\">Continue</button>";
 echo " ";
 echo "<button onclick=\"history.go(-1)\">Back</button>";
 
-$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
-setcookie('common_id', $common_id, time() + 18000);
+$common_id =$_COOKIE['common_id'];
 foreach ($coLevels as $co => $data) {
     $averageLevel = $data['sum'] / $data['count'];
     $sql = "INSERT INTO co_levelsese (Common_ID, CO, ESEQ1) VALUES ('$common_id', '$co', '$averageLevel')";
