@@ -66,15 +66,18 @@ $common_id =$_COOKIE['common_id'];
 } else {
   // Display the form if it hasn't been submitted
   ?>
+  <head><link rel="stylesheet" type="text/css" href="assgn.css">
+</head>
   <h1>Assignment</h1>
+  <body>
   <form method="post"  enctype="multipart/form-data">
   <input type="file" name="excel_file" accept=".xlsx" required><br>
-  <label for="co">Select CO:</label><br>  
-    <input type="checkbox" id="co1" name="co[]" value="CO1"> CO1<br>
-    <input type="checkbox" id="co2" name="co[]" value="CO2"> CO2<br>
-    <input type="checkbox" id="co3" name="co[]" value="CO3"> CO3<br>
-    <input type="checkbox" id="co4" name="co[]" value="CO4"> CO4<br>
-    <input type="checkbox" id="co5" name="co[]" value="CO5"> CO5<br>
+  <label for="co">Select CO:</label>  
+    <input type="checkbox" id="co1" name="co[]" value="CO1"> CO1
+    <input type="checkbox" id="co2" name="co[]" value="CO2"> CO2
+    <input type="checkbox" id="co3" name="co[]" value="CO3"> CO3
+    <input type="checkbox" id="co4" name="co[]" value="CO4"> CO4
+    <input type="checkbox" id="co5" name="co[]" value="CO5"> CO5
     <input type="checkbox" id="co6" name="co[]" value="CO6"> CO6<br><br>
     
     <label for="target_value">Enter target value:</label>
@@ -83,9 +86,9 @@ $common_id =$_COOKIE['common_id'];
     <input type="number" id="upper_range" name="upper_range" required><br><br>
     <label for="lower_range">Enter lower range:</label>
     <input type="number" id="lower_range" name="lower_range" required><br><br>
-    <input type="submit" value="Submit">
+    <input type="submit" value="Submit" id="butt">
     
-  </form>
+  </form></body>
   <?php
 }
 ?>

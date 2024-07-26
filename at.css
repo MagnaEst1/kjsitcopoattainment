@@ -1,7 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
+
+
 /* Add CSS for form elements */
+body{
+  text-align: center;
+  background-image: url("https://t3.ftcdn.net/jpg/05/00/34/58/360_F_500345899_4OqmtspFst6SRnNQvLj7h7TfKOrBwTer.jpg");
+}
 form {
-    max-width: 80%;
+    width: 100%;
     margin: 20px auto;
+    font-family: "Fira Sans Condensed";
     padding: 20px;
     background-color: rgba(255, 255, 255, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.5);
@@ -13,9 +21,13 @@ form {
     backdrop-filter: blur(10px);
     animation: slide-up 1s;
   }
-  
+
+  .ques{
+    display: inline-flex;
+  }
+
   label {
-    display: block;
+    display: inline-flex;
     margin-bottom: 10px;
   }
   
@@ -30,14 +42,15 @@ form {
     padding: 10px;
     border: 1px solid #ddd;
     border-radius: 10px;
-    width: 50%;
+    width: 90px;
   }
   
   select {
     padding: 10px;
+    display: inline-flex;
     border: 1px solid #ddd;
     border-radius: 10px;
-    width: 50%;
+    width: 90px;
   }
   
   h2 {
@@ -55,6 +68,7 @@ form {
   input[type="submit"] {
     padding: 10px 20px;
     border: none;
+   
     border-radius: 10px;
     background-color: #4CAF50;
     color: #fff;
@@ -63,4 +77,27 @@ form {
   
   input[type="submit"]:hover {
     background-color: #3e8e41;
+  }
+  h1{
+    color: #a50c22;
+font-size: 40px;
+text-align: center; font-family:"Fira Sans Condensed", sans-serif;}
+form {
+
+  max-width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+   
+    text-align: center;
+    display: inline-block;
+    vertical-align: top;
+    backdrop-filter: blur(10px);
+    animation: slide-up 1s;
+    position: absolute;
+    top: 10%;
+    left:8%;
+   
+    font-family:"Fira Sans Condensed", sans-serif;
+    
+    
   }

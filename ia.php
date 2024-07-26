@@ -53,11 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   ?>
   <html>
     
+    
   <br></html><?php
   echo "Level for Question: $level";
   $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
   
-  echo "<button onclick=\"location.href='eseQ1.html?run_query=true'\">Continue</button>";
+  echo "<button onclick=\"location.href='showtable.php?run_query=true'\">Continue</button>";
 
   echo " ";
 echo "<button onclick=\"history.go(-1)\">Back</button>";
@@ -78,8 +79,11 @@ for ($i = 1; $i <= 6; $i++) {
   // Display the form if the request method is not POST
   ?>
   <!-- HTML form to input target value, upper range, and lower range -->
-   <h1>IA</h1>
-   <head><link rel="stylesheet" type="text/css" href="ia.css"></head>
+  <head>
+    <link rel="stylesheet" type="text/css" href="ia.css">
+    <body></body>
+    </head>
+  <h1 id="title">IA</h1>
   <form method="post" enctype="multipart/form-data">
     <label for="file">Select a file:</label>
     <input type="file" id="file" name="file" accept=".xlsx"><br><br>
@@ -89,7 +93,7 @@ for ($i = 1; $i <= 6; $i++) {
     <input type="number" id="upper_range" name="upper_range"><br><br>
     <label for="lower_range">Enter the lower range:</label>
     <input type="number" id="lower_range" name="lower_range"><br><br>
-    <input type="submit" value="Submit">
+    <input type="submit" value="Submit" id="butt">
   </form>
   <?php
   
