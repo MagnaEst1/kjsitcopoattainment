@@ -14,7 +14,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
   <style>
     iframe {
       width: 100%;
-      height: 500px;
+      height: 600px;
       border: none;
     }
   </style>
@@ -32,7 +32,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
     <iframe src="eseQ4main.php"></iframe>
    
 
-    <button onclick="location.href='../showtable.php?run_query=true'">Continue</button>
+    <button id="butt" onclick="location.href='../showtable.php?run_query=true'">Continue</button>
     </body>
 </html>
   <?php }?>

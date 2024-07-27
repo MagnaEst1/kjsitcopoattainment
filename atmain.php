@@ -1,6 +1,7 @@
 
   <?php 
   session_start();// Check if the user is logged in
+  include 'eseheader.php';
   if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
       // Redirect to login page if not logged in
       header('Location: manageusers/login.html');
@@ -20,8 +21,9 @@
 <h1>Test 1 Attainment</h1>
 
 
+<div class="op"> 
 <form method="post" action="at.php" enctype="multipart/form-data">
-  <input type="file" name="excel_file" accept=".xlsx">
+  <input type="file" id="butt" name="excel_file" accept=".xlsx">
   <label for="pattern">Select Test Pattern:</label>
   <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
     <option value="Pattern 1">Pattern 1 (30 marks)</option>
@@ -173,8 +175,9 @@
 </div>
 <br><br>
 <input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
-<input type="submit" value="Calculate Attainment Level">
-</form>
+<input type="submit" id="butt" value="Calculate Attainment Level">
+  </form>
+  </div>
 
 <div id="result"></div>
 

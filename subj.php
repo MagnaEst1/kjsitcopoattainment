@@ -1,4 +1,6 @@
 <?php
+
+include 'header.php';
 // Connect to database
 $con = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
 
@@ -26,7 +28,9 @@ $department_id = isset($_POST["department"]) ? $_POST["department"] : '';
 $semester_id = isset($_POST["semester"]) ? $_POST["semester"] : '';
 
 // Create dropdown menus
-echo "<form method='POST'>";
+echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
+echo "<h1>SELECT SUBJECTS</h1>";
+echo "<form method='POST' id=\"box\">";
 echo "<label>Department:</label>";
 echo "<select name='department' onchange='this.form.submit()'>";
 while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
@@ -43,6 +47,7 @@ while ($semester = mysqli_fetch_array($semesters_result, MYSQLI_ASSOC)) {
 }
 echo "</select>";
 
+
 // Filter subjects based on department and semester
 if ($department_id && $semester_id) {
     $subjects_sql = "SELECT * FROM subjects WHERE department_id = '$department_id' AND semester_id = '$semester_id'";
@@ -51,20 +56,23 @@ if ($department_id && $semester_id) {
     if (!$subjects_result) {
         die("Subjects query failed: ". mysqli_error($con));
     }
-
-    echo "<h2>Subjects:</h2>";
+    
+    echo "<h2 id=\"subs\" >Subjects:</h2>";
     echo "<select name='subject'>";
     while ($subject = mysqli_fetch_array($subjects_result, MYSQLI_ASSOC)) {
         echo "<option value='". $subject["subject_id"]. "'>". $subject["subject_name"]. "</option>";
     }
     echo "</select>";
+    echo "<br>";
+
 }
 
-echo "</form>";
+
 if (isset($_POST["subject"])) {
     setcookie("subject_id", $_POST["subject"], time() + 3600); // expires in 1 hour
 }
-echo "<button onclick=\"location.href='at.html'\">Continue</button>";
+echo "<button id=\"butt\" onclick=\"location.href='at.html'\">Continue</button>";
+echo "</form>";
 // Close database connection
 mysqli_close($con);
 ?>

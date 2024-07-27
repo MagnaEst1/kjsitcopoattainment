@@ -16,9 +16,9 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 
 </head>
 <body>
-<h1>End Semester Exam Q4 Attainment</h1>
+<h1> Q4 </h1>
 
-
+<div class="op">
 <form method="post" action="eseQ4.php" enctype="multipart/form-data">
  
   
@@ -69,11 +69,12 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 
   <label for="lowerRangeQ1">Lower Range:</label>
   <input type="number" name="lowerRangeQ1" id="lowerRangeQ1" min="0" max="100" >
-  <br>
+  <br><br>
 
   <input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
-<input type="submit" value="Calculate Attainment Level">
+<input type="submit" id="butt" value="Calculate Attainment Level">
 </form>
+</div>
 
 <div id="result"></div>
 

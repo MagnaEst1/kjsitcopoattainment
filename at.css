@@ -4,11 +4,16 @@
 /* Add CSS for form elements */
 body{
   text-align: center;
-  background-image: url("https://t3.ftcdn.net/jpg/05/00/34/58/360_F_500345899_4OqmtspFst6SRnNQvLj7h7TfKOrBwTer.jpg");
+  background-image: url("copobg.avif");
+  background-size: cover;
+ 
 }
-form {
-    width: 100%;
-    margin: 20px auto;
+.op{
+  
+    width: 80%;
+    margin-top: 40px;
+    margin-left:125px;
+    z-index: -1;
     font-family: "Fira Sans Condensed";
     padding: 20px;
     background-color: rgba(255, 255, 255, 0.2);
@@ -16,7 +21,7 @@ form {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     border-radius: 10px;
     text-align: center;
-    display: inline-block;
+    
     vertical-align: top;
     backdrop-filter: blur(10px);
     animation: slide-up 1s;
@@ -64,40 +69,39 @@ form {
   #g5-container, #q5-container1 {
     margin-bottom: 20px;
   }
+
   
-  input[type="submit"] {
-    padding: 10px 20px;
-    border: none;
-   
-    border-radius: 10px;
-    background-color: #4CAF50;
-    color: #fff;
-    cursor: pointer;
-  }
+
   
-  input[type="submit"]:hover {
-    background-color: #3e8e41;
-  }
+  
+  
   h1{
     color: #a50c22;
 font-size: 40px;
-text-align: center; font-family:"Fira Sans Condensed", sans-serif;}
-form {
-
-  max-width: 80%;
-    margin: 20px auto;
-    padding: 20px;
-   
-    text-align: center;
-    display: inline-block;
-    vertical-align: top;
-    backdrop-filter: blur(10px);
-    animation: slide-up 1s;
-    position: absolute;
-    top: 10%;
-    left:8%;
-   
-    font-family:"Fira Sans Condensed", sans-serif;
-    
-    
+text-align: center; font-family:"Fira Sans Condensed", sans-serif;
   }
+
+  #butt{
+    background-color: rgb(255, 255, 255);
+    color: #000000;
+    font-family:"Fira Sans Condensed", sans-serif;
+    padding: 10px 20px;
+    border-radius: 4px;
+    border-color: black;
+    
+    cursor: pointer;
+   width:auto;
+   height:40px;
+    transition: 0.3s all ease-in-out;
+}
+
+#butt:hover{
+    background-color: #a50c22;
+    color: white;
+    border-color: rgb(255, 255, 255);
+    border-radius: 4px;
+}
+
+#pattern{
+  width: 180px;
+}

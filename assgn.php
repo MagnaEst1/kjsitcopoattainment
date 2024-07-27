@@ -4,13 +4,14 @@ require_once 'vendor/autoload.php';
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 session_start();// Check if the user is logged in
+include 'eseheader.php';
 if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
     // Redirect to login page if not logged in
     header('Location: login.html');
     exit;
 }
 else{
-  include 'header.php';
+  
 
   // Function to determine the level based on percentage and given ranges
 function determine_level($percentage, $upper_range, $lower_range) {
