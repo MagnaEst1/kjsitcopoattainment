@@ -166,20 +166,27 @@ foreach ($coLevels as $co => $data) {
 echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
 echo $result;
 echo "<br><br>";
-echo "<button onclick=\"location.href='showtable.php'\">Continue</button>";
+echo "<button onclick=\"location.href='showtable.php?run_query=true'\">Continue</button>";
 echo " ";
 echo "<button onclick=\"history.go(-1)\">Back</button>";
 
-$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
-setcookie('common_id', $common_id, time() + 18000);
+$common_id =$_COOKIE['common_id'];
+//$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
+//setcookie('common_id', $common_id, time() + 18000);
 foreach ($coLevels as $co => $data) {
     $averageLevel = $data['sum'] / $data['count'];
-    $sql = "INSERT INTO co_levels (Common_ID, CO, TT1_Level) VALUES ('$common_id', '$co', '$averageLevel')";
+    //$sql = "UPDATE co_levelsese SET TT2_Level='$averageLevel' where Common_ID='$common_id' AND CO='$co'";
+    //$sql = "INSERT INTO co_levelsese (Common_ID, CO, TT2_Level) VALUES ('$common_id', '$co', '$averageLevel')";
+    $sql = "SELECT * FROM co_levelsese WHERE Common_ID='$common_id' AND CO='$co'";
+    $result = mysqli_query($conn, $sql);
+    if (mysqli_num_rows($result) > 0) {
+        $sql = "UPDATE co_levelsese SET ESEQ4='$averageLevel' WHERE Common_ID='$common_id' AND CO='$co'";
+    } else {
+        $sql = "INSERT INTO co_levelsese (Common_ID, CO, ESEQ2) VALUES ('$common_id', '$co', '$averageLevel')";
+    }
     mysqli_query($conn, $sql);
 }
-
 mysqli_close($conn);
-
 //header('Location: at1.html');
 exit
 ?>
