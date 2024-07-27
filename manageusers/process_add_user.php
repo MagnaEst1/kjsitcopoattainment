@@ -5,6 +5,8 @@ if (isset($_POST['submit'])) {
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
     $role = $_POST['role'];
+    $name = $_POST['name'];
+$department_id = $_POST['department_id'];
         // Check password requirements
         if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{7,12}$/', $password)) {
             ?>
@@ -169,8 +171,7 @@ if (isset($_POST['submit'])) {
             exit;
         } else {
             // Insert user into database
-            $query = "INSERT INTO users (username, password, role) VALUES ('$username', '$hashed_password', '$role')";
-            $result = $conn->query($query);
+            $query = "INSERT INTO users (username, password, role, name, department_id) VALUES ('$username', '$hashed_password', '$role', '$name', '$department_id')";$result = $conn->query($query);
 
             if ($result) {
                 ?>

@@ -54,6 +54,18 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
     input[type="submit"]:hover {
       background-color: #0069d9;
     }
+    .existing-users-container {
+  font-family: "Fira Sans Condensed", sans-serif;
+  width: 800px;
+  margin-top:100px;
+  text-align: center;
+  background-color: #f9f9f9;
+  padding: 20px;
+  border: 1px solid #ccc;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  vertical-align: top;
+}
   </style>
 </head>
 <body>
@@ -61,6 +73,9 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
     <div class="container">
       <h1 id="title">Add User</h1>
       <form action="process_add_user.php" method="post">
+        
+      <label for="name">Name:</label>
+<input type="text" id="name" name="name"><br>
         <label for="username">Email Address:</label>
         <input type="text" id="username" name="username" placeholder="name@somaiya.edu" value="@somaiya.edu">
         <br><br>
@@ -77,17 +92,38 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
           <option value="admin">Admin</option>
           
         </select>
-       
+
+<label for="department_id">Department:</label>
+<select name="department_id" id="department_id">
+  <?php
+  $conn = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
+
+  // Check connection
+  if (!$conn) {
+      die("Connection failed: " . mysqli_connect_error());
+  }
+  // Retrieve all departments from the database
+  $sql = "SELECT * FROM departments";
+  $result = mysqli_query($conn, $sql);
+
+  // Display each department as an option
+  while ($row = mysqli_fetch_assoc($result)) {
+    echo "<option value=" . $row['id'] . ">" . $row['department_name'] . "</option>";
+  }
+  ?>
+</select><br>
         <input type="submit" id="butt" name="submit" value="Add User">
       </form>
     </div>
-    <div class="container">
-      <h2>Existing Users:</h2>
+    <div class="existing-users-container">
+      <h1 id="title">Existing Users:</h1>
       <table id="department-table">
           <tr>
-              <th>Username</th>
-              <th>Role</th>
-              <th>Actions</th>
+          <th>Username</th>
+    <th>Name</th>
+    <th>Department</th>
+    <th>Role</th>
+    <th>Actions</th>
           </tr>
           <?php
           $conn = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
@@ -97,21 +133,25 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
               die("Connection failed: " . mysqli_connect_error());
           }
           // Retrieve all users from the database
-          $sql = "SELECT * FROM users";
-          $result = mysqli_query($conn, $sql);
+$sql = "SELECT u.id, u.username, u.name, d.department_name, u.role 
+FROM users u 
+LEFT JOIN departments d ON u.department_id = d.id";
+$result = mysqli_query($conn, $sql);
 
-          // Display each user with a remove link
-          while ($row = mysqli_fetch_assoc($result)) {
-            echo "<tr>";
-            echo "<td>" . $row['username'] . "</td>";
-            echo "<td>" . ($row['role'] == 'user' ? 'Faculty' : ($row['role'] == 'admin' ? 'Admin' : $row['role'])) . "</td>";
-            echo "<td><a href='remove_user.php?id=" . $row['id'] . "'>Remove</a></td>";
-            echo "</tr>";
-        }
+// Display each user with a remove link
+while ($row = mysqli_fetch_assoc($result)) {
+echo "<tr>";
+echo "<td>" . $row['username'] . "</td>";
+echo "<td>" . $row['name'] . "</td>";
+echo "<td>" . $row['department_name'] . "</td>";
+echo "<td>" . ($row['role'] == 'user' ? 'Faculty' : ($row['role'] == 'admin' ? 'Admin' : $row['role'])) . "</td>";
+echo "<td><a href='remove_user.php?id=" . $row['id'] . "'>Remove</a></td>";
+echo "</tr>";
+}
           ?>
       </table>
     </div>
-  </div>
+    </div>
 
   <script>
     function togglePassword(id) {

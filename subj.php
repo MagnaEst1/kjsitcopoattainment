@@ -1,4 +1,10 @@
-<?php
+<?php session_start();// Check if the user is logged in
+  
+  if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+      // Redirect to login page if not logged in
+      header('Location: login.html');
+      exit;
+  } else {
 
 // Connect to database
 $con = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
@@ -94,5 +100,5 @@ function getDepartmentName(departmentId) {
 </script>";
 
 // Close database connection
-mysqli_close($con);
+mysqli_close($con);}
 ?>

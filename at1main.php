@@ -4,7 +4,7 @@
   
   if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
       // Redirect to login page if not logged in
-      header('Location: manageusers/login.html');
+      header('Location: login.html');
       exit;
 }
 

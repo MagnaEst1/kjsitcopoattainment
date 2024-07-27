@@ -21,3 +21,8 @@ if (mysqli_query($conn, $sql)) {
 // Close the database connection
 mysqli_close($conn);
 ?>
+<script>
+    setTimeout(function() {
+        window.location.href = "add_user.php";
+    }, 2000);
+</script>

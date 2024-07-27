@@ -2,7 +2,9 @@
 
 
 <?php
+
 session_start();
+
 //include 'header.php';
 
 
@@ -143,7 +145,7 @@ if ($result->num_rows > 0) {
 				</div>
 				<script>
 					setTimeout(function() {
-						window.location.href = ".\\..\\subj.php";
+						window.location.href = ".\\..\\user_dashboard.php";
 					}, 2000); // redirect after 2 seconds
 				</script>
 			</body>
