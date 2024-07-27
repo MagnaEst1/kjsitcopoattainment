@@ -57,7 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   echo "<br><br>";
   $pattern =$_COOKIE['pattern'];
  if ($pattern=='Pattern 2') {
-  echo "<button onclick=\"location.href='eseQ1.html'\">Continue</button>";
+  echo "<button onclick=\"location.href='eseq/ese.php'\">Continue</button>";
   echo " ";
   echo "<button onclick=\"history.go(-1)\">Back</button>";
  }
