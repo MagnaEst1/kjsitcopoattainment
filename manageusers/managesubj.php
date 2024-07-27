@@ -1,5 +1,10 @@
     <?php
-
+session_start();// Check if the user is logged in
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+    // Redirect to login page if not logged in
+    header('Location: adminlogin.html');
+    exit;
+}else {
     // Database connection parameters
     $servername = "localhost";
     $username = "root";
@@ -120,4 +125,4 @@ echo "</form>";
 
     $conn->close();
 
-    ?>
+ } ?>

@@ -100,7 +100,7 @@ if ($result->num_rows > 0) {
 				</div>
 				<script>
 					setTimeout(function() {
-						window.location.href = "xyz.html";
+						window.location.href = ".\\..\\subj.php";
 					}, 2000); // redirect after 2 seconds
 				</script>
 			</body>

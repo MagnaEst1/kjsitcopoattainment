@@ -75,42 +75,84 @@ if ($result->num_rows > 0) {
 
 	// Verify password
 	if (password_verify($password, $hashed_password)) {
-		// Login successful, display success message and redirect to dashboard
-		// Set a session variable to indicate login status
-		$_SESSION['logged_in'] = true;
-		?>
-		<html>
-			<head>
-				<title>Login</title>
-				<style>
-					.popup {
-						position: fixed;
-						top: 50%;
-						left: 50%;
-						transform: translate(-50%, -50%);
-						background-color: #f2f2f2;
-						border: 1px solid #ccc;
-						padding: 20px;
-						border-radius: 10px;
-						box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-					}
-				</style>
-			</head>
-			<body>
-				<div class="popup">
-					<h2>Login Successful!</h2>
-					<p>You will be redirected to the dashboard.</p>
-				</div>
-				<script>
-					setTimeout(function() {
-						window.location.href = "dashboard.php";
-					}, 2000); // redirect after 2 seconds
-				</script>
-			</body>
-		</html>
-		<?php
-		exit; // stop script execution
-	} else {
+		// Login successful, check user role
+		$query = "SELECT role FROM users WHERE username='$username'";
+		$result = $conn->query($query);
+		$row = $result->fetch_assoc();
+		$user_role = $row['role'];
+	
+		if ($user_role == 'admin') {
+			// Admin user, allow access to dashboard
+			$_SESSION['logged_in'] = true;
+			$_SESSION['user_role'] = 'admin';
+		   ?>
+			<html>
+				<head>
+					<title>Login</title>
+					<style>
+					   .popup {
+							position: fixed;
+							top: 50%;
+							left: 50%;
+							transform: translate(-50%, -50%);
+							background-color: #f2f2f2;
+							border: 1px solid #ccc;
+							padding: 20px;
+							border-radius: 10px;
+							box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+						}
+					</style>
+				</head>
+				<body>
+					<div class="popup">
+						<h2>Login Successful!</h2>
+						<p>You will be redirected to the dashboard.</p>
+					</div>
+					<script>
+						setTimeout(function() {
+							window.location.href = "dashboard.php";
+						}, 2000); // redirect after 2 seconds
+					</script>
+				</body>
+			</html>
+			<?php
+			exit; // stop script execution
+		} else {
+			// Non-admin user, deny access
+		   ?>
+			<html>
+				<head>
+					<title>Login</title>
+					<style>
+					   .popup {
+							position: fixed;
+							top: 50%;
+							left: 50%;
+							transform: translate(-50%, -50%);
+							background-color: #f2f2f2;
+							border: 1px solid #ccc;
+							padding: 20px;
+							border-radius: 10px;
+							box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+						}
+					</style>
+				</head>
+				<body>
+					<div class="popup">
+						<h2>Access Denied</h2>
+						<p>You do not have permission to access this page, use faculty login page.</p>
+					</div>
+					<script>
+						setTimeout(function() {
+							window.location.href = "login.html"; // redirect back to login page
+						}, 2000); // redirect after 2 seconds
+					</script>
+				</body>
+			</html>
+			<?php
+			exit; // stop script execution
+		}
+	}  else {
 		// Login failed, display error message
 		?>
 		<html>

@@ -1,6 +1,13 @@
-<!-- add_user.php -->
 
-<html>
+  <?php 
+session_start();// Check if the user is logged in
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+    // Redirect to login page if not logged in
+    header('Location: adminlogin.html');
+    exit;
+}else {
+?>
+  <html>
 <head>
   <link rel="stylesheet" href="adduser.css">
   <title>Add User</title>
@@ -64,6 +71,11 @@
       <input type="password" id="confirm_password" name="confirm_password">
       <button type="button" id="butt" onclick="togglePassword('confirm_password')">Show Password</button>
       <br><br>
+      <select name="role" id="role">
+        <option value="user">Faculty</option>
+        <option value="admin">Admin</option>
+        
+      </select>
       <input type="submit" id="butt" name="submit" value="Add User">
     </form>
 
@@ -80,3 +92,4 @@
   </div>
 </body>
 </html>
+<?php }?>

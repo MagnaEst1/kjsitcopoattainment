@@ -28,17 +28,17 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 </style>
 <body>
     <div class="container" id="box">
-    <button
-    class="buttons" id="butt"
-    onclick=
-    "window.location.href = 'logout.php';"
->
-    Logout
-</button><br>
+        <button
+        class="buttons" id="butt"
+        onclick=
+        "window.location.href = 'logout.php';"
+    >
+        Logout
+    </button><br>
         <button
             class="buttons"id="butt"
             onclick=
-            "window.location.href = 'add_user.html';"
+            "window.location.href = 'add_user.php';"
         >
             Add User
         </button><br>
