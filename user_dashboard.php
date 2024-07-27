@@ -61,7 +61,6 @@ $result = $conn->query($sql);
       $stmt->execute();
       $result = $stmt->get_result();
       $row = $result->fetch_assoc();
-
       // Show the data for the selected id
       echo "<h2>Your Data:</h2>";
       echo "<table border='1'>";
