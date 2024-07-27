@@ -148,7 +148,7 @@ $avg_ese=$average;
 
 $average=(0.4*$avg_tt+0.6*$avg_ese);
 echo "The average direct attainment is: ". number_format($average, 2). "<br>";
-echo "<button onclick=\"location.href='user_entry_show.php'\">Continue</button>";
+echo "<button onclick=\"location.href='user_dashboard.php'\">Continue</button>";
 mysqli_close($conn);
 
 // Configuration
@@ -167,9 +167,11 @@ if ($conn->connect_error) {
 
 // Get cookie values
 $common_id = $_COOKIE['common_id'];
-$subject_name = $_COOKIE['subject_name'];
+if(isset($COOKIE['subject_name'])){
+$subject_name = $_COOKIE['subject_name'];}
 $username = $_COOKIE['username'];
-$department_name = $_COOKIE['department_name'];
+if(isset($COOKIE['department_name'])){
+$department_name = $_COOKIE['department_name'];}
 
 $query = "CREATE TABLE IF NOT EXISTS `user_data` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -197,7 +199,8 @@ $stmt = $conn->prepare($query);
 $stmt->bind_param("s", $common_id);
 $stmt->execute();
 $result = $stmt->get_result();
-
+if (isset($_GET['save'])) {
+   
 if ($result->num_rows > 0) {
   // Update existing entry
   $query = "UPDATE `user_data` SET `username` = ?, `subject_name` = ?, `department_name` = ?, `avg_tt` = ?, `avg_ese` = ?, `average` = ? WHERE `common_id` = ?";
@@ -210,8 +213,15 @@ if ($result->num_rows > 0) {
   $stmt = $conn->prepare($query);
   $stmt->bind_param("sssssss", $common_id, $username, $subject_name, $department_name, $avg_tt, $avg_ese, $average);
   $stmt->execute();
-}
+}}
 // Close connection
 $conn->close();
+}
+
+if (!isset($_GET['save'])) {
+    
+$subject_name = 0;
+$department_name = 0;
+
 }
 ?>

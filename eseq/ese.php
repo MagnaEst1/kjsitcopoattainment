@@ -35,7 +35,6 @@ $common_id =$_COOKIE['common_id'];
     <iframe src="eseQ4main.php"></iframe>
    
 
-    <button id="butt" onclick="location.href='../showtable.php?run_query=true&common_id=<?php echo $common_id; ?>'">Continue</button>
-  </body>
+    <button id="butt" onclick="location.href='../showtable.php?run_query=true&common_id=<?php echo $common_id; ?>&save=true'">Continue</button> </body>
 </html>
   <?php }?>
