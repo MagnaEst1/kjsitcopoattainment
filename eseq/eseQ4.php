@@ -161,8 +161,7 @@ foreach ($coLevels as $co => $data) {
 echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
 echo $result;
 echo "<br><br>";
-echo "<button onclick=\"location.href='showtable.php'\">Continue</button>";
-echo " ";
+
 echo "<button onclick=\"history.go(-1)\">Back</button>";
 
 $common_id =$_COOKIE['common_id'];
@@ -182,6 +181,7 @@ foreach ($coLevels as $co => $data) {
     mysqli_query($conn, $sql);
 }
 mysqli_close($conn);
+
 //header('Location: at1.html');
 exit
 ?>

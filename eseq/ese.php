@@ -23,5 +23,6 @@
   
     <iframe src="eseQ3main.php"></iframe>
     <iframe src="eseQ4main.php"></iframe>
+   <button onclick=location.href="showtable.php">Continue</button>
 </body>
 </html>
