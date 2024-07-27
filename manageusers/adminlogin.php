@@ -2,7 +2,8 @@
 
 
 <?php
-
+// Start a session
+session_start();
 //include 'header.php';
 
 
@@ -75,6 +76,8 @@ if ($result->num_rows > 0) {
 	// Verify password
 	if (password_verify($password, $hashed_password)) {
 		// Login successful, display success message and redirect to dashboard
+		// Set a session variable to indicate login status
+		$_SESSION['logged_in'] = true;
 		?>
 		<html>
 			<head>

@@ -1,4 +1,13 @@
-<?php include 'header.php'; ?>
+<?php 
+session_start();// Check if the user is logged in
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+    // Redirect to login page if not logged in
+    header('Location: adminlogin.html');
+    exit;
+}else {
+
+
+    include 'header.php';?>
 
 <!DOCTYPE html>
 <link rel="stylesheet" href="dashboard.css">
@@ -20,12 +29,12 @@
 <body>
     <div class="container" id="box">
     <button
-            class="buttons" id="butt"
-            onclick=
-            "window.location.href = 'login.html';"
-        >
-            Login
-        </button><br>
+    class="buttons" id="butt"
+    onclick=
+    "window.location.href = 'logout.php';"
+>
+    Logout
+</button><br>
         <button
             class="buttons"id="butt"
             onclick=
@@ -56,3 +65,5 @@
         </button>
 </div>
     </body>
+    <?php
+}?>
