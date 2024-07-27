@@ -2,7 +2,7 @@
 
 
 <?php
-
+session_start();
 include 'header.php';
 
 
@@ -71,11 +71,50 @@ $result = $conn->query($query);
 if ($result->num_rows > 0) {
 	$row = $result->fetch_assoc();
 	$hashed_password = $row['password'];
-
 	// Verify password
 	if (password_verify($password, $hashed_password)) {
-		// Login successful, display success message and redirect to dashboard
-		?>
+		// Login successful, check user role
+		$query = "SELECT role FROM users WHERE username='$username'";
+		$result = $conn->query($query);
+		$row = $result->fetch_assoc();
+		$user_role = $row['role'];
+		
+		if ($user_role == 'user' || $user_role == 'admin') {
+			// Admin user, allow access to dashboard	
+		if ($user_role == 'admin') {echo 'Use adminlogin page'; ?>
+		<html>
+			<head>
+				<title>Login</title>
+				<style>
+					.popup {
+						position: fixed;
+						top: 50%;
+						left: 50%;
+						transform: translate(-50%, -50%);
+						background-color: #f2f2f2;
+						border: 1px solid #ccc;
+						padding: 20px;
+						border-radius: 10px;
+						box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+					}
+				</style>
+			</head>
+			<body>
+				<div class="popup">
+					<h2>Use admin login page!</h2>
+					<p>You will be redirected to the admin login page.</p>
+				</div>
+				<script>
+					setTimeout(function() {
+						window.location.href = ".\\adminlogin.html";
+					}, 2000); // redirect after 2 seconds
+				</script>
+			</body>
+		</html>
+		<?php
+		exit;}
+			$_SESSION['logged_in'] = true;
+			$_SESSION['user_role'] = 'user';?>
 		<html>
 			<head>
 				<title>Login</title>
@@ -177,5 +216,5 @@ if ($result->num_rows > 0) {
 	<?php
 	exit; // stop script execution
 }
-
+}
 ?>
