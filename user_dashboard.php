@@ -39,7 +39,8 @@ $department = $row_dept["department_name"];
 
 // Display welcome message with department
 echo "<h2>Welcome, $name from $department!</h2>";
-
+$sql = "SELECT id, common_id, subject_name, department_name FROM user_data";
+$result = $conn->query($sql);
 
     // Create a dropdown menu with the user data
     echo "<form method='post'>";
