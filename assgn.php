@@ -30,8 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $reader = new Xlsx();
   $spreadsheet = $reader->load($file_path);
   $sheet = $spreadsheet->getActiveSheet();
-  $data = $sheet->toArray();
-
+  $data = array_slice($sheet->toArray(), 1);
   // Step 2: Define the target scores based on percentage criteria
   $target_value = $_POST['target_value'];
   $target_score = ($target_value / 100) * 10;

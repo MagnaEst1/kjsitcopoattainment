@@ -40,8 +40,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   $reader = new Xlsx();
   $spreadsheet = $reader->load($file_path);
   $sheet = $spreadsheet->getActiveSheet();
-  $data = $sheet->toArray();
-
+  $data = array_slice($sheet->toArray(), 1);
+  
   // Step 3: Calculate the number of students meeting or exceeding target for each question
   $above_target = array_map(function($row) use ($target_score) {
     return $row[1] >= $target_score; // Assuming the marks are in the first column

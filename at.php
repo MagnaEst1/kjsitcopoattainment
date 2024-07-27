@@ -89,11 +89,11 @@ if ($pattern == 'Pattern 1') {
 // Step 3: Calculate the number of students meeting or exceeding target for each question
 
 
-$marksQ1 = $worksheet->rangeToArray('C:C'); 
-$marksQ2 = $worksheet->rangeToArray('D:D'); 
-$marksQ3 = $worksheet->rangeToArray('E:E'); 
-$marksQ4 = $worksheet->rangeToArray('F:F'); 
-$marksQ5 = $worksheet->rangeToArray('G:G'); 
+$marksQ1 = $worksheet->rangeToArray('C2:C'. $worksheet->getHighestRow()); 
+$marksQ2 = $worksheet->rangeToArray('D2:D'. $worksheet->getHighestRow()); 
+$marksQ3 = $worksheet->rangeToArray('E2:E'. $worksheet->getHighestRow()); 
+$marksQ4 = $worksheet->rangeToArray('F2:F'. $worksheet->getHighestRow()); 
+$marksQ5 = $worksheet->rangeToArray('G2:G'. $worksheet->getHighestRow()); 
 
 $q1AboveTarget = 0;
 $q2AboveTarget = 0;
@@ -129,7 +129,7 @@ foreach ($marksQ5 as $cell) {
 
 
 // Step 4: Calculate the percentage of students meeting or exceeding target for each question
-$numStudents = $worksheet->getHighestRow();
+$numStudents = $worksheet->getHighestRow()-1;
 $percentageQ1 = ($q1AboveTarget / $numStudents) * 100;
 $percentageQ2 = ($q2AboveTarget / $numStudents) * 100;
 $percentageQ3 = ($q3AboveTarget / $numStudents) * 100;
