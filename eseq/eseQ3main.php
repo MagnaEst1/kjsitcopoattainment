@@ -21,8 +21,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 
 
 <form method="post" action="eseQ3.php" enctype="multipart/form-data">
-  <input type="file" name="excel_file" accept=".xlsx">
-
+ 
   
   <h2>Target Values (Percentages):</h2>
   <label>Target Percentage</label>
