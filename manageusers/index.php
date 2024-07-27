@@ -32,10 +32,10 @@
 	<div class="container">
 		<h1>Main Page</h1>
 		<p>Please select a login option:</p>
-		<button class="button" onclick="window.location.href = '.\\manageusers\\login.html';">
+		<button class="button" onclick="window.location.href = 'login.html';">
 			Faculty Login
 		</button>
-		<button class="button" onclick="window.location.href = '.\\manageusers\\adminlogin.html';">
+		<button class="button" onclick="window.location.href = 'adminlogin.html';">
 			Admin Login
 		</button>
 	</div>
