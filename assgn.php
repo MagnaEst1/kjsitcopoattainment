@@ -1,10 +1,18 @@
 <?php
+
 require_once 'vendor/autoload.php';
-include 'header.php';
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
+session_start();// Check if the user is logged in
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+    // Redirect to login page if not logged in
+    header('Location: login.html');
+    exit;
+}
+else{
+  include 'header.php';
 
-// Function to determine the level based on percentage and given ranges
+  // Function to determine the level based on percentage and given ranges
 function determine_level($percentage, $upper_range, $lower_range) {
   if ($percentage >= $upper_range) {
     return 3;
@@ -48,9 +56,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   echo "Percentage of students meeting/exceeding target: ". number_format($percentage, 2). "%<br>";
   echo "Level for Question: $level";
   echo "<br><br>";
+  $pattern =$_COOKIE['pattern'];
+ if ($pattern=='Pattern 2') {
+  echo "<button onclick=\"location.href='eseQ1.html'\">Continue</button>";
+  echo " ";
+  echo "<button onclick=\"history.go(-1)\">Back</button>";
+ }
+ else {
 echo "<button onclick=\"location.href='ia.php'\">Continue</button>";
 echo " ";
 echo "<button onclick=\"history.go(-1)\">Back</button>";
+ }
   $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
 
 if (!$conn) {
@@ -90,5 +106,5 @@ $common_id =$_COOKIE['common_id'];
     
   </form></body>
   <?php
-}
+}}
 ?>

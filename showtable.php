@@ -4,8 +4,12 @@ $common_id = $_COOKIE['common_id'];
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
 }
-
-
+session_start();// Check if the user is logged in
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+    // Redirect to login page if not logged in
+    header('Location: login.html');
+    exit;
+}else {
 
 
 if (isset($_GET['run_query'])) {
@@ -141,4 +145,5 @@ $average=(0.4*$avg_tt+0.6*$avg_ese);
 echo "The average direct attainment is: ". number_format($average, 2). "<br>";
 echo "<button onclick=\"location.href='.php'\">Continue</button>";
 mysqli_close($conn);
+}
 ?>

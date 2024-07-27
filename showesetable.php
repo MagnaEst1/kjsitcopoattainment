@@ -4,7 +4,12 @@ $common_id = $_COOKIE['common_id'];
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
 }
-
+session_start();// Check if the user is logged in
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+    // Redirect to login page if not logged in
+    header('Location: login.html');
+    exit;
+}else {
 
 
 
@@ -99,4 +104,5 @@ if ($count > 0) {
 
 echo "<button onclick=\"location.href='showtable.php?run_query=true'\">Continue</button>";
 mysqli_close($conn);
+}
 ?>
