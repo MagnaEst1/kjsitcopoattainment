@@ -1,7 +1,7 @@
 <?php 
 
   session_start();// Check if the user is logged in
-  include 'eseheader.php';
+  
   if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
       // Redirect to login page if not logged in
       header('Location: manageusers/login.html');
@@ -9,7 +9,8 @@
 }
 
 
-  else{?>
+  else{
+    include 'eseheader.php';?>
     <!DOCTYPE html>
 <html>
 <head>
@@ -24,11 +25,11 @@
 <div class="op">
 <form method="post" action="at1.php" enctype="multipart/form-data">
   <input type="file" id="butt" name="excel_file" accept=".xlsx">
-  <label for="pattern">Select Test Pattern:</label>
+  <!---<label for="pattern">Select Test Pattern:</label>
   <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
     <option value="Pattern 1">Pattern 1 (30 marks)</option>
     <option value="Pattern 2">Pattern 2 (20 marks)</option>
-  </select>
+  </select>--->
 
   <h2>Target Values (Percentages):</h2>
   <label for="targetValueQ1">Q1a:</label>
@@ -98,7 +99,7 @@
     </select>
     <br>
   </div>
-
+<!---
   <script>
     function showQuestions(pattern) {
       if (pattern == "Pattern 2") {
@@ -117,7 +118,7 @@
         document.getElementById("p2").textContent = "Q2:";
       }
     }
-  </script>
+  </script>--->
   <h2>Level Ranges:</h2>
   <h3>Q1a:</h3>
   <label for="upperRangeQ1">Upper Range:</label>
@@ -162,7 +163,31 @@
   </div>
 
 <div id="result"></div>
-
+<?php
+  $patternValue = $_COOKIE['pattern'];
+if (isset($patternValue)) {
+  echo '<script>
+    function showQuestions(pattern) {
+      if (pattern == "Pattern 2") {
+        document.getElementById("q5-container").style.display = "block";
+        document.getElementById("q5-container1").style.display = "block";
+        document.getElementById("p2").textContent = "Q2a:";
+        document.getElementById("p21").textContent = "Q2b:";
+        document.querySelector("label[for=\'targetValueQ3\']").textContent = "Q2a:";
+        document.querySelector("label[for=\'targetValueQ4\']").textContent = "Q2b:";
+      } else {
+        document.getElementById("q5-container").style.display = "none";
+        document.getElementById("q5-container1").style.display = "none";
+        document.querySelector("label[for=\'targetValueQ3\']").textContent = "Q2:";
+        document.querySelector("label[for=\'targetValueQ4\']").textContent = "Q3:";
+        p21.innerText="Q3:";
+        document.getElementById("p2").textContent = "Q2:";
+      }
+    }
+    
+    showQuestions("'.$patternValue.'");
+  </script>';
+}?>
 </body>
 </html>
 <?php } 

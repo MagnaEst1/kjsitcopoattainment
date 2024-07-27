@@ -1,6 +1,5 @@
 <?php
 
-include 'header.php';
 // Connect to database
 $con = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
 
@@ -67,12 +66,13 @@ if ($department_id && $semester_id) {
 
 }
 
+echo "</form>";
 
 if (isset($_POST["subject"])) {
     setcookie("subject_id", $_POST["subject"], time() + 3600); // expires in 1 hour
 }
-echo "<button id=\"butt\" onclick=\"location.href='at.html'\">Continue</button>";
-echo "</form>";
+echo "<button id='butt' onclick=\"location.href='at.html'\">Continue</button>";
+
 // Close database connection
 mysqli_close($con);
 ?>

@@ -1,13 +1,14 @@
 
   <?php 
   session_start();// Check if the user is logged in
-  include 'eseheader.php';
   if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
       // Redirect to login page if not logged in
       header('Location: manageusers/login.html');
       exit;
 }
   else{
+    include 'eseheader.php';
+  
     //include '.\\manageusers\\header.php';?>
     <!DOCTYPE html>
 <html>
@@ -23,7 +24,11 @@
 
 <div class="op"> 
 <form method="post" action="at.php" enctype="multipart/form-data">
-  <input type="file" id="butt" name="excel_file" accept=".xlsx">
+<div class="file-input-wrapper">
+<input type="file" id="butt" name="excel_file" accept=".xlsx">
+
+<span>Choose File</span>
+  </div>
   <label for="pattern">Select Test Pattern:</label>
   <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
     <option value="Pattern 1">Pattern 1 (30 marks)</option>

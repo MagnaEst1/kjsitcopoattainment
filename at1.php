@@ -45,7 +45,7 @@ $upperRangeQ5 = isset($_POST['upperRangeQ5']) ? (float) $_POST['upperRangeQ5'] :
 $lowerRangeQ5 = isset($_POST['lowerRangeQ5']) ? (float) $_POST['lowerRangeQ5'] : null;
 
 //$pattern = $_POST['pattern']; // Get the selected pattern from the form
-$pattern = $_COOKIE['pattern']; 
+
 //echo "Pattern is '$pattern'";
 // Step 1: Read the Excel data into a PHPSpreadsheet object
 /* $reader = new Xlsx();

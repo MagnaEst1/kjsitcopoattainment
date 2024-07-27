@@ -63,7 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   echo "<button onclick=\"history.go(-1)\">Back</button>";
  }
  else {
-echo "<button onclick=\"location.href='ia.php'\">Continue</button>";
+echo "<button onclick=\"location.href='assgn1.php'\">Continue</button>";
 echo " ";
 echo "<button onclick=\"history.go(-1)\">Back</button>";
  }
@@ -84,7 +84,7 @@ $common_id =$_COOKIE['common_id'];
   ?>
   <head><link rel="stylesheet" type="text/css" href="assgn.css">
 </head>
-  <h1>Assignment</h1>
+  <h1>Assignment 1</h1>
   <body>
   <form method="post"  enctype="multipart/form-data">
   <input type="file" name="excel_file" accept=".xlsx" required><br>

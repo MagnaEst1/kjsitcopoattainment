@@ -192,12 +192,15 @@ body {
                 <span></span>
                 <span></span>
             </li>
-            <li><a href="home.php">TERM TEST 1</a></li>
+            <li><a href="at.html">TERM TEST 1</a></li>
+            <li><a href="at1.html">TERM TEST 2</a></li>
+            
+            <li><a href="ia.php">IA</a></li>
+            <li><a href="assgn.php">ASSIGNMENT 1</a></li>
+            <li><a href="assgn1.php">ASSIGNMENT 2</a></li>
+            <li><a href="eseq/ese.php">END SEM</a></li>
+            
             <li><a href="logout.php">LOGOUT</a></li>
-            <li><a href="home.php">IA</a></li>
-            <li><a href="home.php">ASSIGNMENT</a></li>
-            <li><a href="home.php">END SEM</a></li>
-            <li><a href="home.php">TERM TEST 2</a></li>
             
         </ul>
         
