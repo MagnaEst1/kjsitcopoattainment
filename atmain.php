@@ -24,16 +24,16 @@
 
 <div class="op"> 
 <form method="post" action="at.php" enctype="multipart/form-data">
-<div class="file-input-wrapper">
-<input type="file" id="butt" name="excel_file" accept=".xlsx">
-
-<span>Choose File</span>
-  </div>
-  <label for="pattern">Select Test Pattern:</label>
+<label for="pattern">Select Test Pattern:</label>
   <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
     <option value="Pattern 1">Pattern 1 (30 marks)</option>
     <option value="Pattern 2">Pattern 2 (20 marks)</option>
-  </select>
+  </select><br>
+<div class="file-input-wrapper">
+<input type="file" id="butt" name="excel_file" accept=".xlsx">
+<span>Choose File</span>
+  </div>
+  
   
   <h2>Target Values (Percentages):</h2>
   <div class="ques">
@@ -102,12 +102,11 @@
 
 
 
-</div>
 
   <!-- Only show Q5 for Pattern 2 -->
   <div id="q5-container" style="display: none;">
     <label for="targetValueQ5">Q3:</label>
-    <input type="number" name="targetValueQ5" id="targetValueQ5" min="0" max="100">
+    <input type="number" name="targetValueQ5" id="targetValueQ5" min="0" max="100"><br>
     <label for="coQ5">CO:</label>
     <select name="coQ5" id="coQ5">
       <option value="CO1">CO1</option>
@@ -120,6 +119,7 @@
     <br>
   </div>
 
+  </div>
   <script>
     function showQuestions(pattern) {
       if (pattern == "Pattern 2") {

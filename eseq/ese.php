@@ -7,6 +7,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 }else {
   include 'eseheader.php';
   
+$common_id =$_COOKIE['common_id'];
 ?><!DOCTYPE html>
 <html>
 <head>
@@ -34,7 +35,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
     <iframe src="eseQ4main.php"></iframe>
    
 
-    <button id="butt" onclick="location.href='../showtable.php?run_query=true'">Continue</button>
-    </body>
+    <button id="butt" onclick="location.href='../showtable.php?run_query=true&common_id=<?php echo $common_id; ?>'">Continue</button>
+  </body>
 </html>
   <?php }?>

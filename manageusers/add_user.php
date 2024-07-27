@@ -1,15 +1,16 @@
-
-  <?php 
+<?php 
 session_start();// Check if the user is logged in
 if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['user_role'] = 'admin') {
     // Redirect to login page if not logged in
     header('Location: adminlogin.html');
     exit;
 }else {
+  include 'header.php';
 ?>
   <html>
 <head>
   <link rel="stylesheet" href="adduser.css">
+
   <title>Add User</title>
   
   <style>
@@ -18,12 +19,13 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
       font-family: "Fira Sans Condensed", sans-serif;
       width: 400px;
       margin-top:100px;
-      margin-left: 550px;
       text-align: center;
       background-color: #f9f9f9;
       padding: 20px;
       border: 1px solid #ccc;
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+      vertical-align: top;
     }
 
     /* Style the form elements */
@@ -55,41 +57,72 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
   </style>
 </head>
 <body>
-  <img src="kjsieit-logo.svg" class="logo1">
-    <img src="somaiyatrust.svg" class="logo2">
-  <div class="container">
-    <h1 id="title">Add User</h1>
-    <form action="process_add_user.php" method="post">
-      <label for="username">Email Address:</label>
-      <input type="text" id="username" name="username" placeholder="name@somaiya.edu" value="@somaiya.edu">
-      <br><br>
-      <label for="password">Password:</label>
-      <input type="password" id="password" name="password">
-      <button type="button" id="butt" onclick="togglePassword('password')">Show Password</button>
-      <br><br>
-      <label for="confirm_password">Confirm Password:</label>
-      <input type="password" id="confirm_password" name="confirm_password">
-      <button type="button" id="butt" onclick="togglePassword('confirm_password')">Show Password</button>
-      <br><br>
-      <select name="role" id="role">
-        <option value="user">Faculty</option>
-        <option value="admin">Admin</option>
-        
-      </select>
-      <input type="submit" id="butt" name="submit" value="Add User">
-    </form>
+  <div style="text-align: center;">
+    <div class="container">
+      <h1 id="title">Add User</h1>
+      <form action="process_add_user.php" method="post">
+        <label for="username">Email Address:</label>
+        <input type="text" id="username" name="username" placeholder="name@somaiya.edu" value="@somaiya.edu">
+        <br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password">
+        <button type="button" id="butt" onclick="togglePassword('password')">Show Password</button>
+        <br><br>
+        <label for="confirm_password">Confirm Password:</label>
+        <input type="password" id="confirm_password" name="confirm_password">
+        <button type="button" id="butt" onclick="togglePassword('confirm_password')">Show Password</button>
+        <br><br>
+        <select name="role" id="role">
+          <option value="user">Faculty</option>
+          <option value="admin">Admin</option>
+          
+        </select>
+       
+        <input type="submit" id="butt" name="submit" value="Add User">
+      </form>
+    </div>
+    <div class="container">
+      <h2>Existing Users:</h2>
+      <table id="department-table">
+          <tr>
+              <th>Username</th>
+              <th>Role</th>
+              <th>Actions</th>
+          </tr>
+          <?php
+          $conn = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
 
-    <script>
-      function togglePassword(id) {
-        var x = document.getElementById(id);
-        if (x.type === "password") {
-          x.type = "text";
-        } else {
-          x.type = "password";
+          // Check connection
+          if (!$conn) {
+              die("Connection failed: " . mysqli_connect_error());
+          }
+          // Retrieve all users from the database
+          $sql = "SELECT * FROM users";
+          $result = mysqli_query($conn, $sql);
+
+          // Display each user with a remove link
+          while ($row = mysqli_fetch_assoc($result)) {
+            echo "<tr>";
+            echo "<td>" . $row['username'] . "</td>";
+            echo "<td>" . ($row['role'] == 'user' ? 'Faculty' : ($row['role'] == 'admin' ? 'Admin' : $row['role'])) . "</td>";
+            echo "<td><a href='remove_user.php?id=" . $row['id'] . "'>Remove</a></td>";
+            echo "</tr>";
         }
-      }
-    </script>
+          ?>
+      </table>
+    </div>
   </div>
+
+  <script>
+    function togglePassword(id) {
+      var x = document.getElementById(id);
+      if (x.type === "password") {
+        x.type = "text";
+      } else {
+        x.type = "password";
+      }
+    }
+  </script>
 </body>
 </html>
 <?php }?>

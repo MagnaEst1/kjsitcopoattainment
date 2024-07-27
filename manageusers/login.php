@@ -114,7 +114,11 @@ if ($result->num_rows > 0) {
 		<?php
 		exit;}
 			$_SESSION['logged_in'] = true;
-			$_SESSION['user_role'] = 'user';?>
+			$_SESSION['user_role'] = 'user';
+			
+		$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
+		setcookie('common_id', $common_id, time() + 18000, '/');
+			setcookie('username', $username, time() + 3600, '/');?>
 		<html>
 			<head>
 				<title>Login</title>

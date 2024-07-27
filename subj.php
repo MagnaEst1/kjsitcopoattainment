@@ -57,9 +57,9 @@ if ($department_id && $semester_id) {
     }
     
     echo "<h2 id=\"subs\" >Subjects:</h2>";
-    echo "<select name='subject'>";
+    echo "<select name='subject' id='subject'>";
     while ($subject = mysqli_fetch_array($subjects_result, MYSQLI_ASSOC)) {
-        echo "<option value='". $subject["subject_id"]. "'>". $subject["subject_name"]. "</option>";
+        echo "<option value='". $subject["subject_name"]. "'>". $subject["subject_name"]. "</option>";
     }
     echo "</select>";
     echo "<br>";
@@ -67,11 +67,31 @@ if ($department_id && $semester_id) {
 }
 
 echo "</form>";
+echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
 
-if (isset($_POST["subject"])) {
-    setcookie("subject_id", $_POST["subject"], time() + 3600); // expires in 1 hour
+echo "<script>
+function setCookiesAndRedirect() {
+    var departmentId = document.querySelector('select[name=\"department\"]').value;
+    var semesterId = document.querySelector('select[name=\"semester\"]').value;
+    var subject = document.getElementById('subject').value;
+    
+    document.cookie = 'semester_id=' + semesterId + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
+    document.cookie = 'department_name=' + getDepartmentName(departmentId) + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
+    document.cookie = 'subject_name=' + subject + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
+    
+    window.location.href = 'at.html';
 }
-echo "<button id='butt' onclick=\"location.href='at.html'\">Continue</button>";
+
+function getDepartmentName(departmentId) {
+    var departments = document.querySelector('select[name=\"department\"]').options;
+    for (var i = 0; i < departments.length; i++) {
+        if (departments[i].value == departmentId) {
+            return departments[i].text;
+        }
+    }
+    return '';
+}
+</script>";
 
 // Close database connection
 mysqli_close($con);

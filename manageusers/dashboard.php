@@ -5,9 +5,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
     header('Location: adminlogin.html');
     exit;
 }else {
-
-
-    include 'header.php';?>
+?>
 
 <!DOCTYPE html>
 <link rel="stylesheet" href="dashboard.css">
@@ -31,7 +29,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
         <button
         class="buttons" id="butt"
         onclick=
-        "window.location.href = 'logout.php';"
+        "window.location.href = 'adminlogout.php';"
     >
         Logout
     </button><br>
@@ -40,7 +38,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
             onclick=
             "window.location.href = 'add_user.php';"
         >
-            Add User
+            Manage Users
         </button><br>
         <button
             class="buttons" id="butt"

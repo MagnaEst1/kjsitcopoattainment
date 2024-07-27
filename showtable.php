@@ -61,8 +61,13 @@ echo "<input type='submit' value='Show columns'>";
 echo "</form>";
 
 // If the form is submitted, show the columns for the selected Common_ID
-if (isset($_POST['common_id'])) {
-    $common_id = $_POST['common_id'];
+if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
+    $common_id=0;
+    if (isset($_GET['common_id'])) {
+        $common_id = $_GET['common_id'];
+    }
+    if (isset($_POST['common_id'])){$common_id = $_POST['common_id'];}
+    
     $sql = "SELECT * FROM co_levels WHERE Common_ID = '$common_id'";
     $result = mysqli_query($conn, $sql);
 
@@ -143,7 +148,70 @@ $avg_ese=$average;
 
 $average=(0.4*$avg_tt+0.6*$avg_ese);
 echo "The average direct attainment is: ". number_format($average, 2). "<br>";
-echo "<button onclick=\"location.href='.php'\">Continue</button>";
+echo "<button onclick=\"location.href='user_entry_show.php'\">Continue</button>";
 mysqli_close($conn);
+
+// Configuration
+$db_host = 'localhost';
+$db_username = 'root';
+$db_password = 'magnathegreat';
+$db_name = 'ngs1';
+
+// Connect to database
+$conn = new mysqli($db_host, $db_username, $db_password, $db_name);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// Get cookie values
+$common_id = $_COOKIE['common_id'];
+$subject_name = $_COOKIE['subject_name'];
+$username = $_COOKIE['username'];
+$department_name = $_COOKIE['department_name'];
+
+$query = "CREATE TABLE IF NOT EXISTS `user_data` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `common_id` varchar(255) NOT NULL UNIQUE,
+    `username` varchar(255) NOT NULL,
+    `subject_name` varchar(255) NOT NULL,
+    `department_name` varchar(255) NOT NULL,
+    `avg_tt` float NOT NULL,
+    `avg_ese` float NOT NULL,
+    `average` float NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `username` (`username`),
+    KEY `subject_name` (`subject_name`),
+    KEY `department_name` (`department_name`),
+    CONSTRAINT `user_data_ibfk_1` FOREIGN KEY (`username`) REFERENCES `users` (`username`),
+    CONSTRAINT `user_data_ibfk_2` FOREIGN KEY (`subject_name`) REFERENCES `subjects` (`subject_name`),
+    CONSTRAINT `user_data_ibfk_3` FOREIGN KEY (`department_name`) REFERENCES `departments` (`department_name`)
+  )";
+  
+  $conn->query($query);
+
+// Check if common_id exists
+$query = "SELECT * FROM `user_data` WHERE `common_id` = ?";
+$stmt = $conn->prepare($query);
+$stmt->bind_param("s", $common_id);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows > 0) {
+  // Update existing entry
+  $query = "UPDATE `user_data` SET `username` = ?, `subject_name` = ?, `department_name` = ?, `avg_tt` = ?, `avg_ese` = ?, `average` = ? WHERE `common_id` = ?";
+  $stmt = $conn->prepare($query);
+  $stmt->bind_param("sssssss", $username, $subject_name, $department_name, $avg_tt, $avg_ese, $average, $common_id);
+  $stmt->execute();
+} else {
+  // Insert new entry
+  $query = "INSERT INTO `user_data` (`common_id`, `username`, `subject_name`, `department_name`, `avg_tt`, `avg_ese`, `average`) VALUES (?, ?, ?, ?, ?, ?, ?)";
+  $stmt = $conn->prepare($query);
+  $stmt->bind_param("sssssss", $common_id, $username, $subject_name, $department_name, $avg_tt, $avg_ese, $average);
+  $stmt->execute();
+}
+// Close connection
+$conn->close();
 }
 ?>

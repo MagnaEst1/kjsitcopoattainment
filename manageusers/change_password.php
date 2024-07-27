@@ -6,6 +6,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']|| !$_SESSION['user
     header('Location: adminlogin.html');
     exit;
 }else {
+  include 'header.php';
 ?>
 <html>
 <head>
@@ -13,8 +14,6 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']|| !$_SESSION['user
   <link rel="stylesheet" href="chngpswrd.css">
 </head>
 <body>
-<img src="kjsieit-logo.svg" class="logo1">
-<img src="somaiyatrust.svg" class="logo2">
   <div class="container">
     <h1 id="title">Change Password</h1>
     <form action="change_password.php" method="post">

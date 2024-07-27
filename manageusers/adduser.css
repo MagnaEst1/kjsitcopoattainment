@@ -42,3 +42,33 @@
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
 }
+/* Table styles */
+#department-table {
+    width: 80%; /* make the table 80% of the screen width */
+    margin: 20px auto;
+    border-collapse: collapse;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* add shadow effect */
+    border-radius: 10px;
+    overflow: hidden;
+    animation: slide-up 1s; /* add slide-up animation */
+}
+
+#department-table th, #department-table td {
+    padding: 10px;
+    border: 1px solid #ddd; /* light gray border */
+    text-align: left;
+}
+
+#department-table th {
+    background-color: #f0f0f0; /* light gray background */
+    color: #333; /* dark gray text */
+}
+
+#department-table tr:nth-child(even) {
+    background-color: #f5f5f5; /* light gray background */
+}
+
+#department-table tr:hover {
+    background-color: #ccc; /* dark gray background */
+    cursor:pointer;
+}
