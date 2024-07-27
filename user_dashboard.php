@@ -43,10 +43,8 @@ if (isset($_POST["id"])) {
   // Show the data for the selected id
   echo "<h2>Your Data:</h2>";
   echo "<table border='1'>";
-  echo "<tr><th>ID</th><th>Session ID</th><th>Subject</th><th>Department</th><th>Internal Average</th><th>End Semester Average</th><th>Direct Average Attainment</th><th>Actions</th></tr>";
+  echo "<tr><th>Subject</th><th>Department</th><th>Internal Average</th><th>End Semester Average</th><th>Direct Average Attainment</th><th>Actions</th></tr>";
   echo "<tr>";
-  echo "<td>" . $row["id"] . "</td>";
-  echo "<td>" . $row["common_id"] . "</td>";
   echo "<td>" . $row["subject_name"] . "</td>";
   echo "<td>" . $row["department_name"] . "</td>";
   echo "<td>" . number_format($row["avg_tt"], 2) . "</td>";
