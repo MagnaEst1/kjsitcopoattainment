@@ -49,15 +49,17 @@ if (isset($_GET['run_query'])) {
 $sql = "SELECT DISTINCT Common_ID, Attained_Date FROM co_levels";
 $result = mysqli_query($conn, $sql);
 
+echo "<head> <link rel=\"stylesheet\" href=\"showtab.css\"></head>";
 // Create a dropdown menu with the Common_ID values and Attained_Dates
 echo "<form method='post'>";
+echo "<div class=\"container\">";
 echo "<select name='common_id' onchange='this.form.submit()'>";
 while ($row = mysqli_fetch_assoc($result)) {
     $selected = ($row['Common_ID'] == $common_id) ? 'selected' : '';
     echo "<option value='" . $row['Common_ID'] . "' $selected>" . $row['Common_ID'] . " (" . $row['Attained_Date'] . ")</option>";
 }
 echo "</select>";
-echo "<input type='submit' value='Show columns'>";
+echo "<input id=\"inbutt\" type='submit' value='Show columns'>";
 echo "</form>";
 
 // If the form is submitted, show the columns for the selected Common_ID
@@ -75,7 +77,8 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
     $result_ese = mysqli_query($conn, $sql_ese);
 
     // Show the columns for the selected Common_ID
-    echo "<table border='1'>";
+    echo "<br>";
+    echo "<table id=\"tab\" border='1'>";
     echo "<tr>";
     echo "<th>CO</th>";
     echo "<th>TT1_Level</th>";
@@ -100,7 +103,7 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
         echo "<td>" . $row_ese['Attained_Date'] . "</td>";
         echo "</tr>";
     }
-    echo "</table>";
+    echo "</table><br>";
 
     $query = "SELECT avg_row FROM co_levels WHERE common_id = '$common_id'";
     $result = mysqli_query($conn, $query);
@@ -117,7 +120,7 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
     }
     if ($count > 0) {
         $average = $sum / $count;
-        echo "The average of the TT, Assgn, IA is: ". number_format($average, 2). " <br>";
+        echo "The average of the Term Tests, Assignment, IA is: ". number_format($average, 2). "<br> <br>";
     } else {
         echo "No data available to calculate average.";
     }
@@ -140,15 +143,16 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 if ($count > 0) {
     $average = $sum / $count;
-    echo "The average of the ESE is: ". number_format($average, 2). "<br>";
+    echo "The average of the End Sem Exam is: ". number_format($average, 2). "<br><br>";
 } else {
     echo "No data available to calculate average.";
 }
 $avg_ese=$average;
 
 $average=(0.4*$avg_tt+0.6*$avg_ese);
-echo "The average direct attainment is: ". number_format($average, 2). "<br>";
-echo "<button onclick=\"location.href='user_dashboard.php'\">Continue</button>";
+echo "The Average Direct Attainment is: ". number_format($average, 2). "<br>";
+echo "</div>";
+echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
 mysqli_close($conn);
 
 // Configuration
