@@ -25,7 +25,20 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
     }
 </style>
 <body>
-    <h1>ADMIN DASHBOARD</H1>
+    <h1>Dashboard</H1>
+    <div class="ripple-background">
+        <div class="circle xxlarge shade1"></div>
+        <div class="circle xlarge shade2"></div>
+        <div class="circle large shade3"></div>
+        <div class="circle mediun shade4"></div>
+        <div class="circle small shade5"></div>
+        <div class="circle2 xxlarge2 shade1"></div>
+        <div class="circle2 xlarge2 shade2"></div>
+        <div class="circle2 large2 shade3"></div>
+        <div class="circle2 mediun2 shade4"></div>
+        <div class="circle2 small2 shade5"></div>
+      </div>
+     
     <div class="container" id="box">
         <button
         class="buttons" id="butt"
