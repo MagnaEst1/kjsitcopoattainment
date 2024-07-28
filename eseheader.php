@@ -163,7 +163,7 @@ body {
 }
 
 .animate-slide-up {
-  animation: slide-up 1s ease-in-out;
+  animation: float-in 1s ease-in-out;
 }
 
 @keyframes slide-up {

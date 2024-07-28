@@ -110,6 +110,7 @@ body {
     align-items: center;
     justify-content: center;
     min-height: 100vh;
+    
 }
 
 #title{
@@ -117,6 +118,7 @@ body {
     font-size: 70px;
     font-style:normal;
     color: #a50c22;
+    animation: float-in 1s;
     
 }
 
@@ -127,6 +129,7 @@ body {
     position: absolute;
     top: 0;
     left: 0;
+    animation: float-in 1s;
 }
 .logo2{
     display: flex;
@@ -135,6 +138,7 @@ body {
     position: absolute;
     top: 4px;
     right: 4px;
+    animation: float-in 1s;
 }
 
 .container {
@@ -143,6 +147,7 @@ body {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     padding: 30px;
     width: 400px;
+    animation: slide-up 1s;
 }
 
 h2 {
@@ -269,4 +274,26 @@ input[type="submit"]:hover {
     100%{
       transform: scale(1.2);
     }
+  }
+  @keyframes float-in {
+    0% {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slide-up {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
   }
