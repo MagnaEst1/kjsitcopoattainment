@@ -28,10 +28,8 @@
     <option value="Pattern 1">Pattern 1 (30 marks)</option>
     <option value="Pattern 2">Pattern 2 (20 marks)</option>
   </select><br>
-<div class="file-input-wrapper">
-<input type="file" id="butt" name="excel_file" accept=".xlsx">
-<span>Choose File</span>
-  </div>
+<input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
+
   
   
   <h2>Target Values (Percentages):</h2>

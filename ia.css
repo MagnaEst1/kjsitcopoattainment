@@ -104,47 +104,28 @@ form {
     background-image: url("https://t3.ftcdn.net/jpg/05/00/34/58/360_F_500345899_4OqmtspFst6SRnNQvLj7h7TfKOrBwTer.jpg");
 
   }
-  
-  .file-input-wrapper {
-    position: relative;
-    display: inline-block;
+  .inputfile::file-selector-button{
     background-color: rgb(255, 255, 255);
     color: #000000;
     font-family: "Fira Sans Condensed", sans-serif;
     padding: 10px 20px;
     border-radius: 4px;
     border-color: black;
+  
     cursor: pointer;
     width: auto;
-    
+    height: 40px;
     transition: 0.3s all ease-in-out;
+    animation: float-in 1s;}
+  
     
-    border: 1px solid #000000;
-  }
-  
-  .file-input-wrapper input[type="file"] {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
-  }
-  
-  .file-input-wrapper span {
-    display: inline-block;
-    
-    font-size: 16px;
-  }
-  
-  .file-input-wrapper:hover {
-    background-color: #a50c22;
+    .inputfile::file-selector-button:hover{
+      background-color: #a50c22;
     color: white;
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
   }
-  
+    
   /* Animations */
 @keyframes float-in {
     0% {

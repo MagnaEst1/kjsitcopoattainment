@@ -25,10 +25,8 @@
 <div class="op">
 
 <form method="post" action="at1.php" enctype="multipart/form-data">
-<div class="file-input-wrapper">
-  <input type="file" id="butt" name="excel_file" accept=".xlsx">
-  <span>Choose File</span>
-  </div>
+  <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
+  
   <!---<label for="pattern">Select Test Pattern:</label>
   <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
     <option value="Pattern 1">Pattern 1 (30 marks)</option>

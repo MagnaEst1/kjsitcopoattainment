@@ -102,10 +102,8 @@ for ($i = 1; $i <= 6; $i++) {
   <h1 id="title">Internal Assessment</h1>
   <form method="post" enctype="multipart/form-data">
     <label for="file"></label>
-    <div class="file-input-wrapper">
-    <input type="file" id="file" name="file" accept=".xlsx">
-    <span>Choose File</span>
-  </div><br><br>
+    <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required>
+    <br><br>
     <label for="target_value">Enter the target value:</label>
     <input type="number" id="target_value" name="target_value"><br><br>
     <label for="upper_range">Enter the upper range:</label>
