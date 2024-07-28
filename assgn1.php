@@ -53,6 +53,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   $selected_co = $_POST['co']; // Store the selected CO values in an array
   // Step 6: Print or use the levels as needed
+  
+echo "<head>";
+echo "    <link rel='stylesheet' type='text/css' href='at.css'>";
+echo "</head>";
+echo "<div class=\"colevelstt\">";
   echo "Percentage of students meeting/exceeding target: ". number_format($percentage, 2). "%<br>";
   echo "Level for Question: $level";
   echo "<br><br>";
@@ -61,11 +66,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   echo "<button onclick=\"location.href='eseq/ese.php'\">Continue</button>";
   echo " ";
   echo "<button onclick=\"history.go(-1)\">Back</button>";
+  echo "</div>";
  }
  else {
 echo "<button onclick=\"location.href='ia.php'\">Continue</button>";
 echo " ";
 echo "<button onclick=\"history.go(-1)\">Back</button>";
+echo "</div>";
  }
   $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
 

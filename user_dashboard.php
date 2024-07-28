@@ -43,17 +43,23 @@ echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\"></head>";
 echo "<h2>Welcome, $name from $department!</h2>";
 $sql = "SELECT id, common_id, subject_name, department_name FROM user_data";
 $result = $conn->query($sql);
+$sql = "SELECT id, common_id, subject_name, department_name FROM user_data WHERE username = ?";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("s", $_COOKIE["username"]);
+$stmt->execute();
+$result = $stmt->get_result();
 
-    // Create a dropdown menu with the user data
-    echo "<div class=\"container\">";
-    echo "<form method='post'>";
-    echo "<select name='id' onchange='this.form.submit()'>";
-    while($row = $result->fetch_assoc()) {
-      echo "<option value='" . $row["id"] . "'>" . $row["common_id"] . " - " . $row["subject_name"] . " - " . $row["department_name"] . "</option>";
-    }
-    echo "</select>";
-    echo "<input type='submit' id=\"inbutt\"value='Show data'>";
-    echo "</form>";
+// Create a dropdown menu with the user data
+echo "<div class=\"container\">";
+echo "<form method='post'>";
+echo "<select name='id' onchange='this.form.submit()'>";
+while($row = $result->fetch_assoc()) {
+  $selected = (isset($_POST["id"]) && $_POST["id"] == $row["id"]) ? "selected" : "";
+  echo "<option value='" . $row["id"] . "' $selected>" . $row["common_id"] . " - " . $row["subject_name"] . " - " . $row["department_name"] . "</option>";
+}
+echo "</select>";
+echo "<input type='submit' id=\"inbutt\" value='Show data'>";
+echo "</form>";
 
     // If the form is submitted, show the data for the selected id
     if (isset($_POST["id"])) {
@@ -85,6 +91,7 @@ $result = $conn->query($sql);
     }
     echo "</div>";
     echo "<br><br>";
+    
     echo "<button id=\"butt\" onclick='location.href=\"subj.php\"'>Add</button>";
     $conn->close();
   }

@@ -167,11 +167,9 @@ if ($conn->connect_error) {
 
 // Get cookie values
 $common_id = $_COOKIE['common_id'];
-if(isset($COOKIE['subject_name'])){
-$subject_name = $_COOKIE['subject_name'];}
+$subject_name = $_COOKIE['subject_name'];
 $username = $_COOKIE['username'];
-if(isset($COOKIE['department_name'])){
-$department_name = $_COOKIE['department_name'];}
+$department_name = $_COOKIE['department_name'];
 
 $query = "CREATE TABLE IF NOT EXISTS `user_data` (
     `id` int(11) NOT NULL AUTO_INCREMENT,

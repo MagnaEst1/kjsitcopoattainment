@@ -46,7 +46,6 @@ body {
   width: 500px;
   height: 175px;
 
-  opacity: 0;
   animation: fade-in 1s forwards;
 }
 
