@@ -52,6 +52,7 @@ $result = mysqli_query($conn, $sql);
 echo "<head> <link rel=\"stylesheet\" href=\"showtab.css\"></head>";
 // Create a dropdown menu with the Common_ID values and Attained_Dates
 echo "<form method='post'>";
+echo "<div class=\"container\">";
 echo "<select name='common_id' onchange='this.form.submit()'>";
 while ($row = mysqli_fetch_assoc($result)) {
     $selected = ($row['Common_ID'] == $common_id) ? 'selected' : '';
@@ -60,7 +61,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 echo "</select>";
 echo "<input id=\"inbutt\" type='submit' value='Show columns'>";
 echo "</form>";
-*/
+
 // If the form is submitted, show the columns for the selected Common_ID
 if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
     $common_id=0;
