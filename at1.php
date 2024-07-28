@@ -174,6 +174,10 @@ foreach ($levelValues as $levelKey) {
     $coLevels[$coValue]['levels'][] = $levelValue;
 }
 
+echo "<head>";
+echo "    <link rel='stylesheet' type='text/css' href='at.css'>";
+echo "</head>";
+echo "<div class=\"colevelstt\">";
 $result = '';
 foreach ($coLevels as $co => $data) {
     $averageLevel = $data['sum'] / $data['count'];
@@ -202,6 +206,7 @@ foreach ($_POST as $key => $value) {
 }
 
 $result = '';
+
 foreach ($coLevels as $co => $data) {
     $averageLevel = $data['sum'] / $data['count'];
     $result .= "Level for $co: $averageLevel (average of " . implode(', ', $data['levels']) . ")<br>";
@@ -253,6 +258,8 @@ echo "<br><br>";
 echo "<button onclick=\"location.href='assgn.php'\">Continue</button>";
 echo " ";
 echo "<button onclick=\"history.go(-1)\">Back</button>";
+
+echo "</div>";
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
 }

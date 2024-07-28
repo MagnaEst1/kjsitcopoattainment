@@ -25,10 +25,8 @@
 <div class="op">
 
 <form method="post" action="at1.php" enctype="multipart/form-data">
-<div class="file-input-wrapper">
-  <input type="file" id="butt" name="excel_file" accept=".xlsx">
-  <span>Choose File</span>
-  </div>
+  <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
+  
   <!---<label for="pattern">Select Test Pattern:</label>
   <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
     <option value="Pattern 1">Pattern 1 (30 marks)</option>
@@ -167,7 +165,7 @@
   <label for="upperRangeQ4">Upper Range:</label>
   <input type="number" name="upperRangeQ4" id="upperRangeQ4" min="0" max="100" required>
   <label for="lowerRangeQ4">Lower Range:</label>
-  <input type="number" name="lowerRangeQ4" id="lowerRangeQ4" min="0" max="100" required>
+  <input type="number" name="lowerRangeQ4" id="lowerRangeQ4" min="0" max="100" required><br>
   <div id="q5-container1" style="display: none;">
   <h3>Q3:</h3>
   <label for="upperRangeQ5">Upper Range:</label>

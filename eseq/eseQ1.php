@@ -200,6 +200,10 @@ foreach ($percentageValues as $percentageKey) {
     $coPercentages[$coValue]['count']++;
 }
 
+echo "<head>";
+echo "    <link rel='stylesheet' type='text/css' href='ese.css'>";
+echo "</head>";
+echo "<div class=\"colevelstt\">";
 $result = '';
 foreach ($coPercentages as $co => $data) {
     $averagePercentage = $data['sum'] / $data['count'];
@@ -223,7 +227,6 @@ foreach ($levelValues as $levelKey) {
     $coLevels[$coValue]['count']++;
     $coLevels[$coValue]['levels'][] = $levelValue;
 }
-
 $result = '';
 foreach ($coLevels as $co => $data) {
     $averageLevel = $data['sum'] / $data['count'];
@@ -239,7 +242,7 @@ echo "<script>document.getElementById('result').innerHTML = '$result';</script>"
 echo $result;
 echo "<br><br>";
 echo "<button onclick=\"history.go(-1)\">Back</button>";
-
+echo "</div>";
 $common_id =$_COOKIE['common_id'];
 foreach ($coLevels as $co => $data) {
     $averageLevel = $data['sum'] / $data['count'];

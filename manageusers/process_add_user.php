@@ -34,7 +34,7 @@ $department_id = $_POST['department_id'];
                     </div>
                     <script>
                         setTimeout(function() {
-                            window.location.href = "add_user.html"; // redirect back to login page
+                            window.location.href = "add_user.php"; // redirect back to login page
                         }, 2000); // redirect after 2 seconds
                     </script>
                 </body>

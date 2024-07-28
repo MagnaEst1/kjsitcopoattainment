@@ -77,26 +77,26 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
       <form action="process_add_user.php" method="post">
         
       <label for="name">Name:</label>
-<input type="text" id="name" name="name"><br>
+<input type="text" id="name" name="name" required><br>
         <label for="username">Email Address:</label>
-        <input type="text" id="username" name="username" placeholder="name@somaiya.edu" value="@somaiya.edu">
+        <input type="text" id="username" name="username" placeholder="name@somaiya.edu" value="@somaiya.edu" required>
         <br><br>
         <label for="password">Password:</label>
-        <input type="password" id="password" name="password">
+        <input type="password" id="password" name="password" required>
         <button type="button" id="butt" onclick="togglePassword('password')">Show Password</button>
         <br><br>
         <label for="confirm_password">Confirm Password:</label>
-        <input type="password" id="confirm_password" name="confirm_password">
+        <input type="password" id="confirm_password" name="confirm_password" required>
         <button type="button" id="butt" onclick="togglePassword('confirm_password')">Show Password</button>
         <br><br>
         <label for="role">Add Role for User:</label>
-        <select name="role" id="role">
+        <select name="role" id="role" required>
           <option value="user">Faculty</option><br>
           <option value="admin">Admin</option>
          </select>
 
 <label for="department_id">Department:</label>
-<select name="department_id" id="department_id">
+<select name="department_id" id="department_id" required>
   <?php
   $conn = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
 

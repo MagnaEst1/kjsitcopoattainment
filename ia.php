@@ -51,6 +51,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   // Step 4: Calculate the percentage of students meeting or exceeding target for each question
   $num_students = count($data);
   $percentage = array_sum($above_target) / $num_students * 100;
+    
+echo "<head>";
+echo "    <link rel='stylesheet' type='text/css' href='at.css'>";
+echo "</head>";
+echo "<div class=\"colevelstt\">";
   echo "Percentage of students meeting/exceeding target: " . number_format($percentage, 2) . "%";
 
   // Step 5: Determine levels based on the percentages
@@ -64,14 +69,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     
     
   <br></html><?php
+
   echo "Level for Question: $level";
+  echo "<br>";
   $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
   
   echo "<button onclick=\"location.href='eseq/ese.php'\">Continue</button>";
 
   echo " ";
 echo "<button onclick=\"history.go(-1)\">Back</button>";
-
+echo "</div>";
 if (!$conn) {
     die("Connection failed: ". mysqli_connect_error());
 }
@@ -95,10 +102,8 @@ for ($i = 1; $i <= 6; $i++) {
   <h1 id="title">Internal Assessment</h1>
   <form method="post" enctype="multipart/form-data">
     <label for="file"></label>
-    <div class="file-input-wrapper">
-    <input type="file" id="file" name="file" accept=".xlsx">
-    <span>Choose File</span>
-  </div><br><br>
+    <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required>
+    <br><br>
     <label for="target_value">Enter the target value:</label>
     <input type="number" id="target_value" name="target_value"><br><br>
     <label for="upper_range">Enter the upper range:</label>

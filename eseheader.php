@@ -50,9 +50,7 @@ body {
             font-weight: bold;
             text-align: center; /* Add a vertical line separator */
         }
-        .header li:first-child {
-            border-right: none; /* Remove the vertical line separator for the last item */
-        }
+        
         .header li:last-child {
             border-right: none; /* Remove the vertical line separator for the last item */
         }
@@ -94,59 +92,6 @@ body {
             width: 100%;
             visibility: visible; /* Show on hover */
         }
-        .hamburger {
-            display: block;
-        }
-        .hamburger span {
-            display: block;
-            width: 20px;
-            height: 3px;
-            background-color: #333333; /* Dark Gray */
-            margin-bottom: 5px;
-            border-radius: 5px;
-        }
-        .hamburger-menu {
-            display: none;
-            
-            position: absolute;
-            top:157;
-            left: 10; /* Changed from right to left */
-            background-color: #ffffff; /* White */
-            padding: 10px;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-        }
-        .hamburger-menu ul {
-            text-align: center;
-            flex-direction: column;
-            align-items: center;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-        .hamburger-menu li {
-            margin-bottom: 10px;
-
-    border-right: none;
-
-        }
-        .hamburger-menu a {
-            color: #333333; /* Dark Gray */
-            text-decoration: none;
-        }
-        .hamburger-menu.show {
-            display: block;
-        }
-        
-        /* Show hamburger menu on mobile devices */
-        @media only screen and (max-width: 768px) {
-            .hamburger {
-                display: block;
-            }
-            .header ul {
-                display: none;
-            }
-        }
         .animate-float-in {
   animation: float-in 1s ease-in-out;
 }
@@ -186,12 +131,7 @@ body {
     </div>
     <div  class="header animate-slide-up">
         <ul>
-            <li class="hamburger">
-                
-                <span></span>
-                <span></span>
-                <span></span>
-            </li>
+        
             <li><a href="at.html">TERM TEST 1</a></li>
             <li><a href="at1.html">TERM TEST 2</a></li>
             
@@ -203,34 +143,8 @@ body {
             <li><a href="logout.php">LOGOUT</a></li>
             
         </ul>
-        
-        <div class="hamburger-menu ">
-            <ul>
-                <li><a href="change_password.php">Change Password</a></li>
-                <li><a href="home.php">Home</a></li>
-                <li><a href="home.php">Home</a></li>
-            
-                <!-- Add more menu items here -->
-            </ul>
-        </div>
+       
     </div>
     
-    <script>
-        const hamburger = document.querySelector('.hamburger');
-const hamburgerMenu = document.querySelector('.hamburger-menu');
-
-hamburger.addEventListener('click', () => {
-    hamburgerMenu.classList.toggle('show');
-});
-
-// Add event listener to document to close menu when clicked outside
-document.addEventListener('click', (event) => {
-    if (!event.target.closest('.hamburger,.hamburger-menu')) {
-        hamburgerMenu.classList.remove('show');
-    }
-});
-
-        
-    </script>
 </body>
 </html> 

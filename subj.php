@@ -1,5 +1,8 @@
 <?php session_start();// Check if the user is logged in
-  
+  $common_id = mt_rand(1, 1000000);
+
+  // Set the cookie
+  setcookie('common_id', $common_id, time() + 18000, '/');
   if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
       // Redirect to login page if not logged in
       header('Location: login.html');
