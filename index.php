@@ -1,20 +1,36 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>Main Page</title>
-	<style>
+	<title>COPO Attainment</title>
+	<style>@import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 		body {
-			font-family: Arial, sans-serif;
-			text-align: center;
-		}
-		.container {
-			width: 50%;
-			margin: 40px auto;
-			padding: 20px;
-			border: 1px solid #ccc;
-			border-radius: 10px;
-			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-		}
+    font-family:"Fira Sans Condensed", sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+#title1{
+  font-family:"Fira Sans Condensed", sans-serif;
+  font-style:normal;
+  color: #a50c22;
+  
+}
+		
+.container {
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 400px;
+}
 		.button {
 			background-color: rgb(255, 255, 255);
     color: #000000;
@@ -33,11 +49,221 @@
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
 		}
+		
+  
+		.circle{position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: grey;
+    animation: ripple 1s forwards ease-in-out;
+    box-shadow: 0px 0px 1px 0px #508fb9;
+  }
+  
+  .small{
+    width: 200px;
+    height: 200px;
+    left: -100px;
+    bottom: -100px;
+  }
+  
+  .medium{
+    width: 400px;
+    height: 400px;
+    left: -200px;
+    bottom: -200px;
+  }
+  
+  .large{
+    width: 600px;
+    height: 600px;
+    left: -300px;
+    bottom: -300px;
+  }
+  
+  .xlarge{
+    width: 800px;
+    height: 800px;
+    left: -400px;
+    bottom: -400px;
+  }
+  
+  .xxlarge{
+    width: 1000px;
+    height: 1000px;
+    left: -500px;
+    bottom: -500px;
+  }
+  
+  .shade1{
+    opacity: 0.2;
+  }
+  .shade2{
+    opacity: 0.5;
+  }
+  
+  .shade3{
+    opacity: 0.7;
+  }
+  
+  .shade4{
+    opacity: 0.8;
+  }
+  
+  .shade5{
+    opacity: 0.9;
+  }
+  
+  @keyframes ripple{
+    0%{
+      transform: scale(0.8);
+    }
+
+    100%{
+      transform: scale(1.2);
+    }
+  }
+  @keyframes float-in {
+    0% {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slide-up {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+  }
+  .circle{position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: grey;
+    animation: ripple 1s forwards ease-in-out;
+    box-shadow: 0px 0px 1px 0px #508fb9;
+  }
+  
+  .small{
+    width: 200px;
+    height: 200px;
+    left: -100px;
+    bottom: -100px;
+  }
+  
+  .medium{
+    width: 400px;
+    height: 400px;
+    left: -200px;
+    bottom: -200px;
+  }
+  
+  .large{
+    width: 600px;
+    height: 600px;
+    left: -300px;
+    bottom: -300px;
+  }
+  
+  .xlarge{
+    width: 800px;
+    height: 800px;
+    left: -400px;
+    bottom: -400px;
+  }
+  
+  .xxlarge{
+    width: 1000px;
+    height: 1000px;
+    left: -500px;
+    bottom: -500px;
+  }
+  
+  .circle2{ /* new circle class */
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: grey;
+    animation: ripple 1s forwards ease-in-out;
+    box-shadow: 0px 0px 1px 0px #508fb9;
+    right: -100px; /* adjust the position to the right side */
+    bottom: -100px;
+  }
+  
+  .small2{
+    width: 200px;
+    height: 200px;
+    right: -100px;
+    bottom: -100px;
+  }
+  
+  .medium2{
+    width: 400px;
+    height: 400px;
+    right: -200px;
+    bottom: -200px;
+  }
+  
+  .large2{
+    width: 600px;
+    height: 600px;
+    right: -300px;
+    bottom: -300px;
+  }
+  
+  .xlarge2{
+    width: 800px;
+    height: 800px;
+    right: -400px;
+    bottom: -400px;
+  }
+  
+  .xxlarge2{
+    width: 1000px;
+    height: 1000px;
+    right: -500px;
+    bottom: -500px;
+  }.logo1{
+    display: flex;
+    width: 100;
+    height: 80px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.logo2{
+    display: flex;
+    width: 100;
+    height: 80px;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+}
 	</style>
-</head>
-<body>
+</head><img src="kjsieit-logo.svg" class="logo1">
+<img src="somaiyatrust.svg" class="logo2">
+<body><div class="ripple-background">
+        <div class="circle xxlarge shade1"></div>
+        <div class="circle xlarge shade2"></div>
+        <div class="circle large shade3"></div>
+        <div class="circle mediun shade4"></div>
+        <div class="circle small shade5"></div>
+        <div class="circle2 xxlarge2 shade1"></div>
+        <div class="circle2 xlarge2 shade2"></div>
+        <div class="circle2 large2 shade3"></div>
+        <div class="circle2 mediun2 shade4"></div>
+        <div class="circle2 small2 shade5"></div>
+      </div>
 	<div class="container">
-		<h1>Main Page</h1>
+		<h1 id="title1">COPO Attainment</h1>
 		<p>Please select a login option:</p>
 		<button class="button" onclick="window.location.href = 'manageusers/login.html';">
 			Faculty Login

@@ -175,6 +175,11 @@ foreach ($levelValues as $levelKey) {
 }
 
 $result = '';
+echo "<head>";
+echo "    <link rel='stylesheet' type='text/css' href='at.css'>";
+echo "</head>";
+$result .= "<div class=\"colevelstt\">";
+
 foreach ($coLevels as $co => $data) {
     $averageLevel = $data['sum'] / $data['count'];
     $result .= "Level for $co: $averageLevel (average of " . implode(', ', $data['levels']) . ")<br>";
@@ -214,9 +219,11 @@ foreach ($coLevels as $co => $data) {
 echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
 echo $result;
 echo "<br><br>";
-echo "<button onclick=\"location.href='at1.html'\">Continue</button>";
+echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
 echo " ";
-echo "<button onclick=\"history.go(-1)\">Back</button>";
+echo "<button onclick=\"history.go(-1)\" id=\"butt\">Back</button>";
+
+echo "</div>";
 /*if ($pattern == 'Pattern 1') {
     // Insert data into MySQL database
 $sql = "INSERT INTO tt1 (percentageQ1, percentageQ2, percentageQ3, percentageQ4,  levelQ1, levelQ2, levelQ3, levelQ4) 

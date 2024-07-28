@@ -38,7 +38,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
         <div class="circle2 mediun2 shade4"></div>
         <div class="circle2 small2 shade5"></div>
       </div>
-     
+   
     <div class="container" id="box">
         <button
         class="buttons" id="butt"
