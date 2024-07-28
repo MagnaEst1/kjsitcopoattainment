@@ -1,13 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 
 
-h2{
+h2:not(#userdata){
     text-align: center;
     color: #a50c22;
     font-size: 50px;
     font-family: "Fira Sans Condensed";
 }
-
+#userdata{
+  text-align: center;
+    color: #a50c22;
+    font-family: "Fira Sans Condensed";
+}
 .container{
     
         background-color: rgba(255, 255, 255, 0.2); /* transparent white background */
