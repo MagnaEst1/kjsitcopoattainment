@@ -51,6 +51,7 @@ h1{
     color: #a50c22;
     font-size: 40px;
     text-align: center;
+    animation: slide-up 1s;
 }
 
 
@@ -144,4 +145,25 @@ form {
     border-radius: 4px;
   }
   
-  
+  /* Animations */
+@keyframes float-in {
+    0% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-up {
+    0% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

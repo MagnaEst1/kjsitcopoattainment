@@ -96,3 +96,11 @@
         opacity: 1;
     }
 }
+
+select {
+    padding: 10px;
+    display: inline-flex;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 200px;
+  }

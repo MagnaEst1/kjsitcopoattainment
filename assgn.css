@@ -1,7 +1,9 @@
 h1{
     color: #a50c22;
 font-size: 40px;
-text-align: center; font-family:"Fira Sans Condensed", sans-serif;}
+text-align: center; font-family:"Fira Sans Condensed", sans-serif;
+animation: slide-up 1s;
+}
 
 body{
     text-align: center;
@@ -106,3 +108,26 @@ input[type="number"] {
       border-color: rgb(255, 255, 255);
       border-radius: 4px;
     }
+
+    /* Animations */
+@keyframes float-in {
+  0% {
+      transform: translateY(-20px);
+      opacity: 0;
+  }
+  100% {
+      transform: translateY(0);
+      opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  0% {
+      transform: translateY(20px);
+      opacity: 0;
+  }
+  100% {
+      transform: translateY(0);
+      opacity: 1;
+  }
+}

@@ -155,3 +155,18 @@ body {
     }
     
   }
+
+  select {
+    padding: 10px;
+    display: inline-flex;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 110px;
+  }
+
+  input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 170px;
+  }

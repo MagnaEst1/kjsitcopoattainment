@@ -11,7 +11,7 @@ $common_id =$_COOKIE['common_id'];
 ?><!DOCTYPE html>
 <html>
 <head>
-<link rel="stylesheet" type="text/css" href="at.css">
+<link rel="stylesheet" type="text/css" href="ese.css">
 
   <title>End Semester Exam Attainment</title>
   <style>
