@@ -30,6 +30,6 @@ if ($stmt->affected_rows > 0) {
 }
 
 $conn->close();
-header("Refresh: 2; URL=user_entry_show.php");
+header("Refresh: 2; URL=user_dashboard.php");
 exit;
 ?>

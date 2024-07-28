@@ -129,7 +129,7 @@ body {
     <img src="kjsieit-logo.svg" alt="Logo" class="logo">
     <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2">
     </div>
-    <div  class="header animate-slide-up">
+    <div  class="header animate-float-in">
         <ul>
             </li>
             <li><a href="add_user.php">Manage Users</a></li>

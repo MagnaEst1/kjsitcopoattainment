@@ -40,7 +40,7 @@ $department = $row_dept["department_name"];
 
 echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\"></head>";
 // Display welcome message with department
-echo "<h2>Welcome, $name from $department!</h2>";
+echo "<h2 id='i'>Welcome, $name from $department!</h2>";
 $sql = "SELECT id, common_id, subject_name, department_name FROM user_data";
 $result = $conn->query($sql);
 $sql = "SELECT id, common_id, subject_name, department_name FROM user_data WHERE username = ?";
@@ -91,8 +91,9 @@ echo "</form>";
     }
     echo "</div>";
     echo "<br><br>";
-    
+      
     echo "<button id=\"butt\" onclick='location.href=\"subj.php\"'>Add</button>";
+    echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
     $conn->close();
   }
 ?>

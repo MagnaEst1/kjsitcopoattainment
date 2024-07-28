@@ -1,11 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 
 
-h2:not(#userdata){
+#i{
     text-align: center;
     color: #a50c22;
     font-size: 50px;
     font-family: "Fira Sans Condensed";
+    animation: float-in 1s;
 }
 #userdata{
   text-align: center;
@@ -17,7 +18,6 @@ h2:not(#userdata){
         background-color: rgba(255, 255, 255, 0.2); /* transparent white background */
         border: 1px solid rgba(255, 255, 255, 0.5); /* 1px white border */
         padding: 20px;
-        margin-top: 100px;
         margin-left: 20%;
         width: 60%; /* make the box 40% of the screen width */
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* add shadow effect */
@@ -34,16 +34,17 @@ h2:not(#userdata){
 #butt{
     background-color: rgb(255, 255, 255);
     color: #000000;
-    font-size: 30px;
+    font-size: 20px;
     font-family:"Fira Sans Condensed", sans-serif;
-    padding: 10px 20px;
+    padding: 10px 10px;
     border-radius: 4px;
     border-color: black;
     margin-left: 750px;
     cursor: pointer;
    width:auto;
-   height:60px;
+   height:auto;
     transition: 0.3s all ease-in-out;
+    
 }
 
 #butt:hover{
@@ -56,7 +57,7 @@ h2:not(#userdata){
 #inbutt{
     background-color: rgb(255, 255, 255);
     color: #000000;
-    font-size: 12px;
+    font-size: 15px;
     font-family:"Fira Sans Condensed", sans-serif;
     padding: 5px 5px;
     border-radius: 4px;
@@ -82,7 +83,6 @@ h2:not(#userdata){
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* add shadow effect */
     border-radius: 10px;
     overflow: hidden;
-    animation: slide-up 1s; /* add slide-up animation */
 }
   
   #tab th, #tab td {
@@ -114,3 +114,26 @@ h2:not(#userdata){
         width: 300px;
       
   }
+
+  /* Animations */
+@keyframes float-in {
+  0% {
+      transform: translateY(-20px);
+      opacity: 0;
+  }
+  100% {
+      transform: translateY(0);
+      opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  0% {
+      transform: translateY(20px);
+      opacity: 0;
+  }
+  100% {
+      transform: translateY(0);
+      opacity: 1;
+  }
+}
