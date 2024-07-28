@@ -55,8 +55,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
     $result = $conn->query($sql);
 
     // Display subjects in a table
-    // Display subjects in a table
-    echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"deptstyle.css\"></head>";
+    echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subjstyle.css\"></head>";
     echo "<h2>Subjects</h2>";
     echo "<table border='1' id=\"department-table\" >";
     echo "<tr><th>Subject ID</th><th>Subject Name</th><th>Department</th><th>Semester</th><th>Actions</th></tr>";

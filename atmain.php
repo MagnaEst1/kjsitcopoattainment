@@ -21,7 +21,6 @@
 <body>
 <h1>Test 1 Attainment</h1>
 
-
 <div class="op"> 
 <form method="post" action="at.php" enctype="multipart/form-data">
 <label for="pattern">Select Test Pattern:</label>
@@ -185,7 +184,6 @@
   </div>
 
 <div id="result"></div>
-
 </body>
   <?php } exit;?>
 </html>
