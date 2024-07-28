@@ -88,9 +88,9 @@ $common_id =$_COOKIE['common_id'];
   <body>
   <form method="post"  enctype="multipart/form-data">
   <div class="file-input-wrapper">
-  <input type="file" name="excel_file" accept=".xlsx" required><br>
+  <input type="file" name="excel_file" accept=".xlsx" required>
   <span>Choose File</span>
-  </div>
+  </div><br><br>
   <label for="co">Select CO:</label>  
     <input type="checkbox" id="co1" name="co[]" value="CO1"> CO1
     <input type="checkbox" id="co2" name="co[]" value="CO2"> CO2

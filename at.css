@@ -29,6 +29,7 @@ body {
 }
 .colevelstt {
   font-family: "Fira Sans Condensed";
+  font-size: 20px;
   padding: 20px;
   background-color: rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.5);
@@ -42,8 +43,8 @@ body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: auto;
-  height: auto;
+  width: 500px;
+  height: 175px;
 
   opacity: 0;
   animation: fade-in 1s forwards;

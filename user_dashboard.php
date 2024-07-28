@@ -6,6 +6,7 @@
       header('Location: login.html');
       exit;
   } else {
+    
    // Database connection settings
     $servername = "localhost";
     $username = "root";
@@ -37,19 +38,21 @@ $result_dept = $stmt_dept->get_result();
 $row_dept = $result_dept->fetch_assoc();
 $department = $row_dept["department_name"];
 
+echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\"></head>";
 // Display welcome message with department
 echo "<h2>Welcome, $name from $department!</h2>";
 $sql = "SELECT id, common_id, subject_name, department_name FROM user_data";
 $result = $conn->query($sql);
 
     // Create a dropdown menu with the user data
+    echo "<div class=\"container\">";
     echo "<form method='post'>";
     echo "<select name='id' onchange='this.form.submit()'>";
     while($row = $result->fetch_assoc()) {
       echo "<option value='" . $row["id"] . "'>" . $row["common_id"] . " - " . $row["subject_name"] . " - " . $row["department_name"] . "</option>";
     }
     echo "</select>";
-    echo "<input type='submit' value='Show data'>";
+    echo "<input type='submit' id=\"inbutt\"value='Show data'>";
     echo "</form>";
 
     // If the form is submitted, show the data for the selected id
@@ -64,7 +67,7 @@ $result = $conn->query($sql);
 
       // Show the data for the selected id
       echo "<h2>Your Data:</h2>";
-      echo "<table border='1'>";
+      echo "<table id=\"tab\" border='1'>";
       echo "<tr><th>Subject</th><th>Department</th><th>Internal Average</th><th>End Semester Average</th><th>Direct Average Attainment</th><th>Actions</th></tr>";
       echo "<tr>";
       echo "<td>" . $row["subject_name"] . "</td>";
@@ -73,14 +76,16 @@ $result = $conn->query($sql);
       echo "<td>" . number_format($row["avg_ese"], 2) . "</td>";
       echo "<td>" . number_format($row["average"], 2) . "</td>";
       echo "<td>";
-      echo "<button onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'>Remove</button>";
-      echo "<button onclick='location.href=\"showtable.php?common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
+      echo "<button id=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'>Remove</button>";
+      echo "<button id=\"inbutt\" onclick='location.href=\"showtable.php?common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
       echo "</td>"; 
       echo "</tr>";
       echo "</table>";
       
     }
-    echo "<button onclick='location.href=\"subj.php\"'>Add</button>";
+    echo "</div>";
+    echo "<br><br>";
+    echo "<button id=\"butt\" onclick='location.href=\"subj.php\"'>Add</button>";
     $conn->close();
   }
 ?>

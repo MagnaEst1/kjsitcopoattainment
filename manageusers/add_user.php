@@ -26,6 +26,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
       display: inline-block;
       vertical-align: top;
+      animation: slide-up 1s;
     }
 
     /* Style the form elements */
@@ -65,6 +66,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   display: inline-block;
   vertical-align: top;
+  animation: slide-up 1s;
 }
   </style>
 </head>
@@ -87,11 +89,11 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
         <input type="password" id="confirm_password" name="confirm_password">
         <button type="button" id="butt" onclick="togglePassword('confirm_password')">Show Password</button>
         <br><br>
+        <label for="role">Add Role for User:</label>
         <select name="role" id="role">
-          <option value="user">Faculty</option>
+          <option value="user">Faculty</option><br>
           <option value="admin">Admin</option>
-          
-        </select>
+         </select>
 
 <label for="department_id">Department:</label>
 <select name="department_id" id="department_id">

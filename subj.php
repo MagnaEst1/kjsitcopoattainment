@@ -37,7 +37,7 @@ echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head
 echo "<h1>SELECT SUBJECTS</h1>";
 echo "<form method='POST' id=\"box\">";
 echo "<label>Department:</label>";
-echo "<select name='department' onchange='this.form.submit()'>";
+echo "<select name='department' id=\"dep\" onchange='this.form.submit()'>";
 while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
     $selected = ($department_id == $department["id"]) ? " selected" : "";
     echo "<option value='". $department["id"]. "'" . $selected . ">". $department["department_name"]. "</option>";

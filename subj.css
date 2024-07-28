@@ -62,5 +62,14 @@ select {
     display: inline-flex;
     border: 1px solid #ddd;
     border-radius: 10px;
+    width: 180px;
+  }
+
+  #dep{
+    padding: 10px;
+    display: inline-flex;
+    border: 1px solid #ddd;
+    border-radius: 10px;
     width: 110px;
+  
   }

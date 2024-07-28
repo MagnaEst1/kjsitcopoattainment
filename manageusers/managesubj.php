@@ -77,7 +77,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
             echo "<td>";
             echo "<form method='POST'>";
             echo "<input type='hidden' name='subject_id' value='" . $row["subject_id"] . "'>";
-            echo "<input type='submit' name='remove_subject' value='Remove'>";
+            echo "<input type='submit' name='remove_subject' id=\"butt\" value='Remove'>";
             echo "</form>";
             echo "</td>";
             echo "</tr>";
