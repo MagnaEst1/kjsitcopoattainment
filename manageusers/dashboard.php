@@ -25,6 +25,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
     }
 </style>
 <body>
+    <h1>ADMIN DASHBOARD</H1>
     <div class="container" id="box">
         <button
         class="buttons" id="butt"

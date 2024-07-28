@@ -5,7 +5,8 @@ text-align: center; font-family:"Fira Sans Condensed", sans-serif;}
 
 body{
     text-align: center;
-    background-image: url("https://t3.ftcdn.net/jpg/05/00/34/58/360_F_500345899_4OqmtspFst6SRnNQvLj7h7TfKOrBwTer.jpg");
+    background-image: url("copobg.avif");
+    background-size: cover;
 }
  
 input[type="file"] {
@@ -61,8 +62,47 @@ input[type="number"] {
       animation: slide-up 1s;
      position: absolute;
       top: 34%;
-      left:36%;
+      left:38.2%;
       font-family:"Fira Sans Condensed", sans-serif;
       
       
+    }
+    .file-input-wrapper {
+      position: relative;
+      display: inline-block;
+      background-color: rgb(255, 255, 255);
+      color: #000000;
+      font-family: "Fira Sans Condensed", sans-serif;
+      padding: 10px 20px;
+      border-radius: 4px;
+      border-color: black;
+      cursor: pointer;
+      width: auto;
+      
+      transition: 0.3s all ease-in-out;
+      
+      border: 1px solid #000000;
+    }
+    
+    .file-input-wrapper input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    
+    .file-input-wrapper span {
+      display: inline-block;
+      
+      font-size: 16px;
+    }
+    
+    .file-input-wrapper:hover {
+      background-color: #a50c22;
+      color: white;
+      border-color: rgb(255, 255, 255);
+      border-radius: 4px;
     }

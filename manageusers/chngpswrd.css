@@ -12,7 +12,7 @@
     border: 1px solid rgba(255, 255, 255, 0.5);
     /* 1px white border */
     padding: 20px;
-    margin-top: 250px;
+    margin-top: 120px;
     margin-left: 450px;
     width: 40%;
     /* make the box 40% of the screen width */
@@ -72,4 +72,27 @@
     color: white;
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
+}
+
+/* Animations */
+@keyframes float-in {
+    0% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-up {
+    0% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }

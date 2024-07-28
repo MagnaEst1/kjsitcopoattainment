@@ -10,7 +10,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 <html>
 
 <head>
-  <link rel="stylesheet" type="text/css" href="at.css">
+  <link rel="stylesheet" type="text/css" href="ese.css">
 
   <title>End Semester Exam Q1 Attainment</title>
 
@@ -20,7 +20,10 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 
 <div class="op">
 <form method="post" action="eseQ1.php" enctype="multipart/form-data">
+<div class="file-input-wrapper">
   <input type="file" id="butt" name="excel_file" accept=".xlsx">
+  <span id="sp">Choose File</span>
+  </div>
 
   
   <h2>Target Values (Percentages):</h2>
