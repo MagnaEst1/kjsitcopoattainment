@@ -117,7 +117,7 @@ h1 {
 }
 
 #butt {
-  background-color:  #c5132b;
+  background-color:  #ffffff;
   color: #000000;
   text-decoration: solid;
   font-family: "Fira Sans Condensed", sans-serif;
@@ -201,4 +201,13 @@ h1 {
 }
 #coQ4{
   border: 1px solid #000000;  
+}
+.q2, .q3 {
+  display: block;
+}
+
+/* Add the following CSS rule */
+.inline-block {
+  display: inline-block;
+  vertical-align: top;
 }

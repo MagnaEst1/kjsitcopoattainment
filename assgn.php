@@ -11,7 +11,9 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
     exit;
 }
 else{
-  include 'eseheader.php';
+  if (!isset($_GET['ajax']) || $_GET['ajax'] !== '1') {
+    include 'eseheader.php';
+}
 
   // Function to determine the level based on percentage and given ranges
 function determine_level($percentage, $upper_range, $lower_range) {
@@ -54,18 +56,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $selected_co = $_POST['co']; // Store the selected CO values in an array
   // Step 6: Print or use the levels as needed
   
-echo "<head>";
-echo "    <link rel='stylesheet' type='text/css' href='at.css'>";
-echo "</head>";
-echo "<div class=\"colevelstt\">";
+
   echo "Percentage of students meeting/exceeding target: ". number_format($percentage, 2). "%<br>";
   echo "Level for Question: $level";
   echo "<br><br>";
 
 echo "<button id=\"butt\" onclick=\"location.href='assgn1.php'\">Continue</button>";
 echo " ";
-echo "<button onclick=\"history.go(-1)\">Back</button>";
-echo "</div>";
   $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
 
 if (!$conn) {
@@ -85,7 +82,7 @@ $common_id =$_COOKIE['common_id'];
 </head>
   <h1>Assignment 1</h1>
   <body>
-  <form method="post"  enctype="multipart/form-data">
+  <form method="post"  enctype="multipart/form-data" id="myForm">
   <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
   <label for="co">Select CO:</label>  
     <input type="checkbox" id="co1" name="co[]" value="CO1"> CO1
@@ -96,16 +93,54 @@ $common_id =$_COOKIE['common_id'];
     <input type="checkbox" id="co6" name="co[]" value="CO6"> CO6<br><br>
     
     <label for="target_value">Enter target value:</label>
-    <input type="number" id="target_value" name="target_value" required><br><br>
+    <select name="target_value" id="target_value" required onchange="storeInputValue('target_value')">
+    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
+      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+    <?php } ?></select><br>
     <label for="upper_range">Enter upper range:</label>
-    <input type="number" id="upper_range" name="upper_range" required><br><br>
-    <label for="lower_range">Enter lower range:</label>
-    <input type="number" id="lower_range" name="lower_range" required><br><br>
-    
+    <select name="upper_range" id="upper_range" required onchange="storeInputValue('upper_range')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select><br><label for="lower_range">Enter lower range:</label>
+    <select name="lower_range" id="lower_range" required onchange="storeInputValue('lower_range')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select><br>
     
     <input type="submit" value="Submit" id="butt">
     
-  </form></body>
+  </form><div id="result"></div>
+  <script>
+    document.getElementById('butt').addEventListener('click', function(event) {
+        event.preventDefault();
+        var formData = new FormData(document.getElementById('myForm'));
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', './assgn.php?ajax=1', true);
+        xhr.onload = function() {
+            if (xhr.status === 200) {
+                document.getElementById('result').innerHTML = xhr.responseText;
+            }
+        };
+        xhr.send(formData);
+    });
+    function storeInputValue(id) {
+  var value = document.getElementById(id).value;
+  sessionStorage.setItem(id, value);
+}
+
+window.onload = function() {
+  var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+}
+</script></body>
   <?php
 }}
 ?>

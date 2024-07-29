@@ -209,6 +209,7 @@
     document.getElementById("p2").textContent = "Q2a:";
     document.querySelector("label[for='targetValueQ3']").textContent = "Q2a:";
     document.querySelector("label[for='targetValueQ4']").textContent = "Q2b:";
+    
   } else {
     document.getElementById("q5-container").style.display = "none";
     document.querySelector("label[for='targetValueQ3']").textContent = "Q2:";
@@ -217,6 +218,22 @@
   }
 }
   </script>
+    <!---<h2>Level Ranges:</h2>--->
+  
+
+  
+  </div>
+<br><br>
+<input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
+
+<input type="submit" id="butt" value="Calculate Attainment Level">
+<input type="submit" id="butt" value="Save">
+<input type="submit" id="butt" onclick="window.print()" value="Print">
+  
+  </form>
+  
+<div id="result"></div>
+  </div>
   <script>
 document.getElementById('atForm').addEventListener('submit', function(event) {
   event.preventDefault();
@@ -253,23 +270,42 @@ window.onload = function() {
   });
 }
 </script>
-  <!---<h2>Level Ranges:</h2>--->
-  
+<script>
+document.getElementById('atForm').addEventListener('submit', function(event) {
+  event.preventDefault();
 
-  
-  </div>
-<br><br>
-<input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
+  // Get form data
+  var formData = new FormData(this);
 
-<input type="submit" id="butt" value="Calculate Attainment Level">
-<input type="submit" id="butt" value="Save">
-<input type="submit" id="butt" onclick="window.print()" value="Print">
-  
-  </form>
-  
-<div id="result"></div>
-  </div>
+  // Send form data to at.php using AJAX
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', 'at.php', true);
+  xhr.onload = function() {
+    if (xhr.status === 200) {
+      // Display the result
+      document.getElementById('result').innerHTML = xhr.responseText;
+    } else {
+      alert('Request failed.  Returned status of ' + xhr.status);
+    }
+  };
+  xhr.send(formData);
+});
+function storeInputValue(id) {
+  var value = document.getElementById(id).value;
+  sessionStorage.setItem(id, value);
+}
 
+window.onload = function() {
+  var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+}
+</script>
 </body>
   <?php } exit;?>
 </html>
