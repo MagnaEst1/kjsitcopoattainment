@@ -40,8 +40,11 @@
   
 <div class="q1a">
   <label for="targetValueQ1">Q1a:</label>
-  <input type="number" name="targetValueQ1" id="targetValueQ1" min="0" max="100" required onchange="storeInputValue('targetValueQ1')"><br>
-  <label for="coQ1">CO:</label>
+   <select name="targetValueQ1" id="targetValueQ1" required onchange="storeInputValue('targetValueQ1')">
+    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
+      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+    <?php } ?></select><br>
+    <label for="coQ1">CO:</label>
   <select name="coQ1" id="coQ1">
     <option value="CO1">CO1</option>
     <option value="CO2">CO2</option>
@@ -51,19 +54,31 @@
     <option value="CO6">CO6</option>
   </select>
   <h3>Q1a:</h3>
-  <label for="upperRangeQ1">Upper Range:</label> <input type="number" name="upperRangeQ1" id="upperRangeQ1" min="0" max="100" required>
- 
+  <label for="upperRangeQ1">Upper Range:</label>
+<select name="upperRangeQ1" id="upperRangeQ1" required onchange="storeInputValue('upperRangeQ1')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select>
+<label for="lowerRangeQ1">Lower Range:</label>
+<select name="lowerRangeQ1" id="lowerRangeQ1" required onchange="storeInputValue('lowerRangeQ1')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select><br>
 
-  <label for="lowerRangeQ1">Lower Range:</label>
-  <input type="number" name="lowerRangeQ1" id="lowerRangeQ1" min="0" max="100" required onchange="storeInputValue('lowerRangeQ1')">
   
 </div>
   <br>
 
   <div class="q1b">
   <label for="targetValueQ2">Q1b:</label>
-  <input type="number" name="targetValueQ2" id="targetValueQ2" min="0" max="100" required onchange="storeInputValue('targetValueQ2')"><br>
-  <label for="coQ2">CO:</label>
+  <select name="targetValueQ2" id="targetValueQ2" required onchange="storeInputValue('targetValueQ2')">
+    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
+      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+    <?php } ?></select><br>
+
+<label for="coQ2">CO:</label>
   <select name="coQ2" id="coQ2">
     <option value="CO1">CO1</option>
     <option value="CO2">CO2</option>
@@ -73,21 +88,30 @@
     <option value="CO6">CO6</option>
   </select>
   <h3>Q1b:</h3>
+
   <label for="upperRangeQ2">Upper Range:</label>
-  <input type="number" name="upperRangeQ2" id="upperRangeQ2" min="0" max="100" required onchange="storeInputValue('upperRangeQ2')">
-  
-
-  <label for="lowerRangeQ2">Lower Range:</label>
-  <input type="number" name="lowerRangeQ2" id="lowerRangeQ2" min="0" max="100" required onchange="storeInputValue('lowerRangeQ2')">
-  
-
+<select name="upperRangeQ2" id="upperRangeQ2" required onchange="storeInputValue('upperRangeQ2')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select>
+<label for="lowerRangeQ2">Lower Range:</label>
+<select name="lowerRangeQ2" id="lowerRangeQ2" required onchange="storeInputValue('lowerRangeQ2')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select><br>
 </div>
   <br>
 
   <div class="q2">
   <label for="targetValueQ3">Q2:</label>
-  <input type="number" name="targetValueQ3" id="targetValueQ3" min="0" max="100" required onchange="storeInputValue('targetValueQ3')"><br>
-  <label for="coQ3">CO:</label>
+  <select name="targetValueQ3" id="targetValueQ3" required onchange="storeInputValue('targetValueQ3')">
+    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
+      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+    <?php } ?></select><br>
+
+<label for="coQ3">CO:</label>
   <select name="coQ3" id="coQ3">
     <option value="CO1">CO1</option>
     <option value="CO2" selected>CO2</option>
@@ -98,19 +122,29 @@
   </select>
   <h3 id="p2">Q2:</h3>
   <label for="upperRangeQ3">Upper Range:</label>
-  <input type="number" name="upperRangeQ3" id="upperRangeQ3" min="0" max="100" required onchange="storeInputValue('upperRangeQ3')">
-  
+<select name="upperRangeQ3" id="upperRangeQ3" required onchange="storeInputValue('upperRangeQ3')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select>
+<label for="lowerRangeQ3">Lower Range:</label>
+<select name="lowerRangeQ3" id="lowerRangeQ3" required onchange="storeInputValue('lowerRangeQ3')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select><br>
 
-  <label for="lowerRangeQ3">Lower Range:</label>
-  <input type="number" name="lowerRangeQ3" id="lowerRangeQ3" min="0" max="100" required onchange="storeInputValue('lowerRangeQ3')">
-  
 </div>
   <br>
 
 <div class="q3">
   <label for="targetValueQ4">Q3</label>
-  <input type="number" name="targetValueQ4" id="targetValueQ4" min="0" max="100" required onchange="storeInputValue('targetValueQ4')"><br>
-  <label for="coQ4">CO:</label>
+  <select name="targetValueQ4" id="targetValueQ4" required onchange="storeInputValue('targetValueQ4')">
+    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
+      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+    <?php } ?></select><br>
+
+<label for="coQ4">CO:</label>
   <select name="coQ4" id="coQ4">
     <option value="CO1">CO1</option>
     <option value="CO2">CO2</option>
@@ -120,23 +154,28 @@
     <option value="CO6">CO6</option>
   </select>
   <h3 id="p21">Q3:</h3>
-  <label for="upperRangeQ4">Upper Range:</label>
-  <input type="number" name="upperRangeQ4" id="upperRangeQ4" min="0" max="100" required onchange="storeInputValue('upperRangeQ4')">
-  <label for="lowerRangeQ4">Lower Range:</label>
-  <input type="number" name="lowerRangeQ4" id="lowerRangeQ4" min="0" max="100" required onchange="storeInputValue('lowerRangeQ4')">
-  <div id="q5-container1" style="display: none;">
- 
-  </div>
-  <br>
-
-
-
+<label for="upperRangeQ4">Upper Range:</label>
+<select name="upperRangeQ4" id="upperRangeQ4" required onchange="storeInputValue('upperRangeQ4')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select>
+<label for="lowerRangeQ4">Lower Range:</label>
+<select name="lowerRangeQ4" id="lowerRangeQ4" required onchange="storeInputValue('lowerRangeQ4')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select><br>
 
   <!-- Only show Q5 for Pattern 2 -->
   <div id="q5-container" style="display: none;">
     <label for="targetValueQ5">Q3:</label>
-    <input type="number" name="targetValueQ5" id="targetValueQ5" min="0" max="100" onchange="storeInputValue('targetValueQ5')"><br>
-    <label for="coQ5">CO:</label>
+    <select name="targetValueQ5" id="targetValueQ5" required onchange="storeInputValue('targetValueQ5')">
+    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
+      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+    <?php } ?></select><br>
+
+<label for="coQ5">CO:</label>
     <select name="coQ5" id="coQ5">
       <option value="CO1">CO1</option>
       <option value="CO2">CO2</option>
@@ -146,10 +185,18 @@
       <option value="CO6">CO6</option>
     </select>
     <h3>Q3:</h3>
-  <label for="upperRangeQ5">Upper Range:</label>
-  <input type="number" name="upperRangeQ5" id="upperRangeQ5" min="0" max="100" onchange="storeInputValue('upperRangeQ5')">
-  <label for="lowerRangeQ5" >Lower Range:</label>
-  <input type="number" name="lowerRangeQ5" id="lowerRangeQ5" min="0" max="100" onchange="storeInputValue('lowerRangeQ5')"><br>
+    <label for="upperRangeQ5">Upper Range:</label>
+<select name="upperRangeQ5" id="upperRangeQ5" required onchange="storeInputValue('upperRangeQ5')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select>
+<label for="lowerRangeQ5">Lower Range:</label>
+<select name="lowerRangeQ5" id="lowerRangeQ5" required onchange="storeInputValue('lowerRangeQ5')">
+  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+  <?php } ?>
+</select><br>
 
     <br>
   </div>
@@ -157,22 +204,18 @@
   </div>
   <script>
     function showQuestions(pattern) {
-      if (pattern == "Pattern 2") {
-        document.getElementById("q5-container").style.display = "block";
-        document.getElementById("q5-container1").style.display = "block";
-        document.getElementById("p2").textContent = "Q2a:";
-        document.getElementById("p21").textContent = "Q2b:";
-        document.querySelector("label[for='targetValueQ3']").textContent = "Q2a:";
-        document.querySelector("label[for='targetValueQ4']").textContent = "Q2b:";
-      } else {
-        document.getElementById("q5-container").style.display = "none";
-        document.getElementById("q5-container1").style.display = "none";
-        document.querySelector("label[for='targetValueQ3']").textContent = "Q2:";
-        document.querySelector("label[for='targetValueQ4']").textContent = "Q3:";
-        p21.innerText="Q3:";
-        document.getElementById("p2").textContent = "Q2:";
-      }
-    }
+  if (pattern == "Pattern 2") {
+    document.getElementById("q5-container").style.display = "block";
+    document.getElementById("p2").textContent = "Q2a:";
+    document.querySelector("label[for='targetValueQ3']").textContent = "Q2a:";
+    document.querySelector("label[for='targetValueQ4']").textContent = "Q2b:";
+  } else {
+    document.getElementById("q5-container").style.display = "none";
+    document.querySelector("label[for='targetValueQ3']").textContent = "Q2:";
+    document.querySelector("label[for='targetValueQ4']").textContent = "Q3:";
+    document.getElementById("p2").textContent = "Q2:";
+  }
+}
   </script>
   <script>
 document.getElementById('atForm').addEventListener('submit', function(event) {
@@ -200,8 +243,8 @@ function storeInputValue(id) {
 }
 
 window.onload = function() {
-  var inputFields = document.querySelectorAll('input[type="number"]');
-  inputFields.forEach(function(field) {
+  var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
     var id = field.id;
     var storedValue = sessionStorage.getItem(id);
     if (storedValue) {
@@ -227,8 +270,6 @@ window.onload = function() {
 <div id="result"></div>
   </div>
 
-<div id="result"></div>
-  </b>
 </body>
   <?php } exit;?>
 </html>
