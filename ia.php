@@ -100,6 +100,7 @@ for ($i = 1; $i <= 6; $i++) {
     <body></body>
     </head>
   <h1 id="title">Internal Assessment</h1>
+  
   <form method="post" enctype="multipart/form-data">
     <label for="file"></label>
     <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required>
@@ -110,8 +111,12 @@ for ($i = 1; $i <= 6; $i++) {
     <input type="number" id="upper_range" name="upper_range"><br><br>
     <label for="lower_range">Enter the lower range:</label>
     <input type="number" id="lower_range" name="lower_range"><br><br>
-    <input type="submit" value="Submit" id="butt">
+    <input type="submit" value="Submit" id="butt"><br>
+
+
+    
   </form>
+ 
   <?php
   
 }

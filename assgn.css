@@ -10,6 +10,7 @@ body{
     text-align: center;
     background-image: url("Untitled design (1).png");
     background-size: cover;
+    
 }
  
 input[type="file"] {
@@ -23,7 +24,7 @@ input[type="file"] {
     margin-bottom: 10px;
   }
   #butt{
-    background-color: rgb(255, 255, 255);
+    background-color: #ed2121;
     color: #000000;
     font-family:"Fira Sans Condensed", sans-serif;
     padding: 10px 20px;
@@ -31,8 +32,9 @@ input[type="file"] {
     border-color: black;
     font-weight: 1000;
     cursor: pointer;
+    font-size: 30px;
    width:auto;
-   height:40px;
+   height:60px;
     transition: 0.3s all ease-in-out;
 }
 
@@ -51,12 +53,12 @@ input[type="number"] {
   }
   form {
  
-    max-width: 80%;
+    width:35%;
       margin: 20px auto;
       padding: 20px;
       background-color: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.5);
-      box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
+      box-shadow: 0 20px 20px 20px rgba(0, 0, 0, 0.521);
       border-radius: 10px;
       text-align: center;
       display: inline-block;
@@ -65,9 +67,11 @@ input[type="number"] {
       animation: slide-up 1s;
      position: absolute;
       top: 34%;
-      left:38.2%;
+      left:31%;
+      
       font-family:"Fira Sans Condensed", sans-serif;
       font-weight: 1000;
+      font-size: 30px;
       
       
     }

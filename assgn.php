@@ -98,7 +98,9 @@ $common_id =$_COOKIE['common_id'];
     <label for="target_value">Enter target value:</label>
     <input type="number" id="target_value" name="target_value" required><br><br>
     <label for="upper_range">Enter upper range:</label>
-    <input type="number" id="upper_range" name="upper_range" required><label for="lower_range">Enter lower range:</label><input type="number" id="lower_range" name="lower_range" required><br><br>
+    <input type="number" id="upper_range" name="upper_range" required><br><br>
+    <label for="lower_range">Enter lower range:</label>
+    <input type="number" id="lower_range" name="lower_range" required><br><br>
     
     
     <input type="submit" value="Submit" id="butt">
