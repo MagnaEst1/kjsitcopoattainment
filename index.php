@@ -238,6 +238,9 @@
     position: absolute;
     top: 0;
     left: 0;
+    padding-top:20px;
+    padding-left:20px;
+    animation: float-in 1s;
 }
 .logo2{
     display: flex;
@@ -246,6 +249,7 @@
     position: absolute;
     top: 4px;
     right: 4px;
+    animation: float-in 1s;
 }
 	</style>
 </head><img src="kjsieit-logo.svg" class="logo1">

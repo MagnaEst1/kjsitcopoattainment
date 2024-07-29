@@ -28,6 +28,8 @@
         backdrop-filter: blur(10px); /* add glassmorphism effect */
         position: relative; /* add relative positioning */
         animation: slide-up 1s; /* add slide-up animation */
+        
+    font-family: "Fira Sans Condensed";
       
 }
 

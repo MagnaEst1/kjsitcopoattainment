@@ -53,14 +53,14 @@ echo "<head> <link rel=\"stylesheet\" href=\"showtab.css\"></head>";
 // Create a dropdown menu with the Common_ID values and Attained_Dates
 echo "<form method='post'>";
 echo "<div class=\"container\">";
-echo "<select name='common_id' onchange='this.form.submit()'>";
+/*echo "<select name='common_id' onchange='this.form.submit()'>";
 while ($row = mysqli_fetch_assoc($result)) {
     $selected = ($row['Common_ID'] == $common_id) ? 'selected' : '';
     echo "<option value='" . $row['Common_ID'] . "' $selected>" . $row['Common_ID'] . " (" . $row['Attained_Date'] . ")</option>";
 }
 echo "</select>";
 echo "<input id=\"inbutt\" type='submit' value='Show columns'>";
-echo "</form>";
+*/echo "</form>";
 
 // If the form is submitted, show the columns for the selected Common_ID
 if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {

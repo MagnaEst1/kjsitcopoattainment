@@ -60,6 +60,10 @@ if (isset($_FILES['excel_file'])) {
     $file_size = $_FILES['excel_file']['size'];
 
     if ($file_type == 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
+        
+        // Store the file contents in a session variable
+        $_SESSION['file_contents'] = file_get_contents($file_tmp);
+        
         $reader = new Xlsx();
         $spreadsheet = $reader->load($file_tmp);
         $worksheet = $spreadsheet->getActiveSheet();
@@ -67,7 +71,20 @@ if (isset($_FILES['excel_file'])) {
         echo "Invalid file type. Please upload an Excel file (.xlsx).";
         exit;
     }
-} else {
+} elseif (isset($_SESSION['file_contents'])) {
+    // Load the file contents from the session variable
+    $file_contents = $_SESSION['file_contents'];
+
+    // Create a temporary file to store the file contents
+    $tmp_file = tmpfile();
+    fwrite($tmp_file, $file_contents);
+    fseek($tmp_file, 0);
+
+    // Load the file using Xlsx
+    $reader = new Xlsx();
+    $spreadsheet = $reader->load($tmp_file);
+    $worksheet = $spreadsheet->getActiveSheet();}
+else {
     echo "No file uploaded.";
     exit;
 }
@@ -174,10 +191,6 @@ foreach ($levelValues as $levelKey) {
     $coLevels[$coValue]['levels'][] = $levelValue;
 }
 
-echo "<head>";
-echo "    <link rel='stylesheet' type='text/css' href='at.css'>";
-echo "</head>";
-echo "<div class=\"colevelstt\">";
 
 $result = '';
 foreach ($coLevels as $co => $data) {
@@ -216,14 +229,13 @@ foreach ($coLevels as $co => $data) {
 
 
 // output the result in the container
-echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
+//echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
 echo $result;
 echo "<br><br>";
 echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
 echo " ";
-echo "<button onclick=\"history.go(-1)\" id=\"butt\">Back</button>";
+echo "<button onclick=\"location.href='atmain.php'\" id=\"butt\">Back</button>";
 
-echo "</div>";
 /*if ($pattern == 'Pattern 1') {
     // Insert data into MySQL database
 $sql = "INSERT INTO tt1 (percentageQ1, percentageQ2, percentageQ3, percentageQ4,  levelQ1, levelQ2, levelQ3, levelQ4) 
