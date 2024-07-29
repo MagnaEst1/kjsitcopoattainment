@@ -91,7 +91,7 @@ echo "</form>";
     }
     echo "</div>";
     echo "<br><br>";
-      
+    echo  
     echo "<button id=\"butt\" onclick='location.href=\"subj.php\"'>Add</button>";
     echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
     $conn->close();
