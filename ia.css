@@ -62,7 +62,7 @@ h1{
     padding: 10px 20px;
     border-radius: 4px;
     border-color: black;
-    
+    font-weight: 1000;
     cursor: pointer;
    width:auto;
    height:40px;
@@ -85,10 +85,11 @@ form {
     padding: 20px;
     background-color: rgba(255, 255, 255, 0.2);
     border: 1px solid  rgba(255, 255, 255, 0.5);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
     border-radius: 10px;
     font-family:"Fira Sans Condensed", sans-serif;
     text-align: center;
+    font-weight: 1000;
     display: inline-block;
     vertical-align: top;
     backdrop-filter: blur(10px);
@@ -101,7 +102,10 @@ form {
     width: 50%;
   }
   body{
-    background-image: url("https://t3.ftcdn.net/jpg/05/00/34/58/360_F_500345899_4OqmtspFst6SRnNQvLj7h7TfKOrBwTer.jpg");
+    background-image: url("Untitled design (1).png");
+    background-repeat: no-repeat;
+    background-size:cover;
+overflow: hidden;
 
   }
 

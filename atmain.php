@@ -20,6 +20,7 @@
 </head>
 <body>
 <h1>Test 1 Attainment</h1>
+<b>
 
 <div class="op"  id="atmain"> 
 <form method="post" action="at.php" enctype="multipart/form-data" id="atForm">
@@ -174,9 +175,8 @@ window.onload = function() {
 </script>
   <h2>Level Ranges:</h2>
   <h3>Q1a:</h3>
-  <label for="upperRangeQ1">Upper Range:</label>
-  <input type="number" name="upperRangeQ1" id="upperRangeQ1" min="0" max="100" required onchange="storeInputValue('upperRangeQ1')">
-  
+  <label for="upperRangeQ1">Upper Range:</label> <input type="number" name="upperRangeQ1" id="upperRangeQ1" min="0" max="100" required>
+ 
 
   <label for="lowerRangeQ1">Lower Range:</label>
   <input type="number" name="lowerRangeQ1" id="lowerRangeQ1" min="0" max="100" required onchange="storeInputValue('lowerRangeQ1')">
@@ -212,12 +212,18 @@ window.onload = function() {
 </div>
 <br><br>
 <input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
+
 <input type="submit" id="butt" value="Calculate Attainment Level">
+<input type="submit" id="butt" value="Submit">
+<input type="submit" id="butt" value="Print">
+  
   </form>
   
 <div id="result"></div>
   </div>
 
+<div id="result"></div>
+  </b>
 </body>
   <?php } exit;?>
 </html>
