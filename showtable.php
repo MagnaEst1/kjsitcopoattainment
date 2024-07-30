@@ -87,9 +87,12 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
     echo "<th>IA</th>";
     echo "<th>Average TT</th>";
     echo "<th>Average ESE</th>";
+    echo "<th>Course Exit</th>";
     echo "<th>Date</th>"; // Add Attained Date column
     // Add more columns as needed
     echo "</tr>";
+    $sum_ce = 0;
+$count_ce = 0;
     while ($row = mysqli_fetch_assoc($result)) {
         $row_ese = mysqli_fetch_assoc($result_ese);
         echo "<tr>";
@@ -100,18 +103,26 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
         echo "<td>" . $row['IA'] . "</td>";
         echo "<td>" . $row['avg_row'] . "</td>";
         echo "<td>" . $row_ese['avg_row'] . "</td>";
+        
+        echo "<td>" . $row['CE'] . "</td>";
+        if ($row['CE'] != '') {
+          $sum_ce += $row['CE'];
+          $count_ce++;
+      }
         echo "<td>" . $row_ese['Attained_Date'] . "</td>";
         echo "</tr>";
+        
     }
+    
     echo "</table><br>";
-
+    
     $query = "SELECT avg_row FROM co_levels WHERE common_id = '$common_id'";
     $result = mysqli_query($conn, $query);
 
     if (!$result) {
         die("Query failed: " . mysqli_error($conn));
     }
-
+    
     $sum = 0;
     $count = 0;
     while ($row = mysqli_fetch_assoc($result)) {
@@ -124,7 +135,11 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
     } else {
         echo "No data available to calculate average.";
     }
+    
+    
 }
+
+
 
 $avg_tt=$average;
 $query = "SELECT avg_row FROM co_levelsese WHERE common_id = '$common_id'";
@@ -151,6 +166,14 @@ $avg_ese=$average;
 
 $average=(0.4*$avg_tt+0.6*$avg_ese);
 echo "The Average Direct Attainment is: ". number_format($average, 2). "<br>";
+if ($count_ce > 0) {
+  $ceaverage = $sum_ce / $count_ce;
+  echo "The average of the CE is: ". number_format($ceaverage, 2). "<br> <br>";
+} else {
+  echo "No data available to calculate average.";
+}
+$daverage=(0.8*$average+0.2*$ceaverage);
+echo "The Direct Attainment is: ". number_format($daverage, 2). "<br>";
 echo "</div>";
 echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
 mysqli_close($conn);
@@ -207,13 +230,13 @@ if ($result->num_rows > 0) {
   // Update existing entry
   $query = "UPDATE `user_data` SET `username` = ?, `subject_name` = ?, `department_name` = ?, `avg_tt` = ?, `avg_ese` = ?, `average` = ? WHERE `common_id` = ?";
   $stmt = $conn->prepare($query);
-  $stmt->bind_param("sssssss", $username, $subject_name, $department_name, $avg_tt, $avg_ese, $average, $common_id);
+  $stmt->bind_param("sssssss", $username, $subject_name, $department_name, $avg_tt, $avg_ese, $daverage, $common_id);
   $stmt->execute();
 } else {
   // Insert new entry
   $query = "INSERT INTO `user_data` (`common_id`, `username`, `subject_name`, `department_name`, `avg_tt`, `avg_ese`, `average`) VALUES (?, ?, ?, ?, ?, ?, ?)";
   $stmt = $conn->prepare($query);
-  $stmt->bind_param("sssssss", $common_id, $username, $subject_name, $department_name, $avg_tt, $avg_ese, $average);
+  $stmt->bind_param("sssssss", $common_id, $username, $subject_name, $department_name, $avg_tt, $davg_ese, $average);
   $stmt->execute();
 }}
 // Close connection

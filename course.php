@@ -54,77 +54,107 @@ $marksQ6 = $worksheet->rangeToArray('H2:H'. $worksheet->getHighestRow());
 
 // Step 4: Calculate the percentage of students meeting or exceeding target for each question
 $numStudents = $worksheet->getHighestRow()-1;
-$count=0;
-$sum=0;
-$average="";
-$result="Level CO1:";
+// ... (rest of your code)
+
+// Calculate the average for each question
+// Calculate the average for each question
+$averages = array();
+
+$count = 0;
+$sum = 0;
 foreach ($marksQ1 as $cell) {
     if (isset($cell[0]) ) {
         $count++;
-        $sum=$cell[0]+$sum;
+        $sum = $cell[0] + $sum;
     }
 }
-$average=$sum/$count;
-$result .= $average . "<br>Level CO2:";
+$averages['CO1'] = $sum / $count;
 
-
-$count=0;
-$sum=0;
+$count = 0;
+$sum = 0;
 foreach ($marksQ2 as $cell) {
     if (isset($cell[0]) ) {
         $count++;
-        $sum=$cell[0]+$sum;
+        $sum = $cell[0] + $sum;
     }
 }
-$average=$sum/$count;
-$result .= $average . "<br>Level CO3:";
+$averages['CO2'] = $sum / $count;
 
-$count=0;
-$sum=0;
+$count = 0;
+$sum = 0;
 foreach ($marksQ3 as $cell) {
     if (isset($cell[0]) ) {
         $count++;
-        $sum=$cell[0]+$sum;
+        $sum = $cell[0] + $sum;
     }
 }
-$average=$sum/$count;
-$result .= $average . "<br>Level CO4:";
+$averages['CO3'] = $sum / $count;
 
-$count=0;
-$sum=0;
+$count = 0;
+$sum = 0;
 foreach ($marksQ4 as $cell) {
     if (isset($cell[0]) ) {
         $count++;
-        $sum=$cell[0]+$sum;
+        $sum = $cell[0] + $sum;
     }
 }
-$average=$sum/$count;
-$result .= $average . "<br>Level CO5:";
+$averages['CO4'] = $sum / $count;
 
-$count=0;
-$sum=0;
+$count = 0;
+$sum = 0;
 foreach ($marksQ5 as $cell) {
     if (isset($cell[0]) ) {
         $count++;
-        $sum=$cell[0]+$sum;
+        $sum = $cell[0] + $sum;
     }
 }
-$average=$sum/$count;
-$result .= $average . "<br>Level CO6:";
+$averages['CO5'] = $sum / $count;
 
-
-$count=0;
-$sum=0;
-
+$count = 0;
+$sum = 0;
 foreach ($marksQ6 as $cell) {
     if (isset($cell[0]) ) {
         $count++;
-        $sum=$cell[0]+$sum;
+        $sum = $cell[0] + $sum;
     }
 }
-$average=$sum/$count;
-$result .= $average . " ";
+$averages['CO6'] = $sum / $count;
+echo "<h2>CO Levels:</h2>";
+echo "<ul>";
+foreach ($averages as $co => $average) {
+    echo "<li>$co: $average</li>";
+}
+echo "</ul>";
 
+// Update the CE column in the database
+$conn = new mysqli('localhost', 'root', 'magnathegreat', 'save_data');
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+$common_id = $_COOKIE['common_id'];
+
+foreach ($averages as $co => $average) {
+    $query = "SELECT * FROM co_levels WHERE CO = '$co' AND common_id = $common_id";
+    $result = $conn->query($query);
+    if ($result->num_rows > 0) {
+        $query = "UPDATE co_levels SET CE = CAST($average AS FLOAT) WHERE CO = '$co' AND common_id = $common_id";
+        if ($conn->query($query) === TRUE) {
+            echo "Record updated successfully for $co";
+        } else {
+            echo "Error updating record for $co: ". $conn->error;
+        }
+    } else {
+        $query = "INSERT INTO co_levels (Common_ID, CO, CE) VALUES ($common_id, '$co', CAST($average AS FLOAT))";
+        if ($conn->query($query) === TRUE) {
+            echo "New record inserted successfully for $co";
+        } else {
+            echo "Error inserting new record for $co: ". $conn->error;
+        }
+    }
+}
+$conn->close();
 // output the result
 
 
@@ -132,7 +162,7 @@ $result .= $average . " ";
 
 
 // output the result in the container
-echo $result;
+
 echo "<br><br>";
 echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
 echo " ";
@@ -155,7 +185,6 @@ $common_id =$_COOKIE['common_id'];
     mysqli_query($conn, $sql);
 }
 */
-mysqli_close($conn);
 
 //header('Location: at1.html');
 exit

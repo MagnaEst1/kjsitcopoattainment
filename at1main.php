@@ -255,7 +255,7 @@
 </div><br><br>
 <input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
 <input type="submit" id="butt" value="Calculate Attainment Level">
-<input type="submit" id="butt" value="Save">
+<input type="submit" id="butt" value="Save" onclick="updateTT1()">
 <input type="submit" id="butt" onclick="window.print()" value="Print">
 </form>
 
@@ -371,7 +371,6 @@ function updateTT1() {
   xhr.send("common_id=" + idValue);
 }
 </script>
-<button onclick="updateTT1()">Set TT2 to TRUE</button>
 
 </body>
 

@@ -72,9 +72,9 @@ echo "</form>";
       $row = $result->fetch_assoc();
       
       // Show the data for the selected id
-      echo "<h2 id='userdata'>Your Data:</h2>";
+      echo "<h2 id='userdata'>Archives:</h2>";
       echo "<table id=\"tab\" border='1'>";
-      echo "<tr><th>Subject</th><th>Department</th><th>Internal Average</th><th>End Semester Average</th><th>Direct Average Attainment</th><th>Actions</th></tr>";
+      echo "<tr><th>Subject</th><th>Department</th><th>Internal Average</th><th>End Semester Average</th><th>Direct Attainment</th><th>Actions</th></tr>";
       echo "<tr>";
       echo "<td>" . $row["subject_name"] . "</td>";
       echo "<td>" . $row["department_name"] . "</td>";
@@ -94,7 +94,11 @@ echo "</form>";
     echo "<br><br>";
     
     echo "<div class=\"lowbutt\">";
+    echo "<h3 id=\"userdata\">Calculate Attainment for new subject</h3>";
     echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='subj.php'\">Add</button><br>";
+    
+    echo "<h3 id=\"userdata\">Continue from previous session</h3>";
+    echo "<button id=\"butt\" onclick='location.href=\"edit.php\"'>Edit</button><br>";
     echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
     echo "</div>";
     $conn->close();
