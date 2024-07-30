@@ -17,7 +17,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 
 </head>
 <body>
-<h1> Q2 </h1>
+<h1> |Q.2| </h1>
 
 <div class="op">
 <form method="post" action="eseQ2.php" enctype="multipart/form-data">

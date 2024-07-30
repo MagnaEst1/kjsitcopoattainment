@@ -70,10 +70,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <br></html><?php
 
   echo "Level for Question: $level";
-  echo "<br>";
+  echo "<br><br>";
   $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
   
-  echo "<button onclick=\"location.href='eseq/ese.php'\">Continue</button>";
+  echo "<button id=\"butt\" onclick=\"location.href='eseq/ese.php'\">Continue</button>";
 
 
 if (!$conn) {
@@ -105,7 +105,7 @@ for ($i = 1; $i <= 6; $i++) {
     <label for="target_value">Enter the target value:</label>
     <select name="target_value" id="target_value" required onchange="storeInputValue('target_value')">
     <?php for ($i = 50; $i <= 100; $i+=10) { ?>
-      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+      <option id="option" value="<?php echo $i; ?>"><?php echo $i; ?></option>
     <?php } ?></select><br>
     <label for="upper_range">Enter the upper range:</label>
     
@@ -119,7 +119,7 @@ for ($i = 1; $i <= 6; $i++) {
   <?php for ($i = 50; $i <= 100; $i += 10) { ?>
     <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
   <?php } ?>
-</select><br></body>
+</select><br></body><br>
 <input type="submit" value="Submit" id="butt"><br>
     
  

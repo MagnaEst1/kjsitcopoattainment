@@ -108,7 +108,7 @@ $common_id =$_COOKIE['common_id'];
   <?php for ($i = 50; $i <= 100; $i += 10) { ?>
     <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
   <?php } ?>
-</select><br>
+</select><br><br>
     
     <input type="submit" value="Submit" id="butt">
     

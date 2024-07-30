@@ -52,6 +52,8 @@ input[type="number"] {
     width: 50%;
   }
   .op {
+
+    /*
  
     width:35%;
       margin: 20px auto;
@@ -72,7 +74,25 @@ input[type="number"] {
       font-family:"Fira Sans Condensed", sans-serif;
       font-weight: 1000;
       font-size: 20px;
-      
+      */
+
+      /*below is the same css used for atmain */
+      width: 70%;
+  margin-top: 10px;
+  margin-left: 15%;
+  z-index: -1;
+  font-family: "Fira Sans Condensed";
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
+  border-radius: 10px;
+  text-align: center;
+font-weight: 1000;
+  font-size: 20px;
+  vertical-align: top;
+  backdrop-filter: blur(10px);
+  animation: slide-up 1s 0.1s;;
       
     }
     .inputfile::file-selector-button{
@@ -131,4 +151,14 @@ input[type="checkbox"] {
   border: 0.15em solid ;
   border-radius: 0.15em;
   transform: translateY(-0.075em);
+}
+
+option,select{
+  font-family: "Fira Sans Condensed", sans-serif;
+  font-size: 20px;
+  
+  padding: 10px;
+  display: inline-flex;
+  border: 1px solid #ddd;
+  border-radius: 10px;
 }

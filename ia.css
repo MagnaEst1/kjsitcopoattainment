@@ -2,6 +2,21 @@
 
 /* Center the container */
 
+#file{
+  font-family: "Fira Sans Condensed", sans-serif;
+  font-size: 15px;
+
+}
+
+option,select{
+  font-family: "Fira Sans Condensed", sans-serif;
+  font-size: 20px;
+  
+  padding: 10px;
+  display: inline-flex;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
 
 .logo1 {
     position: absolute;
@@ -39,7 +54,7 @@ h1{
     cursor: pointer;
     font-size: 20px;
    width:auto;
-   height:40px;
+   height:50px;
     transition: 0.3s all ease-in-out;
 }
 
@@ -51,7 +66,7 @@ h1{
 }
 .op {
  
-    width:75%;
+   /* width:75%;
       margin: 20px auto;
       padding: 20px;
       background-color: rgba(255, 255, 255, 0.2);
@@ -68,6 +83,25 @@ h1{
       font-family:"Fira Sans Condensed", sans-serif;
       font-weight: 1000;
       font-size: 20px;
+       */
+       
+       /*below is the same css used for atmain*/
+      width: 70%;
+  margin-top: 10px;
+  margin-left: 15%;
+  z-index: -1;
+  font-family: "Fira Sans Condensed";
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
+  border-radius: 10px;
+  text-align: center;
+font-weight: 1000;;
+  font-size: 20px;
+  vertical-align: top;
+  backdrop-filter: blur(10px);
+  animation: slide-up 1s 0.1s;
       
       
     }
@@ -78,7 +112,7 @@ h1{
     width: 50%;
   }
   body{
-    background-image: url("Untitled design (2).png");
+    background-image: url("Untitled design (1).png");
     background-repeat: no-repeat;
     background-size:cover;
 

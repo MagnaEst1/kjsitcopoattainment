@@ -192,7 +192,7 @@
   <?php } ?>
 </select><br>
     <br>
-  </div> <!-- class ques closes
+  </div> <!--
 <!---
 
   <script>
@@ -252,13 +252,17 @@
   <label for="lowerRangeQ5" >Lower Range:</label>
   <input type="number" name="lowerRangeQ5" id="lowerRangeQ5" min="0" max="100" >
 --->
-</div>
+</div><br><br>
 <input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
 <input type="submit" id="butt" value="Calculate Attainment Level">
+<input type="submit" id="butt" value="Save">
+<input type="submit" id="butt" onclick="window.print()" value="Print">
 </form>
 
 <div id="result"></div>
   </div>
+  </div>
+  
 
 <?php
   $patternValue = $_COOKIE['pattern'];
