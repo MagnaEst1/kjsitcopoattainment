@@ -32,6 +32,7 @@
 <div id="result"></div> </div>
 <script>
 document.getElementById('courseForm').addEventListener('submit', function(event) {
+  event.preventDefault();
 
   // Get form data
   var formData = new FormData(this);
@@ -64,6 +65,18 @@ window.onload = function() {
     }
   });
 }</script>
+
+<script>
+function updateTT1() {
+  const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "update_ce.php", true);
+  xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+  xhr.send("common_id=" + idValue);
+}
+</script>
+<button onclick="updateTT1()">Set TT1 to TRUE</button>
+
 </body> 
   <?php } exit;?>
 </html>

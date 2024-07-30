@@ -70,7 +70,7 @@ echo "</form>";
       $stmt->execute();
       $result = $stmt->get_result();
       $row = $result->fetch_assoc();
-
+      
       // Show the data for the selected id
       echo "<h2 id='userdata'>Your Data:</h2>";
       echo "<table id=\"tab\" border='1'>";
@@ -84,6 +84,7 @@ echo "</form>";
       echo "<td>";
       echo "<button id=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'>Remove</button>";
       echo "<button id=\"inbutt\" onclick='location.href=\"showtable.php?common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
+      echo "<button id=\"inbutt\" class=\"edit-button\">Edit</button>";
       echo "</td>"; 
       echo "</tr>";
       echo "</table>";
@@ -93,9 +94,29 @@ echo "</form>";
     echo "<br><br>";
     
     echo "<div class=\"lowbutt\">";
-    echo "<button id=\"butt\" onclick='location.href=\"subj.php\"'>Add</button><br>";
+    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='subj.php'\">Add</button><br>";
     echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
     echo "</div>";
     $conn->close();
   }
 ?>
+<script>
+  function setCookies(subjectName, departmentName, commonId) {
+    document.cookie = 'subject_name=' + subjectName;
+    document.cookie = 'department_name=' + departmentName;
+    document.cookie = 'common_id=' + commonId;
+    location.href = 'atmain.php'; // redirect to edit entry page
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var editButtons = document.getElementsByClassName('edit-button');
+    for (var i = 0; i < editButtons.length; i++) {
+      editButtons[i].addEventListener('click', function() {
+        var subjectName = '<?php echo $row["subject_name"];?>';
+        var departmentName = '<?php echo $row["department_name"];?>';
+        var commonId = '<?php echo $row["common_id"];?>';
+        setCookies(subjectName, departmentName, commonId);
+      });
+    }
+  });
+</script>

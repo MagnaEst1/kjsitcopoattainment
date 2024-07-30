@@ -271,5 +271,33 @@ window.onload = function() {
 }
 </script>
 </body>
-  <?php } exit;?>
+  <?php 
+
+// Configuration
+$db_host = 'localhost';
+$db_username = 'root';
+$db_password = 'magnathegreat';
+$db_name = 'ngs1';
+
+// Connect to database
+$conn = new mysqli($db_host, $db_username, $db_password, $db_name);
+
+// Check connection
+if ($conn->connect_error) {
+  die("Connection failed: " . $conn->connect_error);
+}
+?>
+<script>
+function updateTT1() {
+  const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "update_tt1.php", true);
+  xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+  xhr.send("common_id=" + idValue);
+}
+</script>
+<button onclick="updateTT1()">Set TT1 to TRUE</button>
+
+<?php
+} exit;?>
 </html>

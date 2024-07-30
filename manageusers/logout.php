@@ -1,4 +1,5 @@
 <?php
+session_start();
 session_unset();
 session_destroy();
 
@@ -7,11 +8,9 @@ if (isset($_COOKIE)) {
 	  setcookie($key, "", time() - 3600, "/");
 	}
   }
-  
-header('Location: login.html');
+  echo '<html><head>';
+  echo '<script>window.onload = function() { sessionStorage.clear(); }</script>';
+  echo '<meta http-equiv="refresh" content="1;url=login.html">';
+  echo '</head><body></body></html>';
 exit;
 ?>
-<html>
-	<script>
-		window.onload = function() {
-		sessionStorage.clear();}
