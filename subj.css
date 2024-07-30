@@ -1,9 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
-
+body{
+    background-image: url("Untitled design (2).png");
+    background-repeat: no-repeat;
+    background-size:cover;
+  
+  
+  }
+  h1{
+    position:absolute;
+  top: 20%;
+  left:42%;
+  }
 form { 
     
-
-    
+position: absolute;
+    top: 30%;
+    left: 25%;
         width: 40%;
         font-size: 20px;
         margin: 20px auto;
@@ -26,6 +38,9 @@ form {
 }
 
 #butt{
+    position:absolute;
+    top: 70%;
+    
     background-color: rgb(255, 255, 255);
     color: #000000;
     font-family:"Fira Sans Condensed", sans-serif;
