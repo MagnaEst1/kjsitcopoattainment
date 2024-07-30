@@ -140,6 +140,9 @@ body {
             <li><a href="assgn1.php">ASSIGNMENT 2</a></li>
             <li><a href="eseq/ese.php">END SEM</a></li>
             
+            
+            <li><a href="coursemain.php">COURSE EXIT</a></li>
+            
             <li><a href="logout.php">LOGOUT</a></li>
             
         </ul>

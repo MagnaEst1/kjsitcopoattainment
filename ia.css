@@ -1,34 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 
 /* Center the container */
-.container {
-    font-family: "Fira Sans Condensed", sans-serif;
 
-    
-
-    text-align: center;
-    background-color: rgba(255, 255, 255, 0.2);
-    /* transparent white background */
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    /* 1px white border */
-    padding: 20px;
-    margin-top: 250px;
-    margin-left: 100px;
-    width: 40%;
-    /* make the box 40% of the screen width */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    /* add shadow effect */
-    border-radius: 10px;
-    text-align: center;
-    /* center elements inside the box */
-    display: inline-block;
-    /* make the boxes inline */
-    vertical-align: top;
-    /* align the boxes to the top */
-    backdrop-filter: blur(10px);
-    /* add glassmorphism effect */
-    animation: slide-up 1s;
-}
 
 .logo1 {
     position: absolute;
@@ -64,9 +37,9 @@ h1{
     border-color: black;
     font-weight: 1000;
     cursor: pointer;
-    font-size: 30px;
+    font-size: 20px;
    width:auto;
-   height:60px;
+   height:40px;
     transition: 0.3s all ease-in-out;
 }
 
@@ -76,9 +49,9 @@ h1{
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
 }
-form {
+.op {
  
-    width:35%;
+    width:75%;
       margin: 20px auto;
       padding: 20px;
       background-color: rgba(255, 255, 255, 0.2);
@@ -86,17 +59,15 @@ form {
       box-shadow: 0 20px 20px 20px rgba(0, 0, 0, 0.521);
       border-radius: 10px;
       text-align: center;
-      display: inline-block;
-      vertical-align: top;
+      display: block;
       backdrop-filter: blur(10px);
       animation: slide-up 1s;
-     position: absolute;
       top: 34%;
       left:31%;
       
       font-family:"Fira Sans Condensed", sans-serif;
       font-weight: 1000;
-      font-size: 30px;
+      font-size: 20px;
       
       
     }

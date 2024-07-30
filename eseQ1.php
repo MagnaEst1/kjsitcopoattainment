@@ -240,7 +240,13 @@ echo "<button onclick=\"history.go(-1)\">Back</button>";
 $common_id =$_COOKIE['common_id'];
 foreach ($coLevels as $co => $data) {
     $averageLevel = $data['sum'] / $data['count'];
-    $sql = "INSERT INTO co_levelsese (Common_ID, CO, ESEQ1) VALUES ('$common_id', '$co', '$averageLevel')";
+    $sql = "SELECT * FROM co_levelsese WHERE Common_ID='$common_id' AND CO='$co'";
+    $result = mysqli_query($conn, $sql);
+    if (mysqli_num_rows($result) > 0) {
+        $sql = "UPDATE co_levelsese SET ESEQ1='$averageLevel' WHERE Common_ID='$common_id' AND CO='$co'";
+    } else {
+        $sql = "INSERT INTO co_levelsese (Common_ID, CO, ESEQ1) VALUES ('$common_id', '$co', '$averageLevel')";
+    }
     mysqli_query($conn, $sql);
 }
 

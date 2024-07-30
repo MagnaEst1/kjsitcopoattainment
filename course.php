@@ -17,15 +17,6 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-function determineLevel($percentage, $upperRange, $lowerRange) {
-    if ($percentage >= $upperRange) {
-        return 3;
-    } elseif ($lowerRange <= $percentage && $percentage < $upperRange) {
-        return 2;
-    } else {
-        return 1;
-    }
-}
 
 // Step 1: Read the Excel data into a PHPSpreadsheet object
 //$reader = new Xlsx();
@@ -66,6 +57,7 @@ $numStudents = $worksheet->getHighestRow()-1;
 $count=0;
 $sum=0;
 $average="";
+$result="Level CO1:";
 foreach ($marksQ1 as $cell) {
     if (isset($cell[0]) ) {
         $count++;
@@ -73,10 +65,8 @@ foreach ($marksQ1 as $cell) {
     }
 }
 $average=$sum/$count;
+$result .= $average . "<br>Level CO2:";
 
-echo $average;
-
-echo " ";
 
 $count=0;
 $sum=0;
@@ -87,9 +77,7 @@ foreach ($marksQ2 as $cell) {
     }
 }
 $average=$sum/$count;
-echo $average;
-
-echo " ";
+$result .= $average . "<br>Level CO3:";
 
 $count=0;
 $sum=0;
@@ -100,8 +88,7 @@ foreach ($marksQ3 as $cell) {
     }
 }
 $average=$sum/$count;
-echo $average;
-echo " ";
+$result .= $average . "<br>Level CO4:";
 
 $count=0;
 $sum=0;
@@ -112,9 +99,7 @@ foreach ($marksQ4 as $cell) {
     }
 }
 $average=$sum/$count;
-echo "$average";
-
-echo " ";
+$result .= $average . "<br>Level CO5:";
 
 $count=0;
 $sum=0;
@@ -125,9 +110,8 @@ foreach ($marksQ5 as $cell) {
     }
 }
 $average=$sum/$count;
-echo $average;
+$result .= $average . "<br>Level CO6:";
 
-echo " ";
 
 $count=0;
 $sum=0;
@@ -139,28 +123,21 @@ foreach ($marksQ6 as $cell) {
     }
 }
 $average=$sum/$count;
-echo $average;
+$result .= $average . " ";
 
-echo " ";
 // output the result
 
-
-echo "<head>";
-echo "    <link rel='stylesheet' type='text/css' href='at.css'>";
-echo "</head>";
-echo "<div class=\"colevelstt\">";
 
 
 
 
 // output the result in the container
-echo $average;
+echo $result;
 echo "<br><br>";
 echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
 echo " ";
 echo "<button onclick=\"history.go(-1)\" id=\"butt\">Back</button>";
 
-echo "</div>";
 $common_id =$_COOKIE['common_id'];
 //$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
 //setcookie('common_id', $common_id, time() + 18000);
