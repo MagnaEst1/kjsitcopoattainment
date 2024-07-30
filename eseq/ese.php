@@ -35,6 +35,17 @@ $common_id =$_COOKIE['common_id'];
     <iframe src="eseQ4main.php"></iframe>
    
 
+<script>
+function updateTT1() {
+  const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "../update_ese.php", true);
+  xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+  xhr.send("common_id=" + idValue);
+}
+</script>
+<button id="butt" onclick="updateTT1()">Set ESE to TRUE</button>
+
     <button id="butt" onclick="location.href='../showtable.php?run_query=true&common_id=<?php echo $common_id; ?>&save=true'">Continue</button> </body>
 </html>
   <?php }?>
