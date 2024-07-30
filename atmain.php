@@ -270,42 +270,6 @@ window.onload = function() {
   });
 }
 </script>
-<script>
-document.getElementById('atForm').addEventListener('submit', function(event) {
-  event.preventDefault();
-
-  // Get form data
-  var formData = new FormData(this);
-
-  // Send form data to at.php using AJAX
-  var xhr = new XMLHttpRequest();
-  xhr.open('POST', 'at.php', true);
-  xhr.onload = function() {
-    if (xhr.status === 200) {
-      // Display the result
-      document.getElementById('result').innerHTML = xhr.responseText;
-    } else {
-      alert('Request failed.  Returned status of ' + xhr.status);
-    }
-  };
-  xhr.send(formData);
-});
-function storeInputValue(id) {
-  var value = document.getElementById(id).value;
-  sessionStorage.setItem(id, value);
-}
-
-window.onload = function() {
-  var selectFields = document.querySelectorAll('select');
-  selectFields.forEach(function(field) {
-    var id = field.id;
-    var storedValue = sessionStorage.getItem(id);
-    if (storedValue) {
-      field.value = storedValue;
-    }
-  });
-}
-</script>
 </body>
   <?php } exit;?>
 </html>

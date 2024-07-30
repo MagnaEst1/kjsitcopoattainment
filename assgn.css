@@ -32,7 +32,7 @@ input[type="file"] {
     border-color: black;
     font-weight: 1000;
     cursor: pointer;
-    font-size: 30px;
+    font-size: 20px;
    width:auto;
    height:60px;
     transition: 0.3s all ease-in-out;
@@ -51,7 +51,7 @@ input[type="number"] {
     border-radius: 10px;
     width: 50%;
   }
-  form {
+  .op {
  
     width:35%;
       margin: 20px auto;
@@ -61,17 +61,17 @@ input[type="number"] {
       box-shadow: 0 20px 20px 20px rgba(0, 0, 0, 0.521);
       border-radius: 10px;
       text-align: center;
-      display: inline-block;
-      vertical-align: top;
+      display: block;
+      
       backdrop-filter: blur(10px);
       animation: slide-up 1s;
-     position: absolute;
+     
       top: 34%;
       left:31%;
       
       font-family:"Fira Sans Condensed", sans-serif;
       font-weight: 1000;
-      font-size: 30px;
+      font-size: 20px;
       
       
     }
@@ -131,26 +131,4 @@ input[type="checkbox"] {
   border: 0.15em solid ;
   border-radius: 0.15em;
   transform: translateY(-0.075em);
-}
-
-#result{
-   width:35%;
-      margin: 20px auto;
-      padding: 20px;
-      background-color: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      box-shadow: 0 20px 20px 20px rgba(0, 0, 0, 0.521);
-      border-radius: 10px;
-      text-align: center;
-      display: inline-block;
-      vertical-align: top;
-      backdrop-filter: blur(10px);
-      animation: slide-up 1s;
-     position: absolute;
-      top: 34%;
-      left:31%;
-      z-index: 2;
-      font-family:"Fira Sans Condensed", sans-serif;
-      font-weight: 1000;
-      font-size: 30px;
 }

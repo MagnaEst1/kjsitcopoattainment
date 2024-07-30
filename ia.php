@@ -94,10 +94,10 @@ for ($i = 1; $i <= 6; $i++) {
   <!-- HTML form to input target value, upper range, and lower range -->
   <head>
     <link rel="stylesheet" type="text/css" href="ia.css">
-    <body></body>
+    
     </head>
   <h1 id="title">Internal Assessment</h1>
-  
+  <body><div class="op">
   <form method="post" enctype="multipart/form-data" id="myForm">
     <label for="file"></label>
     <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required>
@@ -119,14 +119,14 @@ for ($i = 1; $i <= 6; $i++) {
   <?php for ($i = 50; $i <= 100; $i += 10) { ?>
     <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
   <?php } ?>
-</select><br>
+</select><br></body>
 <input type="submit" value="Submit" id="butt"><br>
     
  
 
     
   </form>
-  <div id="result"></div>
+  <div id="result"></div></div>
   <script>
     document.getElementById('butt').addEventListener('click', function(event) {
         event.preventDefault();

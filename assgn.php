@@ -82,6 +82,7 @@ $common_id =$_COOKIE['common_id'];
 </head>
   <h1>Assignment 1</h1>
   <body>
+  <div class="op">
   <form method="post"  enctype="multipart/form-data" id="myForm">
   <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
   <label for="co">Select CO:</label>  
@@ -111,7 +112,9 @@ $common_id =$_COOKIE['common_id'];
     
     <input type="submit" value="Submit" id="butt">
     
-  </form><div id="result"></div>
+  </form>
+  <div id="result"></div>
+</div>
   <script>
     document.getElementById('butt').addEventListener('click', function(event) {
         event.preventDefault();
