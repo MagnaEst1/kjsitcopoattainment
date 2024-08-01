@@ -16,8 +16,8 @@ function determineLevel($percentage, $upperRange, $lowerRange) {
 }
 
 // Load the Excel file
-$marks_file = $_FILES['marks_file'];
-$mapping_file = $_FILES['mapping_file'];
+$marksFile = $_FILES['marks_file']['tmp_name'];
+$mappingFile = $_FILES['mapping_file']['tmp_name'];
 
 $reader = new Xlsx();
 $spreadsheet = $reader->load($marksFile);
@@ -32,14 +32,14 @@ $numExperiments = ord($highestColumn) - 65; // subtract 65 to skip the first col
 $numStudents = $sheet->getHighestRow() - 1; // subtract 1 to skip the first row
 
 // Calculate the percentage of students above 50% of 20 marks in each experiment
-//$marks = $_POST['marks'];
-//$targetPercentage = $_POST['targetPercentage'];
-//$lowerRange = $_POST['lowerRange'];
-//$upperRange = $_POST['upperRange'];
-$marks=20;
-$targetPercentage=50;
-$lowerRange=50;
-$upperRange=60;
+$marks = $_POST['marks'];
+$targetPercentage = $_POST['targetPercentage'];
+$lowerRange = $_POST['lowerRange'];
+$upperRange = $_POST['upperRange'];
+//$marks=20;
+//$targetPercentage=50;
+//$lowerRange=50;
+//$upperRange=60;
 for ($i = 1; $i <= $numExperiments; $i++) {
     $passingStudents = 0;
     for ($j = 2; $j <= $numStudents + 1; $j++) { // add 1 to include the last row
@@ -51,7 +51,7 @@ for ($i = 1; $i <= $numExperiments; $i++) {
     }
     $percentage = ($passingStudents / $numStudents) * 100;
     $level = determineLevel($percentage, $upperRange, $lowerRange);
-    echo "Experiment $i: $percentage% (Level $level) <br><br>";
+    //echo "Experiment $i: $percentage% (Level $level) <br><br>";
 }
 // Load the Excel file for mappings
 
@@ -104,14 +104,14 @@ for ($i = 2; $i <= $numExperiments + 1; $i++) {
 }
 
 // Display the results in a table
-echo "<table border='1'>";
-echo "<tr><th>Experiment</th>";
+$output = "<table border='1'>";
+$output .= "<tr><th>Experiment</th>";
 foreach ($loNames as $lo) {
-    echo "<th>$lo</th>";
+    $output .= "<th>$lo</th>";
 }
-echo "</tr>";
+$output .= "</tr>";
 for ($i = 1; $i <= $numExperiments; $i++) {
-    echo "<tr><th>Experiment $i</th>";
+    $output .= "<tr><th>Experiment $i</th>";
     foreach ($loNames as $lo) {
         if (in_array($lo, $experimentLos[$i])) { // Use $i instead of $i - 1
             $passingStudents = 0;
@@ -123,19 +123,19 @@ for ($i = 1; $i <= $numExperiments; $i++) {
                 }
             }
             if ($passingStudents == 0) {
-                echo "<td></td>";}else{
+                $output .= "<td>No students passed</td>";}else{
             $percentage = ($passingStudents / $numStudents) * 100;
             $level = determineLevel($percentage, $upperRange, $lowerRange);
-            echo "<td>$level</td>";}
+            $output .= "<td>$level</td>";}
         } else {
-            echo "<td></td>";
+            $output .= "<td></td>";
         }
     }
     
-    echo "</tr>";
+    $output .= "</tr>";
 }
 // Add a row to calculate the average of each column
-echo "<tr><th>Average</th>";
+$output .= "<tr><th>Average</th>";
 foreach ($loNames as $loIndex => $lo) {
     $sum = 0;
     $count = 0;
@@ -158,11 +158,13 @@ foreach ($loNames as $loIndex => $lo) {
         }
     }
     if ($count == 0) {
-        echo "<td></td>";
+        $output .= "<td></td>";
     } else {
         $average = number_format($sum / $count, 2);
-        echo "<td>$average</td>";
+        $output .= "<td>$average</td>";
     }
 }
-echo "</table>";
+$output .= "</table>";
+
+echo $output;
 ?>

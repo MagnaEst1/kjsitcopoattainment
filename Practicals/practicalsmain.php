@@ -71,12 +71,6 @@
             <?php endfor; ?>
         </select>
 
-        <label for="lowerRange">Lower Range:</label>
-        <select id="lowerRange" name="lowerRange">
-            <?php for ($i = 50; $i <= 100; $i += 10) : ?>
-                <option value="<?php echo $i; ?>"><?php echo $i; ?>%</option>
-            <?php endfor; ?>
-        </select>
 
         <label for="upperRange">Upper Range:</label>
         <select id="upperRange" name="upperRange">
@@ -84,6 +78,15 @@
                 <option value="<?php echo $i; ?>"><?php echo $i; ?>%</option>
             <?php endfor; ?>
         </select>
+        
+        <label for="lowerRange">Lower Range:</label>
+        <select id="lowerRange" name="lowerRange">
+            <?php for ($i = 50; $i <= 100; $i += 10) : ?>
+                <option value="<?php echo $i; ?>"><?php echo $i; ?>%</option>
+            <?php endfor; ?>
+        </select>
+
+        
 
         <input type="submit" value="Submit">
     </form>
