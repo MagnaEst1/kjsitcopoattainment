@@ -82,9 +82,11 @@ echo "</form>";
       echo "<td>" . number_format($row["avg_ese"], 2) . "</td>";
       echo "<td>" . number_format($row["average"], 2) . "</td>";
       echo "<td>";
+      echo "<div class=\"incell\">";
       echo "<button id=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'>Remove</button>";
       echo "<button id=\"inbutt\" onclick='location.href=\"showtable.php?common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
       echo "<button id=\"inbutt\" class=\"edit-button\">Edit</button>";
+      echo "</div>";
       echo "</td>"; 
       echo "</tr>";
       echo "</table>";
@@ -94,10 +96,11 @@ echo "</form>";
     echo "<br><br>";
     
     echo "<div class=\"lowbutt\">";
-    echo "<h3 id=\"userdata\">Calculate Attainment for new subject</h3>";
+    /*echo "<h3 id=\"userdata\">Calculate Attainment for new subject</h3>";*/
+    echo "<label id=\"userdata\">Calculate Attainment for new subject: </label>";
     echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='subj.php'\">Add</button><br>";
     
-    echo "<h3 id=\"userdata\">Continue from previous session</h3>";
+    echo "<label id=\"userdata\">Continue from previous session: </label>";
     echo "<button id=\"butt\" onclick='location.href=\"edit.php\"'>Edit</button><br>";
     echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
     echo "</div>";

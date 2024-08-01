@@ -165,7 +165,7 @@ echo "<script>document.getElementById('result').innerHTML = '$result';</script>"
 echo $result;
 echo "<br><br>";
 
-echo "<button onclick=\"history.go(-1)\">Back</button>";
+echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
 echo "</div>";
 $common_id =$_COOKIE['common_id'];
 //$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID

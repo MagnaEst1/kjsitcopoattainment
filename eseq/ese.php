@@ -15,6 +15,8 @@ $common_id =$_COOKIE['common_id'];
 
   <title>End Semester Exam Attainment</title>
   <style>
+
+    
     iframe {
       width: 100%;
       height: 600px;
@@ -23,6 +25,7 @@ $common_id =$_COOKIE['common_id'];
   </style>
 </head>
 <body>
+  
   <h1>End Semester Exam Attainment</h1>
 
     <iframe src="eseQ1main.php"></iframe>

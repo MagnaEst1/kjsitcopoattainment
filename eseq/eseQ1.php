@@ -241,7 +241,7 @@ foreach ($coLevels as $co => $data) {
 echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
 echo $result;
 echo "<br><br>";
-echo "<button onclick=\"history.go(-1)\">Back</button>";
+echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
 echo "</div>";
 $common_id =$_COOKIE['common_id'];
 
