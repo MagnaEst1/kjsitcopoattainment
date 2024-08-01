@@ -154,11 +154,6 @@
 
 
 .lowbutt{
-<<<<<<< Updated upstream
-  width: 40%;
-  margin-top: 17%;
-  margin-left: 30%;
-=======
   justify-content: center;
   align-items: center;
   align-content: center;
@@ -166,22 +161,12 @@
   /*position: relative;
   max-width: 50%;
   left: 25%;
->>>>>>> Stashed changes
   
   font-family: "Fira Sans Condensed";
   padding: 10px;
   background-color: rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
-<<<<<<< Updated upstream
-  border-radius: 10px;
-  text-align: center;
-
-  font-size: 20px;
-  vertical-align: top;
-  backdrop-filter: blur(10px);
-  animation: slide-up 1s 0.1s;;
-=======
   */
   
 
@@ -201,7 +186,6 @@
     vertical-align: top;
     backdrop-filter: blur(10px);
     animation: slide-up 1s 0.1s;;
->>>>>>> Stashed changes
 }
 
 .incell{

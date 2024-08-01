@@ -85,9 +85,10 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
     echo "<th>TT2_Level</th>";
     echo "<th>Assignment</th>";
     echo "<th>IA</th>";
-    echo "<th>Average TT</th>";
+    echo "<th>Continuous Average</th>";
     echo "<th>Average ESE</th>";
     echo "<th>Course Exit</th>";
+    echo "<th>CO Attainment</th>";
     echo "<th>Date</th>"; // Add Attained Date column
     // Add more columns as needed
     echo "</tr>";
@@ -104,11 +105,14 @@ $count_ce = 0;
         echo "<td>" . $row['avg_row'] . "</td>";
         echo "<td>" . $row_ese['avg_row'] . "</td>";
         
-        echo "<td>" . $row['CE'] . "</td>";
+        echo "<td>" . number_format($row['CE'], 2) . "</td>";
         if ($row['CE'] != '') {
           $sum_ce += $row['CE'];
           $count_ce++;
       }
+      $weighted_average = (0.4 * $row['avg_row'] + 0.6 * $row_ese['avg_row'])*0.8 + (0.2 * $row['CE']);
+      echo "<td>" . number_format($weighted_average, 2) . "</td>"; // Added this line
+    
         echo "<td>" . $row_ese['Attained_Date'] . "</td>";
         echo "</tr>";
         
@@ -173,7 +177,7 @@ if ($count_ce > 0) {
   echo "No data available to calculate average.";
 }
 $daverage=(0.8*$average+0.2*$ceaverage);
-echo "The Direct Attainment is: ". number_format($daverage, 2). "<br>";
+echo "The Total Attainment is: ". number_format($daverage, 2). "<br>";
 echo "</div>";
 echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
 mysqli_close($conn);
