@@ -1,135 +1,168 @@
 <?php
-require_once '../vendor/autoload.php';
 
+require '../vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    if (isset($_FILES["lomappings"]) && isset($_FILES["marks"])) {
-        $lomappings_file = $_FILES["lomappings"];
-        $marks_file = $_FILES["marks"];
+function determineLevel($percentage, $upperRange, $lowerRange) {
+    if ($percentage >= $upperRange) {
+        return 3;
+    } elseif ($lowerRange <= $percentage && $percentage < $upperRange) {
+        return 2;
+    } else {
+        return 1;
+    }
+}
 
-        if ($lomappings_file["error"] == 0 && $marks_file["error"] == 0) {
-            $lomappings_tmp_name = $lomappings_file["tmp_name"];
-            $marks_tmp_name = $marks_file["tmp_name"];
+// Load the Excel file
+$marks_file = $_FILES['marks_file'];
+$mapping_file = $_FILES['mapping_file'];
 
-            $reader = new Xlsx();
-            $lomappings_spreadsheet = $reader->load($lomappings_tmp_name);
-            $marks_spreadsheet = $reader->load($marks_tmp_name);
+$reader = new Xlsx();
+$spreadsheet = $reader->load($marksFile);
+$sheet = $spreadsheet->getActiveSheet();
 
-            $lomappings_sheet = $lomappings_spreadsheet->getActiveSheet();
-            $marks_sheet = $marks_spreadsheet->getActiveSheet();
 
-            // Now you can read the data from the spreadsheets
-            $lomappings_data = $lomappings_sheet->toArray();
-            $marks_data = $marks_sheet->toArray();
+// Get the number of experiments (horizontally filled)
+$highestColumn = $sheet->getHighestColumn();
+$numExperiments = ord($highestColumn) - 65; // subtract 65 to skip the first column
 
-            // Process the data
-$experiment_lo_map = array();
-foreach ($lomappings_data as $row) {
-    if (isset($row[0])) {
-        
-        $experiment = $row[0];
-        for ($j = 1; $j < count($row); $j++) {
-            if (isset($row[$j]) && $row[$j] != '') {
-                $lo = 'LO' . $j;
-                if (!isset($experiment_lo_map[$experiment])) {
-                    $experiment_lo_map[$experiment] = array();
-                }
-                array_push($experiment_lo_map[$experiment], $lo);
-            }
+// Get the number of students (vertically filled)
+$numStudents = $sheet->getHighestRow() - 1; // subtract 1 to skip the first row
+
+// Calculate the percentage of students above 50% of 20 marks in each experiment
+//$marks = $_POST['marks'];
+//$targetPercentage = $_POST['targetPercentage'];
+//$lowerRange = $_POST['lowerRange'];
+//$upperRange = $_POST['upperRange'];
+$marks=20;
+$targetPercentage=50;
+$lowerRange=50;
+$upperRange=60;
+for ($i = 1; $i <= $numExperiments; $i++) {
+    $passingStudents = 0;
+    for ($j = 2; $j <= $numStudents + 1; $j++) { // add 1 to include the last row
+        $cell = $sheet->getCell(chr(65 + $i) . $j);
+        $score = $cell->getValue();
+        if ($score >= ($targetPercentage/100 * $marks)) { // 50% of 20 marks
+            $passingStudents++;
+        }
+    }
+    $percentage = ($passingStudents / $numStudents) * 100;
+    $level = determineLevel($percentage, $upperRange, $lowerRange);
+    echo "Experiment $i: $percentage% (Level $level) <br><br>";
+}
+// Load the Excel file for mappings
+
+$mappingSpreadsheet = $reader->load($mappingFile);
+$mappingSheet = $mappingSpreadsheet->getActiveSheet();
+
+// Get the number of experiments (vertically filled)
+$highestRow = $mappingSheet->getHighestRow();
+$numExperiments = $highestRow - 1; // subtract 1 to skip the header row
+// Get the number of LOs (horizontally filled)
+$numLos = 0;
+for ($j = 2; ; $j++) {
+    $cellValue = $mappingSheet->getCell(chr(64 + $j) . 1)->getValue();
+    if ($cellValue === null || $cellValue === '') {
+        break;
+    }
+    $numLos++;
+    $loNames[] = $cellValue;
+}
+// Initialize an array to store the LOs for each experiment
+$experimentLos = [];
+
+// Get the header row values (LO names)
+$loNames = [];
+for ($j = 2; $j <= $numLos + 1; $j++) {
+    $loNames[] = $mappingSheet->getCell(chr(64 + $j) . 1)->getValue();
+}
+
+// Map the LOs to the experiments
+for ($i = 2; $i <= $numExperiments + 1; $i++) {
+    $experimentLos[$i - 1] = [];
+    for ($j = 2; $j <= $numLos + 1; $j++) {
+        $cell = $mappingSheet->getCell(chr(64 + $j) . $i);
+        if ($cell->getValue() != '') {
+            $experimentLos[$i - 1][] = $loNames[$j - 2];
+        }
+    }
+}
+// Initialize an array to store the LOs for each experiment
+$experimentLos = array_fill(0, $numExperiments, []);
+
+// Map the LOs to the experiments
+for ($i = 2; $i <= $numExperiments + 1; $i++) {
+    for ($j = 2; $j <= $numLos + 1; $j++) {
+        $cell = $mappingSheet->getCell(chr(64 + $j) . $i);
+        if ($cell->getValue() != '') {
+            $experimentLos[$i - 1][] = $loNames[$j - 2];
         }
     }
 }
 
-$student_marks = array();
-$expcount=0;
-foreach ($marks_data as $row) {
-    if (isset($row[0])) {
-        $expcount++;
-        $student = $row[0];
-        for ($j = 1; $j < count($row); $j++) {
-            if (isset($row[$j])) {
-                $experiment = 'Exp' . $j;
-                $mark = $row[$j];
-                if (!isset($student_marks[$student])) {
-                    $student_marks[$student] = array();
+// Display the results in a table
+echo "<table border='1'>";
+echo "<tr><th>Experiment</th>";
+foreach ($loNames as $lo) {
+    echo "<th>$lo</th>";
+}
+echo "</tr>";
+for ($i = 1; $i <= $numExperiments; $i++) {
+    echo "<tr><th>Experiment $i</th>";
+    foreach ($loNames as $lo) {
+        if (in_array($lo, $experimentLos[$i])) { // Use $i instead of $i - 1
+            $passingStudents = 0;
+            for ($j = 2; $j <= $numStudents + 1; $j++) { 
+                $cell = $sheet->getCell(chr(65 + $i) . $j); // Use $i instead of $i + 1
+                $score = $cell->getValue();
+                if ($score >= ($targetPercentage/100 * $marks)) { 
+                    $passingStudents++;
                 }
-                $student_marks[$student][$experiment] = $mark;
+            }
+            if ($passingStudents == 0) {
+                echo "<td></td>";}else{
+            $percentage = ($passingStudents / $numStudents) * 100;
+            $level = determineLevel($percentage, $upperRange, $lowerRange);
+            echo "<td>$level</td>";}
+        } else {
+            echo "<td></td>";
+        }
+    }
+    
+    echo "</tr>";
+}
+// Add a row to calculate the average of each column
+echo "<tr><th>Average</th>";
+foreach ($loNames as $loIndex => $lo) {
+    $sum = 0;
+    $count = 0;
+    for ($i = 1; $i <= $numExperiments; $i++) {
+        if (in_array($lo, $experimentLos[$i])) {
+            $passingStudents = 0;
+            for ($j = 2; $j <= $numStudents + 1; $j++) { 
+                $cell = $sheet->getCell(chr(65 + $i) . $j);
+                $score = $cell->getValue();
+                if ($score >= ($targetPercentage/100 * $marks)) { 
+                    $passingStudents++;
+                }
+            }
+            $percentage = ($passingStudents / $numStudents) * 100;
+            $level = determineLevel($percentage, $upperRange, $lowerRange);
+            if ($level != 0) {
+                $sum += $level;
+                $count++;
             }
         }
     }
-}
-
-// Calculate the LO marks
-$lo_marks = array();
-foreach ($student_marks as $student => $experiments) {
-    foreach ($experiments as $experiment => $mark) {
-        if (isset($experiment_lo_map[$experiment])) {
-            foreach ($experiment_lo_map[$experiment] as $lo) {
-                if (!isset($lo_marks[$student])) {
-                    $lo_marks[$student] = array();
-                }
-                if (!isset($lo_marks[$student][$lo])) {
-                    $lo_marks[$student][$lo] = 0;
-                }
-                $lo_marks[$student][$lo] += (int) $mark;
-            }
-        }
+    if ($count == 0) {
+        echo "<td></td>";
+    } else {
+        $average = number_format($sum / $count, 2);
+        echo "<td>$average</td>";
     }
 }
-
-            // Output the LO marks
-          // Set the minimum mark
-// Set the minimum mark
-$min_mark = 10;
-
-// Initialize an array to store the students above the minimum mark for each experiment
-$students_above_min_mark = array();
-
-// Loop through the student marks
-foreach ($student_marks as $student => $experiments) {
-    foreach ($experiments as $experiment => $mark) {
-        
-        if ($mark >= $min_mark) {
-            if (!isset($students_above_min_mark[$experiment])) {
-                $students_above_min_mark[$experiment] = array();
-                
-            }
-            $students_above_min_mark[$experiment][] = array('Student' => $student, 'Mark' => $mark, 'LO' => $experiment_lo_map[$experiment]);
-                        
-        }
-        
-    }
-}
-$student_count = array();
-uksort($students_above_min_mark, function($a, $b) {
-    return strnatcmp($a, $b);
-}); 
-foreach ($students_above_min_mark as $experiment => $students) {
-    $student_count[$experiment] = count($students);
-    $percentage = ($student_count[$experiment] / $expcount) * 100;
-    echo "$experiment: $percentage% ";
-}
-
-// Display the result
-echo "<ul>";
-foreach ($students_above_min_mark as $experiment => $students) {
-    echo "<li>Experiment $experiment:</li>";
-    echo "<ul>";
-    foreach ($students as $student) {
-        echo "<li>Student ". $student['Student']. " - Marks: ". $student['Mark']. " - LO: ". implode(', ', $student['LO']). "</li>";
-    }
-    echo "</ul>";
-}
-echo "</ul>";}}}
-
+echo "</table>";
 ?>
-
-<!-- HTML form to upload the files -->
-<form method="post" enctype="multipart/form-data">
-    LO Mappings file: <input type="file" name="lomappings"><br>
-    Marks file: <input type="file" name="marks"><br>
-    <input type="submit" value="Upload">
-</form>

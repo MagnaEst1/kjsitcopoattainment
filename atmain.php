@@ -207,6 +207,7 @@
   if (pattern == "Pattern 2") {
     document.getElementById("q5-container").style.display = "block";
     document.getElementById("p2").textContent = "Q2a:";
+    document.getElementById("p21").textContent = "Q2b:";
     document.querySelector("label[for='targetValueQ3']").textContent = "Q2a:";
     document.querySelector("label[for='targetValueQ4']").textContent = "Q2b:";
     
