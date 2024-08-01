@@ -227,7 +227,7 @@
 <br><br>
 <input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
 
-<input type="submit" id="butt" value="Calculate Attainment Level">
+<input type="submit" id="butt" onclick="updateTT1()" value="Calculate Attainment Level">
 <input type="submit" id="butt" value="Save" onclick="updateTT1()">
 <input type="submit" id="butt" onclick="window.print()" value="Print">
   

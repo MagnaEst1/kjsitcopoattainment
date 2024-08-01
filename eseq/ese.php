@@ -47,8 +47,6 @@ function updateTT1() {
   xhr.send("common_id=" + idValue);
 }
 </script>
-<button id="butt" onclick="updateTT1()">Set ESE to TRUE</button>
-
-    <button id="butt" onclick="location.href='../showtable.php?run_query=true&common_id=<?php echo $common_id; ?>&save=true'">Continue</button> </body>
+<button id="butt" onclick="updateTT1(); location.href='../coursemain.php'">Continue</button> </body>
 </html>
   <?php }?>

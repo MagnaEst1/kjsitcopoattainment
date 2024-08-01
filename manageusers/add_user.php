@@ -9,6 +9,60 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
 ?>
   <html>
 <head>
+  <script>
+    function validatePassword(password) {
+    var errors = [];
+    if (!password.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{7,12}$/)) {
+      errors.push("Password must be between 7 and 12 characters, contain at least one lowercase letter, one uppercase letter, one number, and one special character.");
+    }
+    return errors;
+  }
+
+  function checkPassword() {
+    var password = document.getElementById("password").value;
+    var errors = validatePassword(password);
+    if (errors.length > 0) {
+      document.getElementById("password-error").innerHTML = errors.join("<br>");
+    } else {
+      document.getElementById("password-error").innerHTML = "";
+    }
+  }
+  function validateConfirmPassword(confirmPassword) {
+    var password = document.getElementById("password").value;
+    var errors = [];
+    if (confirmPassword !== password) {
+      errors.push("Passwords do not match.");
+    }
+    return errors;
+  }
+
+  function checkConfirmPassword() {
+    var confirmPassword = document.getElementById("confirm_password").value;
+    var errors = validateConfirmPassword(confirmPassword);
+    if (errors.length > 0) {
+      document.getElementById("confirm-password-error").innerHTML = errors.join("<br>");
+    } else {
+      document.getElementById("confirm-password-error").innerHTML = "";
+    }
+  }
+  function validateEmail(email) {
+    var errors = [];
+    if (!email.endsWith("@somaiya.edu")) {
+      errors.push("Please enter a valid Somaiya email address.");
+    }
+    return errors;
+  }
+
+  function checkEmail() {
+    var email = document.getElementById("username").value;
+    var errors = validateEmail(email);
+    if (errors.length > 0) {
+      document.getElementById("email-error").innerHTML = errors.join("<br>");
+    } else {
+      document.getElementById("email-error").innerHTML = "";
+    }
+  }
+  </script>
   <link rel="stylesheet" href="adduser.css">
 
   <title>Add User</title>
@@ -105,15 +159,20 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
       <label for="name">Name:</label>
 <input type="text" id="name" name="name" required><br>
         <label for="username">Email Address:</label>
-        <input type="text" id="username" name="username" placeholder="name@somaiya.edu" value="@somaiya.edu" required>
+        <input type="text" id="username" name="username" placeholder="name@somaiya.edu" value="@somaiya.edu" onchange="checkEmail()" required>
+        <span id="email-error" style="color: red;"></span>
+
         <br><br>
         <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
+        <input type="password" id="password" name="password" required onchange="checkPassword()">
+        
         <button type="button" id="butt" onclick="togglePassword('password')">Show Password</button>
+        <span id="password-error" style="color: red;"></span>
         <br><br>
         <label for="confirm_password">Confirm Password:</label>
-        <input type="password" id="confirm_password" name="confirm_password" required>
+        <input type="password" id="confirm_password" name="confirm_password" required onchange="checkConfirmPassword()">
         <button type="button" id="butt" onclick="togglePassword('confirm_password')">Show Password</button>
+        <span id="confirm-password-error" style="color: red;"></span>
         <br><br>
         <label for="role">Add Role for User:</label>
         <select name="role" id="role" required>

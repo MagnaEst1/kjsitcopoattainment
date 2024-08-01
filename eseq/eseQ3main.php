@@ -25,8 +25,14 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
   
   <h2>Target Values (Percentages):</h2>
   <label>Target Percentage</label>
-  <input type="number" name="targetValueQ1" id="targetValueQ1" min="0" max="100" >
-  <br><label for="targetValueQ1">Q1</label>
+  <select name="targetValueQ1" id="targetValueQ1">
+  <option value="50">50</option>
+  <option value="60">60</option>
+  <option value="70">70</option>
+  <option value="80">80</option>
+  <option value="90">90</option>
+  <option value="100">100</option>
+</select><br><label for="targetValueQ1">Q1</label>
   <label for="coQ1">CO:</label>
   <select name="coQ1" id="coQ1">
     <option value="CO1"selected>CO1</option>
@@ -64,13 +70,26 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 
   
   <h2>Level Ranges:</h2>
-
   <label for="upperRangeQ1">Upper Range:</label>
-  <input type="number" name="upperRangeQ1" id="upperRangeQ1" min="0" max="100" >
+  <select name="upperRangeQ1" id="upperRangeQ1">
+    <option value="50">50</option>
+    <option value="60">60</option>
+    <option value="70">70</option>
+    <option value="80">80</option>
+    <option value="90">90</option>
+    <option value="100">100</option>
+  </select>
   <br>
 
   <label for="lowerRangeQ1">Lower Range:</label>
-  <input type="number" name="lowerRangeQ1" id="lowerRangeQ1" min="0" max="100" >
+  <select name="lowerRangeQ1" id="lowerRangeQ1">
+    <option value="50">50</option>
+    <option value="60">60</option>
+    <option value="70">70</option>
+    <option value="80">80</option>
+    <option value="90">90</option>
+    <option value="100">100</option>
+  </select>
   <br><br>
 
   <input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
