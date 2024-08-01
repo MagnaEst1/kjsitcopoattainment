@@ -45,7 +45,7 @@ while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
     $selected = ($department_id == $department["id"]) ? " selected" : "";
     echo "<option value='". $department["id"]. "'" . $selected . ">". $department["department_name"]. "</option>";
 }
-echo "</select>";
+echo "</select><br><br>";
 
 echo "<label>Semester:</label>";
 echo "<select name='semester' onchange='this.form.submit()'>";

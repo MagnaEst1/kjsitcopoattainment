@@ -106,6 +106,10 @@ h3 {
   margin-bottom: 20px;
 }
 
+#result{
+  font-weight: 1000;
+}
+
 
 
 
@@ -141,6 +145,7 @@ font-size: 20px;
   color: white;
   border-color: rgb(255, 255, 255);
   border-radius: 4px;
+  font-size: 22px;
 }
 
 #pattern {
@@ -208,6 +213,9 @@ font-size: 15px;
 #coQ4{
   border: 1px solid #000000; font-size: 20px; font-family: "Fira Sans Condensed", sans-serif;
 }
+#coQ5{
+  border: 1px solid #000000; font-size: 20px; font-family: "Fira Sans Condensed", sans-serif;
+}
 .q2, .q3 {
   display: block;
 }
@@ -218,7 +226,7 @@ font-size: 15px;
   vertical-align: top;
 }
 
-#targetValueQ1, #targetValueQ2, #targetValueQ3, #targetValueQ4, #targetValueQ5, #lowerRangeQ1, #lowerRangeQ2, #lowerRangeQ3, #lowerRangeQ4,#lowerRangeQ5, #upperRangeQ1, #upperRangeQ1, #upperRangeQ2, #upperRangeQ3, #upperRangeQ4, #upperRangeQ5{
+#targetValueQ1, #targetValueQ2, #targetValueQ3, #targetValueQ4, #targetValueQ5, #lowerRangeQ1, #lowerRangeQ2, #lowerRangeQ3, #lowerRangeQ4,#lowerRangeQ5, #upperRangeQ1, #upperRangeQ2, #upperRangeQ3, #upperRangeQ4, #upperRangeQ5{
   font-size: 20px;
   border: 1px solid #000000;
   font-family: "Fira Sans Condensed", sans-serif;

@@ -27,6 +27,19 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
       display: inline-block;
       vertical-align: top;
       animation: slide-up 1s;
+      background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 400px;
+    font-size: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+    animation: slide-up 1s;
+
     }
 
     /* Style the form elements */
@@ -67,6 +80,19 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
   display: inline-block;
   vertical-align: top;
   animation: slide-up 1s;
+  background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    
+    font-size: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+    animation: slide-up 1s;
+
 }
   </style>
 </head>

@@ -14,6 +14,7 @@
     justify-content: center;
     min-height: 100vh;
     
+    
   overflow-x: hidden;
   overflow-y: hidden;
 }
@@ -22,6 +23,7 @@
   font-style:normal;
   color: #a50c22;
   
+  
 }
 		
 .container {
@@ -29,7 +31,14 @@
     border-radius: 5px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     padding: 30px;
+    font-size:20px;
     width: 400px;
+    background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  
 }
 		.button {
 			background-color: rgb(255, 255, 255);
@@ -38,10 +47,10 @@
     padding: 10px 20px;
     border-radius: 4px;
     border-color: black;
-    
+    font-size:20px;
     cursor: pointer;
    width:auto;
-   height:40px;
+   height:50px;
     transition: 0.3s all ease-in-out;
 		}
 		.button:hover { background-color: #a50c22;

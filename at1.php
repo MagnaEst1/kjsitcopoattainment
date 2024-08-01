@@ -251,9 +251,9 @@ echo "Error: " . $pattern_sql . "<br>" . $conn->error;
 }
 }*/
 echo "<br><br>";
-echo "<button onclick=\"location.href='assgn.php'\">Continue</button>";
+echo "<button id=\"butt\" onclick=\"location.href='assgn.php'\">Continue</button>";
 echo " ";
-echo "<button onclick=\"history.go(-1)\">Back</button>";
+echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
 
 // echo "</div>";
 if (!$conn) {

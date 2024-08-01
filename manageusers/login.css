@@ -15,6 +15,16 @@ body {
   overflow-y: hidden;
 }
 
+#email{
+  font-family:"Fira Sans Condensed", sans-serif;
+font-size: 20px;
+}
+
+#password{
+  font-family:"Fira Sans Condensed", sans-serif;
+font-size: 20px;
+}
+
 #title{
     font-family:"Fira Sans Condensed", sans-serif;
     font-size: 70px;
@@ -58,9 +68,9 @@ body {
     width: 400px;
 }
 
-h2 {
+#title1 {
     text-align: center;
-    margin-bottom: 20px;
+    
 }
 
 label {
@@ -160,6 +170,12 @@ body {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     padding: 30px;
     width: 400px;
+    font-size: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
     animation: slide-up 1s;
 
       overflow: hidden;
@@ -193,9 +209,11 @@ input[type="submit"] {
     font-family: "Fira Sans Condensed";
     padding: 10px 20px;
     border-radius: 1px;
+    font-size: 15px;
     border-color: black;
     cursor: pointer;
-    width: 100%;
+    width: 50%;
+    margin-left: 25%;
     transition: 0.3s all ease-in-out;
 }
 
@@ -203,6 +221,7 @@ input[type="submit"]:hover {
     background-color: #a50c22;
     color: white;
     border-color: white;
+    font-size: 18px;
 }
 
 

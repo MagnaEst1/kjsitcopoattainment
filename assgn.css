@@ -34,7 +34,7 @@ input[type="file"] {
     cursor: pointer;
     font-size: 20px;
    width:auto;
-   height:60px;
+   height:50px;
     transition: 0.3s all ease-in-out;
 }
 
@@ -43,7 +43,8 @@ input[type="file"] {
     color: white;
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
-}
+    font-size: 23px;
+  }
  
 input[type="number"] {
     padding: 10px;

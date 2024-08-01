@@ -4,13 +4,15 @@
 body {
     background-color: #f0f0f0; /* light gray background */
     font-family: 'Fira Sans Condensed', sans-serif;
-    font-weight: 100;
+    font-size: 20px;
     text-align: center; /* center all elements */
+    font-weight: 1000;
   }
   
   h1 {
     color: #a50c22; /* bright red */
     margin-bottom: 20px;
+    font-size: 25px;
     animation: float-in 1s; /* add float-in animation */
   }
   
@@ -84,6 +86,21 @@ body {
     border-radius: 10px;
     overflow: hidden;
     animation: slide-up 1s; /* add slide-up animation */
+
+    
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    font-size:20px;
+  
+    
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  font-weight: 1000;
 }
   
   #department-table th, #department-table td {
@@ -118,7 +135,7 @@ body {
     padding: 10px 20px;
     border-radius: 4px;
     border-color: black;
-    
+    font-size: 15px;
     cursor: pointer;
    width:auto;
    height:40px;
@@ -130,6 +147,7 @@ body {
     color: white;
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
+    font-size: 18px;
 }
   /* Animations */
   
@@ -161,6 +179,8 @@ body {
     border: 1px solid #ddd;
     border-radius: 10px;
     width: 110px;
+    font-family:"Fira Sans Condensed", sans-serif;
+
   }
 
   input[type="text"] {
@@ -168,4 +188,6 @@ body {
     border: 1px solid #ddd;
     border-radius: 10px;
     width: 170px;
+    font-family:"Fira Sans Condensed", sans-serif;
+
   }

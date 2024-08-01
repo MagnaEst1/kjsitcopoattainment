@@ -111,6 +111,7 @@ text-align: center; font-family:"Fira Sans Condensed", sans-serif;
     cursor: pointer;
    width:auto;
    height:50px;
+   font-weight: 1000;;
     transition: 0.3s all ease-in-out;
 }
 
@@ -119,6 +120,7 @@ text-align: center; font-family:"Fira Sans Condensed", sans-serif;
     color: white;
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
+    font-size: 23px;
 }
 
 #pattern{
