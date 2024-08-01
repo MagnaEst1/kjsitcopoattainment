@@ -16,6 +16,11 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 
 </head>
 <body>
+  <style>
+    body{
+      overflow:hidden;
+    }
+    </style>
 <h1> |Q.1| </h1>
 
 <div class="op">

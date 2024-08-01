@@ -117,7 +117,7 @@ $common_id =$_COOKIE['common_id'];
     <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
   <?php } ?>
 </select><br><br>
-    <input type="submit" value="Submit" id="butt">
+    <input type="submit" value="Submit" id="butt" onclick="updateTT1()">
     
   </form><div id="result"></div>
   </div>
@@ -159,7 +159,6 @@ function updateTT1() {
   xhr.send("common_id=" + idValue);
 }
 </script>
-<button onclick="updateTT1()">Set TT1 to TRUE</button>
 </body>
   <?php
 }}

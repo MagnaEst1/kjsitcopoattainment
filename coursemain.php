@@ -26,10 +26,11 @@
   
 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
 
-<input type="submit" id="butt" value="Calculate Attainment Level">
+<input type="submit" id="butt" onclick="updateTT1()" value="Calculate Attainment Level">
   </form>
 
-<div id="result"></div> </div>
+<div id="result"></div> 
+</div>
 <script>
 document.getElementById('courseForm').addEventListener('submit', function(event) {
   event.preventDefault();
@@ -75,8 +76,6 @@ function updateTT1() {
   xhr.send("common_id=" + idValue);
 }
 </script>
-<button onclick="updateTT1()">Set TT1 to TRUE</button>
-
 </body> 
   <?php } exit;?>
 </html>

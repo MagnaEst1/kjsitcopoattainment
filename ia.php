@@ -120,7 +120,7 @@ for ($i = 1; $i <= 6; $i++) {
     <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
   <?php } ?>
 </select><br></body><br>
-<input type="submit" value="Submit" id="butt"><br>
+<input type="submit" value="Submit" id="butt" onclick="updateTT1()"><br>
     
  
 
@@ -166,8 +166,6 @@ function updateTT1() {
   xhr.send("common_id=" + idValue);
 }
 </script>
-<button onclick="updateTT1()">Set TT1 to TRUE</button>
-
   <?php
    
    

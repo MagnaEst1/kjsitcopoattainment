@@ -236,7 +236,7 @@ if ($result->num_rows > 0) {
   // Insert new entry
   $query = "INSERT INTO `user_data` (`common_id`, `username`, `subject_name`, `department_name`, `avg_tt`, `avg_ese`, `average`) VALUES (?, ?, ?, ?, ?, ?, ?)";
   $stmt = $conn->prepare($query);
-  $stmt->bind_param("sssssss", $common_id, $username, $subject_name, $department_name, $avg_tt, $davg_ese, $average);
+  $stmt->bind_param("sssssss", $common_id, $username, $subject_name, $department_name, $avg_tt, $avg_ese, $daverage);
   $stmt->execute();
 }}
 // Close connection

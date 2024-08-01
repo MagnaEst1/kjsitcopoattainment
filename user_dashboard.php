@@ -72,7 +72,7 @@ echo "</form>";
       $row = $result->fetch_assoc();
       
       // Show the data for the selected id
-      echo "<h2 id='userdata'>Archives:</h2>";
+      echo "<h2 class=\"userdata\">Archives:</h2>";
       echo "<table id=\"tab\" border='1'>";
       echo "<tr><th>Subject</th><th>Department</th><th>Internal Average</th><th>End Semester Average</th><th>Direct Attainment</th><th>Actions</th></tr>";
       echo "<tr>";

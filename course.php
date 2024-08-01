@@ -164,7 +164,9 @@ $conn->close();
 // output the result in the container
 
 echo "<br><br>";
-echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
+//echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
+?><button id="butt" onclick="location.href='showtable.php?run_query=true&common_id=<?php echo $common_id; ?>&save=true'">Continue</button> </body>
+<?php
 echo " ";
 echo "<button onclick=\"history.go(-1)\" id=\"butt\">Back</button>";
 
