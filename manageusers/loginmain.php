@@ -15,8 +15,11 @@
     </style>
 </head>
 <body>
-<script src="https://apis.google.com/js/platform.js" async defer></script>
-<meta name="google-signin-client_id" content="446155203969-tgdnsrqn857a0e5ca4if6fqmj19mk0ie.apps.googleusercontent.com">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+
+</div>
     <img src="kjsieit-logo.svg" class="logo1">
     <img src="somaiyatrust.svg" class="logo2">
     
@@ -56,7 +59,31 @@
                 <p style="color: red;"><?php echo $_GET['error']; ?></p>
             <?php } ?>
             <input type="submit" value="Login">
+            
         </form>
+        <style>
+  .centered {
+    text-align: center;
+  }
+</style>
+        <div class="centered">
+        <hr class="hr-text" data-content="or">
+        <div id="g_id_onload"
+     data-client_id="446155203969-tgdnsrqn857a0e5ca4if6fqmj19mk0ie.apps.googleusercontent.com"
+     data-context="signin"
+     data-ux_mode="popup"
+     data-login_uri="manageusers/login.php"
+     data-itp_support="true">
+</div>
+
+<div class="g_id_signin"
+     data-type="standard"
+     data-shape="rectangular"
+     data-theme="outline"
+     data-text="signin_with"
+     data-size="large"
+     data-logo_alignment="left">
+</div></div>
     </div>
 
     <script>

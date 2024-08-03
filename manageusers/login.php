@@ -7,7 +7,63 @@ session_start();
 
 //include 'header.php';
 
+// Verify the ID token
+require_once '../vendor/autoload.php';
+$id_token = $_POST['credential'];
+$guzzleClient = new GuzzleHttp\Client([
+    'verify' => false,
+]);
+// Use the Google API Client Library to verify the ID token
 
+$client = new Google_Client(['client_id' => '446155203969-tgdnsrqn857a0e5ca4if6fqmj19mk0ie.apps.googleusercontent.com']);
+$client->setHttpClient($guzzleClient);
+$payload = $client->verifyIdToken($id_token);
+
+if ($payload) {
+   
+	$_SESSION['logged_in'] = true;
+	$_SESSION['user_role'] = 'user';
+	$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
+		setcookie('common_id', $common_id, time() + 18000, '/');
+		
+		$username = $payload['email'];
+	setcookie('username', $username, time() + 3600, '/');
+	// Check if user exists in database
+    $db_host = 'localhost';
+    $db_username = 'root';
+    $db_password = 'magnathegreat';
+    $db_name = 'ngs1';
+
+    // Create connection
+    $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
+
+    // Check connection
+    if ($conn->connect_error) {
+        die("Connection failed: ". $conn->connect_error);
+    }
+
+
+    // Query to check if username exists
+    $query = "SELECT * FROM users WHERE username='$username'";
+    $result = $conn->query($query);
+
+    if ($result->num_rows > 0) {
+        // User exists, proceed with login
+        header('Location: ../user_dashboard.php');
+        exit;
+    } else {
+        
+    header('Location: loginmain.php?error=userdoesnotexist');
+    exit; // stop script execution
+    }
+	
+    header('Location: ../user_dashboard.php');
+    exit;
+} else {
+    // The ID token is invalid, handle the error
+    echo 'Invalid ID token';
+    exit;
+}
 // Get form data
 $username = $_POST['email'];
 $password = $_POST['password'];
