@@ -51,7 +51,7 @@
             background-color: #f9f9f9;
         }
     </style>
-    
+   <link rel="stylesheet" type="text/css" href="practicalsmain.css"> 
 </head>
 <body>
     <h1>Practicals</h1>
@@ -88,7 +88,7 @@
 
         
 
-        <input type="submit" value="Submit">
+        <input type="submit" value="Submit" id="butt">
     </form>
 
     <div id="result"></div>
