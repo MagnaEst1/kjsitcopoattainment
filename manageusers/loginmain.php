@@ -15,6 +15,8 @@
     </style>
 </head>
 <body>
+<script src="https://apis.google.com/js/platform.js" async defer></script>
+<meta name="google-signin-client_id" content="446155203969-tgdnsrqn857a0e5ca4if6fqmj19mk0ie.apps.googleusercontent.com">
     <img src="kjsieit-logo.svg" class="logo1">
     <img src="somaiyatrust.svg" class="logo2">
     
