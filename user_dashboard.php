@@ -97,11 +97,18 @@ echo "</form>";
     
     echo "<div class=\"lowbutt\">";
     /*echo "<h3 id=\"userdata\">Calculate Attainment for new subject</h3>";*/
+    
+    echo "<label id=\"userdata\">Theory: </label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='subj.php'\">Add</button><br><br>";
     
     echo "<label id=\"userdata\">Continue progress from the last session: </label>";
     echo "<button id=\"butt\" onclick='location.href=\"edit.php\"'>Edit</button><br><br>";
+
+    echo "<label id=\"userdata\">Practicals: </label>"; echo"<br>";
+    
+    echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
+    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='Practicals/practicalsmain.php'\">Add</button><br><br>";
     echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
     echo "</div>";
     $conn->close();

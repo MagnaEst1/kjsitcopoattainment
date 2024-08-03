@@ -13,37 +13,7 @@ $password = $_POST['password'];
 
 // Check if email address ends with "@somaiya.edu"
 if (substr($username, -12) != "@somaiya.edu") {
-    ?>
-    <html>
-        <head>
-            <title>Login</title>
-            <style>
-                .popup {
-                    position: fixed;
-                    top: 50%;
-                    left: 50%;
-                    transform: translate(-50%, -50%);
-                    background-color: #f2f2f2;
-                    border: 1px solid #ccc;
-                    padding: 20px;
-                    border-radius: 10px;
-                    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-                }
-            </style>
-        </head>
-        <body>
-            <div class="popup">
-                <h2>Invalid Email</h2>
-                <p>Please enter a valid Somaiya email address.</p>
-            </div>
-            <script>
-                setTimeout(function() {
-                    window.location.href = "login.html"; // redirect back to login page
-                }, 2000); // redirect after 2 seconds
-            </script>
-        </body>
-    </html>
-    <?php
+    header('Location: adminloginmain.php?error=invalid_email');
     exit; // stop script execution
 }
 
@@ -154,72 +124,12 @@ if ($result->num_rows > 0) {
 		}
 	}  else {
 		// Login failed, display error message
-		?>
-		<html>
-			<head>
-				<title>Login</title>
-				<style>
-					.popup {
-						position: fixed;
-						top: 50%;
-						left: 50%;
-						transform: translate(-50%, -50%);
-						background-color: #f2f2f2;
-						border: 1px solid #ccc;
-						padding: 20px;
-						border-radius: 10px;
-						box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-					}
-				</style>
-			</head>
-			<body>
-				<div class="popup">
-					<h2>Login Failed</h2>
-					<p>Invalid username or password. Please try again.</p>
-				</div>
-				<script>
-					setTimeout(function() {
-						window.location.href = "login.html"; // redirect back to login page
-					}, 2000); // redirect after 2 seconds
-				</script>
-			</body>
-		</html>
-		<?php
+		header('Location: adminloginmain.php?error=invalid_usernameorpassword');
 		exit; // stop script execution
 	}
 } else {
 	// Username not found, display error message
-	?>
-	<html>
-		<head>
-			<title>Login</title>
-			<style>
-				.popup {
-					position: fixed;
-					top: 50%;
-					left: 50%;
-					transform: translate(-50%, -50%);
-					background-color: #f2f2f2;
-					border: 1px solid #ccc;
-					padding: 20px;
-					border-radius: 10px;
-					box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-				}
-			</style>
-		</head>
-		<body>
-			<div class="popup">
-				<h2>Login Failed</h2>
-				<p>Invalid username or password. Please try again.</p>
-			</div>
-			<script>
-				setTimeout(function() {
-					window.location.href = "login.html"; // redirect back to login page
-				}, 2000); // redirect after 2 seconds
-			</script>
-		</body>
-	</html>
-	<?php
+	header('Location: adminloginmain.php?error=invalid_usernameorpassword');
 	exit; // stop script execution
 }
 
