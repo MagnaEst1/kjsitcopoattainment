@@ -8,7 +8,8 @@ session_start();
 //include 'header.php';
 
 // Verify the ID token
-require_once '../vendor/autoload.php';
+if (isset($_POST['credential'])) {
+	require_once '../vendor/autoload.php';
 $id_token = $_POST['credential'];
 $guzzleClient = new GuzzleHttp\Client([
     'verify' => false,
@@ -27,7 +28,7 @@ if ($payload) {
 		setcookie('common_id', $common_id, time() + 18000, '/');
 		
 		$username = $payload['email'];
-	setcookie('username', $username, time() + 3600, '/');
+	setcookie('username', $username, time() + 18000, '/');
 	// Check if user exists in database
     $db_host = 'localhost';
     $db_username = 'root';
@@ -63,6 +64,8 @@ if ($payload) {
     // The ID token is invalid, handle the error
     echo 'Invalid ID token';
     exit;
+}  
+
 }
 // Get form data
 $username = $_POST['email'];
