@@ -1,66 +1,30 @@
-<!DOCTYPE html>
+
+<?php 
+  session_start();// Check if the user is logged in
+  if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+      // Redirect to login page if not logged in
+      header('Location: manageusers/login.html');
+      exit;
+}
+  else{
+    ?><!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Practicals</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        form {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        input[type="number"] {
-            padding: 0.5rem;
-            width: 100%;
-        }
-
-        select {
-            padding: 0.5rem;
-            width: 100%;
-        }
-
-        input[type="submit"] {
-            grid-column: 1 / 3;
-            margin-top: 2rem;
-        }
-
-        #result, #result1{
-            margin-top: 2rem;
-            padding: 1rem;
-            border: 1px solid #ccc;
-            border-radius: 0.5rem;
-            background-color: #f9f9f9;
-        }
-    </style>
     
 </head>
 <body>
+  
+<link rel="stylesheet" type="text/css" href="at.css">
     <h1>Practicals</h1>
     <form id="marks-form" action="practicals.php" method="post" enctype="multipart/form-data">
     
-    <label for="marks">Marks:</label><input type="file" name="marks_file" required>
+    <label for="marks">Marks:</label><input type="file" name="marks_file" required  class="inputfile">
     
     <label for="marks">Mapping:</label>
-    <input type="file" name="mapping_file" required>
+    <input type="file" name="mapping_file" required  class="inputfile">
         <label for="marks">Total Marks:</label>
         <input type="number" id="marks" name="marks" required>
 
@@ -101,7 +65,7 @@
         const resultDiv = document.getElementById('result');
 
         form.addEventListener('submit', (e) => {
-            e.preventDefault();
+            e.preventDefault(); 
             const formData = new FormData(form);
             fetch('practicals.php', {
                 method: 'POST',
@@ -119,21 +83,8 @@
 </html>
 
 
-<?php 
-  session_start();// Check if the user is logged in
-  if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
-      // Redirect to login page if not logged in
-      header('Location: manageusers/login.html');
-      exit;
-}
-  else{
-    //include 'eseheader.php';
-  
-    //include '.\\manageusers\\header.php';?>
-    <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" type="text/css" href="at.css">
 
   <title>Practicals Exit Attainment</title>
 

@@ -1,0 +1,106 @@
+<h2>Select Common ID and Subject</h2>
+
+<form method="post">
+  <label for="common_id">Common ID:</label>
+  <select name="common_id" id="common_id">
+    <?php
+    // Database connection details
+    $servername = "localhost";
+    $username = "root";
+    $password = "magnathegreat";
+    $dbname = "save_data";
+
+    // Create connection
+    $conn = new mysqli($servername, $username, $password, $dbname);
+
+    // Check connection
+    if ($conn->connect_error) {
+      die("Connection failed: " . $conn->connect_error);
+    }
+
+    // Get unique common_ids and subjects
+    $sql = "SELECT DISTINCT common_id, subject_name FROM practicals WHERE username='" . $_COOKIE["username"] . "'";
+    $result = $conn->query($sql);
+
+    // Populate the dropdown with unique values
+    if ($result->num_rows > 0) {
+      while($row = $result->fetch_assoc()) {
+        echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "'>" . $row["common_id"] . " - " . $row["subject_name"] . "</option>";
+      }
+    } else {
+      echo "<option value=''>No data available</option>";
+    }
+
+    $conn->close();
+    ?>
+  </select>
+
+  <button type="submit">Show Table</button>
+</form>
+
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  $selectedValue = $_POST["common_id"];
+  list($commonId, $subjectName) = explode(",", $selectedValue);
+
+  // Database connection details
+  $servername = "localhost";
+  $username = "root";
+  $password = "magnathegreat";
+  $dbname = "save_data";
+
+  // Create connection
+  $conn = new mysqli($servername, $username, $password, $dbname);
+
+  // Check connection
+  if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+  }
+
+  // Get data for the selected common ID
+  $sql = "SELECT id, lo1, lo2, lo3, lo4, lo5, lo6, E_LO1, E_LO2, E_LO3, E_LO4, E_LO5, E_LO6 
+          FROM practicals 
+          WHERE common_id='" . $commonId . "' AND subject_name='" . $subjectName . "' AND username='" . $_COOKIE["username"] . "'";
+  $result = $conn->query($sql);
+// Display the table
+if ($result->num_rows > 0) {
+    $headers = array("", "Average", "Exit");
+    $los = array("LO1", "LO2", "LO3", "LO4", "LO5", "LO6");
+    $data = array();
+  
+    while($row = $result->fetch_assoc()) {
+      $data["LO1"] = array($row["lo1"], $row["E_LO1"]);
+      $data["LO2"] = array($row["lo2"], $row["E_LO2"]);
+      $data["LO3"] = array($row["lo3"], $row["E_LO3"]);
+      $data["LO4"] = array($row["lo4"], $row["E_LO4"]);
+      $data["LO5"] = array($row["lo5"], $row["E_LO5"]);
+      $data["LO6"] = array($row["lo6"], $row["E_LO6"]);
+    }
+  
+    echo "<table border='1'>";
+  
+    // Print headers
+    echo "<tr>";
+    for ($i = 0; $i < count($headers); $i++) {
+      echo "<th>" . $headers[$i] . "</th>";
+    }
+    echo "</tr>";
+  
+    // Print LO rows
+    for ($j = 0; $j < count($los); $j++) {
+      echo "<tr>";
+      echo "<td>" . $los[$j] . "</td>";
+      for ($i = 0; $i < count($data[$los[$j]]); $i++) {
+        echo "<td>" . $data[$los[$j]][$i] . "</td>";
+      }
+      echo "</tr>";
+    }
+  
+    echo "</table>";
+  } else {
+    echo "No data available";
+  }
+
+$conn->close();
+}
+?>
