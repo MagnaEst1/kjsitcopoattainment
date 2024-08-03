@@ -66,7 +66,9 @@ $result = $stmt->get_result();
     echo "<label id=\"userdata\">Practicals: </label>"; echo"<br>";
     
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
-    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='Practicals/practicalsmain.php'\">Add</button><br><br>";
+    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='Practicals/subj.php'\">Add</button><br><br>";
+    echo "<label id=\"userdata\">Archives:  </label>";
+    echo "<button id=\"butt\" onclick=\"location.href='Practicals/practicalsshowtable.php'\">Show</button><br><br>";
     echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
     echo "</div>";
     $conn->close();

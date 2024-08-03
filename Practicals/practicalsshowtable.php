@@ -1,8 +1,8 @@
 <h2>Select Common ID and Subject</h2>
 
-<form method="post">
+<form method="post" id ='common-id-form'>
   <label for="common_id">Common ID:</label>
-  <select name="common_id" id="common_id">
+  <select name="common_id" id="common_id" onchange="document.getElementById('common-id-form').submit()">
     <?php
     // Database connection details
     $servername = "localhost";
@@ -25,7 +25,8 @@
     // Populate the dropdown with unique values
     if ($result->num_rows > 0) {
       while($row = $result->fetch_assoc()) {
-        echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "'>" . $row["common_id"] . " - " . $row["subject_name"] . "</option>";
+        $selected = $_POST["common_id"] == $row["common_id"] . "," . $row["subject_name"] ? "selected" : "";
+        echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "' $selected>" . $row["common_id"] . " - " . $row["subject_name"] . "</option>";
       }
     } else {
       echo "<option value=''>No data available</option>";
@@ -58,23 +59,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   }
 
   // Get data for the selected common ID
-  $sql = "SELECT id, lo1, lo2, lo3, lo4, lo5, lo6, E_LO1, E_LO2, E_LO3, E_LO4, E_LO5, E_LO6 
+  $sql = "SELECT id, lo1, lo2, lo3, lo4, lo5, lo6, E_LO1, E_LO2, E_LO3, E_LO4, E_LO5, E_LO6, Avg_LO1, Avg_LO2, Avg_LO3, Avg_LO4, Avg_LO5, Avg_LO6, avg_row, E_avg, T_avg
           FROM practicals 
           WHERE common_id='" . $commonId . "' AND subject_name='" . $subjectName . "' AND username='" . $_COOKIE["username"] . "'";
   $result = $conn->query($sql);
 // Display the table
 if ($result->num_rows > 0) {
-    $headers = array("", "Average", "Exit");
-    $los = array("LO1", "LO2", "LO3", "LO4", "LO5", "LO6");
+    $headers = array("", "TW", "Exit", "Average");
+    $los = array("LO1", "LO2", "LO3", "LO4", "LO5", "LO6", "Average");
     $data = array();
   
     while($row = $result->fetch_assoc()) {
-      $data["LO1"] = array($row["lo1"], $row["E_LO1"]);
-      $data["LO2"] = array($row["lo2"], $row["E_LO2"]);
-      $data["LO3"] = array($row["lo3"], $row["E_LO3"]);
-      $data["LO4"] = array($row["lo4"], $row["E_LO4"]);
-      $data["LO5"] = array($row["lo5"], $row["E_LO5"]);
-      $data["LO6"] = array($row["lo6"], $row["E_LO6"]);
+      $data["LO1"] = array($row["lo1"], $row["E_LO1"],$row["Avg_LO1"]);
+      $data["LO2"] = array($row["lo2"], $row["E_LO2"],$row["Avg_LO2"]);
+      $data["LO3"] = array($row["lo3"], $row["E_LO3"],$row["Avg_LO3"]);
+      $data["LO4"] = array($row["lo4"], $row["E_LO4"],$row["Avg_LO4"]);
+      $data["LO5"] = array($row["lo5"], $row["E_LO5"],$row["Avg_LO5"]);
+      $data["LO6"] = array($row["lo6"], $row["E_LO6"],$row["Avg_LO6"]);
+      $data["Average"] = array($row["avg_row"], $row["E_avg"],$row["T_avg"]);
     }
   
     echo "<table border='1'>";
@@ -97,10 +99,16 @@ if ($result->num_rows > 0) {
     }
   
     echo "</table>";
+    ?><button type="button" onclick="window.location.href='practicalsshowfulltable.php?common_id=' + document.getElementById('common_id').value.split(',')[0];">Show Full Table</button>
+    <?php
   } else {
     echo "No data available";
   }
 
 $conn->close();
 }
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    ?>
+    <?php
+  }
 ?>

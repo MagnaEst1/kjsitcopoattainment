@@ -198,29 +198,13 @@ if ($conn->connect_error) {
 
 // Get cookie values
 $common_id = $_COOKIE['common_id'];
+if (isset($_COOKIE['subject_name'])) {   
 $subject_name = $_COOKIE['subject_name'];
+}
+if (isset($_COOKIE['department_name'])) {
+$department_name = $_COOKIE['department_name']; 
+  }
 $username = $_COOKIE['username'];
-$department_name = $_COOKIE['department_name'];
-
-$query = "CREATE TABLE IF NOT EXISTS `user_data` (
-    `id` int(11) NOT NULL AUTO_INCREMENT,
-    `common_id` varchar(255) NOT NULL UNIQUE,
-    `username` varchar(255) NOT NULL,
-    `subject_name` varchar(255) NOT NULL,
-    `department_name` varchar(255) NOT NULL,
-    `avg_tt` float NOT NULL,
-    `avg_ese` float NOT NULL,
-    `average` float NOT NULL,
-    PRIMARY KEY (`id`),
-    KEY `username` (`username`),
-    KEY `subject_name` (`subject_name`),
-    KEY `department_name` (`department_name`),
-    CONSTRAINT `user_data_ibfk_1` FOREIGN KEY (`username`) REFERENCES `users` (`username`),
-    CONSTRAINT `user_data_ibfk_2` FOREIGN KEY (`subject_name`) REFERENCES `subjects` (`subject_name`),
-    CONSTRAINT `user_data_ibfk_3` FOREIGN KEY (`department_name`) REFERENCES `departments` (`department_name`)
-  )";
-  
-  $conn->query($query);
 
 // Check if common_id exists
 $query = "SELECT * FROM `user_data` WHERE `common_id` = ?";
@@ -247,10 +231,4 @@ if ($result->num_rows > 0) {
 $conn->close();
 }
 
-if (!isset($_GET['save'])) {
-    
-$subject_name = 0;
-$department_name = 0;
-
-}
 ?>

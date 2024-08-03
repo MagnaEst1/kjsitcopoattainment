@@ -156,7 +156,7 @@ $conn->close();
 
 echo "<br><br>";
 //echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
-?><button id="butt" onclick="location.href=''">Continue</button> </body>
+?><button id="butt" onclick="location.href='practicalsshowtable.php'">Continue</button> </body>
 <?php
 echo " ";
 echo "<button onclick=\"history.go(-1)\" id=\"butt\">Back</button>";

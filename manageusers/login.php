@@ -28,7 +28,7 @@ if ($payload) {
 		setcookie('common_id', $common_id, time() + 18000, '/');
 		
 		$username = $payload['email'];
-	setcookie('username', $username, time() + 3600, '/');
+	setcookie('username', $username, time() + 18000, '/');
 	// Check if user exists in database
     $db_host = 'localhost';
     $db_username = 'root';
