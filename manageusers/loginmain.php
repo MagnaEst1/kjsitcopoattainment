@@ -66,18 +66,24 @@
     text-align: center;
     justify-content:center;
     
+    
+    
   }
 
   .g_id_signin{
    
-    justify-content:center;
-    width:80%;
-    margin-left: 20%;
-    
-  }
+   justify-content:center;
+   
+   
+   
+ }
+
+ 
 </style>
-        <div class="centered">
-        <hr class="hr-text" data-content="or">
+        
+<hr class="hr-text" data-content="or">
+<div class="centered">
+        
         <div id="g_id_onload"
      data-client_id="446155203969-tgdnsrqn857a0e5ca4if6fqmj19mk0ie.apps.googleusercontent.com"
      data-context="signin"
@@ -92,7 +98,8 @@
      data-theme="outline"
      data-text="signin_with"
      data-size="large"
-     data-logo_alignment="left">
+     data-logo_alignment="center"
+     data-width="400">
 </div></div>
     </div>
 
