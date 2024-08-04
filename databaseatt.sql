@@ -82,6 +82,38 @@ INSERT INTO `co_levelsese` VALUES (379,112,'CO1',2,NULL,NULL,NULL,'2024-07-30 09
 UNLOCK TABLES;
 
 --
+-- Table structure for table `experiments`
+--
+
+DROP TABLE IF EXISTS `experiments`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `experiments` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `common_id` int DEFAULT NULL,
+  `username` varchar(255) DEFAULT NULL,
+  `experiment_id` int DEFAULT NULL,
+  `lo1` decimal(10,2) DEFAULT NULL,
+  `lo2` decimal(10,2) DEFAULT NULL,
+  `lo3` decimal(10,2) DEFAULT NULL,
+  `lo4` decimal(10,2) DEFAULT NULL,
+  `lo5` decimal(10,2) DEFAULT NULL,
+  `lo6` decimal(10,2) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=155 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `experiments`
+--
+
+LOCK TABLES `experiments` WRITE;
+/*!40000 ALTER TABLE `experiments` DISABLE KEYS */;
+INSERT INTO `experiments` VALUES (85,338503,'username@somaiya.edu',1,3.00,NULL,NULL,3.00,3.00,3.00),(86,338503,'username@somaiya.edu',2,NULL,1.00,NULL,1.00,1.00,1.00),(87,338503,'username@somaiya.edu',3,3.00,NULL,3.00,NULL,NULL,3.00),(88,338503,'username@somaiya.edu',4,3.00,NULL,NULL,3.00,3.00,3.00),(89,338503,'username@somaiya.edu',5,1.00,NULL,NULL,1.00,1.00,1.00),(90,338503,'username@somaiya.edu',6,1.00,NULL,NULL,1.00,1.00,1.00),(91,338503,'username@somaiya.edu',7,3.00,NULL,NULL,3.00,3.00,3.00),(92,338503,'username@somaiya.edu',8,3.00,NULL,NULL,3.00,3.00,3.00),(93,338503,'username@somaiya.edu',9,3.00,NULL,NULL,3.00,3.00,3.00),(94,338503,'username@somaiya.edu',10,3.00,NULL,NULL,3.00,3.00,3.00),(95,338503,'username@somaiya.edu',11,3.00,NULL,NULL,3.00,3.00,3.00),(96,338503,'username@somaiya.edu',12,1.00,NULL,NULL,1.00,1.00,1.00),(97,338503,'username@somaiya.edu',13,3.00,NULL,NULL,3.00,3.00,3.00),(98,338503,'username@somaiya.edu',14,3.00,NULL,NULL,3.00,3.00,3.00),(99,244313,'username@somaiya.edu',1,3.00,NULL,NULL,3.00,3.00,3.00),(100,244313,'username@somaiya.edu',2,NULL,1.00,NULL,1.00,1.00,1.00),(101,244313,'username@somaiya.edu',3,3.00,NULL,3.00,NULL,NULL,3.00),(102,244313,'username@somaiya.edu',4,3.00,NULL,NULL,3.00,3.00,3.00),(103,244313,'username@somaiya.edu',5,1.00,NULL,NULL,1.00,1.00,1.00),(104,244313,'username@somaiya.edu',6,1.00,NULL,NULL,1.00,1.00,1.00),(105,244313,'username@somaiya.edu',7,3.00,NULL,NULL,3.00,3.00,3.00),(106,244313,'username@somaiya.edu',8,3.00,NULL,NULL,3.00,3.00,3.00),(107,244313,'username@somaiya.edu',9,3.00,NULL,NULL,3.00,3.00,3.00),(108,244313,'username@somaiya.edu',10,3.00,NULL,NULL,3.00,3.00,3.00),(109,244313,'username@somaiya.edu',11,3.00,NULL,NULL,3.00,3.00,3.00),(110,244313,'username@somaiya.edu',12,1.00,NULL,NULL,1.00,1.00,1.00),(111,244313,'username@somaiya.edu',13,3.00,NULL,NULL,3.00,3.00,3.00),(112,244313,'username@somaiya.edu',14,3.00,NULL,NULL,3.00,3.00,3.00),(113,779499,'chaitanya.katkar@somaiya.edu',1,3.00,NULL,NULL,3.00,3.00,3.00),(114,779499,'chaitanya.katkar@somaiya.edu',2,NULL,1.00,NULL,1.00,1.00,1.00),(115,779499,'chaitanya.katkar@somaiya.edu',3,2.00,NULL,2.00,NULL,NULL,2.00),(116,779499,'chaitanya.katkar@somaiya.edu',4,3.00,NULL,NULL,3.00,3.00,3.00),(117,779499,'chaitanya.katkar@somaiya.edu',5,1.00,NULL,NULL,1.00,1.00,1.00),(118,779499,'chaitanya.katkar@somaiya.edu',6,1.00,NULL,NULL,1.00,1.00,1.00),(119,779499,'chaitanya.katkar@somaiya.edu',7,3.00,NULL,NULL,3.00,3.00,3.00),(120,779499,'chaitanya.katkar@somaiya.edu',8,2.00,NULL,NULL,2.00,2.00,2.00),(121,779499,'chaitanya.katkar@somaiya.edu',9,2.00,NULL,NULL,2.00,2.00,2.00),(122,779499,'chaitanya.katkar@somaiya.edu',10,3.00,NULL,NULL,3.00,3.00,3.00),(123,779499,'chaitanya.katkar@somaiya.edu',11,3.00,NULL,NULL,3.00,3.00,3.00),(124,779499,'chaitanya.katkar@somaiya.edu',12,1.00,NULL,NULL,1.00,1.00,1.00),(125,779499,'chaitanya.katkar@somaiya.edu',13,2.00,NULL,NULL,2.00,2.00,2.00),(126,779499,'chaitanya.katkar@somaiya.edu',14,3.00,NULL,NULL,3.00,3.00,3.00),(127,981268,'chaitanya.katkar@somaiya.edu',1,3.00,NULL,NULL,3.00,3.00,3.00),(128,981268,'chaitanya.katkar@somaiya.edu',2,NULL,1.00,NULL,1.00,1.00,1.00),(129,981268,'chaitanya.katkar@somaiya.edu',3,2.00,NULL,2.00,NULL,NULL,2.00),(130,981268,'chaitanya.katkar@somaiya.edu',4,3.00,NULL,NULL,3.00,3.00,3.00),(131,981268,'chaitanya.katkar@somaiya.edu',5,1.00,NULL,NULL,1.00,1.00,1.00),(132,981268,'chaitanya.katkar@somaiya.edu',6,1.00,NULL,NULL,1.00,1.00,1.00),(133,981268,'chaitanya.katkar@somaiya.edu',7,3.00,NULL,NULL,3.00,3.00,3.00),(134,981268,'chaitanya.katkar@somaiya.edu',8,2.00,NULL,NULL,2.00,2.00,2.00),(135,981268,'chaitanya.katkar@somaiya.edu',9,2.00,NULL,NULL,2.00,2.00,2.00),(136,981268,'chaitanya.katkar@somaiya.edu',10,3.00,NULL,NULL,3.00,3.00,3.00),(137,981268,'chaitanya.katkar@somaiya.edu',11,3.00,NULL,NULL,3.00,3.00,3.00),(138,981268,'chaitanya.katkar@somaiya.edu',12,1.00,NULL,NULL,1.00,1.00,1.00),(139,981268,'chaitanya.katkar@somaiya.edu',13,2.00,NULL,NULL,2.00,2.00,2.00),(140,981268,'chaitanya.katkar@somaiya.edu',14,3.00,NULL,NULL,3.00,3.00,3.00),(141,712093,'chaitanya.katkar@somaiya.edu',1,3.00,NULL,NULL,3.00,3.00,3.00),(142,712093,'chaitanya.katkar@somaiya.edu',2,NULL,1.00,NULL,1.00,1.00,1.00),(143,712093,'chaitanya.katkar@somaiya.edu',3,2.00,NULL,2.00,NULL,NULL,2.00),(144,712093,'chaitanya.katkar@somaiya.edu',4,3.00,NULL,NULL,3.00,3.00,3.00),(145,712093,'chaitanya.katkar@somaiya.edu',5,1.00,NULL,NULL,1.00,1.00,1.00),(146,712093,'chaitanya.katkar@somaiya.edu',6,1.00,NULL,NULL,1.00,1.00,1.00),(147,712093,'chaitanya.katkar@somaiya.edu',7,3.00,NULL,NULL,3.00,3.00,3.00),(148,712093,'chaitanya.katkar@somaiya.edu',8,2.00,NULL,NULL,2.00,2.00,2.00),(149,712093,'chaitanya.katkar@somaiya.edu',9,2.00,NULL,NULL,2.00,2.00,2.00),(150,712093,'chaitanya.katkar@somaiya.edu',10,3.00,NULL,NULL,3.00,3.00,3.00),(151,712093,'chaitanya.katkar@somaiya.edu',11,3.00,NULL,NULL,3.00,3.00,3.00),(152,712093,'chaitanya.katkar@somaiya.edu',12,1.00,NULL,NULL,1.00,1.00,1.00),(153,712093,'chaitanya.katkar@somaiya.edu',13,2.00,NULL,NULL,2.00,2.00,2.00),(154,712093,'chaitanya.katkar@somaiya.edu',14,3.00,NULL,NULL,3.00,3.00,3.00);
+/*!40000 ALTER TABLE `experiments` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `inputstt1`
 --
 
@@ -136,9 +168,27 @@ CREATE TABLE `practicals` (
   `lo4` decimal(10,2) DEFAULT NULL,
   `lo5` decimal(10,2) DEFAULT NULL,
   `lo6` decimal(10,2) DEFAULT NULL,
+  `username` varchar(255) DEFAULT NULL,
+  `E_LO1` decimal(10,2) DEFAULT NULL,
+  `E_LO2` decimal(10,2) DEFAULT NULL,
+  `E_LO3` decimal(10,2) DEFAULT NULL,
+  `E_LO4` decimal(10,2) DEFAULT NULL,
+  `E_LO5` decimal(10,2) DEFAULT NULL,
+  `E_LO6` decimal(10,2) DEFAULT NULL,
+  `avg_row` decimal(10,2) GENERATED ALWAYS AS (((((((`lo1` + `lo2`) + `lo3`) + `lo4`) + `lo5`) + `lo6`) / 6)) VIRTUAL,
+  `E_avg` decimal(10,2) GENERATED ALWAYS AS (((((((`E_LO1` + `E_LO2`) + `E_LO3`) + `E_LO4`) + `E_LO5`) + `E_LO6`) / 6)) VIRTUAL,
+  `T_avg` decimal(10,2) GENERATED ALWAYS AS (((`avg_row` * 0.8) + (`E_avg` * 0.2))) VIRTUAL,
+  `subject_name` varchar(255) DEFAULT NULL,
+  `department_id` int DEFAULT NULL,
+  `Avg_LO1` decimal(10,2) GENERATED ALWAYS AS (((`lo1` * 0.8) + (`E_LO1` * 0.2))) VIRTUAL,
+  `Avg_LO2` decimal(10,2) GENERATED ALWAYS AS (((`lo2` * 0.8) + (`E_LO2` * 0.2))) VIRTUAL,
+  `Avg_LO3` decimal(10,2) GENERATED ALWAYS AS (((`lo3` * 0.8) + (`E_LO3` * 0.2))) VIRTUAL,
+  `Avg_LO4` decimal(10,2) GENERATED ALWAYS AS (((`lo4` * 0.8) + (`E_LO4` * 0.2))) VIRTUAL,
+  `Avg_LO5` decimal(10,2) GENERATED ALWAYS AS (((`lo5` * 0.8) + (`E_LO5` * 0.2))) VIRTUAL,
+  `Avg_LO6` decimal(10,2) GENERATED ALWAYS AS (((`lo6` * 0.8) + (`E_LO6` * 0.2))) VIRTUAL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `common_id` (`common_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=315 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -147,7 +197,7 @@ CREATE TABLE `practicals` (
 
 LOCK TABLES `practicals` WRITE;
 /*!40000 ALTER TABLE `practicals` DISABLE KEYS */;
-INSERT INTO `practicals` VALUES (1,173429,1.79,1.00,2.00,1.71,1.71,1.73);
+INSERT INTO `practicals` (`id`, `common_id`, `lo1`, `lo2`, `lo3`, `lo4`, `lo5`, `lo6`, `username`, `E_LO1`, `E_LO2`, `E_LO3`, `E_LO4`, `E_LO5`, `E_LO6`, `subject_name`, `department_id`) VALUES (279,338503,2.54,1.00,3.00,2.38,2.38,2.43,'username@somaiya.edu',1.20,1.20,1.20,1.30,1.20,1.30,NULL,NULL),(291,244313,2.54,1.00,3.00,2.38,2.38,2.43,'username@somaiya.edu',1.20,1.20,1.20,1.30,1.20,1.30,'Engineering Physics',5),(297,981268,2.23,1.00,2.00,2.15,2.15,2.14,'chaitanya.katkar@somaiya.edu',1.20,1.20,1.20,1.30,1.20,1.30,'Engineering Physics',5),(303,712093,2.23,1.00,2.00,2.15,2.15,2.14,'chaitanya.katkar@somaiya.edu',1.20,1.20,1.20,1.30,1.20,1.30,'Engineering Physics',5);
 /*!40000 ALTER TABLE `practicals` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -193,7 +243,7 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-08-03 12:56:54
+-- Dump completed on 2024-08-04 10:10:26
 CREATE DATABASE  IF NOT EXISTS `ngs1` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 USE `ngs1`;
 -- MySQL dump 10.13  Distrib 8.0.38, for Win64 (x86_64)
@@ -269,7 +319,7 @@ CREATE TABLE `entries` (
   CONSTRAINT `entries_ibfk_1` FOREIGN KEY (`department_id`) REFERENCES `departments` (`id`),
   CONSTRAINT `entries_ibfk_3` FOREIGN KEY (`semester_id`) REFERENCES `semesters` (`semester_id`),
   CONSTRAINT `fk_subject_id` FOREIGN KEY (`subject_id`) REFERENCES `subjects` (`subject_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -278,8 +328,35 @@ CREATE TABLE `entries` (
 
 LOCK TABLES `entries` WRITE;
 /*!40000 ALTER TABLE `entries` DISABLE KEYS */;
-INSERT INTO `entries` VALUES (1,'474166',5,2,'','username@somaiya.edu',6,_binary '',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(2,'20077',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(3,'948503',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(4,'520866',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(5,'765689',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(6,'860519',5,2,'','',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(7,'234813',5,2,'','',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(8,'551332',5,2,'','',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(9,'297680',5,2,'','',6,_binary '',_binary '',NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:47:25'),(10,'955823',5,2,'','',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(11,'982210',5,2,'','',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(12,'843820',5,2,'','username@somaiya.edu',6,_binary '',_binary '',_binary '',_binary '',_binary '',_binary '',_binary '','2024-07-30 17:56:43'),(13,'228862',4,4,'','username@somaiya.edu',8,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 18:16:05'),(14,'480401',4,5,'','username1@somaiya.edu',9,_binary '',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 18:19:05'),(15,'309569',5,2,'','username@somaiya.edu',6,_binary '',_binary '',_binary '',_binary '',_binary '',_binary '',_binary '','2024-07-30 19:16:55'),(16,'454988',5,2,'','username@somaiya.edu',6,_binary '',_binary '',_binary '',_binary '',_binary '',_binary '',_binary '','2024-07-30 19:37:35'),(17,'173064',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,_binary '',_binary '',NULL,NULL,'2024-07-31 09:41:52'),(18,'619551',4,5,'','username@somaiya.edu',9,_binary '',_binary '',_binary '',_binary '',_binary '',_binary '',_binary '','2024-07-31 10:41:22'),(19,'838340',5,2,'','username@somaiya.edu',6,_binary '',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-31 10:43:41'),(20,'502851',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-31 11:21:19'),(21,'644807',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-08-01 07:55:44'),(22,'573105',1,4,'','aarti.sahitya@somaiya.edu',7,NULL,NULL,_binary '',_binary '',_binary '',_binary '',_binary '','2024-08-01 08:45:25'),(23,'772091',5,2,'','aarti.sahitya@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-08-01 08:53:24'),(24,'173428',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-08-01 10:02:56'),(25,'678812',5,2,'','username@somaiya.edu',6,_binary '',_binary '',_binary '',_binary '',_binary '',_binary '',_binary '','2024-08-01 19:28:30'),(26,'775455',5,2,'','username@somaiya.edu',12,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-08-02 10:42:23'),(27,'74122',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-08-02 10:44:42');
+INSERT INTO `entries` VALUES (1,'474166',5,2,'','username@somaiya.edu',6,_binary '',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(2,'20077',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(3,'948503',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(4,'520866',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(5,'765689',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(6,'860519',5,2,'','',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(7,'234813',5,2,'','',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(8,'551332',5,2,'','',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(9,'297680',5,2,'','',6,_binary '',_binary '',NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:47:25'),(10,'955823',5,2,'','',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(11,'982210',5,2,'','',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 17:40:55'),(12,'843820',5,2,'','username@somaiya.edu',6,_binary '',_binary '',_binary '',_binary '',_binary '',_binary '',_binary '','2024-07-30 17:56:43'),(13,'228862',4,4,'','username@somaiya.edu',8,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 18:16:05'),(14,'480401',4,5,'','username1@somaiya.edu',9,_binary '',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-30 18:19:05'),(15,'309569',5,2,'','username@somaiya.edu',6,_binary '',_binary '',_binary '',_binary '',_binary '',_binary '',_binary '','2024-07-30 19:16:55'),(16,'454988',5,2,'','username@somaiya.edu',6,_binary '',_binary '',_binary '',_binary '',_binary '',_binary '',_binary '','2024-07-30 19:37:35'),(17,'173064',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,_binary '',_binary '',NULL,NULL,'2024-07-31 09:41:52'),(18,'619551',4,5,'','username@somaiya.edu',9,_binary '',_binary '',_binary '',_binary '',_binary '',_binary '',_binary '','2024-07-31 10:41:22'),(19,'838340',5,2,'','username@somaiya.edu',6,_binary '',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-31 10:43:41'),(20,'502851',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-31 11:21:19'),(21,'644807',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-08-01 07:55:44'),(22,'573105',1,4,'','aarti.sahitya@somaiya.edu',7,NULL,NULL,_binary '',_binary '',_binary '',_binary '',_binary '','2024-08-01 08:45:25'),(23,'772091',5,2,'','aarti.sahitya@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-08-01 08:53:24'),(24,'173428',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-08-01 10:02:56'),(25,'678812',5,2,'','username@somaiya.edu',6,_binary '',_binary '',_binary '',_binary '',_binary '',_binary '',_binary '','2024-08-01 19:28:30'),(26,'775455',5,2,'','username@somaiya.edu',12,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-08-02 10:42:23'),(27,'74122',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-08-02 10:44:42'),(28,'205096',5,2,'','username@somaiya.edu',6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-08-03 08:41:49');
 /*!40000 ALTER TABLE `entries` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `experiments`
+--
+
+DROP TABLE IF EXISTS `experiments`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `experiments` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `common_id` int DEFAULT NULL,
+  `experiment_name` varchar(255) DEFAULT NULL,
+  `lo_name` varchar(255) DEFAULT NULL,
+  `level` int DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `common_id` (`common_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `experiments`
+--
+
+LOCK TABLES `experiments` WRITE;
+/*!40000 ALTER TABLE `experiments` DISABLE KEYS */;
+/*!40000 ALTER TABLE `experiments` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -452,4 +529,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-08-03 12:56:54
+-- Dump completed on 2024-08-04 10:10:26
