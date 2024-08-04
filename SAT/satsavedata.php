@@ -19,7 +19,7 @@
     }
 
     // Get unique common_ids and subjects
-    $sql = "SELECT DISTINCT common_id, subject_name FROM satwavg WHERE username='" . $_COOKIE["username"] . "'";
+    $sql = "SELECT DISTINCT common_id, subject_name FROM sat WHERE username='" . $_COOKIE["username"] . "'";
     $result = $conn->query($sql);
 
     // Populate the dropdown with unique values
@@ -59,14 +59,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   }
 
   // Get data for the selected common ID
-  $sql = "SELECT id, lo1, lo2, lo3, lo4, lo5, lo6, avg_row
-          FROM satwavg 
+  $sql = "SELECT id, lo1, lo2, lo3, lo4, lo5, lo6
+          FROM sat 
           WHERE common_id='" . $commonId . "' AND subject_name='" . $subjectName . "' AND username='" . $_COOKIE["username"] . "'";
   $result = $conn->query($sql);
 // Display the table
 if ($result->num_rows > 0) {
     $headers = array("", "TW");
-    $los = array("LO1", "LO2", "LO3", "LO4", "LO5", "LO6", "Average");
+    $los = array("LO1", "LO2", "LO3", "LO4", "LO5", "LO6");
     $data = array();
   
     while($row = $result->fetch_assoc()) {
@@ -76,7 +76,7 @@ if ($result->num_rows > 0) {
       $data["LO4"] = array($row["lo4"]);
       $data["LO5"] = array($row["lo5"]);
       $data["LO6"] = array($row["lo6"]);
-      $data["Average"] = array($row["avg_row"]);
+
     }
   
     echo "<table border='1'>";
@@ -99,7 +99,7 @@ if ($result->num_rows > 0) {
     }
   
     echo "</table>";
-    ?><button type="button" onclick="window.location.href='satshowtable.php?common_id=' + document.getElementById('common_id').value.split(',')[0];">Show Full Table</button>
+    ?><button type="button" onclick="window.location.href='../user_dashboard.php?common_id=' + document.getElementById('common_id').value.split(',')[0];">Continue</button>
     <?php
   } else {
     echo "No data available";

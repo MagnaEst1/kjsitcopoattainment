@@ -18,7 +18,7 @@
 </head>
 <body>
   <div class="op">
-    <h1>Practicals</h1>
+    <h1>SAT with TW</h1>
     <form id="marks-form" action="practicals.php" method="post" enctype="multipart/form-data">
     
     <label for="marks">Marks:</label>
