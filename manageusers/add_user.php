@@ -1,8 +1,8 @@
 <?php 
 session_start();// Check if the user is logged in
-if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['user_role'] = 'admin') {
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user_role'] != 'admin') {
     // Redirect to login page if not logged in
-    header('Location: adminlogin.html');
+    header('Location: logout.php');
     exit;
 }else {
   include 'header.php';
@@ -164,13 +164,13 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['use
 
         <br><br>
         <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required onchange="checkPassword()">
+        <input type="password" id="password" name="password" required onchange="checkPassword()" oncopy="return false" onpaste="return false" >
         
         <button type="button" id="butt" onclick="togglePassword('password')">Show Password</button>
         <span id="password-error" style="color: red;"></span>
         <br><br>
         <label for="confirm_password">Confirm Password:</label>
-        <input type="password" id="confirm_password" name="confirm_password" required onchange="checkConfirmPassword()">
+        <input type="password" id="confirm_password" name="confirm_password" required onchange="checkConfirmPassword()" oncopy="return false" onpaste="return false" >
         <button type="button" id="butt" onclick="togglePassword('confirm_password')">Show Password</button>
         <span id="confirm-password-error" style="color: red;"></span>
         <br><br>
@@ -249,6 +249,7 @@ echo "</tr>";
         x.type = "password";
       }
     }
+   
   </script>
 </body>
 </html>

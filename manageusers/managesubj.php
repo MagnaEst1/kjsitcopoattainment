@@ -1,6 +1,6 @@
     <?php
 session_start();// Check if the user is logged in
-if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || !$_SESSION['user_role'] = 'admin') {
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user_role'] != 'admin') {
     // Redirect to login page if not logged in
     header('Location: adminlogin.html');
     exit;

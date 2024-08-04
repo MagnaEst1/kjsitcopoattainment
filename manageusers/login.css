@@ -108,7 +108,11 @@ input[type="submit"]:hover {
 }
 
 
-
+p{
+  margin-top: 0;
+  font-size: smaller;
+  text-align: center;
+}
 
 .password-input button {
     position: absolute;

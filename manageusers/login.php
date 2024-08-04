@@ -54,7 +54,7 @@ if ($payload) {
         exit;
     } else {
         
-    header('Location: loginmain.php?error=userdoesnotexist');
+    header('Location: loginmain.php?error=Not%20registered%20with%20us');
     exit; // stop script execution
     }
 	
@@ -73,7 +73,7 @@ $password = $_POST['password'];
 
 // Check if email address ends with "@somaiya.edu"
 if (substr($username, -12) != "@somaiya.edu") {
-    header('Location: loginmain.php?error=invalid_email');
+    header('Location: loginmain.php?error=Please%20use%20Somaiya%20ID');
     exit; // stop script execution
 }
 
@@ -119,7 +119,7 @@ if ($result->num_rows > 0) {
 			
 		$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
 		setcookie('common_id', $common_id, time() + 18000, '/');
-			setcookie('username', $username, time() + 3600, '/');?>
+			setcookie('username', $username, time() + 18000, '/');?>
 		<html>
 			<head>
 				<title>Login</title>
@@ -158,16 +158,16 @@ if ($result->num_rows > 0) {
 		</html>
 		<?php
 		exit; // stop script execution
-	} else {
+	} }else {
 		// Login failed, display error message
-		header('Location: loginmain.php?error=invalid_usernameorpassword');
+		header('Location: loginmain.php?error=Invalid%20Password');
 		
 		exit; // stop script execution
 	}
 } else {
 	// Username not found, display error message
-	header('Location: loginmain.php?error=invalid_usernameorpassword');
+	header('Location: loginmain.php?error=Invalid%20Username');
 	exit; // stop script execution
 }
-}
+
 ?>

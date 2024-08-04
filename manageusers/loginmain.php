@@ -50,7 +50,7 @@
 
             <label for="password">Password:</label>
             <div class="password-input">
-                <input type="password" id="password" name="password" required>
+                <input type="password" id="password" name="password" required oncopy="return false" onpaste="return false" >
                 <button type="button" id="show-password" onclick="togglePassword()">
 					<i class="fas fa-eye" id="eye-icon" style="font-size: 15px;"></i>
 				</button>
@@ -112,6 +112,7 @@
                 passwordInput.type = "password";
             }
         }
+        
     </script>
 	
 </body>
