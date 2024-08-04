@@ -1,3 +1,4 @@
+
 <?php
   session_start();// Check if the user is logged in
   
@@ -38,8 +39,9 @@ $result_dept = $stmt_dept->get_result();
 $row_dept = $result_dept->fetch_assoc();
 $department = $row_dept["department_name"];
 
-echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\"></head>";
+echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\">";
 
+echo " <link rel=\"stylesheet\" href=\"main.css\"></head>";
 
 // Create a dropdown menu with the user data
 echo "<div class=\"container\">";
@@ -109,3 +111,4 @@ echo "<div class=\"butt-wrap\" >";
     }
   });
 </script>
+
