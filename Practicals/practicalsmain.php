@@ -6,10 +6,7 @@
       exit;
 }
   else{
-    //include 'eseheader.php';
-  
-    //include '.\\manageusers\\header.php';?>
-<!DOCTYPE html>
+    ?><!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -71,7 +68,7 @@
         const resultDiv = document.getElementById('result');
 
         form.addEventListener('submit', (e) => {
-            e.preventDefault();
+            e.preventDefault(); 
             const formData = new FormData(form);
             fetch('practicals.php', {
                 method: 'POST',
@@ -93,7 +90,7 @@
     
 
 <head>
-  <link rel="stylesheet" type="text/css" href="prac.css">
+  
 
   <title>Practicals Exit Attainment</title>
 

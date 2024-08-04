@@ -52,66 +52,32 @@ $stmt = $conn->prepare($sql);
 $stmt->bind_param("s", $_COOKIE["username"]);
 $stmt->execute();
 $result = $stmt->get_result();
-echo "<form method='post'>";
-echo "<select name='id' onchange='this.form.submit()'>";
-while($row = $result->fetch_assoc()) {
-  $selected = (isset($_POST["id"]) && $_POST["id"] == $row["id"]) ? "selected" : "";
-  echo "<option value='" . $row["id"] . "' $selected>" . $row["common_id"] . " - " . $row["subject_name"] . " - " . $row["department_name"] . "</option>";
-}
-echo "</select>";
-echo "<input type='submit' id=\"inbutt\" value='Show data'>";
-echo "</form>";
 
-    // If the form is submitted, show the data for the selected id
-    if (isset($_POST["id"])) {
-      $id = $_POST["id"];
-      $sql = "SELECT * FROM user_data WHERE id = ?";
-      $stmt = $conn->prepare($sql);
-      $stmt->bind_param("i", $id);
-      $stmt->execute();
-      $result = $stmt->get_result();
-      $row = $result->fetch_assoc();
-      
-      // Show the data for the selected id
-      echo "<h2 class=\"userdata\">Archives:</h2>";
-      echo "<table id=\"tab\" border='1'>";
-      echo "<tr><th>Subject</th><th>Department</th><th>Internal Average</th><th>End Semester Average</th><th>Direct Attainment</th><th>Actions</th></tr>";
-      echo "<tr>";
-      echo "<td>" . $row["subject_name"] . "</td>";
-      echo "<td>" . $row["department_name"] . "</td>";
-      echo "<td>" . number_format($row["avg_tt"], 2) . "</td>";
-      echo "<td>" . number_format($row["avg_ese"], 2) . "</td>";
-      echo "<td>" . number_format($row["average"], 2) . "</td>";
-      echo "<td>";
-      echo "<div class=\"incell\">";
-      echo "<button id=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'>Remove</button>";
-      echo "<button id=\"inbutt\" onclick='location.href=\"showtable.php?common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
-      echo "<button id=\"inbutt\" class=\"edit-button\">Edit</button>";
-      echo "</div>";
-      echo "</td>"; 
-      echo "</tr>";
-      echo "</table>";
-      
-    }
-    echo "</div>";
-    echo "<br><br>";
-    
-    echo "<div class=\"butt-wrap\" >";
-    /*echo "<h3 id=\"userdata\">Calculate Attainment for new subject</h3>";*/
+echo "<div class=\"butt-wrap\" >";
     echo "<div class=\"lowbutt\">";
+    /*echo "<h3 id=\"userdata\">Calculate Attainment for new subject</h3>";*/
+    
     echo "<label id=\"userdata\">Theory: </label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
-    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='subj.php'\">Add</button><br><br>";
+    echo "<button id=\"butt\" onclick=\"location.href='subj.php'\">Add</button><br><br>";
     
     echo "<label id=\"userdata\">Continue progress from the last session: </label>";
     echo "<button id=\"butt\" onclick='location.href=\"edit.php\"'>Edit</button><br><br>";
+    echo "<label id=\"userdata\">Archives: </label>";
+    echo "<button id=\"butt\" onclick=\"location.href='added.php'\">Show</button><br><br>";
     echo "</div>";
    
     echo "<div class=\"lowbutt\">";
+   
+    
+
     echo "<label id=\"userdata\">Practicals: </label>"; echo"<br>";
     
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
-    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='Practicals/practicalsmain.php'\">Add</button><br><br>";
+    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='Practicals/subj.php'\">Add</button><br><br>";
+    echo "<label id=\"userdata\">Archives:  </label>";
+    echo "<button id=\"butt\" onclick=\"location.href='Practicals/practicalsshowtable.php'\">Show</button><br><br>";
+   
     echo "</div>";
 
     echo "</div>";

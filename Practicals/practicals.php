@@ -15,6 +15,23 @@ function determineLevel($percentage, $upperRange, $lowerRange) {
     }
 }
 
+$common_id = $_COOKIE['common_id'];
+$subject_name = $_COOKIE['subject_name'];
+$department_id = $_COOKIE['department_id'];
+// Database connection settings
+$servername = "localhost";
+$username = "root";
+$password = "magnathegreat";
+$dbname = "save_data";
+
+// Create a connection to the database
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
 // Load the Excel file
 $marksFile = $_FILES['marks_file']['tmp_name'];
 $mappingFile = $_FILES['mapping_file']['tmp_name'];
@@ -102,7 +119,7 @@ for ($i = 2; $i <= $numExperiments + 1; $i++) {
         }
     }
 }
-
+$username = $_COOKIE['username'];
 // Display the results in a table
 $output = "<table id=\"tab\" border='1'>";
 $output .= "<tr><th>Experiment</th>";
@@ -123,10 +140,54 @@ for ($i = 1; $i <= $numExperiments; $i++) {
                 }
             }
             if ($passingStudents == 0) {
-                $output .= "<td>No students passed</td>";}else{
+                
             $percentage = ($passingStudents / $numStudents) * 100;
             $level = determineLevel($percentage, $upperRange, $lowerRange);
-            $output .= "<td>$level</td>";}
+                $output .= "<td>No students passed</td>";
+                $ze=0;
+                // Insert or update data into database
+                $sql = "SELECT * FROM experiments WHERE common_id = '$common_id' AND experiment_id = '$i'";
+                $result = $conn->query($sql);
+                
+                if ($result->num_rows > 0) {
+                    $sql = "UPDATE experiments SET `$lo` = '$ze' WHERE common_id = '$common_id' AND experiment_id = '$i'";
+                    if ($conn->query($sql) === TRUE) {
+                        //echo "Record updated successfully";
+                    } else {
+                        echo "Error: ". $sql. "<br>". $conn->error;
+                    }
+                } else {
+                    $sql = "INSERT INTO experiments (common_id, username, experiment_id, `$lo`) VALUES ('$common_id', '$username', '$i', '$ze')";
+                    if ($conn->query($sql) === TRUE) {
+                       // echo "Record inserted successfully";
+                    } else {
+                        echo "Error: ". $sql. "<br>". $conn->error;
+                    }
+                }
+            }else{
+            $percentage = ($passingStudents / $numStudents) * 100;
+            $level = determineLevel($percentage, $upperRange, $lowerRange);
+            $output .= "<td>$level</td>";
+                    // Insert or update data into database
+                    $sql = "SELECT * FROM experiments WHERE common_id = '$common_id' AND experiment_id = '$i'";
+                    $result = $conn->query($sql);
+                    
+                    if ($result->num_rows > 0) {
+                        $sql = "UPDATE experiments SET `$lo` = '$level' WHERE common_id = '$common_id' AND experiment_id = '$i'";
+                        if ($conn->query($sql) === TRUE) {
+                            //echo "Record updated successfully";
+                        } else {
+                            echo "Error: ". $sql. "<br>". $conn->error;
+                        }
+                    } else {
+                        $sql = "INSERT INTO experiments (common_id, username, experiment_id, `$lo`) VALUES ('$common_id', '$username', '$i', '$level')";
+                        if ($conn->query($sql) === TRUE) {
+                           // echo "Record inserted successfully";
+                        } else {
+                            echo "Error: ". $sql. "<br>". $conn->error;
+                        }
+                    }
+                }
         } else {
             $output .= "<td></td>";
         }
@@ -162,8 +223,47 @@ foreach ($loNames as $loIndex => $lo) {
     } else {
         $average = number_format($sum / $count, 2);
         $output .= "<td>$average</td>";
+        // Insert or update data into database
+    $sql = "INSERT INTO practicals (common_id, username, subject_name, department_id, lo" . ($loIndex + 1) . ") VALUES ('$common_id', '$username', '$subject_name', '$department_id', '$average') ON DUPLICATE KEY UPDATE lo" . ($loIndex + 1) . " = '$average'";
+    if ($conn->query($sql) === TRUE) {
+      //echo "Record updated or created successfully";
+    } else {
+      echo "Error: " . $sql . "<br>" . $conn->error;
+    }
+  
+    }
+}/*
+// Add a new row to calculate 0.8 times the value of each LO
+$output .= "<tr><th>0.8 * LO</th>";
+foreach ($loNames as $loIndex => $lo) {
+    $sum = 0;
+    $count = 0;
+    for ($i = 1; $i <= $numExperiments; $i++) {
+        if (in_array($lo, $experimentLos[$i])) {
+            $passingStudents = 0;
+            for ($j = 2; $j <= $numStudents + 1; $j++) { 
+                $cell = $sheet->getCell(chr(65 + $i) . $j);
+                $score = $cell->getValue();
+                if ($score >= ($targetPercentage/100 * $marks)) { 
+                    $passingStudents++;
+                }
+            }
+            $percentage = ($passingStudents / $numStudents) * 100;
+            $level = determineLevel($percentage, $upperRange, $lowerRange);
+            if ($level != 0) {
+                $sum += $level;
+                $count++;
+            }
+        }
+    }
+    if ($count == 0) {
+        $output .= "<td></td>";
+    } else {
+        $average = number_format($sum / $count, 2);
+        $output .= "<td>" . number_format($average * 0.8, 2) . "</td>";
     }
 }
+$output .= "</tr>"; */
 $output .= "</table>";
 
 echo $output;

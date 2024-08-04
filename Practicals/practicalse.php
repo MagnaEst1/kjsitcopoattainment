@@ -120,38 +120,30 @@ foreach ($marksQ6 as $cell) {
 }
 $averages['LO6'] = $sum / $count;
 echo "<h2>LO Levels:</h2>";
-echo "<ul>";
-foreach ($averages as $co => $average) {
-    echo "<li>$co: $average</li>";
-}
-echo "</ul>";
 
-/*// Update the CE column in the database
+foreach ($averages as $co => $average) {
+    echo "$co: $average<br>";
+}
+
+
+
+$common_id = $_COOKIE['common_id'];
+
+
+// Update the CE column in the database
 $conn = new mysqli('localhost', 'root', 'magnathegreat', 'save_data');
 
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-$common_id = $_LOOKIE['common_id'];
-
 foreach ($averages as $co => $average) {
-    $query = "SELECT * FROM co_levels WHERE LO = '$co' AND common_id = $common_id";
-    $result = $conn->query($query);
-    if ($result->num_rows > 0) {
-        $query = "UPDATE co_levels SET CE = CAST($average AS FLOAT) WHERE LO = '$co' AND common_id = $common_id";
-        if ($conn->query($query) === TRUE) {
-            echo "Record updated successfully for $co";
-        } else {
-            echo "Error updating record for $co: ". $conn->error;
-        }
+    $column_name = 'E_'.$co; // Create column name by prefixing 'E_' to LO number
+    $sql = "UPDATE practicals SET $column_name = '$average' WHERE common_id = '$common_id'";
+    if ($conn->query($sql) === TRUE) {
+        //echo "Record updated successfully for $co";
     } else {
-        $query = "INSERT INTO co_levels (Common_ID, LO, CE) VALUES ($common_id, '$co', CAST($average AS FLOAT))";
-        if ($conn->query($query) === TRUE) {
-            echo "New record inserted successfully for $co";
-        } else {
-            echo "Error inserting new record for $co: ". $conn->error;
-        }
+        echo "Error updating record for $co: " . $conn->error;
     }
 }
 $conn->close();
@@ -160,34 +152,14 @@ $conn->close();
 
 
 
-*/
 // output the result in the container
 
 echo "<br><br>";
 //echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
-?><button id="butt" onclick="location.href=''">Continue</button> </body>
+?><button id="butt" onclick="location.href='practicalsshowtable.php'">Continue</button> </body>
 <?php
 echo " ";
 echo "<button onclick=\"history.go(-1)\" id=\"butt\">Back</button>";
-/*
-$common_id =$_LOOKIE['common_id'];
-//$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
-//setcookie('common_id', $common_id, time() + 18000);
-/*foreach ($coLevels as $co => $data) {
-    $averageLevel = $data['sum'] / $data['count'];
-    //$sql = "UPDATE co_levels SET TT1_Level='$averageLevel' where Common_ID='$common_id' AND LO='$co'";
-    //$sql = "INSERT INTO co_levels (Common_ID, LO, TT1_Level) VALUES ('$common_id', '$co', '$averageLevel')";
-    $sql = "SELECT * FROM co_levels WHERE Common_ID='$common_id' AND LO='$co'";
-    $result = mysqli_query($conn, $sql);
-    if (mysqli_num_rows($result) > 0) {
-        $sql = "UPDATE co_levels SET TT1_Level='$averageLevel' WHERE Common_ID='$common_id' AND LO='$co'";
-    } else {
-        $sql = "INSERT INTO co_levels (Common_ID, LO, TT1_Level) VALUES ('$common_id', '$co', '$averageLevel')";
-    }
-    mysqli_query($conn, $sql);
-}
-*/
 
-//header('Location: at1.html');*/
 exit
 ?>
