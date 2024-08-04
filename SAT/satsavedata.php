@@ -1,8 +1,6 @@
 <h2>Select Common ID and Subject</h2>
 
 <form method="post" id ='common-id-form'>
-  <label for="common_id">Common ID:</label>
-  <select name="common_id" id="common_id" onchange="document.getElementById('common-id-form').submit()">
     <?php
     // Database connection details
     $servername = "localhost";
@@ -23,20 +21,22 @@
     $result = $conn->query($sql);
 
     // Populate the dropdown with unique values
-    if ($result->num_rows > 0) {
+    if ($result->num_rows > 0) {?>
+      <select name="common_id" id="common_id" onchange="document.getElementById('common-id-form').submit()">
+  <?php
       while($row = $result->fetch_assoc()) {
         $selected = $_POST["common_id"] == $row["common_id"] . "," . $row["subject_name"] ? "selected" : "";
         echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "' $selected>" . $row["common_id"] . " - " . $row["subject_name"] . "</option>";
-      }
+      }?></select>
+
+      <button id="butt" type="submit">Show Table</button><?php
     } else {
-      echo "<option value=''>No data available</option>";
+      echo "<p>No data available</p>";
     }
+
 
     $conn->close();
     ?>
-  </select>
-
-  <button type="submit">Show Table</button>
 </form>
 
 <?php

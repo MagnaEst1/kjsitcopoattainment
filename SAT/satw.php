@@ -266,5 +266,10 @@ foreach ($loNames as $loIndex => $lo) {
 $output .= "</tr>"; */
 $output .= "</table>";
 
-echo $output;
+echo $output;?>
+<button id="butt" onclick="location.href='satwsavedata.php'">Continue</button> </body>
+<?php
+echo " ";
+
+exit
 ?>

@@ -269,3 +269,10 @@ $output .= "</table>";
 
 echo $output;
 ?>
+<button id="butt" onclick="location.href='../user_dashboard.php'">Continue</button> </body>
+<?php
+echo " ";
+
+exit
+?>
+?>
