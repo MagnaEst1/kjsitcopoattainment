@@ -76,7 +76,7 @@ echo "<div class=\"butt-wrap\" >";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='Practicals/subj.php'\">Add</button><br><br>";
     echo "<label id=\"userdata\">Archives:  </label>";
-    echo "<button id=\"butt\" onclick=\"location.href='Practicals/practicalsavedata.php'\">Show</button><br><br>";
+    echo "<button id=\"butt\" onclick=\"location.href='practicals/practicalssavedata.php'\">Show</button><br><br>";
    
     echo "</div>";
 
