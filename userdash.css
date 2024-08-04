@@ -9,10 +9,11 @@
 
 
 }
+
+
+
 #i{
-  position:absolute;
-  top: 20%;
-  left:32%;
+ 
     text-align: center;
     color: #a50c22;
     font-size: 50px;
@@ -179,10 +180,11 @@
   */
   
 
-    width: 40%;
-    margin-top:17%;
-    margin-left: 30%;
-    z-index: -1;
+    width: 60%;
+    margin-left: 5%;
+    justify-content: center;
+    
+  
     font-family: "Fira Sans Condensed";
     padding: 10px;
     background-color: rgba(255, 255, 255, 0.2);
@@ -195,6 +197,16 @@
     vertical-align: top;
     backdrop-filter: blur(10px);
     animation: slide-up 1s 0.1s;;
+}
+
+.butt-wrap{
+  margin-top: 20%;
+  margin-left:10%;
+  width:80%;
+  display: inline-flex;
+  
+  
+  justify-content: center;
 }
 
 .incell{

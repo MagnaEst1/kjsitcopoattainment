@@ -13,15 +13,16 @@
     <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" type="text/css" href="at.css">
+  <link rel="stylesheet" type="text/css" href="prac.css">
 
   <title>Practicals Exit Attainment</title>
 
 </head>
 <body>
-<h1>Practicals Exit Attainment</h1>
+
 
 <div class="op"> 
+<h1>Practicals Exit Attainment</h1>
 <form method="post" action="practicalse.php" enctype="multipart/form-data" id="courseForm">
   
 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>

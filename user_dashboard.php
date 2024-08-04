@@ -39,6 +39,10 @@ $row_dept = $result_dept->fetch_assoc();
 $department = $row_dept["department_name"];
 
 echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\"></head>";
+
+
+// Create a dropdown menu with the user data
+echo "<div class=\"container\">";
 // Display welcome message with department
 echo "<h2 id='i'>Welcome, $name from $department!</h2>";
 $sql = "SELECT id, common_id, subject_name, department_name FROM user_data";
@@ -48,9 +52,6 @@ $stmt = $conn->prepare($sql);
 $stmt->bind_param("s", $_COOKIE["username"]);
 $stmt->execute();
 $result = $stmt->get_result();
-
-// Create a dropdown menu with the user data
-echo "<div class=\"container\">";
 echo "<form method='post'>";
 echo "<select name='id' onchange='this.form.submit()'>";
 while($row = $result->fetch_assoc()) {
@@ -95,22 +96,27 @@ echo "</form>";
     echo "</div>";
     echo "<br><br>";
     
-    echo "<div class=\"lowbutt\">";
+    echo "<div class=\"butt-wrap\" >";
     /*echo "<h3 id=\"userdata\">Calculate Attainment for new subject</h3>";*/
-    
+    echo "<div class=\"lowbutt\">";
     echo "<label id=\"userdata\">Theory: </label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='subj.php'\">Add</button><br><br>";
     
     echo "<label id=\"userdata\">Continue progress from the last session: </label>";
     echo "<button id=\"butt\" onclick='location.href=\"edit.php\"'>Edit</button><br><br>";
-
+    echo "</div>";
+   
+    echo "<div class=\"lowbutt\">";
     echo "<label id=\"userdata\">Practicals: </label>"; echo"<br>";
     
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='Practicals/practicalsmain.php'\">Add</button><br><br>";
-    echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
     echo "</div>";
+
+    echo "</div>";
+    echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
+    
     $conn->close();
   }
 ?>

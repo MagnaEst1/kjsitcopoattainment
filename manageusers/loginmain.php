@@ -64,6 +64,16 @@
         <style>
   .centered {
     text-align: center;
+    justify-content:center;
+    
+  }
+
+  .g_id_signin{
+   
+    justify-content:center;
+    width:80%;
+    margin-left: 20%;
+    
   }
 </style>
         <div class="centered">

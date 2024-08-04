@@ -104,7 +104,7 @@ for ($i = 2; $i <= $numExperiments + 1; $i++) {
 }
 
 // Display the results in a table
-$output = "<table border='1'>";
+$output = "<table id=\"tab\" border='1'>";
 $output .= "<tr><th>Experiment</th>";
 foreach ($loNames as $lo) {
     $output .= "<th>$lo</th>";
