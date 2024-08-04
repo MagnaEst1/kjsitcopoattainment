@@ -85,11 +85,11 @@ if ($pattern == 'Pattern 1') {
     $targetScoreQ4 = ($targetValueQ4 / 100) * 4;
     $targetScoreQ5 = ($targetValueQ5 / 100) * 4;
 } elseif ($pattern == 'Pattern 3') {
-    $targetScoreQ1 = ($targetValueQ1 / 100) * 2.5;
-    $targetScoreQ2 = ($targetValueQ2 / 100) * 2.5;
-    $targetScoreQ3 = ($targetValueQ3 / 100) * 2.5;
-    $targetScoreQ4 = ($targetValueQ4 / 100) * 2.5;
-    $targetScoreQ5 = ($targetValueQ5 / 100) * 5;
+    $targetScoreQ1 = ($targetValueQ1 / 100) * 3;
+    $targetScoreQ2 = ($targetValueQ2 / 100) * 3;
+    $targetScoreQ3 = ($targetValueQ3 / 100) * 3;
+    $targetScoreQ4 = ($targetValueQ4 / 100) * 3;
+    $targetScoreQ5 = ($targetValueQ5 / 100) * 3;
 }
 
 // Step 3: Calculate the number of students meeting or exceeding target for each question
