@@ -1,5 +1,7 @@
-<h2>Select Common ID and Subject</h2>
+<head> <link rel="stylesheet" type="text/css" href="prac.css"></head>
 
+<h1>Select ID and Subject</h1>
+<div class="op">
 <form method="post" id ='common-id-form'>
   <label for="common_id">Common ID:</label>
   <select name="common_id" id="common_id" onchange="document.getElementById('common-id-form').submit()">
@@ -36,7 +38,7 @@
     ?>
   </select>
 
-  <button type="submit">Show Table</button>
+  <button id="butt" type="submit">Show Table</button>
 </form>
 
 <?php
@@ -79,7 +81,7 @@ if ($result->num_rows > 0) {
       $data["Average"] = array($row["avg_row"], $row["E_avg"],$row["T_avg"]);
     }
   
-    echo "<table border='1'>";
+    echo "<table  id=\"tab\" border='1'>";
   
     // Print headers
     echo "<tr>";
@@ -98,12 +100,13 @@ if ($result->num_rows > 0) {
       echo "</tr>";
     }
   
-    echo "</table>";
-    ?><button type="button" onclick="window.location.href='practicalsshowtable.php?common_id=' + document.getElementById('common_id').value.split(',')[0];">Show Full Table</button>
+    echo "</table><br>";
+    ?><button type="button" id="butt" onclick="window.location.href='practicalsshowtable.php?common_id=' + document.getElementById('common_id').value.split(',')[0];">Show Full Table</button>
     <?php
   } else {
     echo "No data available";
   }
+  echo "</div>";
 
 $conn->close();
 }

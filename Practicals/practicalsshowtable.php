@@ -34,7 +34,10 @@ $result = $conn->query($sql);
 // Check if there are results
 if ($result->num_rows > 0) {
     // Create table
-    echo "<table border='1'>";
+    echo "<head><link rel=\"stylesheet\" type=\"text/css\" href=\"prac.css\"</head>";
+    echo "<body> <h1>Showing Previous Data</h1>";
+    echo "<div class=\"op\">";
+    echo "<table id=\"tab\" border='1'>";
     echo "<tr>";
     echo "<th>Experiment</th>";
     echo "<th>LO1</th>";
@@ -65,7 +68,10 @@ if ($result->num_rows > 0) {
 echo "<br><br>";
 echo "<button onclick=\"location.href='../user_dashboard.php'\" id=\"butt\">Continue</button>";
 echo " ";
-echo '<button onclick="history.go(-1);">Back</button>';
+echo "<button id=\"butt\" onclick=\"history.go(-1);\">Back</button>";
+echo "</div>";
+echo "</body>";
+
 // Close connection
 $conn->close();
 ?>

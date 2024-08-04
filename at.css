@@ -12,9 +12,9 @@ body {
 
 .op {
 
-  width: 70%;
+  width: 60%;
   margin-top: 10px;
-  margin-left: 15%;
+  margin-left: 20%;
   z-index: -1;
   font-family: "Fira Sans Condensed";
   padding: 10px;
@@ -60,7 +60,7 @@ body {
   }
 }
 .ques {
-  display: inline-flex;
+  display:flex;
   font-weight: 1000;
   font-size: 20px;
 }

@@ -15,14 +15,18 @@ $query = "SELECT DISTINCT common_id, updated_at FROM entries WHERE username = '$
 $result = mysqli_query($conn, $query);
 
 // Create dropdown menu
+echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"edit.css\"> </head>";
+echo "<body> <h1>Continue from Previous Session<h1>";
+echo "<div class=\"op\">";
 echo "<form method='post'>";
+echo "<label for='common_id' name='common_id'>Choose Session : </label>";
 echo "<select name='common_id'>";
 while ($row = mysqli_fetch_assoc($result)) {
     $datetime = date("Y-m-d H:i:s", strtotime($row['updated_at'])); // format the timestamp
     echo "<option value='". $row['common_id']. "'>". $row['common_id']. " (". $datetime. ")" . "</option>";
 }
 echo "</select>";
-echo "<input type='submit' value='Submit'>";
+echo "<input type='submit' id=\"butt\" value='Submit'>";
 echo "</form>";
 
 // Check if form is submitted
@@ -52,7 +56,7 @@ $subject_name = mysqli_fetch_assoc($result)['subject_name'];
 setcookie("department_name", $department_name);
 setcookie("subject_name", $subject_name);
         // Display table
-        echo "<table border='1'>";
+        echo "<table id=\"tab\" border='1'>";
         echo "<tr><th>Column</th><th>Value</th><th>Actions</th></tr>";
         echo "<tr><td>TT1</td><td>". (boolval($row['TT1'])? "&#10004;" : ""). "</td><td><a href='atmain.php'>Edit</a></td></tr>";
         echo "<tr><td>TT2</td><td>". (boolval($row['TT2'])? "&#10004;" : ""). "</td><td><a href='at1main.php'>Edit</a></td></tr>";
@@ -64,9 +68,10 @@ setcookie("subject_name", $subject_name);
         echo "</table>";
     } else {
         echo "No data found for common_id: $common_id";
+        
     }
 }
-
+echo "</div>";
 // Close connection
 mysqli_close($conn);
 ?>
