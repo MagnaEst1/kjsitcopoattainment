@@ -28,6 +28,7 @@
   <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
     <option value="Pattern 1">Pattern 1 (30 marks)</option>
     <option value="Pattern 2">Pattern 2 (20 marks)</option>
+    <option value="Pattern 3">Pattern 3 (15 marks)</option>
   </select><br>
 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
 
@@ -204,7 +205,7 @@
   </div>
   <script>
     function showQuestions(pattern) {
-  if (pattern == "Pattern 2") {
+  if (pattern == "Pattern 2"||pattern == "Pattern 3") {
     document.getElementById("q5-container").style.display = "block";
     document.getElementById("p2").textContent = "Q2a:";
     document.getElementById("p21").textContent = "Q2b:";

@@ -50,15 +50,26 @@ $result = $stmt->get_result();
 
 // Create a dropdown menu with the user data
 echo "<div class=\"container\">";
+
+echo "<h2 class=\"userdata\">Archives:</h2>";
+if ($result->num_rows > 0) {
 echo "<form method='post'>";
 echo "<select name='id' onchange='this.form.submit()'>";
+
 while($row = $result->fetch_assoc()) {
   $selected = (isset($_POST["id"]) && $_POST["id"] == $row["id"]) ? "selected" : "";
   echo "<option value='" . $row["id"] . "' $selected>" . $row["common_id"] . " - " . $row["subject_name"] . " - " . $row["department_name"] . "</option>";
 }
 echo "</select>";
+
 echo "<input type='submit' id=\"inbutt\" value='Show data'>";
 echo "</form>";
+}
+else {
+  echo "No data available";
+}
+
+
 
     // If the form is submitted, show the data for the selected id
     if (isset($_POST["id"])) {
@@ -71,7 +82,6 @@ echo "</form>";
       $row = $result->fetch_assoc();
       
       // Show the data for the selected id
-      echo "<h2 class=\"userdata\">Archives:</h2>";
       echo "<table id=\"tab\" border='1'>";
       echo "<tr><th>Subject</th><th>Department</th><th>Internal Average</th><th>End Semester Average</th><th>Direct Attainment</th><th>Actions</th></tr>";
       echo "<tr>";

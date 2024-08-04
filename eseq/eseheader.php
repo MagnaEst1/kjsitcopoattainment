@@ -142,7 +142,7 @@ body {
             
             
             <li><a href="../coursemain.php">COURSE EXIT</a></li>
-            
+            <li><a href="../user_dashboard.php">DASHBOARD</a></li>
             <li><a href="../logout.php">LOGOUT</a></li>
             
         </ul>

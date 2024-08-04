@@ -263,32 +263,36 @@
   </div>
   </div>
   
+  <script>
+    function showQuestions(pattern) {
+      if (pattern == "Pattern 2"||pattern == "Pattern 3") {
+    document.getElementById("q5-container").style.display = "block";
+    document.getElementById("p2").textContent = "Q2a:";
+    document.getElementById("p21").textContent = "Q2b:";
+    document.querySelector("label[for='targetValueQ3']").textContent = "Q2a:";
+    document.querySelector("label[for='targetValueQ4']").textContent = "Q2b:";
+    
+  } else {
+    document.getElementById("q5-container").style.display = "none";
+    document.querySelector("label[for='targetValueQ3']").textContent = "Q2:";
+    document.querySelector("label[for='targetValueQ4']").textContent = "Q3:";
+    document.getElementById("p2").textContent = "Q2:";
+  }
+    }
 
+  </script>';
 <?php
-  $patternValue = $_COOKIE['pattern'];
+$patternValue = $_COOKIE['pattern'];
 if (isset($patternValue)) {
   echo '<script>
-    function showQuestions(pattern) {
-      if (pattern == "Pattern 2") {
-        document.getElementById("q5-container").style.display = "block";
-        document.getElementById("q5-container1").style.display = "block";
-        document.getElementById("p2").textContent = "Q2a:";
-        document.getElementById("p21").textContent = "Q2b:";
-        document.querySelector("label[for=\'targetValueQ3\']").textContent = "Q2a:";
-        document.querySelector("label[for=\'targetValueQ4\']").textContent = "Q2b:";
-      } else {
-        document.getElementById("q5-container").style.display = "none";
-        document.getElementById("q5-container1").style.display = "none";
-        document.querySelector("label[for=\'targetValueQ3\']").textContent = "Q2:";
-        document.querySelector("label[for=\'targetValueQ4\']").textContent = "Q3:";
-        p21.innerText="Q3:";
-        document.getElementById("p2").textContent = "Q2:";
-      }
-    }
-    
     showQuestions("'.$patternValue.'");
   </script>';
-}?>
+}
+if (isset($patternValue)) {
+  ?>
+<?php
+}
+?>
 <script>
 document.getElementById('atForm').addEventListener('submit', function(event) {
   event.preventDefault();

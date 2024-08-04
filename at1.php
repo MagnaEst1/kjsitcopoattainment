@@ -84,6 +84,12 @@ if ($pattern == 'Pattern 1') {
     $targetScoreQ3 = ($targetValueQ3 / 100) * 4;
     $targetScoreQ4 = ($targetValueQ4 / 100) * 4;
     $targetScoreQ5 = ($targetValueQ5 / 100) * 4;
+} elseif ($pattern == 'Pattern 3') {
+    $targetScoreQ1 = ($targetValueQ1 / 100) * 2.5;
+    $targetScoreQ2 = ($targetValueQ2 / 100) * 2.5;
+    $targetScoreQ3 = ($targetValueQ3 / 100) * 2.5;
+    $targetScoreQ4 = ($targetValueQ4 / 100) * 2.5;
+    $targetScoreQ5 = ($targetValueQ5 / 100) * 5;
 }
 
 // Step 3: Calculate the number of students meeting or exceeding target for each question
@@ -180,7 +186,7 @@ foreach ($coLevels as $co => $data) {
     $result .= "Level for $co: $averageLevel (average of " . implode(', ', $data['levels']) . ")<br>";
 }
 }
-elseif ($pattern == 'Pattern 2') {
+elseif ($pattern == 'Pattern 2'||$pattern == 'Pattern 3') {
     $result = "Percentages of students meeting/exceeding target:<br>";
 $result .= "Question 1a: " . number_format($percentageQ1, 0) . "%<br>";
 $result .= "Question 1b: " . number_format($percentageQ2, 0) . "%<br>";
