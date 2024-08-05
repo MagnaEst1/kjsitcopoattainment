@@ -8,7 +8,18 @@
 }
   else{
     include 'eseheader.php';
-  
+  // Configuration
+$db_host = 'localhost';
+$db_username = 'root';
+$db_password = 'magnathegreat';
+$db_name = 'ngs1';
+
+// Connect to database
+$conn = new mysqli($db_host, $db_username, $db_password, $db_name);
+
+if ($conn->connect_error) {
+  die("Connection failed: ". $conn->connect_error);
+}
     //include '.\\manageusers\\header.php';?>
     <!DOCTYPE html>
 <html lang="en">
@@ -25,156 +36,53 @@
 <div class="op"  id="atmain"> 
 <form method="post" action="at.php" enctype="multipart/form-data" id="atForm">
   <label for="pattern">Select Test Pattern:</label>
-  <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
-    <option value="Pattern 1">Pattern 1 (30 marks)</option>
-    <option value="Pattern 2">Pattern 2 (20 marks)</option>
-    <option value="Pattern 3">Pattern 3 (15 marks)</option>
-  </select><br>
+<select name="pattern" id="pattern" onchange="showQuestions(this.value)">
+  <?php
+  // Retrieve patterns from database
+  $query = "SELECT pattern_name FROM question_settings";
+  $result = $conn->query($query);
+
+  while ($row = $result->fetch_assoc()) {
+    $pattern_name = $row['pattern_name'];
+    echo "<option value='$pattern_name'>$pattern_name</option>";
+  }
+ ?>
+</select>
 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
 
   
-  
-  <h2>Target Values (Percentages):</h2>
-  <div class="ques">
+<h2>Target Values (Percentages):</h2>
+<div class="ques" id='ques'>
+
+<?php 
 
 
-  
-  
-<div class="q1a">
-  <label for="targetValueQ1">Q1a:</label>
-   <select name="targetValueQ1" id="targetValueQ1" required onchange="storeInputValue('targetValueQ1')">
-    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
-      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-    <?php } ?></select><br>
-    <label for="coQ1">CO:</label>
-  <select name="coQ1" id="coQ1">
-    <option value="CO1">CO1</option>
-    <option value="CO2">CO2</option>
-    <option value="CO3">CO3</option>
-    <option value="CO4">CO4</option>
-    <option value="CO5">CO5</option>
-    <option value="CO6">CO6</option>
-  </select>
-  <h3>Q1a:</h3>
-  <label for="upperRangeQ1">Upper Range:</label>
-<select name="upperRangeQ1" id="upperRangeQ1" required onchange="storeInputValue('upperRangeQ1')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
-</select>
-<label for="lowerRangeQ1">Lower Range:</label>
-<select name="lowerRangeQ1" id="lowerRangeQ1" required onchange="storeInputValue('lowerRangeQ1')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
-</select><br>
+// Retrieve question settings from database
+$query = "SELECT * FROM question_settings";
+$result = $conn->query($query);
 
-  
-</div>
-  <br>
+$question_settings = $result->fetch_assoc();
 
-  <div class="q1b">
-  <label for="targetValueQ2">Q1b:</label>
-  <select name="targetValueQ2" id="targetValueQ2" required onchange="storeInputValue('targetValueQ2')">
-    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
-      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-    <?php } ?></select><br>
+if ($question_settings) {
+  $pattern_name = $question_settings['pattern_name'];
+  $num_questions = $question_settings['num_questions'];
+  $labels = explode(',', $question_settings['labels']);
+} else {
+  $pattern_name = 'Pattern 0';
+  $num_questions = 8;
+  $labels = array('Q1a', 'Q1b', 'Q1c', 'Q2a', 'Q2b', 'Q2c', 'Q3a', 'Q3b');
+}
+for ($i = 1; $i <= $num_questions; $i++) {?>
+  <div class="q<?php echo $i;?>">
+    <label for="targetValueQ<?php echo $i;?>"><?php echo $labels[$i-1]; ?>:</label>
+    <select class="targetloupco" name="targetValueQ<?php echo $i;?>" id="targetValueQ<?php echo $i;?>" required onchange="storeInputValue('targetValueQ<?php echo $i;?>')">
+      <?php for ($j = 50; $j <= 100; $j += 10) {?>
+        <option value="<?php echo $j;?>"><?php echo $j;?></option>
+      <?php }?>
+    </select><br>
 
-<label for="coQ2">CO:</label>
-  <select name="coQ2" id="coQ2">
-    <option value="CO1">CO1</option>
-    <option value="CO2">CO2</option>
-    <option value="CO3">CO3</option>
-    <option value="CO4">CO4</option>
-    <option value="CO5">CO5</option>
-    <option value="CO6">CO6</option>
-  </select>
-  <h3>Q1b:</h3>
-
-  <label for="upperRangeQ2">Upper Range:</label>
-<select name="upperRangeQ2" id="upperRangeQ2" required onchange="storeInputValue('upperRangeQ2')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
-</select>
-<label for="lowerRangeQ2">Lower Range:</label>
-<select name="lowerRangeQ2" id="lowerRangeQ2" required onchange="storeInputValue('lowerRangeQ2')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
-</select><br>
-</div>
-  <br>
-
-  <div class="q2">
-  <label for="targetValueQ3">Q2:</label>
-  <select name="targetValueQ3" id="targetValueQ3" required onchange="storeInputValue('targetValueQ3')">
-    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
-      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-    <?php } ?></select><br>
-
-<label for="coQ3">CO:</label>
-  <select name="coQ3" id="coQ3">
-    <option value="CO1">CO1</option>
-    <option value="CO2" selected>CO2</option>
-    <option value="CO3">CO3</option>
-    <option value="CO4">CO4</option>
-    <option value="CO5">CO5</option>
-    <option value="CO6">CO6</option>
-  </select>
-  <h3 id="p2">Q2:</h3>
-  <label for="upperRangeQ3">Upper Range:</label>
-<select name="upperRangeQ3" id="upperRangeQ3" required onchange="storeInputValue('upperRangeQ3')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
-</select>
-<label for="lowerRangeQ3">Lower Range:</label>
-<select name="lowerRangeQ3" id="lowerRangeQ3" required onchange="storeInputValue('lowerRangeQ3')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
-</select><br></div>
-<div class="q3">
-  <label for="targetValueQ4">Q3</label>
-  <select name="targetValueQ4" id="targetValueQ4" required onchange="storeInputValue('targetValueQ4')">
-    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
-      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-    <?php } ?></select><br>
-
-<label for="coQ4">CO:</label>
-  <select name="coQ4" id="coQ4">
-    <option value="CO1">CO1</option>
-    <option value="CO2">CO2</option>
-    <option value="CO3"selected>CO3</option>
-    <option value="CO4">CO4</option>
-    <option value="CO5">CO5</option>
-    <option value="CO6">CO6</option>
-  </select>
-  <h3 id="p21">Q3:</h3>
-<label for="upperRangeQ4">Upper Range:</label>
-<select name="upperRangeQ4" id="upperRangeQ4" required onchange="storeInputValue('upperRangeQ4')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
-</select>
-<label for="lowerRangeQ4">Lower Range:</label>
-<select name="lowerRangeQ4" id="lowerRangeQ4" required onchange="storeInputValue('lowerRangeQ4')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
-</select><br> </div>
-
-  <!-- Only show Q5 for Pattern 2 -->
-  <div id="q5-container" style="display: none;">
-    <label for="targetValueQ5">Q3:</label>
-    <select name="targetValueQ5" id="targetValueQ5" required onchange="storeInputValue('targetValueQ5')">
-    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
-      <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-    <?php } ?></select><br>
-
-<label for="coQ5">CO:</label>
-    <select name="coQ5" id="coQ5">
+    <label for="coQ<?php echo $i;?>">CO:</label>
+    <select name="coQ<?php echo $i;?>" id="coQ<?php echo $i;?>" class="targetloupco">
       <option value="CO1">CO1</option>
       <option value="CO2">CO2</option>
       <option value="CO3">CO3</option>
@@ -182,43 +90,65 @@
       <option value="CO5">CO5</option>
       <option value="CO6">CO6</option>
     </select>
-    <h3>Q3:</h3>
-    <label for="upperRangeQ5">Upper Range:</label>
-<select name="upperRangeQ5" id="upperRangeQ5" required onchange="storeInputValue('upperRangeQ5')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
-</select>
-<label for="lowerRangeQ5">Lower Range:</label>
-<select name="lowerRangeQ5" id="lowerRangeQ5" required onchange="storeInputValue('lowerRangeQ5')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
-</select><br>
 
-    <br>
+    <h3><?php echo $labels[$i-1]; ?>:</h3>
+
+    <label for="upperRangeQ<?php echo $i;?>">Upper Range:</label>
+    <select name="upperRangeQ<?php echo $i;?>" id="upperRangeQ<?php echo $i;?>" required onchange="storeInputValue('upperRangeQ<?php echo $i;?>')" class="targetloupco">
+      <?php for ($j = 50; $j <= 100; $j += 10) {?>
+        <option value="<?php echo $j;?>"><?php echo $j;?></option>
+      <?php }?>
+    </select>
+    <label for="lowerRangeQ<?php echo $i;?>">Lower Range:</label>
+    <select name="lowerRangeQ<?php echo $i;?>" id="lowerRangeQ<?php echo $i;?>" required onchange="storeInputValue('lowerRangeQ<?php echo $i;?>')"class="targetloupco">
+      <?php for ($j = 50; $j <= 100; $j += 10) {?>
+        <option value="<?php echo $j;?>"><?php echo $j;?></option>
+      <?php }?>
+    </select><br>
   </div>
+  <br>
+<?php }?>
 
  
-  <script>
-    function showQuestions(pattern) {
-  if (pattern == "Pattern 2"||pattern == "Pattern 3") {
-    document.getElementById("q5-container").style.display = "block";
-    document.getElementById("p2").textContent = "Q2a:";
-    document.getElementById("p21").textContent = "Q2b:";
-    document.querySelector("label[for='targetValueQ3']").textContent = "Q2a:";
-    document.querySelector("label[for='targetValueQ4']").textContent = "Q2b:";
-    
-  } else {
-    document.getElementById("q5-container").style.display = "none";
-    document.querySelector("label[for='targetValueQ3']").textContent = "Q2:";
-    document.querySelector("label[for='targetValueQ4']").textContent = "Q3:";
-    document.getElementById("p2").textContent = "Q2:";
-  }
-}
-  </script>
-    <!---<h2>Level Ranges:</h2>--->
   
+    <!---<h2>Level Ranges:</h2>--->
+    <script>
+  function showQuestions(pattern) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'get_qpattern.php', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.send('pattern=' + pattern);
+
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        var response = xhr.responseText;
+        document.getElementById('ques').innerHTML = response;
+      }
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('pattern').addEventListener('change', function(){
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'get_qpattern.php', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.send('pattern=' + this.value);
+
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        var response = xhr.responseText;
+        var quesElement = document.getElementById('ques');
+        if (quesElement) {
+          quesElement.innerHTML = response;
+        } else {
+          console.error('Element with id "ques" not found');
+        }
+      } else {
+        console.error('Request failed. Returned status of ' + xhr.status);
+      }
+    }
+  });
+});
+</script>
 
   
   </div>
@@ -242,7 +172,7 @@ document.getElementById('atForm').addEventListener('submit', function(event) {
 
   // Send form data to at.php using AJAX
   var xhr = new XMLHttpRequest();
-  xhr.open('POST', 'at.php', true);
+  xhr.open('POST', 'atnew.php', true);
   xhr.onload = function() {
     if (xhr.status === 200) {
       // Display the result
@@ -252,6 +182,8 @@ document.getElementById('atForm').addEventListener('submit', function(event) {
     }
   };
   xhr.send(formData);
+  xhr.send('pattern=' + pattern);
+
 });
 function storeInputValue(id) {
   var value = document.getElementById(id).value;
