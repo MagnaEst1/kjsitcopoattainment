@@ -1,3 +1,5 @@
+
+<head>Manage Patterns</head>
 <?php
 session_start();
 $servername = "localhost";
@@ -121,7 +123,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !isset($_POST["id"]) && isset($_POST
 
 $conn->close();
 ?>
-<head>Manage Patterns</head>
 <h2>Add New Pattern</h2>
 <form method="POST">
     <label for="pattern_name">Pattern No:</label>
