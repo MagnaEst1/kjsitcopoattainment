@@ -62,12 +62,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   echo "<br><br>";
   $pattern =$_COOKIE['pattern'];
  if ($pattern=='Pattern 2') {
-  echo "<button onclick=\"location.href='eseq/ese.php'\">Continue</button>";
+  echo "<button id=\"butt\"  onclick=\"location.href='eseq/ese.php'\">Continue</button>";
   echo " ";
 
  }
  else {
-echo "<button onclick=\"location.href='ia.php'\">Continue</button>";
+echo "<button id=\"butt\" onclick=\"location.href='ia.php'\">Continue</button>";
 echo " ";
 
  }

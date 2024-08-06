@@ -3,7 +3,7 @@
 
   // Set the cookie
   setcookie('common_id', $common_id, time() + 18000, '/');
-  setcookie('pattern', 'Pattern 1', time() + 18000, '/');
+  setcookie('pattern', 'Pattern 0', time() + 18000, '/');
   if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
       // Redirect to login page if not logged in
       header('Location: login.html');

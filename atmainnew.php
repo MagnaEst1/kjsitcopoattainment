@@ -34,17 +34,18 @@ if ($conn->connect_error) {
 <b>
 
 <div class="op"  id="atmain"> 
-<form method="post" action="at.php" enctype="multipart/form-data" id="atForm">
+<form method="post" action="atnew.php" enctype="multipart/form-data" id="atForm">
   <label for="pattern">Select Test Pattern:</label>
 <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
   <?php
   // Retrieve patterns from database
-  $query = "SELECT pattern_name FROM question_settings";
+  $query = "SELECT * FROM patterns";
   $result = $conn->query($query);
 
   while ($row = $result->fetch_assoc()) {
     $pattern_name = $row['pattern_name'];
-    echo "<option value='$pattern_name'>$pattern_name</option>";
+    $pattern_labels = $row['pattern_labels'];
+    echo "<option value='$pattern_name'>$pattern_labels</option>";
   }
  ?>
 </select>
@@ -58,15 +59,15 @@ if ($conn->connect_error) {
 
 
 // Retrieve question settings from database
-$query = "SELECT * FROM question_settings";
+$query = "SELECT * FROM patterns";
 $result = $conn->query($query);
 
-$question_settings = $result->fetch_assoc();
+$patterns = $result->fetch_assoc();
 
-if ($question_settings) {
-  $pattern_name = $question_settings['pattern_name'];
-  $num_questions = $question_settings['num_questions'];
-  $labels = explode(',', $question_settings['labels']);
+if ($patterns) {
+  $pattern_name = $patterns['pattern_name'];
+  $num_questions = $patterns['num_questions'];
+  $labels = explode(',', $patterns['labels']);
 } else {
   $pattern_name = 'Pattern 0';
   $num_questions = 8;
@@ -182,7 +183,6 @@ document.getElementById('atForm').addEventListener('submit', function(event) {
 
   // Get form data
   var formData = new FormData(this);
-
   // Send form data to at.php using AJAX
   var xhr = new XMLHttpRequest();
   xhr.open('POST', 'atnew.php', true);
@@ -194,6 +194,7 @@ document.getElementById('atForm').addEventListener('submit', function(event) {
       alert('Request failed.  Returned status of ' + xhr.status);
     }
   };
+  
   xhr.send(formData);
   xhr.send('pattern=' + pattern);
 

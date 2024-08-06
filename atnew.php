@@ -28,14 +28,14 @@ function determineLevel($percentage, $upperRange, $lowerRange) {
         return 1;
     }
 }
-$query = "SELECT * FROM question_settings WHERE pattern_name = '$pattern'";
+$query = "SELECT * FROM patterns WHERE pattern_name = '$pattern'";
 $result = $conn->query($query);
-$question_settings = $result->fetch_assoc();
+$patterns = $result->fetch_assoc();
 
-if ($question_settings) {
-    $numQuestions = $question_settings['num_questions'];
-    $labels = explode(',', $question_settings['labels']);
-    $maxMarks = explode(',', $question_settings['max_marks']);
+if ($patterns) {
+    $numQuestions = $patterns['num_questions'];
+    $labels = explode(',', $patterns['labels']);
+    $maxMarks = explode(',', $patterns['max_marks']);
 } else {
     $numQuestions = 8;
     $labels = array('Q1a', 'Q1b', 'Q1c', 'Q2a', 'Q2b', 'Q2c', 'Q3a', 'Q3B');
