@@ -32,7 +32,7 @@ if (isset($_POST['pattern'])) {
 
   $html = '';
   for ($i = 1; $i <= $num_questions; $i++) {
-    $html .= '<div class="q'.$i.'">
+    $html .= '<div class="q'.$i.'" id="targetqloup">
       <label for="targetValueQ'.$i.'">'.$labels[$i-1].':</label>
       <select name="targetValueQ'.$i.'" id="targetValueQ'.$i.'" required onchange="storeInputValue(\'targetValueQ'.$i.'\')" class="targetloupco">
         ';
@@ -59,7 +59,7 @@ if (isset($_POST['pattern'])) {
     for ($j = 50; $j <= 100; $j += 10) {
       $html .= '<option value="'.$j.'">'.$j.'</option>';
     }
-    $html .= '</select>
+    $html .= '</select><br>
       <label for="lowerRangeQ'.$i.'">Lower Range:</label>
       <select name="lowerRangeQ'.$i.'" id="lowerRangeQ'.$i.'" required onchange="storeInputValue(\'lowerRangeQ'.$i.'\')" class="targetloupco">
         ';

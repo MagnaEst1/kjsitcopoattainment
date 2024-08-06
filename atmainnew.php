@@ -73,7 +73,7 @@ if ($question_settings) {
   $labels = array('Q1a', 'Q1b', 'Q1c', 'Q2a', 'Q2b', 'Q2c', 'Q3a', 'Q3b');
 }
 for ($i = 1; $i <= $num_questions; $i++) {?>
-  <div class="q<?php echo $i;?>">
+  <div class="q<?php echo $i;?>" id="targetqloup">
     <label for="targetValueQ<?php echo $i;?>"><?php echo $labels[$i-1]; ?>:</label>
     <select class="targetloupco" name="targetValueQ<?php echo $i;?>" id="targetValueQ<?php echo $i;?>" required onchange="storeInputValue('targetValueQ<?php echo $i;?>')">
       <?php for ($j = 50; $j <= 100; $j += 10) {?>
@@ -98,7 +98,7 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
       <?php for ($j = 50; $j <= 100; $j += 10) {?>
         <option value="<?php echo $j;?>"><?php echo $j;?></option>
       <?php }?>
-    </select>
+    </select><br>
     <label for="lowerRangeQ<?php echo $i;?>">Lower Range:</label>
     <select name="lowerRangeQ<?php echo $i;?>" id="lowerRangeQ<?php echo $i;?>" required onchange="storeInputValue('lowerRangeQ<?php echo $i;?>')"class="targetloupco">
       <?php for ($j = 50; $j <= 100; $j += 10) {?>
@@ -149,7 +149,19 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
   });
 });
 </script>
+<script>
+		function printDiv(divName){
+			var printContents = document.getElementById(divName).innerHTML;
+			var originalContents = document.body.innerHTML;
 
+			document.body.innerHTML = printContents;
+
+			window.print();
+
+			document.body.innerHTML = originalContents;
+
+		}
+	</script>
   
   </div>
 <br><br>
@@ -157,7 +169,8 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
 
 <input type="submit" id="butt" onclick="updateTT1()" value="Calculate Attainment Level">
 <input type="submit" id="butt" value="Save" onclick="updateTT1()">
-<input type="submit" id="butt" onclick="window.print()" value="Print">
+
+<button id="butt" onclick="printDiv('result')">Print</button>
   
   </form>
   
