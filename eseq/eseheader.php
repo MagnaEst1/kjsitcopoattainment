@@ -11,7 +11,7 @@
 body {
             font-family: "Fira Sans Condensed", sans-serif;
         }
-        .logos {
+.logos {
     display: flex;
     padding: 10px;
     align-items: center;
@@ -27,7 +27,7 @@ body {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size:15px;
+            font-size:20px;
             border: none;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             border-bottom: 1px solid #cccccc;
@@ -96,6 +96,7 @@ body {
   animation: float-in 1s ease-in-out;
 }
 
+
 @keyframes float-in {
   0% {
     opacity: 0;
@@ -131,7 +132,7 @@ body {
     </div>
     <div  class="header animate-slide-up">
         <ul>
-        
+            <li><a href="../user_dashboard.php">DASHBOARD</a></li>
             <li><a href="../at.html">TERM TEST 1</a></li>
             <li><a href="../at1.html">TERM TEST 2</a></li>
             
@@ -142,7 +143,7 @@ body {
             
             
             <li><a href="../coursemain.php">COURSE EXIT</a></li>
-            <li><a href="../user_dashboard.php">DASHBOARD</a></li>
+            
             <li><a href="../logout.php">LOGOUT</a></li>
             
         </ul>

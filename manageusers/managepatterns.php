@@ -1,5 +1,9 @@
 
-<head>Manage Patterns</head>
+<head>
+<link rel="stylesheet" type="text/css" href="pattern.css">
+</head>
+<h1>Manage Patterns</h1>
+<div class="op">
 <?php
 session_start();
 $servername = "localhost";
@@ -24,7 +28,7 @@ $result = $conn->query($sql);
 
 if ($result->num_rows > 0) {
     echo "<h2>Existing Patterns</h2>";
-    echo "<table border='1'>";
+    echo "<table id=\"tab\" border='1'>";
     echo "<tr><th>Pattern Name</th><th>Number of Questions</th><th>Labels</th><th>Max Marks</th><th>Pattern Labels</th><th>Edit</th><th>Delete</th></tr>";
     while($row = $result->fetch_assoc()) {
         echo "<tr>";
@@ -33,8 +37,8 @@ if ($result->num_rows > 0) {
         echo "<td>" . $row["labels"] . "</td>";
         echo "<td>" . $row["max_marks"] . "</td>";
         echo "<td>" . $row["pattern_labels"] . "</td>";
-        echo "<td><button onclick=\"window.location.href='?edit=" . $row["id"] . "'\">Edit</buttton></td>";
-        echo "<td><button onclick=\"window.location.href='?delete_id=" . $row["id"] . "'\">Delete</a></td>";
+        echo "<td><button id=\"inbutt\" onclick=\"window.location.href='?edit=" . $row["id"] . "'\">Edit</buttton></td>";
+        echo "<td><button id=\"inbutt\" onclick=\"window.location.href='?delete_id=" . $row["id"] . "'\">Delete</a></td>";
         echo "</tr>";
     }
     echo "</table>";
@@ -138,5 +142,7 @@ $conn->close();
     <input type="text" id="name" name="name"><br><br>
     
     <input type="hidden" name="add" value="true">
-    <input type="submit" value="Add">
+    <input type="submit" id="butt" value="Add">
 </form>
+
+</div>

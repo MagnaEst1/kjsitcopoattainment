@@ -7,9 +7,8 @@ body{
   
   }
   h1{
-    position:absolute;
-  top: 20%;
-  left:42%;
+   margin-top: 10%;
+  text-align: center;
   }
 form { 
     
@@ -40,9 +39,12 @@ position: absolute;
     font-size: 90px;
 }
 
+label{
+  font-size: 20px;
+  font-family: "Fira Sans Condensed";
+}
+
 #butt{
-    position:absolute;
-    
     
     background-color: rgb(255, 255, 255);
     color: #000000;
@@ -55,7 +57,7 @@ position: absolute;
     cursor: pointer;
    width:10%;
    margin-left: 45%;
-   margin-top: 38%;
+   margin-top: 32%;
    display: block;
    height:50px;
     transition: 0.3s all ease-in-out;
@@ -83,7 +85,7 @@ select {
     font-family:"Fira Sans Condensed", sans-serif;
     border-radius: 10px;
     width: 180px;
-    font-size: 15px;
+    font-size: 20px;
   }
 
   #dep{
@@ -92,7 +94,11 @@ select {
     border: 1px solid #ddd;
     font-family:"Fira Sans Condensed", sans-serif;
     border-radius: 10px;
-    font-size: 15px;
-    width: 110px;
+    font-size: 20px;
+    width: 20%;
   
+  }
+
+  #subject{
+    width: 40%;
   }

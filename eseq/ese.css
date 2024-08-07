@@ -30,12 +30,13 @@ body{
   }
   .colevelstt {
     font-family: "Fira Sans Condensed";
-    font-size: 20px;
+    font-size: 30px;
     padding: 20px;
     background-color: rgba(255, 255, 255, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.5);
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     border-radius: 10px;
+    font-weight: 800;
   
   
     backdrop-filter: blur(10px);

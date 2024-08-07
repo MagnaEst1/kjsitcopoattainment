@@ -57,7 +57,7 @@ echo "<div class=\"butt-wrap\" >";
     echo "<div class=\"lowbutt\">";
     /*echo "<h3 id=\"userdata\">Calculate Attainment for new subject</h3>";*/
     
-    echo "<label id=\"userdata\">Theory: </label>"; echo"<br>";
+    echo "<label id=\"userdata1\"><u>Theory:</u></label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='subj.php'\">Add</button><br><br>";
     
@@ -68,17 +68,17 @@ echo "<div class=\"butt-wrap\" >";
     echo "</div>";
    
     echo "<div class=\"lowbutt\">";
-    echo "<label id=\"userdata\">Practicals: </label>"; echo"<br>";
+    echo "<label id=\"userdata1\"><u>Practicals:</u></label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='Practicals/subj.php'\">Add</button><br><br>";
     echo "<label id=\"userdata\">Archives:  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='practicals/practicalssavedata.php'\">Show</button><br><br>";
     echo "</div>";
     echo "<div class=\"lowbutt\">";
-    echo "<label id=\"userdata\">SAT: </label>"; echo"<br>";
+    echo "<label id=\"userdata1\"><u>SAT: </label></u>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='SAT/subj.php'\">Add</button><br><br>";
-    echo "<label id=\"userdata\">Archives (without TW):  </label>";
+    echo "<label id=\"userdata\">Archives(without TW):  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='SAT/satsavedata.php'\">Show</button><br><br>";
     echo "<label id=\"userdata\">Archives (with TW):  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='SAT/satwsavedata.php'\">Show</button><br><br>";

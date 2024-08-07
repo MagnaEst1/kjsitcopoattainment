@@ -91,7 +91,7 @@ input[type="number"] {
 select {
   padding: 10px;
   display: inline-flex;
-  border: 1px solid #ddd;
+  border: 3px solid #ddd;
   border-radius: 10px;
   width: 90px;
 }
@@ -152,9 +152,9 @@ font-size: 20px;
 }
 
 #pattern {
-  width: 180px;
+  width: 15%;
   font-family: "Fira Sans Condensed", sans-serif;
-  font-size: 15px;
+  font-size: 20px;
 }
 
 .inputfile::file-selector-button{
