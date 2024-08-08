@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
   echo "Level for Question: $level";
   echo "<br><br>";
-  $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
+  $conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coposave_data");
   
   echo "<button id=\"butt\" onclick=\"location.href='eseq/ese.php'\">Continue</button>";
 

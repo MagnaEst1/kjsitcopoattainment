@@ -71,7 +71,7 @@ echo "<button onclick=\"location.href='ia.php'\">Continue</button>";
 echo " ";
 
  }
-  $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
+  $conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coposave_data");
 
 if (!$conn) {
     die("Connection failed: ". mysqli_connect_error());
