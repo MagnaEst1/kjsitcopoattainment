@@ -103,7 +103,7 @@ color: #a50c22;
         border: 1px solid #ddd; /* light gray border */
         text-align: center;
         font-size: 20px;
-        width: 700px;
+        width: 150px;
       }
       
       #tab th {
@@ -157,7 +157,6 @@ color: #a50c22;
         select {
             padding: 0.5rem;
             width: 100%;
-            border: 3px solid #ddd;
         }
 
         input[type="submit"] {

@@ -264,7 +264,7 @@ foreach ($loNames as $loIndex => $lo) {
     }
 }
 $output .= "</tr>"; */
-$output .= "</table><br>";
+$output .= "</table>";
 
 echo $output;?>
 <button id="butt" onclick="location.href='../user_dashboard.php'">Continue</button> </body>

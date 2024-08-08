@@ -22,16 +22,7 @@
 }
 #userdata{
   text-align: center;
-    color: #000000;
-    font-size: 25px;
-    font-family: "Fira Sans Condensed";
-}
-
-#userdata1{
-  text-align: center;
     color: #a50c22;
-    font-size: 27px;
-    font-weight: 800;
     font-family: "Fira Sans Condensed";
 }
 .container{
@@ -58,13 +49,13 @@
 #butt{
     background-color: rgb(255, 255, 255);
     color: #000000;
-    font-size: 20px;
+    font-size: 15px;
     font-family:"Fira Sans Condensed", sans-serif;
     padding: 10px;
     border-radius: 4px;
     border-color: black;
     align-self: center;
-   height: 50px;
+   height: 40px;
     cursor: pointer;
     
    
@@ -78,7 +69,7 @@
     color: white;
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
-    font-size: 23px;
+    font-size: 20px;
     justify-content: center;
     align-content: center;
 }
@@ -140,7 +131,7 @@
     
         padding: 10px;
         display: inline-flex;
-        border: 3px solid #ddd;
+        border: 1px solid #ddd;
         border-radius: 10px;
         font-size: 15px;
         width: 300px;

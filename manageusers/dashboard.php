@@ -74,13 +74,6 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
             "window.location.href = 'managedept.php';"
         >
             Manage Departments
-        </button><br>
-        <button
-            class="buttons" id="butt"
-            onclick=
-            "window.location.href = 'managepatterns.php';"
-        >
-            Manage Patterns
         </button>
 </div>
     </body>

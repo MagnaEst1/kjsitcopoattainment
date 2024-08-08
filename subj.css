@@ -79,11 +79,11 @@ h1{
 select {
     padding: 10px;
     display: inline-flex;
-    border: 3px solid #ddd;
+    border: 1px solid #ddd;
     font-family:"Fira Sans Condensed", sans-serif;
     border-radius: 10px;
-    width: 55%;
-    font-size: 20px;
+    width: 180px;
+    font-size: 15px;
   }
 
   #dep{
@@ -92,7 +92,7 @@ select {
     border: 1px solid #ddd;
     font-family:"Fira Sans Condensed", sans-serif;
     border-radius: 10px;
-    font-size: 20px;
-    width: 15%;
+    font-size: 15px;
+    width: 110px;
   
   }

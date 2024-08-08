@@ -93,7 +93,7 @@ else {
       echo "<td>";
       echo "<div class=\"incell\">";
       echo "<button id=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'>Remove</button>";
-      echo "<button id=\"inbutt\" onclick='location.href=\"showtable.php?run_query=true&common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
+      echo "<button id=\"inbutt\" onclick='location.href=\"showtable.php?common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
       echo "<button id=\"inbutt\" class=\"edit-button\">Edit</button>";
       echo "</div>";
       echo "</td>"; 
@@ -101,8 +101,6 @@ else {
       echo "</table>";
       
     }
-    
-    echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
     echo "</div>";
     echo "<br><br>";
     
@@ -115,7 +113,7 @@ else {
     document.cookie = 'subject_name=' + subjectName;
     document.cookie = 'department_name=' + departmentName;
     document.cookie = 'common_id=' + commonId;
-    location.href = 'at.html'; // redirect to edit entry page
+    location.href = 'atmain.php'; // redirect to edit entry page
   }
 
   document.addEventListener('DOMContentLoaded', function() {

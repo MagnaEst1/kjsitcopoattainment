@@ -22,7 +22,7 @@
 
 
 <div class="op"> 
-<h1 id="pracexit">Practicals Exit Attainment</h1>
+<h1>Practicals Exit Attainment</h1>
 <form method="post" action="practicalse.php" enctype="multipart/form-data" id="courseForm">
   
 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>

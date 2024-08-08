@@ -33,9 +33,7 @@
       }
       ?></select>
 
-      <button id="butt" type="submit">Show Table</button>
-      <?php
-      
+      <button id="butt" type="submit">Show Table</button><?php
     } else {
       echo "<p>No data available</p>";
     }
@@ -46,7 +44,6 @@
 </form>
 
 <?php
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $selectedValue = $_POST["common_id"];
   list($commonId, $subjectName) = explode(",", $selectedValue);
@@ -111,14 +108,10 @@ if ($result->num_rows > 0) {
   } else {
     echo "No data available";
   }
-  
+  echo "</div>";
 
 $conn->close();
 }
-
-echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
-
-echo "</div>";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     ?>
     <?php

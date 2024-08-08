@@ -69,7 +69,6 @@ if (!$conn) {
     die("Connection failed: ". mysqli_connect_error());
 }
 $common_id =$_COOKIE['common_id'];
-
 //$common_id =  mt_rand(1, 1000000); 
   foreach ($selected_co as $co) {
     $sql = "UPDATE co_levels SET Assignment='$level' where Common_ID='$common_id' AND CO='$co'";

@@ -136,7 +136,6 @@ body {
             <li><a href="change_password.php">Change Password</a></li>
             <li><a href="managedept.php">Manage Departments</a></li>
             <li><a href="managesubj.php">Manage Subjects</a></li>
-            <li><a href="managepatterns.php">Manage Pattern</a></li>
             <li><a href="adminlogout.php">Logout</a></li>
             
         </ul>

@@ -15,7 +15,7 @@ h1{
 .container {
     font-family: "Fira Sans Condensed", sans-serif;
     
-   
+    height: auto;
 
     text-align: center;
     background-color: rgba(255, 255, 255, 0.2);
@@ -23,9 +23,9 @@ h1{
     border: 1px solid rgba(255, 255, 255, 0.5);
     /* 1px white border */
     padding: 20px;
-    font-size: 50px;
+    margin-top: 100px;
+    margin-left: 425px;
     width: 40%;
-    margin-left: 30%;
     /* make the box 40% of the screen width */
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     /* add shadow effect */
@@ -68,14 +68,14 @@ h1{
     background-color: rgb(255, 255, 255);
     color: #000000;
     font-family:"Fira Sans Condensed", sans-serif;
-    font-size: 30px;
+    font-size: 20px;
     padding: 10px 20px;
     border-radius: 4px;
     border-color: black;
     
     cursor: pointer;
    width:auto;
-   height:60px;
+   height:40px;
     transition: 0.3s all ease-in-out;
 }
 
@@ -84,7 +84,7 @@ h1{
     color: white;
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
-    font-size: 35px;
+    font-size: 23px;
 }
 
   
