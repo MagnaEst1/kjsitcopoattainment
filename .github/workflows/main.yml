@@ -19,4 +19,9 @@ jobs:
         exclude: |
           **/.git*
           **/.git*/**
+           **/copodata/**
           **/vendor/**
+           **/*.sql
+            **/*.pdf
+             **/uploads/**
+          **/*.xlsx
