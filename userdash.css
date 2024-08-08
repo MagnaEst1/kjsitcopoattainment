@@ -60,7 +60,6 @@
     
    
     transition: 0.3s all ease-in-out;
-  
     
 }
 
@@ -150,9 +149,6 @@
       transform: translateY(0);
       opacity: 1;
   }
-}
-#one{
-  
 }
 
 @keyframes slide-up {

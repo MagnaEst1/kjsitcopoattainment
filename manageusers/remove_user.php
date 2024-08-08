@@ -1,6 +1,6 @@
 <?php
 // Connect to the database
-$conn = mysqli_connect("localhost", "root", "magnathegreat", "coponew");
+$conn = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
 
 // Check connection
 if (!$conn) {

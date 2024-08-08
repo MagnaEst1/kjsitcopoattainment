@@ -112,11 +112,50 @@ $common_id =$_COOKIE['common_id'];
     
     <input type="submit" value="Submit" id="butt" onclick="updateTT1()">
     
-    <input type="submit" value="Submit" id="butt">
-    <input type="submit" id="butt" value="Save">
-<input type="submit" id="butt" value="Print">
-    
-  </form></body>
+  </form>
+  <div id="result"></div>
+</div>
+  <script>
+    document.getElementById('butt').addEventListener('click', function(event) {
+        event.preventDefault();
+        var formData = new FormData(document.getElementById('myForm'));
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', './assgn.php?ajax=1', true);
+        xhr.onload = function() {
+            if (xhr.status === 200) {
+                document.getElementById('result').innerHTML = xhr.responseText;
+            }
+        };
+        xhr.send(formData);
+    });
+    function storeInputValue(id) {
+  var value = document.getElementById(id).value;
+  sessionStorage.setItem(id, value);
+}
+
+window.onload = function() {
+  var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+}
+</script>
+
+<script>
+function updateTT1() {
+  const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "update_a1.php", true);
+  xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+  xhr.send("common_id=" + idValue);
+}
+</script>
+
+</body>
   <?php
 }}
 ?>

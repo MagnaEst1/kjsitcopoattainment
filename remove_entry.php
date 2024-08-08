@@ -3,7 +3,7 @@
 $servername = "localhost";
 $username = "root";
 $password = "magnathegreat";
-$dbname = "coponew";
+$dbname = "ngs1";
 
 // Create connection
 $conn = new mysqli($servername, $username, $password, $dbname);

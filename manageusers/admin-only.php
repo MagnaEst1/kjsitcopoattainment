@@ -5,7 +5,7 @@ session_start();
 $dbHost = 'localhost';
 $dbUser = 'root';
 $dbPassword = 'magnathegreat';
-$dbName = 'coponew';
+$dbName = 'ngs1';
 
 // Create a MySQL connection
 $conn = new mysqli($dbHost, $dbUser, $dbPassword, $dbName);
