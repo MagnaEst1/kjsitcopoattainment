@@ -21,8 +21,8 @@ $department_id = $_COOKIE['department_id'];
 // Database connection settings
 $servername = "localhost";
 $username = "root";
-$password = "magnathegreat";
-$dbname = "save_data";
+$password = "ouT5sHs4UbBAKG6";
+$dbname = "coposave_data";
 
 // Create a connection to the database
 $conn = new mysqli($servername, $username, $password, $dbname);

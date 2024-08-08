@@ -11,7 +11,7 @@
   } else {
 
 // Connect to database
-$con = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
+$con = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coponew");
 
 // Check connection
 if (!$con) {
