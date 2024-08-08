@@ -35,6 +35,10 @@ $targetValueQ3 = (float) $_POST['targetValueQ3'];
 $targetValueQ4 = isset($_POST['targetValueQ4']) ? (float) $_POST['targetValueQ4'] : null;
 $targetValueQ5 = isset($_POST['targetValueQ5']) ? (float) $_POST['targetValueQ5'] : null;
 
+$targetValueQ6 = (float) $_POST['targetValueQ6'];
+$targetValueQ7 = (float) $_POST['targetValueQ7'];
+$targetValueQ8 = (float) $_POST['targetValueQ8'];
+
 $upperRangeQ1 = (float) $_POST['upperRangeQ1'];
 $lowerRangeQ1 = (float) $_POST['lowerRangeQ1'];
 $upperRangeQ2 = (float) $_POST['upperRangeQ2'];
@@ -45,6 +49,13 @@ $upperRangeQ4 = isset($_POST['upperRangeQ4']) ? (float) $_POST['upperRangeQ4'] :
 $lowerRangeQ4 = isset($_POST['lowerRangeQ4']) ? (float) $_POST['lowerRangeQ4'] : null;
 $upperRangeQ5 = isset($_POST['upperRangeQ5']) ? (float) $_POST['upperRangeQ5'] : null;
 $lowerRangeQ5 = isset($_POST['lowerRangeQ5']) ? (float) $_POST['lowerRangeQ5'] : null;
+
+$upperRangeQ6 = (float) $_POST['upperRangeQ6'];
+$lowerRangeQ6 = (float) $_POST['lowerRangeQ6'];
+$upperRangeQ7 = (float) $_POST['upperRangeQ7'];
+$lowerRangeQ7 = (float) $_POST['lowerRangeQ7'];
+$upperRangeQ8 = (float) $_POST['upperRangeQ8'];
+$lowerRangeQ8 = (float) $_POST['lowerRangeQ8'];
 
 $pattern = $_POST['pattern']; // Get the selected pattern from the form
 setcookie('pattern', $pattern, time() + 3600);
@@ -91,6 +102,7 @@ else {
 // Step 2: Define the target scores based on percentage criteria
 if ($pattern == 'Pattern 1') {
     $targetScoreQ5=0;
+    $targetScoreQ6=0;
     $targetScoreQ1 = ($targetValueQ1 / 100) * 5;
     $targetScoreQ2 = ($targetValueQ2 / 100) * 5;
     $targetScoreQ3 = ($targetValueQ3 / 100) * 10;
@@ -101,12 +113,16 @@ if ($pattern == 'Pattern 1') {
     $targetScoreQ3 = ($targetValueQ3 / 100) * 4;
     $targetScoreQ4 = ($targetValueQ4 / 100) * 4;
     $targetScoreQ5 = ($targetValueQ5 / 100) * 4;
+    $targetScoreQ6=0;
 } elseif ($pattern == 'Pattern 3') {
     $targetScoreQ1 = ($targetValueQ1 / 100) * 3;
     $targetScoreQ2 = ($targetValueQ2 / 100) * 3;
     $targetScoreQ3 = ($targetValueQ3 / 100) * 3;
     $targetScoreQ4 = ($targetValueQ4 / 100) * 3;
     $targetScoreQ5 = ($targetValueQ5 / 100) * 3;
+    $targetScoreQ6 = ($targetValueQ6 / 100) * 3;
+    $targetScoreQ7 = ($targetValueQ7 / 100) * 3;
+    $targetScoreQ8 = ($targetValueQ8 / 100) * 3;
 }
 
 
@@ -119,11 +135,22 @@ $marksQ3 = $worksheet->rangeToArray('E2:E'. $worksheet->getHighestRow());
 $marksQ4 = $worksheet->rangeToArray('F2:F'. $worksheet->getHighestRow()); 
 $marksQ5 = $worksheet->rangeToArray('G2:G'. $worksheet->getHighestRow()); 
 
+$marksQ6 = $worksheet->rangeToArray('H2:H'. $worksheet->getHighestRow()); 
+
+$marksQ7 = $worksheet->rangeToArray('I2:I'. $worksheet->getHighestRow()); 
+$marksQ8 = $worksheet->rangeToArray('J2:J'. $worksheet->getHighestRow()); 
+
 $q1AboveTarget = 0;
 $q2AboveTarget = 0;
 $q3AboveTarget = 0;
 $q4AboveTarget = 0;
 $q5AboveTarget = 0;
+
+$q6AboveTarget = 0;
+
+$q7AboveTarget = 0;
+
+$q8AboveTarget = 0;
 
 foreach ($marksQ1 as $cell) {
     if (isset($cell[0]) && $cell[0] >= $targetScoreQ1) {
@@ -151,6 +178,21 @@ foreach ($marksQ5 as $cell) {
     }
 }
 
+foreach ($marksQ6 as $cell) {
+    if (isset($cell[0]) && $cell[0] >= $targetScoreQ6) {
+        $q6AboveTarget++;
+    }
+}
+foreach ($marksQ7 as $cell) {
+    if (isset($cell[0]) && $cell[0] >= $targetScoreQ7) {
+        $q7AboveTarget++;
+    }
+}foreach ($marksQ8 as $cell) {
+    if (isset($cell[0]) && $cell[0] >= $targetScoreQ8) {
+        $q8AboveTarget++;
+    }
+}
+
 
 // Step 4: Calculate the percentage of students meeting or exceeding target for each question
 $numStudents = $worksheet->getHighestRow()-1;
@@ -160,6 +202,11 @@ $percentageQ3 = ($q3AboveTarget / $numStudents) * 100;
 $percentageQ4 = ($q4AboveTarget / $numStudents) * 100;
 $percentageQ5 = ($q5AboveTarget / $numStudents) * 100;
 
+$percentageQ6 = ($q6AboveTarget / $numStudents) * 100;
+
+$percentageQ7 = ($q7AboveTarget / $numStudents) * 100;
+$percentageQ8 = ($q8AboveTarget / $numStudents) * 100;
+
 
 
 $levelQ1 = determineLevel($percentageQ1, $upperRangeQ1, $lowerRangeQ1);
@@ -168,8 +215,14 @@ $levelQ3 = determineLevel($percentageQ3, $upperRangeQ3, $lowerRangeQ3);
 $levelQ4 = determineLevel($percentageQ4, $upperRangeQ4, $lowerRangeQ4);
 $levelQ5 = determineLevel($percentageQ5, $upperRangeQ5, $lowerRangeQ5);
 
-for ($i = 1; $i < 5; $i++) {
-    for($j=$i+1;$j<4;$j++){
+$levelQ6 = determineLevel($percentageQ6, $upperRangeQ6, $lowerRangeQ6);
+
+$levelQ7 = determineLevel($percentageQ7, $upperRangeQ7, $lowerRangeQ7);
+
+$levelQ8 = determineLevel($percentageQ8, $upperRangeQ8, $lowerRangeQ8);
+
+for ($i = 1; $i < 8; $i++) {
+    for($j=$i+1;$j<7;$j++){
     if ($_POST['coQ'.$i]== $_POST['coQ'.$j]) {
         
     }}}
@@ -209,9 +262,13 @@ elseif ($pattern == 'Pattern 2'||$pattern == 'Pattern 3') {
     $result = "Percentages of students meeting/exceeding target:<br>";
 $result .= "Question 1a: " . number_format($percentageQ1, 0) . "%<br>";
 $result .= "Question 1b: " . number_format($percentageQ2, 0) . "%<br>";
-$result .= "Question 2a: " . number_format($percentageQ3, 0) . "%<br>";
-$result .= "Question 2b: " . number_format($percentageQ4, 0) . "%<br>";
-$result .= "Question 3: " . number_format($percentageQ5, 0) . "%<br><br>";
+$result .= "Question 1c: " . number_format($percentageQ3, 0) . "%<br>";
+$result .= "Question 2a: " . number_format($percentageQ4, 0) . "%<br>";
+$result .= "Question 2b: " . number_format($percentageQ5, 0) . "%<br><br>";
+$result .= "Question 2c: " . number_format($percentageQ6, 0) . "%<br><br>";
+$result .= "Question 3a: " . number_format($percentageQ7, 0) . "%<br><br>";
+$result .= "Question 3b: " . number_format($percentageQ8, 0) . "%<br><br>";
+
 $coLevels = array();
 foreach ($_POST as $key => $value) {
     if (strpos($key, 'coQ') === 0) {

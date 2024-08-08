@@ -12,9 +12,9 @@ body {
 
 .op {
 
-  width: 60%;
+  width: 70%;
   margin-top: 10px;
-  margin-left: 20%;
+  margin-left: 15%;
   z-index: -1;
   font-family: "Fira Sans Condensed";
   padding: 10px;
@@ -63,8 +63,11 @@ body {
   display:flex;
   font-weight: 1000;
   font-size: 20px;
-}
 
+  justify-content: space-evenly;
+}
+/*#targetqloup{
+}*/
 label {
   display: inline-flex;
   margin-bottom: 10px;
@@ -88,7 +91,7 @@ input[type="number"] {
 select {
   padding: 10px;
   display: inline-flex;
-  border: 1px solid #ddd;
+  border: 3px solid #ddd;
   border-radius: 10px;
   width: 90px;
 }
@@ -149,9 +152,9 @@ font-size: 20px;
 }
 
 #pattern {
-  width: 180px;
+  width: 15%;
   font-family: "Fira Sans Condensed", sans-serif;
-  font-size: 15px;
+  font-size: 20px;
 }
 
 .inputfile::file-selector-button{
@@ -227,6 +230,13 @@ font-size: 15px;
 }
 
 #targetValueQ1, #targetValueQ2, #targetValueQ3, #targetValueQ4, #targetValueQ5, #lowerRangeQ1, #lowerRangeQ2, #lowerRangeQ3, #lowerRangeQ4,#lowerRangeQ5, #upperRangeQ1, #upperRangeQ2, #upperRangeQ3, #upperRangeQ4, #upperRangeQ5{
+  font-size: 20px;
+  border: 1px solid #000000;
+  font-family: "Fira Sans Condensed", sans-serif;
+}
+
+
+.targetloupco{
   font-size: 20px;
   border: 1px solid #000000;
   font-family: "Fira Sans Condensed", sans-serif;

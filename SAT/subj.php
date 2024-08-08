@@ -73,7 +73,7 @@ if ($department_id && $semester_id) {
         echo "<option value='". $subject["subject_name"]. "'>". $subject["subject_name"]. "</option>";
     }
     echo "</select>";
-    echo "<br>";
+    echo "<br><br>";
 
 }
 echo "<label>Pattern:</label>";

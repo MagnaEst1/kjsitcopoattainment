@@ -19,7 +19,7 @@ $common_id =$_COOKIE['common_id'];
     
     iframe {
       width: 100%;
-      height: 600px;
+      height: 72%;
       border: none;
     }
   </style>

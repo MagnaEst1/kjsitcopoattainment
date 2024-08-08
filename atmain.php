@@ -166,7 +166,7 @@
   <?php for ($i = 50; $i <= 100; $i += 10) { ?>
     <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
   <?php } ?>
-</select><br> </div>
+</select><br>
 
   <!-- Only show Q5 for Pattern 2 -->
   <div id="q5-container" style="display: none;">
@@ -202,7 +202,7 @@
     <br>
   </div>
 
- 
+  </div>
   <script>
     function showQuestions(pattern) {
   if (pattern == "Pattern 2"||pattern == "Pattern 3") {
