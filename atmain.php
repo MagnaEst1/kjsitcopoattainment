@@ -272,6 +272,57 @@ window.onload = function() {
   });
 }
 </script>
+  <h2>Level Ranges:</h2>
+  <h3>Q1a:</h3>
+  <label for="upperRangeQ1">Upper Range:</label> <input type="number" name="upperRangeQ1" id="upperRangeQ1" min="0" max="100" required>
+ 
+
+  <label for="lowerRangeQ1">Lower Range:</label>
+  <input type="number" name="lowerRangeQ1" id="lowerRangeQ1" min="0" max="100" required onchange="storeInputValue('lowerRangeQ1')">
+  
+
+  <h3>Q1b:</h3>
+  <label for="upperRangeQ2">Upper Range:</label>
+  <input type="number" name="upperRangeQ2" id="upperRangeQ2" min="0" max="100" required onchange="storeInputValue('upperRangeQ2')">
+  
+
+  <label for="lowerRangeQ2">Lower Range:</label>
+  <input type="number" name="lowerRangeQ2" id="lowerRangeQ2" min="0" max="100" required onchange="storeInputValue('lowerRangeQ2')">
+  
+
+  <h3 id="p2">Q2:</h3>
+  <label for="upperRangeQ3">Upper Range:</label>
+  <input type="number" name="upperRangeQ3" id="upperRangeQ3" min="0" max="100" required onchange="storeInputValue('upperRangeQ3')">
+  
+
+  <label for="lowerRangeQ3">Lower Range:</label>
+  <input type="number" name="lowerRangeQ3" id="lowerRangeQ3" min="0" max="100" required onchange="storeInputValue('lowerRangeQ3')">
+  <h3 id="p21">Q3:</h3>
+  <label for="upperRangeQ4">Upper Range:</label>
+  <input type="number" name="upperRangeQ4" id="upperRangeQ4" min="0" max="100" required onchange="storeInputValue('upperRangeQ4')">
+  <label for="lowerRangeQ4">Lower Range:</label>
+  <input type="number" name="lowerRangeQ4" id="lowerRangeQ4" min="0" max="100" required onchange="storeInputValue('lowerRangeQ4')">
+  <div id="q5-container1" style="display: none;">
+  <h3>Q3:</h3>
+  <label for="upperRangeQ5">Upper Range:</label>
+  <input type="number" name="upperRangeQ5" id="upperRangeQ5" min="0" max="100" onchange="storeInputValue('upperRangeQ5')">
+  <label for="lowerRangeQ5" >Lower Range:</label>
+  <input type="number" name="lowerRangeQ5" id="lowerRangeQ5" min="0" max="100" onchange="storeInputValue('lowerRangeQ5')"><br>
+</div>
+<br><br>
+<input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
+
+<input type="submit" id="butt" value="Submit">
+
+<input type="submit" id="butt" value="Print">
+  
+  </form>
+  
+<div id="result"></div>
+  </div>
+
+<div id="result"></div>
+  </b>
 </body>
   <?php 
 
@@ -279,7 +330,7 @@ window.onload = function() {
 $db_host = 'localhost';
 $db_username = 'root';
 $db_password = 'magnathegreat';
-$db_name = 'ngs1';
+$db_name = 'coponew';
 
 // Connect to database
 $conn = new mysqli($db_host, $db_username, $db_password, $db_name);

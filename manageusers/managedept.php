@@ -11,7 +11,7 @@ include 'header.php';
 $servername = "localhost";
 $username = "root";
 $password = "magnathegreat";
-$dbname = "ngs1";
+$dbname = "ncoponew";
 
 // Create connection
 $conn = new mysqli($servername, $username, $password, $dbname);
@@ -104,7 +104,7 @@ if (!$result) {
     <th>Department Name</th>
   </tr>
   <?php
-  $conn = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
+  $conn = mysqli_connect("localhost", "root", "magnathegreat", "coponew");
   if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
   }
