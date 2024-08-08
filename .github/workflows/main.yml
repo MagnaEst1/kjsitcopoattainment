@@ -21,3 +21,4 @@ jobs:
           **/.git*/**
            **/copodata/**
           **/vendor/**
+          **/*.xlsx
