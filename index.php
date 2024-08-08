@@ -277,7 +277,7 @@
         <div class="circle2 small2 shade5"></div>
       </div>
 	<div class="container">
-		<h1 id="title1">COPO Attainment1</h1>
+		<h1 id="title1">COPO Attainment</h1>
 		<p>Please select a login option:</p>
 		<button class="button" onclick="window.location.href = 'manageusers/login.html';">
 			Faculty Login
