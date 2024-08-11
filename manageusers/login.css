@@ -212,7 +212,7 @@ input[type="password"] {
     margin-bottom: 15px;
 }
 
-input[type="submit"] {
+input[type="submit"], #butt {
     
     background-color: rgb(255, 255, 255);
     color: #000000;
@@ -227,7 +227,7 @@ input[type="submit"] {
     transition: 0.3s all ease-in-out;
 }
 
-input[type="submit"]:hover {
+input[type="submit"]:hover, #butt:hover {
     background-color: #a50c22;
     color: white;
     border-color: white;

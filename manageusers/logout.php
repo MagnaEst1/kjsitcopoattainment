@@ -5,7 +5,7 @@ session_destroy();
 
 if (isset($_COOKIE)) {
 	foreach ($_COOKIE as $key => $value) {
-	  setcookie($key, "", time() - 3600, "/");
+	  setcookie($key, "", time() - 360000, "/");
 	}
   }
   echo '<html><head>';
