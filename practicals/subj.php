@@ -39,6 +39,7 @@ $semester_id = isset($_POST["semester"]) ? $_POST["semester"] : '';
 // Create dropdown menus
 echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
 echo "<h1>SELECT SUBJECTS</h1>";
+echo "<div class=\"op\">";
 echo "<form method='POST' id=\"box\">";
 echo "<label>Department:</label>";
 echo "<select name='department' id=\"dep\" onchange='this.form.submit()'>";
@@ -78,6 +79,7 @@ if ($department_id && $semester_id) {
 
 echo "</form>";
 echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
+echo "</div>";
 
 echo "<script>
 function setCookiesAndRedirect() {
