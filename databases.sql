@@ -81,11 +81,11 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2024-07-25 23:50:48
-CREATE DATABASE  IF NOT EXISTS `ngs1` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
-USE `ngs1`;
+CREATE DATABASE  IF NOT EXISTS `coponew` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `coponew`;
 -- MySQL dump 10.13  Distrib 8.0.38, for Win64 (x86_64)
 --
--- Host: localhost    Database: ngs1
+-- Host: localhost    Database: coponew
 -- ------------------------------------------------------
 -- Server version	8.0.38
 
@@ -220,11 +220,11 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2024-07-25 23:50:48
-CREATE DATABASE  IF NOT EXISTS `save_data` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
-USE `save_data`;
+CREATE DATABASE  IF NOT EXISTS `coposave_data` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `coposave_data`;
 -- MySQL dump 10.13  Distrib 8.0.38, for Win64 (x86_64)
 --
--- Host: localhost    Database: save_data
+-- Host: localhost    Database: coposave_data
 -- ------------------------------------------------------
 -- Server version	8.0.38
 

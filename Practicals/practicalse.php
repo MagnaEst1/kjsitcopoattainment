@@ -6,8 +6,8 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 $db_host = 'localhost';
 $db_username = 'root';
-$db_password = 'magnathegreat';
-$db_name = 'save_data';
+$db_password = 'ouT5sHs4UbBAKG6';
+$db_name = 'coposave_data';
 
 // Create a connection to the database
 $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
@@ -131,7 +131,7 @@ $common_id = $_COOKIE['common_id'];
 
 
 // Update the CE column in the database
-$conn = new mysqli('localhost', 'root', 'magnathegreat', 'save_data');
+$conn = new mysqli('localhost', 'root', 'ouT5sHs4UbBAKG6', 'coposave_data');
 
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);

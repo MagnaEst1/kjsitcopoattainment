@@ -63,7 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 echo "<button id=\"butt\" onclick=\"location.href='assgn1.php'\">Continue</button>";
 echo " ";
-  $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
+  $conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coposave_data");
 
 if (!$conn) {
     die("Connection failed: ". mysqli_connect_error());

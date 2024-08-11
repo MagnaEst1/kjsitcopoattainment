@@ -5,8 +5,8 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 $db_host = 'localhost';
 $db_username = 'root';
-$db_password = 'magnathegreat';
-$db_name = 'ngs1';
+$db_password = 'ouT5sHs4UbBAKG6';
+$db_name = 'coponew';
 //var_dump($_COOKIE);
 // Create a connection to the database
 $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
@@ -175,7 +175,7 @@ if (!$conn) {
 }
 $common_id =$_COOKIE['common_id'];
 
-$db_name = 'save_data';
+$db_name = 'coposave_data';
 
 mysqli_close($conn);
 $conn = new mysqli($db_host, $db_username, $db_password, $db_name);

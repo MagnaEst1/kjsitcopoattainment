@@ -11,8 +11,8 @@
   // Configuration
 $db_host = 'localhost';
 $db_username = 'root';
-$db_password = 'magnathegreat';
-$db_name = 'ngs1';
+$db_password = 'ouT5sHs4UbBAKG6';
+$db_name = 'coponew';
 
 // Connect to database
 $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
@@ -221,8 +221,8 @@ window.onload = function() {
 // Configuration
 $db_host = 'localhost';
 $db_username = 'root';
-$db_password = 'magnathegreat';
-$db_name = 'ngs1';
+$db_password = 'ouT5sHs4UbBAKG6';
+$db_name = 'coponew';
 
 // Connect to database
 $conn = new mysqli($db_host, $db_username, $db_password, $db_name);

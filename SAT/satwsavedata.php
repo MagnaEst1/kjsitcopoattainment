@@ -7,8 +7,8 @@
     // Database connection details
     $servername = "localhost";
     $username = "root";
-    $password = "magnathegreat";
-    $dbname = "save_data";
+    $password = "ouT5sHs4UbBAKG6";
+    $dbname = "coposave_data";
 
     // Create connection
     $conn = new mysqli($servername, $username, $password, $dbname);
@@ -48,8 +48,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   // Database connection details
   $servername = "localhost";
   $username = "root";
-  $password = "magnathegreat";
-  $dbname = "save_data";
+  $password = "ouT5sHs4UbBAKG6";
+  $dbname = "coposave_data";
 
   // Create connection
   $conn = new mysqli($servername, $username, $password, $dbname);

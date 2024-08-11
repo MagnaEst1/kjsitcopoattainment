@@ -6,8 +6,8 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 $db_host = 'localhost';
 $db_username = 'root';
-$db_password = 'magnathegreat';
-$db_name = 'ngs1';
+$db_password = 'ouT5sHs4UbBAKG6';
+$db_name = 'coponew';
 // Retrieve question settings from database
 if (isset($_POST['pattern'])) {
   $pattern = $_POST['pattern'];
@@ -225,7 +225,7 @@ $common_id =$_COOKIE['common_id'];
 //setcookie('common_id', $common_id, time() + 18000);
 
 mysqli_close($conn);
-$db_name = 'save_data';
+$db_name = 'coposave_data';
 
 $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
 foreach ($coLevels as $co => $data) {
