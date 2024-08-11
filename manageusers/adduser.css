@@ -127,20 +127,32 @@ select {
   #name{
     font-family:"Fira Sans Condensed", sans-serif;
   font-size: 15px;
+  padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
   }
   
   #password{
     font-family:"Fira Sans Condensed", sans-serif;
   font-size: 15px;
+  padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
   }
   #username{
     font-family:"Fira Sans Condensed", sans-serif;
   font-size: 15px;
+  padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
   }
   
   #confirm_password{
     font-family:"Fira Sans Condensed", sans-serif;
   font-size: 15px;
+  padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
   }
   
   #role, #department_id {
@@ -154,3 +166,11 @@ select {
     width: 90px;
   }
   
+  input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 170px;
+    font-family:"Fira Sans Condensed", sans-serif;
+
+  }

@@ -124,14 +124,23 @@ select {
   #user_id{
     font-family:"Fira Sans Condensed", sans-serif;
   font-size: 15px;
+  padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
   }
   
   #confirm_password{
     font-family:"Fira Sans Condensed", sans-serif;
   font-size: 20px;
+  padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
   }
  
   #new_password{
     font-family:"Fira Sans Condensed", sans-serif;
   font-size: 20px;
+  padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
   }
