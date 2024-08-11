@@ -41,7 +41,7 @@ echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head
 echo "<h1>SELECT SUBJECTS</h1>";
 echo "<div class=\"op\">";
 echo "<form method='POST' id=\"box\">";
-echo "<label>Department:</label>";
+echo "<label id=\"subs\" >Department:</label><br>";
 echo "<select name='department' id=\"dep\" onchange='this.form.submit()'>";
 while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
     $selected = ($department_id == $department["id"]) ? " selected" : "";
@@ -49,13 +49,13 @@ while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
 }
 echo "</select><br><br>";
 
-echo "<label>Semester:</label>";
+echo "<label id=\"subs\" >Semester:</label><br>";
 echo "<select name='semester' id=\"sem\" onchange='this.form.submit()'>";
 while ($semester = mysqli_fetch_array($semesters_result, MYSQLI_ASSOC)) {
     $selected = ($semester_id == $semester["semester_id"]) ? " selected" : "";
     echo "<option value='". $semester["semester_id"]. "'" . $selected . ">". $semester["semester_name"]. "</option>";
 }
-echo "</select>";
+echo "</select><br><br>";
 
 
 // Filter subjects based on department and semester
@@ -67,7 +67,7 @@ if ($department_id && $semester_id) {
         die("Subjects query failed: ". mysqli_error($con));
     }
     
-    echo "<h2 id=\"subs\" >Subjects:</h2>";
+    echo "<label id=\"subs\" >Subjects:</label><br>";
     echo "<select name='subject' id='subject'>";
     while ($subject = mysqli_fetch_array($subjects_result, MYSQLI_ASSOC)) {
         echo "<option value='". $subject["subject_name"]. "'>". $subject["subject_name"]. "</option>";
