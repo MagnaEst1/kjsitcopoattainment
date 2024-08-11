@@ -50,7 +50,7 @@ while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
 echo "</select><br><br>";
 
 echo "<label>Semester:</label>";
-echo "<select name='semester' onchange='this.form.submit()'>";
+echo "<select name='semester' id=\"sem\" onchange='this.form.submit()'>";
 while ($semester = mysqli_fetch_array($semesters_result, MYSQLI_ASSOC)) {
     $selected = ($semester_id == $semester["semester_id"]) ? " selected" : "";
     echo "<option value='". $semester["semester_id"]. "'" . $selected . ">". $semester["semester_name"]. "</option>";
