@@ -76,9 +76,10 @@ if ($department_id && $semester_id) {
     echo "<br>";
 
 }
-echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
-echo "</form>";
 
+echo "</form>";
+echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
+echo "</div>";
 
 echo "<script>
 function setCookiesAndRedirect() {
