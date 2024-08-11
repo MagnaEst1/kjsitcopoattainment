@@ -16,21 +16,7 @@ body {
     animation: float-in 1s; /* add float-in animation */
   }
   
-  .glassmorphism-box {
-    background-color: rgba(255, 255, 255, 0.2); /* transparent white background */
-    border: 1px solid rgba(255, 255, 255, 0.5); /* 1px white border */
-    padding: 20px;
-    margin: 20px auto;
-    width: 40%; /* make the box 40% of the screen width */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* add shadow effect */
-    border-radius: 10px;
-    text-align: center; /* center elements inside the box */
-    display: inline-block; /* make the boxes inline */
-    vertical-align: top; /* align the boxes to the top */
-    backdrop-filter: blur(10px); /* add glassmorphism effect */
-    position: relative; /* add relative positioning */
-    animation: slide-up 1s; /* add slide-up animation */
-  }
+
   
   .box-content {
     position: relative; /* add relative positioning */
@@ -40,18 +26,19 @@ body {
     border-radius: 10px;
   }
   
-  .add-dept-box {
+  #box {
     background-color: rgba(255, 255, 255, 0.2); /* transparent white background */
     border: 1px solid rgba(255, 255, 255, 0.5); /* 1px white border */
     padding: 20px;
     margin: 20px auto;
     width: 40%; /* make the box 40% of the screen width */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* add shadow effect */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
     border-radius: 10px;
     text-align: center; /* center elements inside the box */
     display: inline-block; /* make the boxes inline */
     vertical-align: top; /* align the boxes to the top */
     backdrop-filter: blur(10px); /* add glassmorphism effect */
+    
     animation: slide-up 1s; /* add slide-up animation */
   }
   
@@ -122,10 +109,7 @@ body {
     background-color: #ccc; /* dark gray background */
     cursor:pointer;
   }
-  .glassmorphism-box,.add-dept-box,.remove-dept-box {
-    justify-content: center;
-    align-items: center;
-  }
+ 
 
   /*buttons*/
   #butt{
@@ -139,7 +123,6 @@ body {
     cursor: pointer;
    width:auto;
    height:40px;
-    transition: 0.3s all ease-in-out;
 }
 
 #butt:hover{
@@ -190,4 +173,5 @@ body {
     width: 170px;
     font-family:"Fira Sans Condensed", sans-serif;
 
+    animation: float-in 1s; /* add float-in animation */
   }

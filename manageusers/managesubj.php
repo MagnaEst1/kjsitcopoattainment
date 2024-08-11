@@ -54,7 +54,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     echo "<div id=\"box\">";
     echo "Subject Name: <input type='text' name='subject_name' ><br><br>";
     echo "Department: <select name='department_id'>";
-    echo "</div>";
+   
     
     // Retrieve departments from the database
     $sql = "SELECT * FROM departments";
@@ -84,7 +84,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     echo "</select><br><br>";
     echo "<input type='submit' name='add_subject' value='Add' id='butt'>";
     echo "</form>";
-    
+    echo "</div>";
     // Retrieve subjects from the database
     $sql = "SELECT * FROM subjects";
     $result = $conn->query($sql);
