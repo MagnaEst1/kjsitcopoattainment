@@ -63,12 +63,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 echo "<button id=\"butt\" onclick=\"location.href='assgn1.php'\">Continue</button>";
 echo " ";
-  $conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coposave_data");
+  $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
 
 if (!$conn) {
     die("Connection failed: ". mysqli_connect_error());
 }
 $common_id =$_COOKIE['common_id'];
+
 //$common_id =  mt_rand(1, 1000000); 
   foreach ($selected_co as $co) {
     $sql = "UPDATE co_levels SET Assignment='$level' where Common_ID='$common_id' AND CO='$co'";

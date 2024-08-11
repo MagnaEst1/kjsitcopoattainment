@@ -1,9 +1,12 @@
+<head><link rel="stylesheet" type="text/css" href="prac.css"></head>
+<div class="op">
 <?php
+
 // Configuration
 $db_host = 'localhost';
 $db_username = 'root';
-$db_password = 'ouT5sHs4UbBAKG6';
-$db_name = 'coposave_data';
+$db_password = 'magnathegreat';
+$db_name = 'save_data';
 
 // Connect to database
 $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
@@ -34,7 +37,7 @@ $result = $conn->query($sql);
 // Check if there are results
 if ($result->num_rows > 0) {
     // Create table
-    echo "<table border='1'>";
+    echo "<table id=\"tab\" border='1'>";
     echo "<tr>";
     echo "<th>Experiment</th>";
     echo "<th>LO1</th>";
@@ -65,7 +68,8 @@ if ($result->num_rows > 0) {
 echo "<br><br>";
 echo "<button onclick=\"location.href='../user_dashboard.php'\" id=\"butt\">Continue</button>";
 echo " ";
-echo '<button onclick="history.go(-1);">Back</button>';
+echo "<button id=\"butt\" onclick=\"history.go(-1);\">Back</button>";
 // Close connection
 $conn->close();
 ?>
+</div>

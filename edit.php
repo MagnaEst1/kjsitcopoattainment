@@ -1,6 +1,6 @@
 <?php
 // Connect to database
-$conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coponew");
+$conn = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
 
 // Check connection
 if (!$conn) {
@@ -20,10 +20,11 @@ echo "<body> <h1>Continue from Previous Session<h1>";
 echo "<div class=\"op\">";
 echo "<form method='post'>";
 echo "<label for='common_id' name='common_id'>Choose Session : </label>";
-echo "<select name='common_id'>";
+echo "<select name='common_id' onchange='this.form.submit()'>";
 while ($row = mysqli_fetch_assoc($result)) {
     $datetime = date("Y-m-d H:i:s", strtotime($row['updated_at'])); // format the timestamp
-    echo "<option value='". $row['common_id']. "'>". $row['common_id']. " (". $datetime. ")" . "</option>";
+    $selected = ($row['common_id'] == $_POST['common_id']) ? ' selected' : ''; // check if this option was previously selected
+    echo "<option value='". $row['common_id']. "'$selected>". $row['common_id']. " (". $datetime. ")" . "</option>";
 }
 echo "</select>";
 echo "<input type='submit' id=\"butt\" value='Submit'>";
@@ -71,6 +72,8 @@ setcookie("subject_name", $subject_name);
         
     }
 }
+
+echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
 echo "</div>";
 // Close connection
 mysqli_close($conn);

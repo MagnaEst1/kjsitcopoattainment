@@ -1,12 +1,13 @@
-<h2>Select Common ID and Subject</h2>
-
+<h1>Select Common ID and Subject</h1>
+<head><link rel="stylesheet" type="text/css" href="prac.css"></head>
+<div class="op">
 <form method="post" id ='common-id-form'>
     <?php
     // Database connection details
     $servername = "localhost";
     $username = "root";
-    $password = "ouT5sHs4UbBAKG6";
-    $dbname = "coposave_data";
+    $password = "magnathegreat";
+    $dbname = "save_data";
 
     // Create connection
     $conn = new mysqli($servername, $username, $password, $dbname);
@@ -81,7 +82,7 @@ if ($result->num_rows > 0) {
 
     }
   
-    echo "<table border='1'>";
+    echo "<table id=\"tab\" border='1'>";
   
     // Print headers
     echo "<tr>";
@@ -100,8 +101,8 @@ if ($result->num_rows > 0) {
       echo "</tr>";
     }
   
-    echo "</table>";
-    ?><button type="button" onclick="window.location.href='../user_dashboard.php?common_id=' + document.getElementById('common_id').value.split(',')[0];">Continue</button>
+    echo "</table><br>";
+    ?><button type="button" id="butt" onclick="window.location.href='../user_dashboard.php?common_id=' + document.getElementById('common_id').value.split(',')[0];">Continue</button>
     <?php
   } else {
     echo "No data available";
@@ -114,3 +115,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <?php
   }
 ?>
+</div>

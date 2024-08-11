@@ -10,8 +10,8 @@ include 'header.php';
 // Database configuration
 $servername = "localhost";
 $username = "root";
-$password = "ouT5sHs4UbBAKG6";
-$dbname = "coponew";
+$password = "magnathegreat";
+$dbname = "ngs1";
 
 // Create connection
 $conn = new mysqli($servername, $username, $password, $dbname);
@@ -104,7 +104,7 @@ if (!$result) {
     <th>Department Name</th>
   </tr>
   <?php
-  $conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coponew");
+  $conn = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
   if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
   }

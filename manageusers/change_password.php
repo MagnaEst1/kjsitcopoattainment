@@ -23,8 +23,8 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
         // Connect to database
         $db_host = 'localhost';
         $db_username = 'root';
-        $db_password = 'ouT5sHs4UbBAKG6';
-        $db_name = 'coponew';
+        $db_password = 'magnathegreat';
+        $db_name = 'ngs1';
 
         $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
 

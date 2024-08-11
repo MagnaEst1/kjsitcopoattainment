@@ -8,7 +8,7 @@ $username = $_COOKIE['username']; // assuming you have a session variable for us
 $pattern = ''; // assuming pattern is empty for now
 
 // Connect to database
-$con = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coponew");
+$con = mysqli_connect("localhost", "root", "magnathegreat", "ngs1");
 
 // Check connection
 if (!$con) {

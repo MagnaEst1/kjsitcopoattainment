@@ -11,8 +11,8 @@
    // Database connection settings
     $servername = "localhost";
     $username = "root";
-    $password = "ouT5sHs4UbBAKG6";
-    $dbname = "coponew";
+    $password = "magnathegreat";
+    $dbname = "ngs1";
 
     // Create connection
     $conn = new mysqli($servername, $username, $password, $dbname);
@@ -39,9 +39,7 @@ $result_dept = $stmt_dept->get_result();
 $row_dept = $result_dept->fetch_assoc();
 $department = $row_dept["department_name"];
 
-echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\">";
-
-echo " <link rel=\"stylesheet\" href=\"main.css\"></head>";
+echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\"></head>";
 
 // Create a dropdown menu with the user data
 echo "<div class=\"container\">";
@@ -59,7 +57,7 @@ echo "<div class=\"butt-wrap\" >";
     echo "<div class=\"lowbutt\">";
     /*echo "<h3 id=\"userdata\">Calculate Attainment for new subject</h3>";*/
     
-    echo "<label id=\"userdata\">Theory: </label>"; echo"<br>";
+    echo "<label id=\"userdata1\"><u>Theory:</u></label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='subj.php'\">Add</button><br><br>";
     
@@ -70,17 +68,17 @@ echo "<div class=\"butt-wrap\" >";
     echo "</div>";
    
     echo "<div class=\"lowbutt\">";
-    echo "<label id=\"userdata\">Practicals: </label>"; echo"<br>";
+    echo "<label id=\"userdata1\"><u>Practicals:</u></label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='Practicals/subj.php'\">Add</button><br><br>";
     echo "<label id=\"userdata\">Archives:  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='practicals/practicalssavedata.php'\">Show</button><br><br>";
     echo "</div>";
     echo "<div class=\"lowbutt\">";
-    echo "<label id=\"userdata\">SAT: </label>"; echo"<br>";
+    echo "<label id=\"userdata1\"><u>SAT: </label></u>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='SAT/subj.php'\">Add</button><br><br>";
-    echo "<label id=\"userdata\">Archives (without TW):  </label>";
+    echo "<label id=\"userdata\">Archives(without TW):  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='SAT/satsavedata.php'\">Show</button><br><br>";
     echo "<label id=\"userdata\">Archives (with TW):  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='SAT/satwsavedata.php'\">Show</button><br><br>";
@@ -90,7 +88,8 @@ echo "<div class=\"butt-wrap\" >";
     
     $conn->close();
   }
-?>
+
+/*
 <script>
   function setCookies(subjectName, departmentName, commonId) {
     document.cookie = 'subject_name=' + subjectName;
@@ -111,4 +110,4 @@ echo "<div class=\"butt-wrap\" >";
     }
   });
 </script>
-
+*/?>

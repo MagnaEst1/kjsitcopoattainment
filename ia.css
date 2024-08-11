@@ -14,7 +14,7 @@ option,select{
   
   padding: 10px;
   display: inline-flex;
-  border: 1px solid #ddd;
+  border: 3px solid #ddd;
   border-radius: 10px;
 }
 
@@ -87,9 +87,9 @@ h1{
        */
        
        /*below is the same css used for atmain*/
-      width: 70%;
+      width: 40%;
   margin-top: 10px;
-  margin-left: 15%;
+  margin-left: 30%;
   z-index: -1;
   font-family: "Fira Sans Condensed";
   padding: 10px;

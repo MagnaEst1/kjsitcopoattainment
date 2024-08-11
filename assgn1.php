@@ -62,16 +62,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   echo "<br><br>";
   $pattern =$_COOKIE['pattern'];
  if ($pattern=='Pattern 2') {
-  echo "<button onclick=\"location.href='eseq/ese.php'\">Continue</button>";
+  echo "<button id=\"butt\"  onclick=\"location.href='eseq/ese.php'\">Continue</button>";
   echo " ";
 
  }
  else {
-echo "<button onclick=\"location.href='ia.php'\">Continue</button>";
+echo "<button id=\"butt\" onclick=\"location.href='ia.php'\">Continue</button>";
 echo " ";
 
  }
-  $conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coposave_data");
+  $conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
 
 if (!$conn) {
     die("Connection failed: ". mysqli_connect_error());

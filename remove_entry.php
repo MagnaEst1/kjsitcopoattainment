@@ -2,8 +2,8 @@
 // Database connection settings
 $servername = "localhost";
 $username = "root";
-$password = "ouT5sHs4UbBAKG6";
-$dbname = "coponew";
+$password = "magnathegreat";
+$dbname = "ngs1";
 
 // Create connection
 $conn = new mysqli($servername, $username, $password, $dbname);

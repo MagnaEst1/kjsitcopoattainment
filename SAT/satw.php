@@ -21,8 +21,8 @@ $department_id = $_COOKIE['department_id'];
 // Database connection settings
 $servername = "localhost";
 $username = "root";
-$password = "ouT5sHs4UbBAKG6";
-$dbname = "coposave_data";
+$password = "magnathegreat";
+$dbname = "save_data";
 
 // Create a connection to the database
 $conn = new mysqli($servername, $username, $password, $dbname);
@@ -264,7 +264,7 @@ foreach ($loNames as $loIndex => $lo) {
     }
 }
 $output .= "</tr>"; */
-$output .= "</table>";
+$output .= "</table><br>";
 
 echo $output;?>
 <button id="butt" onclick="location.href='../user_dashboard.php'">Continue</button> </body>

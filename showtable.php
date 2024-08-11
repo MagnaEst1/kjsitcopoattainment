@@ -1,5 +1,5 @@
 <?php
-$conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coposave_data");
+$conn = mysqli_connect("localhost", "root", "magnathegreat", "save_data");
 $common_id = $_COOKIE['common_id'];
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());

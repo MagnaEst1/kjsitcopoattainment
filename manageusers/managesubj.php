@@ -9,8 +9,8 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     // Database connection parameters
     $servername = "localhost";
     $username = "root";
-    $password = "ouT5sHs4UbBAKG6";
-    $dbname = "coponew";
+    $password = "magnathegreat";
+    $dbname = "ngs1";
 
     // Create connection
     $conn = new mysqli($servername, $username, $password, $dbname);
