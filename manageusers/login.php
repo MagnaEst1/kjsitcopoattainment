@@ -58,8 +58,6 @@ if ($payload) {
     exit; // stop script execution
     }
 	
-    header('Location: ../user_dashboard.php');
-    exit;
 } else {
     // The ID token is invalid, handle the error
     echo 'Invalid ID token';

@@ -69,16 +69,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 // Display the table
 if ($result->num_rows > 0) {
     $headers = array("", "TW");
-    $los = array("LO1", "LO2", "LO3", "LO4", "LO5", "LO6");
+    $los = array("SO1", "SO2", "SO3", "SO4", "SO5", "SO6");
     $data = array();
   
     while($row = $result->fetch_assoc()) {
-      $data["LO1"] = array($row["lo1"]);
-      $data["LO2"] = array($row["lo2"]);
-      $data["LO3"] = array($row["lo3"]);
-      $data["LO4"] = array($row["lo4"]);
-      $data["LO5"] = array($row["lo5"]);
-      $data["LO6"] = array($row["lo6"]);
+      $data["SO1"] = array($row["lo1"]);
+      $data["SO2"] = array($row["lo2"]);
+      $data["SO3"] = array($row["lo3"]);
+      $data["SO4"] = array($row["lo4"]);
+      $data["SO5"] = array($row["lo5"]);
+      $data["SO6"] = array($row["lo6"]);
 
     }
   

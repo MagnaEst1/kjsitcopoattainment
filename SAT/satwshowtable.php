@@ -40,12 +40,12 @@ if ($result->num_rows > 0) {
     echo "<table id=\"tab\" border='1'>";
     echo "<tr>";
     echo "<th>Experiment</th>";
-    echo "<th>LO1</th>";
-    echo "<th>LO2</th>";
-    echo "<th>LO3</th>";
-    echo "<th>LO4</th>";
-    echo "<th>LO5</th>";
-    echo "<th>LO6</th>";
+    echo "<th>SO1</th>";
+    echo "<th>SO2</th>";
+    echo "<th>SO3</th>";
+    echo "<th>SO4</th>";
+    echo "<th>SO5</th>";
+    echo "<th>SO6</th>";
     echo "</tr>";
 
     // Loop through results

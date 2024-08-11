@@ -204,6 +204,26 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     </div>
     <div class="existing-users-container">
       <h1 id="title">Existing Users:</h1>
+      <input type='text' id='search-input' placeholder='Search'>
+<script>
+    var searchInput = document.getElementById('search-input');
+    searchInput.addEventListener('keyup', function() {
+        var searchTerm = searchInput.value.toLowerCase();
+        var tableRows = document.getElementById('department-table').rows;
+        
+        for (var i = 1; i < tableRows.length; i++) {
+            var rowText = '';
+            for (var j = 0; j < tableRows[i].cells.length; j++) {
+                rowText += tableRows[i].cells[j].textContent.toLowerCase();
+            }
+            if (rowText.indexOf(searchTerm) === -1) {
+                tableRows[i].style.display = 'none';
+            } else {
+                tableRows[i].style.display = 'table-row';
+            }
+        }
+    });
+</script>
       <table id="department-table">
           <tr>
           <th>Username</th>

@@ -1,5 +1,4 @@
 <?php
-// Your PHP code here
 ?>
 
 <!-- HTML code -->

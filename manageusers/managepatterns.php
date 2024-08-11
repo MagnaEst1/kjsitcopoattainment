@@ -1,11 +1,8 @@
 
-<head>
-<link rel="stylesheet" type="text/css" href="pattern.css">
-</head>
-<h1>Manage Patterns</h1>
-<div class="op">
 <?php
 session_start();
+
+include 'header.php'; 
 $servername = "localhost";
 $username = "root";
 $password = "ouT5sHs4UbBAKG6";
@@ -25,9 +22,35 @@ if (isset($_SESSION["message"])) {
 // Display all patterns
 $sql = "SELECT * FROM patterns";
 $result = $conn->query($sql);
+?>
+<head>
+<link rel="stylesheet" type="text/css" href="pattern.css">
+</head>
+<h1>Manage Patterns</h1>
+<div class="op"><script>
+    var searchInput = document.getElementById('search-input');
+    searchInput.addEventListener('keyup', function() {
+        var searchTerm = searchInput.value.toLowerCase();
+        var tableRows = document.getElementById('tab').rows;
+        
+        for (var i = 1; i < tableRows.length; i++) {
+            var rowText = '';
+            for (var j = 0; j < tableRows[i].cells.length; j++) {
+                rowText += tableRows[i].cells[j].textContent.toLowerCase();
+            }
+            if (rowText.indexOf(searchTerm) === -1) {
+                tableRows[i].style.display = 'none';
+            } else {
+                tableRows[i].style.display = 'table-row';
+            }
+        }
+    });
+</script>
 
+<h2>Existing Patterns</h2>
+<input type="text" id="search-input" placeholder="Search"><?php
 if ($result->num_rows > 0) {
-    echo "<h2>Existing Patterns</h2>";
+    
     echo "<table id=\"tab\" border='1'>";
     echo "<tr><th>Pattern Name</th><th>Number of Questions</th><th>Labels</th><th>Max Marks</th><th>Pattern Labels</th><th>Edit</th><th>Delete</th></tr>";
     while($row = $result->fetch_assoc()) {

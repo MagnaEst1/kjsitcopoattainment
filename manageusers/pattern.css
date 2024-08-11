@@ -6,6 +6,8 @@ h1{
 color: #a50c22;
 text-align: center;
 font-size: 40px;
+
+animation: float-in 1s;
 }
 
 h2{
@@ -42,7 +44,7 @@ text-align: center;
   }
 
 
-#num_questions,#pattern_name,#max_marks,#labels,#name{
+#num_questions,#pattern_name,#max_marks,#labels,#name, input[type='text']{
     font-family: "Fira Sans Condensed", sans-serif;
   font-size: 20px;
   
@@ -102,7 +104,6 @@ text-align: center;
     text-align: center;
     font-size: 20px;
   width:700px;
-    
   }
   
   #tab th {
@@ -118,3 +119,27 @@ text-align: center;
     background-color: #ccc; /* dark gray background */
     cursor:pointer;
   }
+/* Animations */
+  
+@keyframes float-in {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  
+}

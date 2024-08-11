@@ -49,14 +49,71 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
             echo "Error: " . $sql . "<br>" . $conn->error;
         }
     }
-
+    echo "<h2>Add Subject</h2>";
+    echo "<form method='POST'>";
+    echo "<div id=\"box\">";
+    echo "Subject Name: <input type='text' name='subject_name' ><br><br>";
+    echo "Department: <select name='department_id'>";
+    echo "</div>";
+    
+    // Retrieve departments from the database
+    $sql = "SELECT * FROM departments";
+    $result = $conn->query($sql);
+    
+    if ($result->num_rows > 0) {
+        // Output data of each row
+        while($row = $result->fetch_assoc()) {
+            echo "<option value='". $row["id"]. "'>". $row["department_name"]. "</option>";
+        }
+    }
+    
+    echo "</select><br><br>";
+    echo "Semester: <select name='semester_id'>";
+    
+    // Retrieve semesters from the database
+    $sql = "SELECT * FROM semesters";
+    $result = $conn->query($sql);
+    
+    if ($result->num_rows > 0) {
+        // Output data of each row
+        while($row = $result->fetch_assoc()) {
+            echo "<option value='". $row["semester_id"]. "'>". $row["semester_name"]. "</option>";
+        }
+    }
+    
+    echo "</select><br><br>";
+    echo "<input type='submit' name='add_subject' value='Add' id='butt'>";
+    echo "</form>";
+    
     // Retrieve subjects from the database
     $sql = "SELECT * FROM subjects";
     $result = $conn->query($sql);
 
     // Display subjects in a table
     echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subjstyle.css\"></head>";
-    echo "<h2>Subjects</h2>";
+    
+    echo "<h2>Existing Subjects</h2>";
+    
+echo "<input type='text' id='search-input' placeholder='Search'>";?>
+<script>
+    var searchInput = document.getElementById('search-input');
+    searchInput.addEventListener('keyup', function() {
+        var searchTerm = searchInput.value.toLowerCase();
+        var tableRows = document.getElementById('department-table').rows;
+        
+        for (var i = 1; i < tableRows.length; i++) {
+            var rowText = '';
+            for (var j = 0; j < tableRows[i].cells.length; j++) {
+                rowText += tableRows[i].cells[j].textContent.toLowerCase();
+            }
+            if (rowText.indexOf(searchTerm) === -1) {
+                tableRows[i].style.display = 'none';
+            } else {
+                tableRows[i].style.display = 'table-row';
+            }
+        }
+    });
+</script><?php
     echo "<table border='1' id=\"department-table\" >";
     echo "<tr><th>Subject ID</th><th>Subject Name</th><th>Department</th><th>Semester</th><th>Actions</th></tr>";
 
@@ -86,42 +143,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
         echo "<tr><td colspan='5'>No subjects found.</td></tr>";
     }
     echo "</table>";// Display form for adding a new subject
-    echo "<h2>Add Subject</h2>";
-echo "<form method='POST'>";
-echo "<div id=\"box\">";
-echo "Subject Name: <input type='text' name='subject_name' ><br><br>";
-echo "Department: <select name='department_id'>";
-echo "</div>";
-
-// Retrieve departments from the database
-$sql = "SELECT * FROM departments";
-$result = $conn->query($sql);
-
-if ($result->num_rows > 0) {
-    // Output data of each row
-    while($row = $result->fetch_assoc()) {
-        echo "<option value='". $row["id"]. "'>". $row["department_name"]. "</option>";
-    }
-}
-
-echo "</select><br><br>";
-echo "Semester: <select name='semester_id'>";
-
-// Retrieve semesters from the database
-$sql = "SELECT * FROM semesters";
-$result = $conn->query($sql);
-
-if ($result->num_rows > 0) {
-    // Output data of each row
-    while($row = $result->fetch_assoc()) {
-        echo "<option value='". $row["semester_id"]. "'>". $row["semester_name"]. "</option>";
-    }
-}
-
-echo "</select><br><br>";
-echo "<input type='submit' name='add_subject' value='Add' id='butt'>";
-echo "</form>";
-
+   
 
     $conn->close();
 

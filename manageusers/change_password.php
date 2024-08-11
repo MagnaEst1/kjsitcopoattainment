@@ -17,6 +17,25 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
   <div class="container">
     <h1 id="title">Change Password</h1>
     <form action="change_password.php" method="post">
+    <input type="text" id="search-input" placeholder="Search" onkeyup="searchUser(this.value)">
+   <script>
+  function searchUser(searchTerm) {
+    var options = document.getElementById('user_id').options;
+    var selectedIndex = -1;
+    
+    for (var i = 0; i < options.length; i++) {
+      var optionText = options[i].text.toLowerCase();
+      if (optionText.indexOf(searchTerm.toLowerCase()) !== -1) {
+        selectedIndex = i;
+        break;
+      }
+    }
+    
+    if (selectedIndex !== -1) {
+      document.getElementById('user_id').selectedIndex = selectedIndex;
+    }
+  }
+</script>
       <label for="user_id">Select User:</label>
       <select id="user_id" name="user_id">
         <?php
