@@ -9,7 +9,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
 include 'header.php';
 // Database configuration
 $servername = "localhost";
-$username = "root";
+$username = "coporoot";
 $password = "ouT5sHs4UbBAKG6";
 $dbname = "coponew";
 
@@ -104,7 +104,7 @@ if (!$result) {
     <th>Department Name</th>
   </tr>
   <?php
-  $conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coponew");
+  $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
   if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
   }

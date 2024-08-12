@@ -1,5 +1,5 @@
 <?php
-$conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coposave_data");
+$conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coposave_data");
 $common_id = $_COOKIE['common_id'];
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
@@ -184,7 +184,7 @@ mysqli_close($conn);
 
 // Configuration
 $db_host = 'localhost';
-$db_username = 'root';
+$db_username = 'coporoot';
 $db_password = 'ouT5sHs4UbBAKG6';
 $db_name = 'coponew';
 

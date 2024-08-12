@@ -3,7 +3,7 @@ session_start();
 
 // Database connection settings
 $dbHost = 'localhost';
-$dbUser = 'root';
+$dbUser = 'coporoot';
 $dbPassword = 'ouT5sHs4UbBAKG6';
 $dbName = 'coponew';
 

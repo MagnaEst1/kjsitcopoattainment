@@ -183,7 +183,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
 <label for="department_id">Department:</label>
 <select name="department_id" id="department_id" required>
   <?php
-  $conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coponew");
+  $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
 
   // Check connection
   if (!$conn) {
@@ -233,7 +233,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     <th>Actions</th>
           </tr>
           <?php
-          $conn = mysqli_connect("localhost", "root", "ouT5sHs4UbBAKG6", "coponew");
+          $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
 
           // Check connection
           if (!$conn) {

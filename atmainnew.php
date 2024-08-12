@@ -10,7 +10,7 @@
     include 'eseheader.php';
   // Configuration
 $db_host = 'localhost';
-$db_username = 'root';
+$db_username = 'coporoot';
 $db_password = 'ouT5sHs4UbBAKG6';
 $db_name = 'coponew';
 
@@ -220,7 +220,7 @@ window.onload = function() {
 
 // Configuration
 $db_host = 'localhost';
-$db_username = 'root';
+$db_username = 'coporoot';
 $db_password = 'ouT5sHs4UbBAKG6';
 $db_name = 'coponew';
 

@@ -5,7 +5,7 @@ require_once '../vendor/autoload.php';
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 $db_host = 'localhost';
-$db_username = 'root';
+$db_username = 'coporoot';
 $db_password = 'ouT5sHs4UbBAKG6';
 $db_name = 'coposave_data';
 
@@ -131,7 +131,7 @@ $common_id = $_COOKIE['common_id'];
 
 
 // Update the CE column in the database
-$conn = new mysqli('localhost', 'root', 'ouT5sHs4UbBAKG6', 'coposave_data');
+$conn = new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coposave_data');
 
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);

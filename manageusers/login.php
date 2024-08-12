@@ -31,7 +31,7 @@ if ($payload) {
 	setcookie('username', $username, time() + 18000, '/');
 	// Check if user exists in database
     $db_host = 'localhost';
-    $db_username = 'root';
+    $db_username = 'coporoot';
     $db_password = 'ouT5sHs4UbBAKG6';
     $db_name = 'coponew';
 
@@ -77,7 +77,7 @@ if (substr($username, -12) != "@somaiya.edu") {
 
 // Configuration
 $db_host = 'localhost';
-$db_username = 'root';
+$db_username = 'coporoot';
 $db_password = 'ouT5sHs4UbBAKG6';
 $db_name = 'coponew';
 
