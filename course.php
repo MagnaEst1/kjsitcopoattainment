@@ -120,11 +120,10 @@ foreach ($marksQ6 as $cell) {
 }
 $averages['CO6'] = $sum / $count;
 echo "<h2>CO Levels:</h2>";
-echo "<ul>";
+
 foreach ($averages as $co => $average) {
-    echo "<li>$co: $average</li>";
+    echo "$co: $average<br>";
 }
-echo "</ul>";
 
 // Update the CE column in the database
 $conn = new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coposave_data');
@@ -141,14 +140,14 @@ foreach ($averages as $co => $average) {
     if ($result->num_rows > 0) {
         $query = "UPDATE co_levels SET CE = CAST($average AS FLOAT) WHERE CO = '$co' AND common_id = $common_id";
         if ($conn->query($query) === TRUE) {
-            echo "Record updated successfully for $co";
+            //echo "Record updated successfully for $co";
         } else {
             echo "Error updating record for $co: ". $conn->error;
         }
     } else {
         $query = "INSERT INTO co_levels (Common_ID, CO, CE) VALUES ($common_id, '$co', CAST($average AS FLOAT))";
         if ($conn->query($query) === TRUE) {
-            echo "New record inserted successfully for $co";
+            //echo "New record inserted successfully for $co";
         } else {
             echo "Error inserting new record for $co: ". $conn->error;
         }
