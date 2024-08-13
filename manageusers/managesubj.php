@@ -8,7 +8,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     include 'header.php';
     // Database connection parameters
     $servername = "localhost";
-    $username = "root";
+    $username = "coporoot";
     $password = "ouT5sHs4UbBAKG6";
     $dbname = "coponew";
 

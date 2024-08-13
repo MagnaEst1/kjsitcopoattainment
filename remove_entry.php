@@ -1,7 +1,7 @@
 <?php
 // Database connection settings
 $servername = "localhost";
-$username = "root";
+$username = "coporoot";
 $password = "ouT5sHs4UbBAKG6";
 $dbname = "coponew";
 

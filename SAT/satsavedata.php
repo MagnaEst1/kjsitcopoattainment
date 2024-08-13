@@ -5,7 +5,7 @@
     <?php
     // Database connection details
     $servername = "localhost";
-    $username = "root";
+    $username = "coporoot";
     $password = "ouT5sHs4UbBAKG6";
     $dbname = "coposave_data";
 
@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   // Database connection details
   $servername = "localhost";
-  $username = "root";
+  $username = "coporoot";
   $password = "ouT5sHs4UbBAKG6";
   $dbname = "coposave_data";
 
