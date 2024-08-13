@@ -4,7 +4,7 @@
   ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
-
+ini_set('memory_limit','2048M');
   if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
       // Redirect to login page if not logged in
       header('Location: manageusers/login.html');
