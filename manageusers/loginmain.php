@@ -44,9 +44,9 @@
 			Only Somaiya IDs
 		</p>
         <p></p>
-        <form action="login.php" method="post">
+        <form action="login" method="post">
             <label for="email">Email:</label>
-            <input type="text" id="email" name="email" required value="username@somaiya.edu"   >
+            <input type="text" id="email" name="email" required value="@somaiya.edu"   >
 
             <label for="password">Password:</label>
             <div class="password-input">
