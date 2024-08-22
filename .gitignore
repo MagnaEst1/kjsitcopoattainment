@@ -3,3 +3,4 @@
 manageusers/loginmain.php
 *.xlsx
 manageusers/loginmain.php
+.ftp-deploy-sync-state.json
