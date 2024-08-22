@@ -1,3 +1,5 @@
 /vendor
 /manageusers/loginmain.php
 manageusers/loginmain.php
+*.xlsx
+manageusers/loginmain.php
