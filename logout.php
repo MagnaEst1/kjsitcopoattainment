@@ -1,4 +1,4 @@
 <?php
-header('Location: .\\manageusers\\logout.php');
+header('Location: .\\manageusers\\logout');
 exit;
 ?>

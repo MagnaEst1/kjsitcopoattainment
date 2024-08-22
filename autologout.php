@@ -16,7 +16,7 @@ echo '<script>
   window.onbeforeunload = function() {
     // Make an AJAX request to log out the user
     var xhr = new XMLHttpRequest();
-    xhr.open("GET", "logout.php", true);
+    xhr.open("GET", "logout", true);
     xhr.send();
   };
 </script>';

@@ -163,20 +163,20 @@ body {
                 <span></span>
                 <span></span>
             </li>
-            <li><a href="home.php">Home</a></li>
-            <li><a href="logout.php">Logout</a></li>
-            <li><a href="home.php">Home</a></li>
-            <li><a href="home.php">Home</a></li>
-            <li><a href="home.php">Home</a></li>
-            <li><a href="home.php">Home</a></li>
+            <li><a href="home">Home</a></li>
+            <li><a href="logout">Logout</a></li>
+            <li><a href="home">Home</a></li>
+            <li><a href="home">Home</a></li>
+            <li><a href="home">Home</a></li>
+            <li><a href="home">Home</a></li>
             
         </ul>
         
         <div class="hamburger-menu">
             <ul>
-                <li><a href="change_password.php">Change Password</a></li>
-                <li><a href="home.php">Home</a></li>
-                <li><a href="home.php">Home</a></li>
+                <li><a href="change_password">Change Password</a></li>
+                <li><a href="home">Home</a></li>
+                <li><a href="home">Home</a></li>
             
                 <!-- Add more menu items here -->
             </ul>

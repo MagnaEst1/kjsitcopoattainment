@@ -92,8 +92,8 @@ else {
       echo "<td>" . number_format($row["average"], 2) . "</td>";
       echo "<td>";
       echo "<div class=\"incell\">";
-      echo "<button id=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'>Remove</button>";
-      echo "<button id=\"inbutt\" onclick='location.href=\"showtable.php?run_query=true&common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
+      echo "<button id=\"inbutt\" onclick='location.href=\"remove_entry?id=" . $row["id"] . "\"'>Remove</button>";
+      echo "<button id=\"inbutt\" onclick='location.href=\"showtable?run_query=true&common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
       echo "<button id=\"inbutt\" class=\"edit-button\">Edit</button>";
       echo "</div>";
       echo "</td>"; 

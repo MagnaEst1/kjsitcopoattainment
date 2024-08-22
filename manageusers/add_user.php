@@ -2,10 +2,10 @@
 session_start();// Check if the user is logged in
 if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user_role'] != 'admin') {
     // Redirect to login page if not logged in
-    header('Location: logout.php');
+    header('Location: logout');
     exit;
 }else {
-  include 'header.php';
+  include 'header';
 ?>
   <html>
 <head>
@@ -154,7 +154,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
   <div style="text-align: center;">
     <div class="container">
       <h1 id="title">Add User</h1>
-      <form action="process_add_user.php" method="post">
+      <form action="process_add_user" method="post">
         
       <label for="name">Name:</label>
 <input type="text" id="name" name="name" required><br>
@@ -252,7 +252,7 @@ echo "<td>" . $row['username'] . "</td>";
 echo "<td>" . $row['name'] . "</td>";
 echo "<td>" . $row['department_name'] . "</td>";
 echo "<td>" . ($row['role'] == 'user' ? 'Faculty' : ($row['role'] == 'admin' ? 'Admin' : $row['role'])) . "</td>";
-echo "<td><a href='remove_user.php?id=" . $row['id'] . "'>Remove</a></td>";
+echo "<td><a href='remove_user?id=" . $row['id'] . "'>Remove</a></td>";
 echo "</tr>";
 }
           ?>

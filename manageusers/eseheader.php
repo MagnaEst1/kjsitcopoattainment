@@ -193,20 +193,20 @@ body {
                 <span></span>
                 <span></span>
             </li>
-            <li><a href="home.php">TERM TEST 1</a></li>
-            <li><a href="logout.php">LOGOUT</a></li>
-            <li><a href="home.php">IA</a></li>
-            <li><a href="home.php">ASSIGNMENT</a></li>
-            <li><a href="home.php">END SEM</a></li>
-            <li><a href="home.php">TERM TEST 2</a></li>
+            <li><a href="home">TERM TEST 1</a></li>
+            <li><a href="logout">LOGOUT</a></li>
+            <li><a href="home">IA</a></li>
+            <li><a href="home">ASSIGNMENT</a></li>
+            <li><a href="home">END SEM</a></li>
+            <li><a href="home">TERM TEST 2</a></li>
             
         </ul>
         
         <div class="hamburger-menu ">
             <ul>
-                <li><a href="change_password.php">Change Password</a></li>
-                <li><a href="home.php">Home</a></li>
-                <li><a href="home.php">Home</a></li>
+                <li><a href="change_password">Change Password</a></li>
+                <li><a href="home">Home</a></li>
+                <li><a href="home">Home</a></li>
             
                 <!-- Add more menu items here -->
             </ul>

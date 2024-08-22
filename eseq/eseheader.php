@@ -132,19 +132,19 @@ body {
     </div>
     <div  class="header animate-slide-up">
         <ul>
-            <li><a href="../user_dashboard.php">DASHBOARD</a></li>
+            <li><a href="../user_dashboard">DASHBOARD</a></li>
             <li><a href="../at.html">TERM TEST 1</a></li>
             <li><a href="../at1.html">TERM TEST 2</a></li>
             
-            <li><a href="../ia.php">IA</a></li>
-            <li><a href="../assgn.php">ASSIGNMENT 1</a></li>
-            <li><a href="../assgn1.php">ASSIGNMENT 2</a></li>
-            <li><a href="ese.php">END SEM</a></li>
+            <li><a href="../ia">IA</a></li>
+            <li><a href="../assgn">ASSIGNMENT 1</a></li>
+            <li><a href="../assgn1">ASSIGNMENT 2</a></li>
+            <li><a href="ese">END SEM</a></li>
             
             
-            <li><a href="../coursemain.php">COURSE EXIT</a></li>
+            <li><a href="../coursemain">COURSE EXIT</a></li>
             
-            <li><a href="../logout.php">LOGOUT</a></li>
+            <li><a href="../logout">LOGOUT</a></li>
             
         </ul>
        

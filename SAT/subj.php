@@ -97,9 +97,9 @@ document.cookie = 'Pattern=' + pattern + '; expires=Fri, 31 Dec 9999 23:59:59 GM
     document.cookie = 'subject_name=' + subject + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'department_id=' + departmentId +'; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     if (pattern == 'With TW') {
-        window.location.href = 'satwithtwmain.php';
+        window.location.href = 'satwithtwmain';
     } else if (pattern == 'Without TW') {
-        window.location.href = 'satmain.php';
+        window.location.href = 'satmain';
     }
 }
 

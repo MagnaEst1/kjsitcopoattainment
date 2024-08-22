@@ -2,7 +2,7 @@
 <?php
 session_start();
 
-include 'header.php'; 
+include 'header'; 
 $servername = "localhost";
 $username = "coporoot";
 $password = "ouT5sHs4UbBAKG6";

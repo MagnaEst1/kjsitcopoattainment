@@ -1,6 +1,6 @@
 /vendor
-/manageusers/loginmain.php
-manageusers/loginmain.php
+/manageusers/loginmain
+manageusers/loginmain
 *.xlsx
-manageusers/loginmain.php
+manageusers/loginmain
 .ftp-deploy-sync-state.json

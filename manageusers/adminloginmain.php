@@ -46,7 +46,7 @@
 			Only Somaiya IDs
 		</p>
         <p></p>
-        <form action="adminlogin.php" method="post">
+        <form action="adminlogin" method="post">
             <label for="email">Email:</label>
             <input type="text" id="email" name="email" required value="admin@somaiya.edu"   >
 

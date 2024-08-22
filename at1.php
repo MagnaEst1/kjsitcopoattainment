@@ -257,7 +257,7 @@ echo "Error: " . $pattern_sql . "<br>" . $conn->error;
 }
 }*/
 echo "<br><br>";
-echo "<button id=\"butt\" onclick=\"location.href='assgn.php'\">Continue</button>";
+echo "<button id=\"butt\" onclick=\"location.href='assgn'\">Continue</button>";
 echo " ";
 echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
 
@@ -283,5 +283,5 @@ foreach ($coLevels as $co => $data) {
 }
 
 mysqli_close($conn);
-//header('Location: assgn.php');
+//header('Location: assgn');
 ?>

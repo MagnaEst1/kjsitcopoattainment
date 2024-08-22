@@ -173,7 +173,7 @@ echo $result;
 echo "<br><br>";
 echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
 echo " ";
-echo "<button onclick=\"location.href='atmain.php'\" id=\"butt\">Back</button>";
+echo "<button onclick=\"location.href='atmain'\" id=\"butt\">Back</button>";
 
 /*if ($pattern == 'Pattern 1') {
     // Insert data into MySQL database

@@ -7,9 +7,9 @@
       exit;
 }
   else{
-    include 'eseheader.php';
+    include 'eseheader';
   
-    //include '.\\manageusers\\header.php';?>
+    //include '.\\manageusers\\header';?>
     <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +23,7 @@
 <b>
 
 <div class="op"  id="atmain"> 
-<form method="post" action="at.php" enctype="multipart/form-data" id="atForm">
+<form method="post" action="at" enctype="multipart/form-data" id="atForm">
   <label for="pattern">Select Test Pattern:</label>
   <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
     <option value="Pattern 1">Pattern 1 (30 marks)</option>
@@ -243,9 +243,9 @@ document.getElementById('atForm').addEventListener('submit', function(event) {
   // Get form data
   var formData = new FormData(this);
 
-  // Send form data to at.php using AJAX
+  // Send form data to at using AJAX
   var xhr = new XMLHttpRequest();
-  xhr.open('POST', 'at.php', true);
+  xhr.open('POST', 'at', true);
   xhr.onload = function() {
     if (xhr.status === 200) {
       // Display the result
@@ -293,7 +293,7 @@ if ($conn->connect_error) {
 function updateTT1() {
   const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
   const xhr = new XMLHttpRequest();
-  xhr.open("POST", "update_tt1.php", true);
+  xhr.open("POST", "update_tt1", true);
   xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
   xhr.send("common_id=" + idValue);
 }

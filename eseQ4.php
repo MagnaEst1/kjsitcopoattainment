@@ -166,7 +166,7 @@ foreach ($coLevels as $co => $data) {
 echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
 echo $result;
 echo "<br><br>";
-echo "<button onclick=\"location.href='showtable.php?run_query=true'\">Continue</button>";
+echo "<button onclick=\"location.href='showtable?run_query=true'\">Continue</button>";
 echo " ";
 echo "<button onclick=\"history.go(-1)\">Back</button>";
 

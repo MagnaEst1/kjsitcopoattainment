@@ -102,7 +102,7 @@ if ($count > 0) {
     echo "No data available to calculate average.";
 }
 
-echo "<button onclick=\"location.href='showtable.php?run_query=true'\">Continue</button>";
+echo "<button onclick=\"location.href='showtable?run_query=true'\">Continue</button>";
 mysqli_close($conn);
 }
 ?>

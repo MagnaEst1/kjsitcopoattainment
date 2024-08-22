@@ -5,7 +5,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
     header('Location: login.html');
     exit;
 }else {
-  include 'eseheader.php';
+  include 'eseheader';
   
 $common_id =$_COOKIE['common_id'];
 ?><!DOCTYPE html>
@@ -28,25 +28,25 @@ $common_id =$_COOKIE['common_id'];
   
   <h1>End Semester Exam Attainment</h1>
 
-    <iframe src="eseQ1main.php"></iframe>
+    <iframe src="eseQ1main"></iframe>
 
  
-    <iframe src="eseQ2main.php"></iframe>
+    <iframe src="eseQ2main"></iframe>
 
   
-    <iframe src="eseQ3main.php"></iframe>
-    <iframe src="eseQ4main.php"></iframe>
+    <iframe src="eseQ3main"></iframe>
+    <iframe src="eseQ4main"></iframe>
    
 
 <script>
 function updateTT1() {
   const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
   const xhr = new XMLHttpRequest();
-  xhr.open("POST", "../update_ese.php", true);
+  xhr.open("POST", "../update_ese", true);
   xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
   xhr.send("common_id=" + idValue);
 }
 </script>
-<button id="butt" onclick="updateTT1(); location.href='../coursemain.php'">Continue</button> </body>
+<button id="butt" onclick="updateTT1(); location.href='../coursemain'">Continue</button> </body>
 </html>
   <?php }?>

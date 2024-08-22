@@ -131,12 +131,12 @@ body {
     <div  class="header animate-float-in">
         <ul>
             </li>
-            <li><a href="add_user.php">Manage Users</a></li>
-            <li><a href="change_password.php">Change Password</a></li>
-            <li><a href="managedept.php">Manage Departments</a></li>
-            <li><a href="managesubj.php">Manage Subjects</a></li>
-            <li><a href="managepatterns.php">Manage Pattern</a></li>
-            <li><a href="adminlogout.php">Logout</a></li>
+            <li><a href="add_user">Manage Users</a></li>
+            <li><a href="change_password">Change Password</a></li>
+            <li><a href="managedept">Manage Departments</a></li>
+            <li><a href="managesubj">Manage Subjects</a></li>
+            <li><a href="managepatterns">Manage Pattern</a></li>
+            <li><a href="adminlogout">Logout</a></li>
             
         </ul>
         

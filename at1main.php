@@ -10,7 +10,7 @@
 
 
   else{
-    include 'eseheader.php';?>
+    include 'eseheader';?>
     <!DOCTYPE html>
 <html>
 <head>
@@ -24,7 +24,7 @@
 
 <div class="op">
 
-<form method="post" action="at1.php" enctype="multipart/form-data" id="atForm">
+<form method="post" action="at1" enctype="multipart/form-data" id="atForm">
   <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
   
   <!---<label for="pattern">Select Test Pattern:</label>
@@ -300,9 +300,9 @@ document.getElementById('atForm').addEventListener('submit', function(event) {
   // Get form data
   var formData = new FormData(this);
 
-  // Send form data to at.php using AJAX
+  // Send form data to at using AJAX
   var xhr = new XMLHttpRequest();
-  xhr.open('POST', 'at1.php', true);
+  xhr.open('POST', 'at1', true);
   xhr.onload = function() {
     if (xhr.status === 200) {
       // Display the result
@@ -336,9 +336,9 @@ document.getElementById('atForm').addEventListener('submit', function(event) {
   // Get form data
   var formData = new FormData(this);
 
-  // Send form data to at.php using AJAX
+  // Send form data to at using AJAX
   var xhr = new XMLHttpRequest();
-  xhr.open('POST', 'at1.php', true);
+  xhr.open('POST', 'at1', true);
   xhr.onload = function() {
     if (xhr.status === 200) {
       // Display the result
@@ -370,7 +370,7 @@ window.onload = function() {
 function updateTT1() {
   const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
   const xhr = new XMLHttpRequest();
-  xhr.open("POST", "update_tt2.php", true);
+  xhr.open("POST", "update_tt2", true);
   xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
   xhr.send("common_id=" + idValue);
 }

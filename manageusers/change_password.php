@@ -1,4 +1,4 @@
-<!-- change_password.php -->
+<!-- change_password -->
 <?php 
 session_start();// Check if the user is logged in
 if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user_role'] != 'admin') {
@@ -6,7 +6,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
   header('Location: adminlogin.html');
   exit;
 }else {
-  include 'header.php';
+  include 'header';
 ?>
 <html>
 <head>
@@ -16,7 +16,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
 <body>
   <div class="container">
     <h1 id="title">Change Password</h1>
-    <form action="change_password.php" method="post">
+    <form action="change_password" method="post">
     <input type="text" id="search-input" placeholder="Search" onkeyup="searchUser(this.value)">
    <script>
   function searchUser(searchTerm) {

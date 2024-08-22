@@ -13,14 +13,14 @@
 <body>
   <h1>End Semester Exam Attainment</h1>
 
-    <iframe src="eseQ1main.php"></iframe>
+    <iframe src="eseQ1main"></iframe>
 
  
-    <iframe src="eseQ2main.php"></iframe>
+    <iframe src="eseQ2main"></iframe>
 
   
-    <iframe src="eseQ3main.php"></iframe>
+    <iframe src="eseQ3main"></iframe>
     
-    <iframe src="eseQ4main.php"></iframe>
+    <iframe src="eseQ4main"></iframe>
 </body>
 </html>

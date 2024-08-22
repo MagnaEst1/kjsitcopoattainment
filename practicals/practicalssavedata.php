@@ -106,7 +106,7 @@ if ($result->num_rows > 0) {
     }
   
     echo "</table><br>";
-    ?><button type="button" id="butt" onclick="window.location.href='practicalsshowtable.php?common_id=' + document.getElementById('common_id').value.split(',')[0];">Show Full Table</button>
+    ?><button type="button" id="butt" onclick="window.location.href='practicalsshowtable?common_id=' + document.getElementById('common_id').value.split(',')[0];">Show Full Table</button>
     <?php
   } else {
     echo "No data available";

@@ -102,7 +102,7 @@ if ($result->num_rows > 0) {
     }
   
     echo "</table><br>";
-    ?><button type="button" id="butt" onclick="window.location.href='../user_dashboard.php?common_id=' + document.getElementById('common_id').value.split(',')[0];">Continue</button>
+    ?><button type="button" id="butt" onclick="window.location.href='../user_dashboard?common_id=' + document.getElementById('common_id').value.split(',')[0];">Continue</button>
     <?php
   } else {
     echo "No data available";

@@ -89,7 +89,7 @@ function setCookiesAndRedirect() {
     document.cookie = 'department_name=' + getDepartmentName(departmentId) + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'subject_name=' + subject + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'department_id=' + departmentId +'; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
-    window.location.href = 'save_data.php';
+    window.location.href = 'save_data';
 }
 
 function getDepartmentName(departmentId) {

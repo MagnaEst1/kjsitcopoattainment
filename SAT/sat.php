@@ -269,7 +269,7 @@ $output .= "</table>";
 
 echo $output;
 ?>
-<button id="butt" onclick="location.href='../user_dashboard.php'">Continue</button> </body>
+<button id="butt" onclick="location.href='../user_dashboard'">Continue</button> </body>
 <?php
 echo " ";
 

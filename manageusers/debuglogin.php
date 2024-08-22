@@ -28,7 +28,7 @@
             // Handle the CredentialResponse object
             console.log(response.credential);
             // Send the ID token to the server to verify
-            fetch('login.php', {
+            fetch('login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded'
