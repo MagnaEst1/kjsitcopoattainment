@@ -59,13 +59,13 @@ setcookie("subject_name", $subject_name);
         // Display table
         echo "<table id=\"tab\" border='1'>";
         echo "<tr><th>Column</th><th>Value</th><th>Actions</th></tr>";
-        echo "<tr><td>TT1</td><td>". (boolval($row['TT1'])? "&#10004;" : ""). "</td><td><a href='atmain'>Edit</a></td></tr>";
-        echo "<tr><td>TT2</td><td>". (boolval($row['TT2'])? "&#10004;" : ""). "</td><td><a href='at1main'>Edit</a></td></tr>";
-        echo "<tr><td>A1</td><td>". (boolval($row['A1'])? "&#10004;" : ""). "</td><td><a href='assgn'>Edit</a></td></tr>";
-        echo "<tr><td>A2</td><td>". (boolval($row['A2'])? "&#10004;" : ""). "</td><td><a href='assgn1'>Edit</a></td></tr>";
-        echo "<tr><td>IA</td><td>". (boolval($row['IA'])? "&#10004;" : ""). "</td><td><a href='ia'>Edit</a></td></tr>";
-        echo "<tr><td>ESE</td><td>". (boolval($row['ESE'])? "&#10004;" : ""). "</td><td><a href='eseq/ese'>Edit</a></td></tr>";
-        echo "<tr><td>CE</td><td>". (boolval($row['CE'])? "&#10004;" : ""). "</td><td><a href='coursemain'>Edit</a></td></tr>";
+        echo "<tr><td>TT1</td><td>". (boolval($row['TT1'])? "&#10004;" : ""). "</td><td><a href='atmain.php'>Edit</a></td></tr>";
+        echo "<tr><td>TT2</td><td>". (boolval($row['TT2'])? "&#10004;" : ""). "</td><td><a href='at1main.php'>Edit</a></td></tr>";
+        echo "<tr><td>A1</td><td>". (boolval($row['A1'])? "&#10004;" : ""). "</td><td><a href='assgn.php'>Edit</a></td></tr>";
+        echo "<tr><td>A2</td><td>". (boolval($row['A2'])? "&#10004;" : ""). "</td><td><a href='assgn1.php'>Edit</a></td></tr>";
+        echo "<tr><td>IA</td><td>". (boolval($row['IA'])? "&#10004;" : ""). "</td><td><a href='ia.php'>Edit</a></td></tr>";
+        echo "<tr><td>ESE</td><td>". (boolval($row['ESE'])? "&#10004;" : ""). "</td><td><a href='eseq/ese.php'>Edit</a></td></tr>";
+        echo "<tr><td>CE</td><td>". (boolval($row['CE'])? "&#10004;" : ""). "</td><td><a href='coursemain.php'>Edit</a></td></tr>";
         echo "</table>";
     } else {
         echo "No data found for common_id: $common_id";

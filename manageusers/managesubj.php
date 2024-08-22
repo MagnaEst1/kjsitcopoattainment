@@ -5,7 +5,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     header('Location: adminlogin.html');
     exit;
 }else {
-    include 'header';
+    include 'header.php';
     // Database connection parameters
     $servername = "localhost";
     $username = "coporoot";

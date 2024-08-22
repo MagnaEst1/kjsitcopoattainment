@@ -12,7 +12,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 }
 else{
   if (!isset($_GET['ajax']) || $_GET['ajax'] !== '1') {
-    include 'eseheader';
+    include 'eseheader.php';
 }  
 
   // Function to determine the level based on percentage and given ranges
@@ -62,12 +62,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   echo "<br><br>";
   $pattern =$_COOKIE['pattern'];
  if ($pattern=='Pattern 2') {
-  echo "<button id=\"butt\"  onclick=\"location.href='eseq/ese'\">Continue</button>";
+  echo "<button id=\"butt\"  onclick=\"location.href='eseq/ese.php'\">Continue</button>";
   echo " ";
 
  }
  else {
-echo "<button id=\"butt\" onclick=\"location.href='ia'\">Continue</button>";
+echo "<button id=\"butt\" onclick=\"location.href='ia.php'\">Continue</button>";
 echo " ";
 
  }
@@ -126,7 +126,7 @@ $common_id =$_COOKIE['common_id'];
         event.preventDefault();
         var formData = new FormData(document.getElementById('myForm'));
         var xhr = new XMLHttpRequest();
-        xhr.open('POST', './assgn1?ajax=1', true);
+        xhr.open('POST', './assgn1.php?ajax=1', true);
         xhr.onload = function() {
             if (xhr.status === 200) {
                 document.getElementById('result').innerHTML = xhr.responseText;
@@ -154,7 +154,7 @@ window.onload = function() {
 function updateTT1() {
   const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
   const xhr = new XMLHttpRequest();
-  xhr.open("POST", "update_a2", true);
+  xhr.open("POST", "update_a2.php", true);
   xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
   xhr.send("common_id=" + idValue);
 }

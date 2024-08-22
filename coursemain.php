@@ -7,9 +7,9 @@
       exit;
 }
   else{
-    include 'eseheader';
+    include 'eseheader.php';
   
-    //include '.\\manageusers\\header';?>
+    //include '.\\manageusers\\header.php';?>
     <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +22,7 @@
 <h1>Course Exit Attainment</h1>
 
 <div class="op"> 
-<form method="post" action="course" enctype="multipart/form-data" id="courseForm">
+<form method="post" action="course.php" enctype="multipart/form-data" id="courseForm">
   
 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
 
@@ -38,9 +38,9 @@ document.getElementById('courseForm').addEventListener('submit', function(event)
   // Get form data
   var formData = new FormData(this);
 
-  // Send form data to course using AJAX
+  // Send form data to course.php using AJAX
   var xhr = new XMLHttpRequest();
-  xhr.open('POST', 'course', true);
+  xhr.open('POST', 'course.php', true);
   xhr.onload = function() {
     if (xhr.status === 200) {
       // Display the result
@@ -71,7 +71,7 @@ window.onload = function() {
 function updateTT1() {
   const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
   const xhr = new XMLHttpRequest();
-  xhr.open("POST", "update_ce", true);
+  xhr.open("POST", "update_ce.php", true);
   xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
   xhr.send("common_id=" + idValue);
 }

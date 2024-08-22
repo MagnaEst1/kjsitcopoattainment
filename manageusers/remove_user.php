@@ -23,6 +23,6 @@ mysqli_close($conn);
 ?>
 <script>
     setTimeout(function() {
-        window.location.href = "add_user";
+        window.location.href = "add_user.php";
     }, 2000);
 </script>

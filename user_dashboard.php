@@ -62,32 +62,32 @@ echo "<div class=\"butt-wrap\" >";
     
     echo "<label id=\"userdata1\"><u>Theory:</u></label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
-    echo "<button id=\"butt\" onclick=\"location.href='subj'\">Add</button><br><br>";
+    echo "<button id=\"butt\" onclick=\"location.href='subj.php'\">Add</button><br><br>";
     
     echo "<label id=\"userdata\">Continue progress from the last session: </label>";
-    echo "<button id=\"butt\" onclick='location.href=\"edit\"'>Edit</button><br><br>";
+    echo "<button id=\"butt\" onclick='location.href=\"edit.php\"'>Edit</button><br><br>";
     echo "<label id=\"userdata\">Archives: </label>";
-    echo "<button id=\"butt\" onclick=\"location.href='added'\">Show</button><br><br>";
+    echo "<button id=\"butt\" onclick=\"location.href='added.php'\">Show</button><br><br>";
     echo "</div>";
    
     echo "<div class=\"lowbutt\">";
     echo "<label id=\"userdata1\"><u>Practicals:</u></label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
-    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='practicals/subj'\">Add</button><br><br>";
+    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='practicals/subj.php'\">Add</button><br><br>";
     echo "<label id=\"userdata\">Archives:  </label>";
-    echo "<button id=\"butt\" onclick=\"location.href='practicals/practicalssavedata'\">Show</button><br><br>";
+    echo "<button id=\"butt\" onclick=\"location.href='practicals/practicalssavedata.php'\">Show</button><br><br>";
     echo "</div>";
     echo "<div class=\"lowbutt\">";
     echo "<label id=\"userdata1\"><u>SAT: </label></u>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
-    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='SAT/subj'\">Add</button><br><br>";
+    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='SAT/subj.php'\">Add</button><br><br>";
     echo "<label id=\"userdata\">Archives(without TW):  </label>";
-    echo "<button id=\"butt\" onclick=\"location.href='SAT/satsavedata'\">Show</button><br><br>";
+    echo "<button id=\"butt\" onclick=\"location.href='SAT/satsavedata.php'\">Show</button><br><br>";
     echo "<label id=\"userdata\">Archives (with TW):  </label>";
-    echo "<button id=\"butt\" onclick=\"location.href='SAT/satwsavedata'\">Show</button><br><br>";
+    echo "<button id=\"butt\" onclick=\"location.href='SAT/satwsavedata.php'\">Show</button><br><br>";
     echo "</div>";
     echo "</div><br><br>";
-    echo "<button id=\"butt\" onclick='location.href=\"logout\"'>Logout</button>";
+    echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
     
     $conn->close();
   }
@@ -98,7 +98,7 @@ echo "<div class=\"butt-wrap\" >";
     document.cookie = 'subject_name=' + subjectName;
     document.cookie = 'department_name=' + departmentName;
     document.cookie = 'common_id=' + commonId;
-    location.href = 'atmain'; // redirect to edit entry page
+    location.href = 'atmain.php'; // redirect to edit entry page
   }
 
   document.addEventListener('DOMContentLoaded', function() {

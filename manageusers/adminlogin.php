@@ -4,7 +4,7 @@
 <?php
 // Start a session
 session_start();
-//include 'header';
+//include 'header.php';
 
 
 // Get form data
@@ -13,7 +13,7 @@ $password = $_POST['password'];
 
 // Check if email address ends with "@somaiya.edu"
 if (substr($username, -12) != "@somaiya.edu") {
-    header('Location: adminloginmain?error=invalid_email');
+    header('Location: adminloginmain.php?error=invalid_email');
     exit; // stop script execution
 }
 
@@ -80,7 +80,7 @@ if ($result->num_rows > 0) {
 					</div>
 					<script>
 						setTimeout(function() {
-							window.location.href = "dashboard";
+							window.location.href = "dashboard.php";
 						}, 2000); // redirect after 2 seconds
 					</script>
 				</body>
@@ -124,12 +124,12 @@ if ($result->num_rows > 0) {
 		}
 	}  else {
 		// Login failed, display error message
-		header('Location: adminloginmain?error=invalid_usernameorpassword');
+		header('Location: adminloginmain.php?error=invalid_usernameorpassword');
 		exit; // stop script execution
 	}
 } else {
 	// Username not found, display error message
-	header('Location: adminloginmain?error=invalid_usernameorpassword');
+	header('Location: adminloginmain.php?error=invalid_usernameorpassword');
 	exit; // stop script execution
 }
 

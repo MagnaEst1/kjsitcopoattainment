@@ -20,7 +20,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 <h1> |Q.3| </h1>
 
 <div class="op">
-<form method="post" action="eseQ3" enctype="multipart/form-data">
+<form method="post" action="eseQ3.php" enctype="multipart/form-data">
  
   
   <h2>Target Values (Percentages):</h2>

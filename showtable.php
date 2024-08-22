@@ -179,7 +179,7 @@ if ($count_ce > 0) {
 $daverage=(0.8*$average+0.2*$ceaverage);
 echo "The Total Attainment is: ". number_format($daverage, 2). "<br>";
 echo "</div>";
-echo "<button id=\"butt\" onclick=\"location.href='user_dashboard'\">Continue</button>";
+echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
 mysqli_close($conn);
 
 // Configuration

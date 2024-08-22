@@ -13,7 +13,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 }
 else{
   if (!isset($_GET['ajax']) || $_GET['ajax'] !== '1') {
-    include 'eseheader';
+    include 'eseheader.php';
 }
 // Function to determine the level based on percentage and given ranges
 function determine_level($percentage, $upper_range, $lower_range) {
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   echo "<br><br>";
   $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coposave_data");
   
-  echo "<button id=\"butt\" onclick=\"location.href='eseq/ese'\">Continue</button>";
+  echo "<button id=\"butt\" onclick=\"location.href='eseq/ese.php'\">Continue</button>";
 
 
 if (!$conn) {
@@ -132,7 +132,7 @@ for ($i = 1; $i <= 6; $i++) {
         event.preventDefault();
         var formData = new FormData(document.getElementById('myForm'));
         var xhr = new XMLHttpRequest();
-        xhr.open('POST', './ia?ajax=1', true);
+        xhr.open('POST', './ia.php?ajax=1', true);
         xhr.onload = function() {
             if (xhr.status === 200) {
                 document.getElementById('result').innerHTML = xhr.responseText;
@@ -161,7 +161,7 @@ window.onload = function() {
 function updateTT1() {
   const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
   const xhr = new XMLHttpRequest();
-  xhr.open("POST", "update_ia", true);
+  xhr.open("POST", "update_ia.php", true);
   xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
   xhr.send("common_id=" + idValue);
 }

@@ -19,7 +19,7 @@
 <body>
   <div class="op">
     <h1>Practicals</h1>
-    <form id="marks-form" action="practicals" method="post" enctype="multipart/form-data">
+    <form id="marks-form" action="practicals.php" method="post" enctype="multipart/form-data">
     
     <label for="marks">Marks:</label>
     <input type="file" class="inputfile" accept=".xlsx" name="marks_file" required>
@@ -70,7 +70,7 @@
         form.addEventListener('submit', (e) => {
             e.preventDefault(); 
             const formData = new FormData(form);
-            fetch('practicals', {
+            fetch('practicals.php', {
                 method: 'POST',
                 body: formData
             })
@@ -99,7 +99,7 @@
 <h1>Practicals Exit Attainment</h1>
 
 <div class="op"> 
-<form method="post" action="practicalse" enctype="multipart/form-data" id="courseForm">
+<form method="post" action="practicalse.php" enctype="multipart/form-data" id="courseForm">
   
 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
 
@@ -115,9 +115,9 @@ document.getElementById('courseForm').addEventListener('submit', function(event)
   // Get form data
   var formData = new FormData(this);
 
-  // Send form data to course using AJAX
+  // Send form data to course.php using AJAX
   var xhr = new XMLHttpRequest();
-  xhr.open('POST', 'practicalse', true);
+  xhr.open('POST', 'practicalse.php', true);
   xhr.onload = function() {
     if (xhr.status === 200) {
       // Display the result
@@ -148,7 +148,7 @@ window.onload = function() {
 function updateTT1() {
   const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
   const xhr = new XMLHttpRequest();
-  xhr.open("POST", "update_ce", true);
+  xhr.open("POST", "update_ce.php", true);
   xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
   xhr.send("common_id=" + idValue);
 }

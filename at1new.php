@@ -165,7 +165,7 @@ echo "<script>document.getElementById('result').innerHTML = '$result';</script>"
 echo $result;
 
 echo "<br><br>";
-echo "<button id=\"butt\" onclick=\"location.href='assgn'\">Continue</button>";
+echo "<button id=\"butt\" onclick=\"location.href='assgn.php'\">Continue</button>";
 echo " ";
 echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
 
@@ -210,5 +210,5 @@ else{
 
 
 
-//header('Location: assgn');
+//header('Location: assgn.php');
 ?>

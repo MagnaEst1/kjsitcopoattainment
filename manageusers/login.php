@@ -5,7 +5,7 @@
 
 session_start();
 
-//include 'header';
+//include 'header.php';
 
 // Verify the ID token
 if (isset($_POST['credential'])) {
@@ -50,11 +50,11 @@ if ($payload) {
 
     if ($result->num_rows > 0) {
         // User exists, proceed with login
-        header('Location: ../user_dashboard');
+        header('Location: ../user_dashboard.php');
         exit;
     } else {
         
-    header('Location: loginmain?error=Not%20registered%20with%20us');
+    header('Location: loginmain.php?error=Not%20registered%20with%20us');
     exit; // stop script execution
     }
 	
@@ -71,7 +71,7 @@ $password = $_POST['password'];
 
 // Check if email address ends with "@somaiya.edu"
 if (substr($username, -12) != "@somaiya.edu") {
-    header('Location: loginmain?error=Please%20use%20Somaiya%20ID');
+    header('Location: loginmain.php?error=Please%20use%20Somaiya%20ID');
     exit; // stop script execution
 }
 
@@ -110,7 +110,7 @@ if ($result->num_rows > 0) {
 		
 		if ($user_role == 'user' || $user_role == 'admin') {
 			// Admin user, allow access to dashboard	
-		if ($user_role == 'admin') {header('Location: adminloginmain');
+		if ($user_role == 'admin') {header('Location: adminloginmain.php');
 		exit;}
 			$_SESSION['logged_in'] = true;
 			$_SESSION['user_role'] = 'user';
@@ -149,7 +149,7 @@ if ($result->num_rows > 0) {
 				</div>
 				<script>
 					setTimeout(function() {
-						window.location.href = ".\\..\\user_dashboard";
+						window.location.href = ".\\..\\user_dashboard.php";
 					}, 2000); // redirect after 2 seconds
 				</script>
 			</body>
@@ -158,13 +158,13 @@ if ($result->num_rows > 0) {
 		exit; // stop script execution
 	} }else {
 		// Login failed, display error message
-		header('Location: loginmain?error=Invalid%20Password');
+		header('Location: loginmain.php?error=Invalid%20Password');
 		
 		exit; // stop script execution
 	}
 } else {
 	// Username not found, display error message
-	header('Location: loginmain?error=Invalid%20Username');
+	header('Location: loginmain.php?error=Invalid%20Username');
 	exit; // stop script execution
 }
 

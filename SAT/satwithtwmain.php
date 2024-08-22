@@ -19,7 +19,7 @@
 <body>
   <div class="op">
     <h1>SAT with TW</h1>
-    <form id="marks-form" action="practicals" method="post" enctype="multipart/form-data">
+    <form id="marks-form" action="practicals.php" method="post" enctype="multipart/form-data">
     
     <label for="marks">Marks:</label>
     <input type="file" class="inputfile" accept=".xlsx" name="marks_file" required>
@@ -70,7 +70,7 @@
         form.addEventListener('submit', (e) => {
             e.preventDefault(); 
             const formData = new FormData(form);
-            fetch('satw', {
+            fetch('satw.php', {
                 method: 'POST',
                 body: formData
             })

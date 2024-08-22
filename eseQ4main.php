@@ -19,7 +19,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 <h1>End Semester Exam Q4 Attainment</h1>
 
 
-<form method="post" action="eseQ4" enctype="multipart/form-data">
+<form method="post" action="eseQ4.php" enctype="multipart/form-data">
   <input type="file" name="excel_file" accept=".xlsx">
 
   

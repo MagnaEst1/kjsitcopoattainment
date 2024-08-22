@@ -43,42 +43,42 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
         <button
         class="buttons" id="butt"
         onclick=
-        "window.location.href = 'adminlogout';"
+        "window.location.href = 'adminlogout.php';"
     >
         Logout
     </button><br>
         <button
             class="buttons"id="butt"
             onclick=
-            "window.location.href = 'add_user';"
+            "window.location.href = 'add_user.php';"
         >
             Manage Users
         </button><br>
         <button
             class="buttons" id="butt"
             onclick=
-            "window.location.href = 'change_password';"
+            "window.location.href = 'change_password.php';"
         >
             Change Password
         </button><br>
         <button
             class="buttons" id="butt"
             onclick=
-            "window.location.href = 'managesubj';"
+            "window.location.href = 'managesubj.php';"
         >
             Manage Subjects
         </button><br>
         <button
             class="buttons" id="butt"
             onclick=
-            "window.location.href = 'managedept';"
+            "window.location.href = 'managedept.php';"
         >
             Manage Departments
         </button><br>
         <button
             class="buttons" id="butt"
             onclick=
-            "window.location.href = 'managepatterns';"
+            "window.location.href = 'managepatterns.php';"
         >
             Manage Patterns
         </button>

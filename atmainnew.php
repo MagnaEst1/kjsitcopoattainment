@@ -11,7 +11,7 @@ ini_set('memory_limit','2048M');
       exit;
 }
   else{
-    include 'eseheader';
+    include 'eseheader.php';
   // Configuration
 $db_host = 'localhost';
 $db_username = 'coporoot';
@@ -24,7 +24,7 @@ $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
 if ($conn->connect_error) {
   die("Connection failed: ". $conn->connect_error);
 }
-    //include '.\\manageusers\\header';?>
+    //include '.\\manageusers\\header.php';?>
     <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,7 +38,7 @@ if ($conn->connect_error) {
 <b>
 
 <div class="op"  id="atmain"> 
-<form method="post" action="atnew" enctype="multipart/form-data" id="atForm">
+<form method="post" action="atnew.php" enctype="multipart/form-data" id="atForm">
   <label for="pattern">Select Test Pattern:</label>
 <select name="pattern" id="pattern" onchange="showQuestions(this.value)">
   <?php
@@ -120,7 +120,7 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
     <script>
   function showQuestions(pattern) {
     var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'get_qpattern', true);
+    xhr.open('POST', 'get_qpattern.php', true);
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     xhr.send('pattern=' + pattern);
 
@@ -134,7 +134,7 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
   document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('pattern').addEventListener('change', function(){
     var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'get_qpattern', true);
+    xhr.open('POST', 'get_qpattern.php', true);
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     xhr.send('pattern=' + this.value);
 
@@ -187,9 +187,9 @@ document.getElementById('atForm').addEventListener('submit', function(event) {
 
   // Get form data
   var formData = new FormData(this);
-  // Send form data to at using AJAX
+  // Send form data to at.php using AJAX
   var xhr = new XMLHttpRequest();
-  xhr.open('POST', 'atnew', true);
+  xhr.open('POST', 'atnew.php', true);
   xhr.onload = function() {
     if (xhr.status === 200) {
       // Display the result
@@ -240,7 +240,7 @@ if ($conn->connect_error) {
 function updateTT1() {
   const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
   const xhr = new XMLHttpRequest();
-  xhr.open("POST", "update_tt1", true);
+  xhr.open("POST", "update_tt1.php", true);
   xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
   xhr.send("common_id=" + idValue);
 }
