@@ -112,6 +112,13 @@ $count_ce = 0;
       }
       $weighted_average = (0.4 * $row['avg_row'] + 0.6 * $row_ese['avg_row'])*0.8 + (0.2 * $row['CE']);
       echo "<td>" . number_format($weighted_average, 2) . "</td>"; // Added this line
+      
+      $username = $_COOKIE['username'];
+      
+      $query = "INSERT INTO coattainment (CO, username, commonid, attainment) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE attainment = VALUES(attainment)";
+      $stmt = $conn->prepare($query);
+    $stmt->bind_param("ssid", $row['CO'], $username, $common_id, $weighted_average);
+      $stmt->execute();
     
         echo "<td>" . $row_ese['Attained_Date'] . "</td>";
         echo "</tr>";
@@ -179,7 +186,6 @@ if ($count_ce > 0) {
 $daverage=(0.8*$average+0.2*$ceaverage);
 echo "The Total Attainment is: ". number_format($daverage, 2). "<br>";
 echo "</div>";
-echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
 mysqli_close($conn);
 
 // Configuration
@@ -231,4 +237,11 @@ if ($result->num_rows > 0) {
 $conn->close();
 }
 
+if (isset($_GET['save'])) {
+  echo "<button id=\"butt\" onclick=\"location.href='theoryclosurelp.php?commonid=$common_id'\">Continue</button>";
+  
+}
+else{
+echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
+}
 ?>

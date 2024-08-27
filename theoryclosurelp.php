@@ -1,0 +1,150 @@
+<?php
+  session_start();// Check if the user is logged in
+  
+  if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+      // Redirect to login page if not logged in
+      header('Location: login.html');
+      exit;
+}
+
+
+  else{
+    include 'eseheader.php';
+// Check if the commonid is set in the GET request
+if (isset($_GET['commonid'])) {
+    $commonid = $_GET['commonid'];
+
+    // Connect to the database
+    $servername = "localhost";
+    $username = "coporoot";
+    $password = "ouT5sHs4UbBAKG6";
+    $dbname = "coposave_data";
+
+    // Create connection
+    $conn = new mysqli($servername, $username, $password, $dbname);
+
+    // Check connection
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    // Query to get the CurrentYr attainment
+    $sql = "SELECT CO, attainment AS CurrentYr FROM coattainment WHERE commonid = '$commonid' AND CO IN ('CO1', 'CO2', 'CO3', 'CO4', 'CO5', 'CO6')";
+
+    // Execute the query
+    $result = $conn->query($sql);
+
+    // Check if there are any results
+    if ($result->num_rows > 0) {
+        // Initialize an empty array to store the CurrentYr attainment
+        $currentYrAttainment = array();
+
+        // Loop through the results and store the CurrentYr attainment in the array
+        while($row = $result->fetch_assoc()) {
+            $currentYrAttainment[$row["CO"]] = $row["CurrentYr"];
+        }
+
+        // Close the connection
+        
+    } else {
+        echo "No results found";
+        $currentYrAttainment = array();
+        for ($i = 1; $i <= 6; $i++) {
+            $currentYrAttainment["CO$i"] = 0;
+        }
+    }
+} else {
+    echo "Commonid is not set";
+    $currentYrAttainment = array();
+    for ($i = 1; $i <= 6; $i++) {
+        $currentYrAttainment["CO$i"] = 0;
+    }
+}
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Process the submitted data
+    $data = array();
+    for ($i = 1; $i <= 6; $i++) {
+        $data["CO$i"] = array(
+            "PrevYrAttainment" => $_POST["PrevYrAttainment$i"],
+            "CurrentAttainment" => $_POST["CurrentAttainment$i"],
+            "Reason" => $_POST["Reason$i"]
+        );
+    }
+
+    // Get the username from the cookie
+    $username = $_COOKIE['username'];
+
+
+// Insert the data into the database
+$sql = "INSERT INTO attainment_data (commonid, username, co, prevyr_attainment, current_attainment, reason) VALUES ";
+$values = array();
+foreach ($data as $co => $row) {
+    $values[] = "('$commonid', '$username', '$co', '{$row['PrevYrAttainment']}', '{$row['CurrentAttainment']}', '{$row['Reason']}')";
+}
+$sql .= implode(", ", $values);
+$sql .= " ON DUPLICATE KEY UPDATE prevyr_attainment = VALUES(prevyr_attainment), reason = VALUES(reason)";
+$conn->query($sql);
+
+}
+$conn->close();
+?>
+
+<html>
+<head>
+    <title>Attainment Table</title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Attainment Table</h1>
+    <form method="post">
+        <table>
+            <tr>
+                <th>CO</th>
+                <th>PrevYrAttainment</th>
+                <th>CurrentAttainment</th>
+                <th>Reason</th>
+            </tr>
+            <?php for ($i = 1; $i <= 6; $i++) { ?>
+            <tr>
+                <td>CO<?= $i ?></td>
+                <td><input type="number" step="0.01" name="PrevYrAttainment<?= $i ?>" value="<?php if (isset($data["CO$i"])) echo $data["CO$i"]['PrevYrAttainment']; ?>"></td>
+                <td><input type="number" step="0.01" name="CurrentAttainment<?= $i ?>" value="<?php echo number_format($currentYrAttainment["CO$i"], 2); ?>"></td>
+                <td><input type="text" name="Reason<?= $i ?>" value="<?php if (isset($data["CO$i"])) echo $data["CO$i"]['Reason']; ?>"></td>
+            </tr>
+            <?php } ?>
+        </table>
+        <input type="submit" value="Submit">
+    </form>
+    <?php if (!empty($data)) { 
+        echo '<h1>Data Submitted</h1>';
+         
+echo "<button id=\"butt\" onclick=\"location.href='theoryclosurelpsavedata.php?commonid=$commonid'\">Continue</button>";
+    /*<h2>Submitted Data:</h2>
+    <table>
+        <tr>
+            <th>CO</th>
+            <th>PrevYrAttainment</th>
+            <th>CurrentAttainment</th>
+            <th>Reason</th>
+        </tr>
+        <?php foreach ($data as $co => $row) { ?>
+        <tr>
+            <td><?= $co ?></td>
+            <td><?= $row['PrevYrAttainment'] ?></td>
+            <td><?= $row['CurrentAttainment'] ?></td>
+            <td><?= $row['Reason'] ?></td>
+        </tr>?>
+        <?php }
+    </table>*/ ?>
+    <?php }} ?>
+</body>
+</html>
