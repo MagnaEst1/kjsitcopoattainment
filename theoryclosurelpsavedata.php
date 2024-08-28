@@ -1,3 +1,4 @@
+
 <?php
   session_start();// Check if the user is logged in
   
@@ -51,15 +52,17 @@ if (isset($_GET['commonid'])) {
         $conn->close();
 
         // Display the data
+        ?><head><link rel="stylesheet" type="text/css" href="theoryclosurelp.css"></head><div class="op">
+        <?php
         echo "<h1>Attainment Data</h1>";
-        echo "<table border='1'>";
+        echo "<table class=\"tab\" border='1'>";
         echo "<tr><th>CO</th><th>Prev Yr Attainment</th><th>Current Attainment</th><th>Reason</th></tr>";
         foreach ($attainmentData as $co => $data) {
             echo "<tr><td>$co</td><td>{$data['PrevYrAttainment']}</td><td>{$data['CurrentAttainment']}</td><td>{$data['Reason']}</td></tr>";
         }
         echo "</table>";
         
-echo "<button id=\"butt\" onclick=\"location.href='potable.php?commonid=$commonid'\">Continue</button>";
+echo "<button id=\"butt\" class=\"continue\" onclick=\"location.href='potable.php?commonid=$commonid'\">Continue</button>";
     } else {
         echo "No results found";
     }
@@ -67,4 +70,4 @@ echo "<button id=\"butt\" onclick=\"location.href='potable.php?commonid=$commoni
     echo "Commonid is not set";
 }
 }
-?>
+?></div>

@@ -10,7 +10,7 @@
 
   else{
     include 'eseheader.php';?>
-<style>
+ <head> <link rel="stylesheet" type="text/css" href="potable.css"></head><style>
   #potable {
     border-collapse: collapse;
     table-layout: fixed;
@@ -50,7 +50,8 @@ $result = $conn->query($query);
 
 // Display data in a table
 if ($result->num_rows > 0) {
-    echo "<table border='1' id='potable'>";
+    echo "<div class=\"op\">";
+    echo "<table class=\"tab\" border='1' id='potable'>";
     echo "<tr>";
     echo "<th>CO</th>";
     for ($i = 1; $i <= 12; $i++) {
@@ -102,7 +103,7 @@ if ($result->num_rows > 0) {
     echo "</tr>";
 
     echo "</table>";
-    echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
+    echo "<br><button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
 } else {
     echo "No data found.";
 }
@@ -110,4 +111,4 @@ if ($result->num_rows > 0) {
 // Close the connection
 $conn->close();
 }
-?>
+?></div>

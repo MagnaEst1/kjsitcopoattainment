@@ -10,6 +10,7 @@
 
   else{
     include 'eseheader.php';?>
+    <head> <link rel="stylesheet" type="text/css" href="potable.css"></head>
     <style>
   #potable {
     border-collapse: collapse;
@@ -29,8 +30,9 @@
   margin: 0;
 }
 </style>
-<form method="post" id="potableform" onsubmit="return validateChecksums()">
-<table border="1" id="potable">
+<div class="op">
+<method="post" id="potableform" onsubmit="return validateChecksums()">
+<table border="1" id="potable" class="tab">
   <tr>
     <th>CO</th>
     <?php for ($i = 1; $i <= 12; $i++) { ?>
@@ -62,11 +64,10 @@
     <td id="sum_<?php echo $i; ?>">0</td>
     <?php } ?>
   </tr>
-</table>
-
-<input type="submit" value="Save Data"  name="submit">
+</table> <br>
+<button type="submit" id="butt" name="submit">Save Data</button>
 </form>
-
+    
 <script>
 function updateSum(input, index) {
   var table = document.getElementById("potable");
@@ -138,9 +139,9 @@ if ($conn->connect_error) {
 
 $commonid = $_GET['commonid'];
 if (isset($_POST['submit'])) {
-    echo 'Data submitted';
+    echo '<br>Data submitted';
     
-echo "<button id=\"butt\" onclick=\"location.href='potablesavedata.php?common_id=$commonid'\">Continue</button>";
+echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?common_id=$commonid'\">Continue</button>";
     for ($j = 1; $j <= 6; $j++) {
         $co = "CO$j";
         $po1 = $_POST["po$j"][0];
@@ -186,4 +187,4 @@ echo "<button id=\"butt\" onclick=\"location.href='potablesavedata.php?common_id
 // Close the connection
 $conn->close();
 }
-?>
+?></div>

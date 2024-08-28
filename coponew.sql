@@ -34,10 +34,10 @@ CREATE TABLE `departments` (
 -- Dumping data for table `departments`
 --
 
-LOCK TABLES `departments` WRITE;
-/*!40000 ALTER TABLE `departments` DISABLE KEYS */;
-INSERT INTO `departments` VALUES (2,'AIDS'),(5,'BSH'),(1,'COMPS'),(4,'EXTC'),(3,'IT');
-/*!40000 ALTER TABLE `departments` ENABLE KEYS */;
+LOCK TABLES `attainment_data` WRITE;
+/*!40000 ALTER TABLE `attainment_data` DISABLE KEYS */;
+INSERT INTO `attainment_data` VALUES ('507211','chaitanya.katkar@somaiya.edu','CO1','0','2.05','A'),('507211','chaitanya.katkar@somaiya.edu','CO2','0','2.16','B'),('507211','chaitanya.katkar@somaiya.edu','CO3','0','2.32','C'),('507211','chaitanya.katkar@somaiya.edu','CO4','0','2.45','D'),('507211','chaitanya.katkar@somaiya.edu','CO5','0','1.79','E'),('507211','chaitanya.katkar@somaiya.edu','CO6','0','2.12','A'),('523829','chaitanya.katkar@somaiya.edu','CO1','1','1.95','A'),('523829','chaitanya.katkar@somaiya.edu','CO2','1','1.95','B'),('523829','chaitanya.katkar@somaiya.edu','CO3','1','2.10','C'),('523829','chaitanya.katkar@somaiya.edu','CO4','1','2.66','D'),('523829','chaitanya.katkar@somaiya.edu','CO5','1','2.00','E'),('523829','chaitanya.katkar@somaiya.edu','CO6','1','2.34','A');
+/*!40000 ALTER TABLE `attainment_data` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --

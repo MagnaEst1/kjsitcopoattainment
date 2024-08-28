@@ -91,7 +91,7 @@ $conn->close();
 ?>
 
 <html>
-<head>
+<head> <link rel="stylesheet" type="text/css" href="theoryclosurelp.css">
     <title>Attainment Table</title>
     <style>
         table {
@@ -105,8 +105,9 @@ $conn->close();
 </head>
 <body>
     <h1>Attainment Table</h1>
-    <form method="post">
-        <table>
+    <div class="op">
+           <form method="post">
+        <table class="tab">
             <tr>
                 <th>CO</th>
                 <th>PrevYrAttainment</th>
@@ -122,12 +123,13 @@ $conn->close();
             </tr>
             <?php } ?>
         </table>
-        <input type="submit" value="Submit">
+        <br>
+        <button type="submit" id="butt">Submit</button>
     </form>
-    <?php if (!empty($data)) { 
-        echo '<h1>Data Submitted</h1>';
+               <?php if (!empty($data)) { 
+        echo '<p>Data Submitted</p>';
          
-echo "<button id=\"butt\" onclick=\"location.href='theoryclosurelpsavedata.php?commonid=$commonid'\">Continue</button>";
+echo "<button id=\"butt\" class=\"continue\" onclick=\"location.href='theoryclosurelpsavedata.php?commonid=$commonid'\">Continue</button>";
     /*<h2>Submitted Data:</h2>
     <table>
         <tr>
@@ -146,5 +148,6 @@ echo "<button id=\"butt\" onclick=\"location.href='theoryclosurelpsavedata.php?c
         <?php }
     </table>*/ ?>
     <?php }} ?>
-</body>
+    </div>
+    </body>
 </html>
