@@ -1,4 +1,16 @@
-<style>
+<?php
+  session_start();// Check if the user is logged in
+  
+  if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+      // Redirect to login page if not logged in
+      header('Location: login.html');
+      exit;
+}
+
+
+  else{
+    include 'eseheader.php';?>
+    <style>
   #potable {
     border-collapse: collapse;
     table-layout: fixed;
@@ -109,6 +121,7 @@ function validateChecksums() {
 </script>
 
 <?php
+
 // Configuration
 $db_host = 'localhost';
 $db_username = 'coporoot';
@@ -172,4 +185,5 @@ echo "<button id=\"butt\" onclick=\"location.href='potablesavedata.php?common_id
 
 // Close the connection
 $conn->close();
+}
 ?>

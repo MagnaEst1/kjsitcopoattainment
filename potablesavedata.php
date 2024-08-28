@@ -1,4 +1,15 @@
+<?php
+  session_start();// Check if the user is logged in
+  
+  if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+      // Redirect to login page if not logged in
+      header('Location: login.html');
+      exit;
+}
 
+
+  else{
+    include 'eseheader.php';?>
 <style>
   #potable {
     border-collapse: collapse;
@@ -98,4 +109,5 @@ if ($result->num_rows > 0) {
 
 // Close the connection
 $conn->close();
+}
 ?>
