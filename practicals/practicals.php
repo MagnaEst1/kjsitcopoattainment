@@ -43,6 +43,7 @@ $sheet = $spreadsheet->getActiveSheet();
 
 // Get the number of experiments (horizontally filled)
 $highestColumn = $sheet->getHighestColumn()-1;
+
 $numExperiments = ord($highestColumn) - 65; // subtract 65 to skip the first column
 
 // Get the number of students (vertically filled)
