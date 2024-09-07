@@ -1,4 +1,6 @@
+<meta http-equiv="refresh" content="0; url=atmainnew.php">
 <?php
+/*
 
 require_once 'vendor/autoload.php';
 
@@ -348,6 +350,7 @@ foreach ($coLevels as $co => $data) {
     $sql = "INSERT INTO co_levels (Common_ID, CO, TT1_Level) VALUES ('$common_id', '$co', '$averageLevel')";
     mysqli_query($conn, $sql);
 }*/
+/*
 $common_id =$_COOKIE['common_id'];
 //$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
 //setcookie('common_id', $common_id, time() + 18000);
@@ -369,4 +372,5 @@ mysqli_close($conn);
 
 //header('Location: at1.html');
 exit
+*/
 ?>

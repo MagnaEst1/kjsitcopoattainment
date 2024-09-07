@@ -59,8 +59,8 @@ setcookie("subject_name", $subject_name);
         // Display table
         echo "<table id=\"tab\" border='1'>";
         echo "<tr><th>Column</th><th>Value</th><th>Actions</th></tr>";
-        echo "<tr><td>TT1</td><td>". (boolval($row['TT1'])? "&#10004;" : ""). "</td><td><a href='atmain.php'>Edit</a></td></tr>";
-        echo "<tr><td>TT2</td><td>". (boolval($row['TT2'])? "&#10004;" : ""). "</td><td><a href='at1main.php'>Edit</a></td></tr>";
+        echo "<tr><td>TT1</td><td>". (boolval($row['TT1'])? "&#10004;" : ""). "</td><td><a href='atmainnew.php'>Edit</a></td></tr>";
+        echo "<tr><td>TT2</td><td>". (boolval($row['TT2'])? "&#10004;" : ""). "</td><td><a href='at1mainnew.php'>Edit</a></td></tr>";
         echo "<tr><td>A1</td><td>". (boolval($row['A1'])? "&#10004;" : ""). "</td><td><a href='assgn.php'>Edit</a></td></tr>";
         echo "<tr><td>A2</td><td>". (boolval($row['A2'])? "&#10004;" : ""). "</td><td><a href='assgn1.php'>Edit</a></td></tr>";
         echo "<tr><td>IA</td><td>". (boolval($row['IA'])? "&#10004;" : ""). "</td><td><a href='ia.php'>Edit</a></td></tr>";

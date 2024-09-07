@@ -1,7 +1,7 @@
 
 <?php
 session_start();
-
+ob_start();
 include 'header.php'; 
 $servername = "localhost";
 $username = "coporoot";
@@ -78,7 +78,8 @@ if (isset($_GET["delete_id"])) {
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("i", $id);
     $stmt->execute();
-    echo "Pattern deleted successfully!";
+    $_SESSION["message"]= "Pattern deleted successfully!";
+    ob_end_clean();
     header("Location: " . $_SERVER["PHP_SELF"]);
     exit;
 }
@@ -129,6 +130,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["id"])) {
     $stmt->execute();
 
     $_SESSION["message"] = "Pattern updated successfully!";
+    ob_end_clean();
     header("Location: " . $_SERVER["PHP_SELF"]);
     exit;
 }
@@ -146,6 +148,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !isset($_POST["id"]) && isset($_POST
     $stmt->execute();
 
     $_SESSION["message"] = "Pattern added successfully!";
+    ob_end_clean();
     header("Location: " . $_SERVER["PHP_SELF"]);
     exit;
 }

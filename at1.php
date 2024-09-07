@@ -1,4 +1,6 @@
+<meta http-equiv="refresh" content="0; url=at1mainnew.php">
 <?php
+/*
 require_once 'vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -52,6 +54,7 @@ $pattern = $_COOKIE['pattern'];
 $spreadsheet = $reader->load('copod1.xlsx'); // Update the path to your file
 $worksheet = $spreadsheet->getActiveSheet();
 */
+/*
 if (isset($_FILES['excel_file'])) {
     $file_tmp = $_FILES['excel_file']['tmp_name'];
     $file_name = $_FILES['excel_file']['name'];
@@ -256,6 +259,7 @@ echo "New pattern created successfully";
 echo "Error: " . $pattern_sql . "<br>" . $conn->error;
 }
 }*/
+/*
 echo "<br><br>";
 echo "<button id=\"butt\" onclick=\"location.href='assgn.php'\">Continue</button>";
 echo " ";
@@ -283,5 +287,6 @@ foreach ($coLevels as $co => $data) {
 }
 
 mysqli_close($conn);
-//header('Location: assgn.php');
+
+//header('Location: assgn.php');*/
 ?>

@@ -1,4 +1,5 @@
-<?php 
+<meta http-equiv="refresh" content="0; url=at1mainnew.php">
+<?php /*
 
   session_start();// Check if the user is logged in
   
@@ -380,4 +381,6 @@ function updateTT1() {
 
 </html>
 <?php } 
-exit; ?>
+exit; 
+*/
+?>
