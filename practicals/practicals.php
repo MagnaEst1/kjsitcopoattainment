@@ -42,7 +42,7 @@ $sheet = $spreadsheet->getActiveSheet();
 
 
 // Get the number of experiments (horizontally filled)
-$highestColumn = $sheet->getHighestColumn()-1;
+$highestColumn = $sheet->getHighestColumn();
 
 $numExperiments = ord($highestColumn) - 65; // subtract 65 to skip the first column
 
@@ -58,7 +58,7 @@ $upperRange = $_POST['upperRange'];
 //$targetPercentage=50;
 //$lowerRange=50;
 //$upperRange=60;
-for ($i = 1; $i <= $numExperiments; $i++) {
+/*for ($i = 1; $i <= $numExperiments; $i++) {
     $passingStudents = 0;
     for ($j = 2; $j <= $numStudents + 1; $j++) { // add 1 to include the last row
         $cell = $sheet->getCell(chr(65 + $i) . $j);
@@ -70,7 +70,7 @@ for ($i = 1; $i <= $numExperiments; $i++) {
     $percentage = ($passingStudents / $numStudents) * 100;
     $level = determineLevel($percentage, $upperRange, $lowerRange);
     //echo "Experiment $i: $percentage% (Level $level) <br><br>";
-}
+}*/
 // Load the Excel file for mappings
 
 $mappingSpreadsheet = $reader->load($mappingFile);
@@ -168,6 +168,7 @@ for ($i = 1; $i <= $numExperiments; $i++) {
             }else{
             $percentage = ($passingStudents / $numStudents) * 100;
             $level = determineLevel($percentage, $upperRange, $lowerRange);
+            //echo "Experiment $i: $passingStudents $percentage% (Level $level) <br><br>";
             $output .= "<td>$level</td>";
                     // Insert or update data into database
                     $sql = "SELECT * FROM experiments WHERE common_id = '$common_id' AND experiment_id = '$i'";
