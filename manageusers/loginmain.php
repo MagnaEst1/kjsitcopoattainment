@@ -90,6 +90,7 @@
      data-context="signin"
      data-ux_mode="popup"
      data-login_uri="https://copo.kjsieit.in/manageusers/login.php"
+     data-hd="*"
      data-itp_support="true">
 </div>
 
