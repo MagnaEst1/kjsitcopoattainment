@@ -103,7 +103,12 @@ if ($result->num_rows > 0) {
     echo "</tr>";
 
     echo "</table>";
-    echo "<br><button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
+    if (isset($_GET['view'])) { 
+        echo "<br><button id=\"butt\" onclick=\"location.href='added.php'\">Back to Dashboard</button>";
+    }
+    else{
+        echo "<br><button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
+    }
 } else {
     echo "No data found.";
 }

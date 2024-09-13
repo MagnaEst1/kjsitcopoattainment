@@ -8,10 +8,11 @@ animation: float-in 1s;
 
 body{
     text-align: center;
-    background-image: url("Untitled design (1).png");
+     
     background-size: cover;
     
 }
+body {background-image: url("back.jpg");}
  
 input[type="file"] {
     padding: 10px;

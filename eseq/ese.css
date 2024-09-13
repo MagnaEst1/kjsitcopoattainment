@@ -2,12 +2,9 @@
 
 
 /* Add CSS for form elements */
-body{
+body {
   text-align: center;
-  
-  background-repeat:no-repeat;
-  
-  
+  background-repeat: no-repeat;
 }
 .op{
   
@@ -157,4 +154,31 @@ option,select{
   display: inline-flex;
   border: 1px solid #ddd;
   border-radius: 10px;
+}
+
+h1{
+  animation: float-in 1s ease-in-out;
+}
+
+  /* Animations */
+@keyframes float-in {
+  0% {
+      transform: translateY(-20px);
+      opacity: 0;
+  }
+  100% {
+      transform: translateY(0);
+      opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  0% {
+      transform: translateY(20px);
+      opacity: 0;
+  }
+  100% {
+      transform: translateY(0);
+      opacity: 1;
+  }
 }

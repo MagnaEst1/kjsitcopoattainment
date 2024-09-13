@@ -61,8 +61,12 @@ if (isset($_GET['commonid'])) {
             echo "<tr><td>$co</td><td>{$data['PrevYrAttainment']}</td><td>{$data['CurrentAttainment']}</td><td>{$data['Reason']}</td></tr>";
         }
         echo "</table>";
-        
-echo "<button id=\"butt\" class=\"continue\" onclick=\"location.href='potable.php?commonid=$commonid'\">Continue</button>";
+        if (isset($_GET['view'])) {
+            echo "<br><button id=\"butt\" onclick=\"location.href='added.php'\">Back to Dashboard</button>";
+        }
+        else{
+            echo "<button id=\"butt\" class=\"continue\" onclick=\"location.href='potable.php?commonid=$commonid'\">Continue</button>";
+        }
     } else {
         echo "No results found";
     }

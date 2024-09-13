@@ -5,10 +5,11 @@
 body {
   text-align: center;
   text-decoration: solid;
-  background-image: url("Untitled design (1).png");
+   
   background-size: cover;
+  
 }
-
+body {background-image: url("back.jpg");}
 .op {
   width: 70%;
   margin-top: 10px;

@@ -19,7 +19,7 @@
     }
 
     // Get unique common_ids and subjects
-    $sql = "SELECT DISTINCT common_id, subject_name FROM satwavg WHERE username='" . $_COOKIE["username"] . "'";
+    $sql = "SELECT DISTINCT common_id, subject_name, datetime FROM satwavg WHERE username='" . $_COOKIE["username"] . "'";
     $result = $conn->query($sql);
     $selectedCommonId = isset($_GET['common_id'])? $_GET['common_id'] : (isset($_POST['common_id'])? explode(',', $_POST['common_id'])[0] : '');
     // Populate the dropdown with unique values
@@ -27,7 +27,7 @@
       <select name="common_id" id="common_id" onchange="document.getElementById('common-id-form').submit()"><?php
       while($row = $result->fetch_assoc()) {
         $selected = $selectedCommonId == $row["common_id"]? "selected" : "";
-      echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "' $selected>" . $row["common_id"] . " - " . $row["subject_name"] . "</option>";
+      echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "' $selected>" . $row["datetime"]. " - " .  $row["subject_name"] . " - " . $row["common_id"].  "</option>";
       }?></select>
 
         <button id="butt" type="submit">Show Table</button><?php

@@ -31,7 +31,7 @@
 }
 </style>
 <div class="op">
-<method="post" id="potableform" onsubmit="return validateChecksums()">
+<form method="post" id="potableform" onsubmit="return validateChecksums()">
 <table border="1" id="potable" class="tab">
   <tr>
     <th>CO</th>

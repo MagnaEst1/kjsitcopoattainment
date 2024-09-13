@@ -94,8 +94,8 @@ else {
       echo "<div class=\"incell\">";
       echo "<button id=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'>Remove</button>";
       echo "<button id=\"inbutt\" onclick='location.href=\"showtable.php?run_query=true&common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
-      echo "<button id=\"inbutt\" onclick='location.href=\"theoryclosurelp.php?commonid=" . $row["common_id"] . "\"'>Edit Closure Table </button>";
-      echo "<button id=\"inbutt\" onclick='location.href=\"potable.php?commonid=" . $row["common_id"] . "\"'>Edit PO table</button>";
+      echo "<button id=\"inbutt\" onclick='location.href=\"theoryclosurelpsavedata.php?view&commonid=" . $row["common_id"] . "\"'>Show Closure Table </button>";
+      echo "<button id=\"inbutt\" onclick='location.href=\"potablesavedata.php?view&common_id=" . $row["common_id"] . "\"'>Show PO table</button>";
 
       echo "<button id=\"inbutt\" class=\"edit-button\">Edit</button>";
       echo "</div>";
@@ -105,7 +105,7 @@ else {
       
     }
     
-    echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
+    echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Back</button>";
     echo "</div>";
     echo "<br><br>";
     

@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
-
+body {background-image: url("back.jpg");}
 /* Center the container */
 
 #file{
@@ -142,7 +142,7 @@ font-weight: 1000;;
     width: 50%;
   }
   body{
-    background-image: url("Untitled design (1).png");
+     
     background-repeat: no-repeat;
     background-size:cover;
 

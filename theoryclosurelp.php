@@ -92,16 +92,10 @@ $conn->close();
 
 <html>
 <head> <link rel="stylesheet" type="text/css" href="theoryclosurelp.css">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Attainment Table</title>
-    <style>
-        table {
-            border-collapse: collapse;
-        }
-        th, td {
-            border: 1px solid #ccc;
-            padding: 10px;
-        }
-    </style>
+    
 </head>
 <body>
     <h1>Attainment Table</h1>

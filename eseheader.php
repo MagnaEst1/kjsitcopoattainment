@@ -9,7 +9,7 @@
       @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 
 body {
-            font-family: "Fira Sans Condensed", sans-serif;
+            font-family: "Fira Sans Condensed", sans-serif; margin: 0%;
         }
         .logos {
     display: flex;
@@ -93,7 +93,7 @@ body {
             visibility: visible; /* Show on hover */
         }
         .animate-float-in {
-  animation: float-in 1s ease-in-out;
+  animation: none;
 }
 
 @keyframes float-in {
@@ -108,7 +108,7 @@ body {
 }
 
 .animate-slide-up {
-  animation: float-in 1s ease-in-out;
+  animation: none;
 }
 
 @keyframes slide-up {
@@ -121,33 +121,34 @@ body {
     transform: translateY(0);
   }
 }
-    
+.active {
+    color: #b6212e !important;
+    border-bottom: 2.5px solid #b6212e;
+    pointer-events: none;
+}
     </style>
 </head>
 <body>
-    <div class="logos animate-float-in ">
-    <img src="kjsieit-logo.svg" alt="Logo" class="logo">
-    <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2">
+<nav class="header animate-slide-up">
+    <div class="logos animate-float-in">
+        <img src="kjsieit-logo.svg" alt="Logo" class="logo">
     </div>
-    <div  class="header animate-slide-up">
-        <ul>
-            <li><a href="user_dashboard.php">DASHBOARD</a></li>
-            <li><a href="at.html">TERM TEST 1</a></li>
-            <li><a href="at1.html">TERM TEST 2</a></li>
-            
-            <li><a href="ia.php">IA</a></li>
-            <li><a href="assgn.php">ASSIGNMENT 1</a></li>
-            <li><a href="assgn1.php">ASSIGNMENT 2</a></li>
-            <li><a href="eseq/ese.php">END SEM</a></li>
-            
-            
-            <li><a href="coursemain.php">COURSE EXIT</a></li>
-            
-            <li><a href="logout.php">LOGOUT</a></li>
-            
-        </ul>
-       
-    </div>
-    
+    <ul>
+        <li><a href="user_dashboard.php" <?php if(basename($_SERVER['PHP_SELF']) == 'user_dashboard.php') echo 'class="active"'; ?>>DASHBOARD</a></li>
+        <li><a href="at.html" <?php if(basename($_SERVER['PHP_SELF']) == 'atmainnew.php') echo 'class="active"'; ?>>TERM TEST 1</a></li>
+        <li><a href="at1.html" <?php if(basename($_SERVER['PHP_SELF']) == 'at1mainnew.php') echo 'class="active"'; ?>>TERM TEST 2</a></li>
+        
+        <li><a href="ia.php" <?php if(basename($_SERVER['PHP_SELF']) == 'ia.php') echo 'class="active"'; ?>>IA</a></li>
+        <li><a href="assgn.php" <?php if(basename($_SERVER['PHP_SELF']) == 'assgn.php') echo 'class="active"'; ?>>ASSIGNMENT 1</a></li>
+        <li><a href="assgn1.php" <?php if(basename($_SERVER['PHP_SELF']) == 'assgn1.php') echo 'class="active"'; ?>>ASSIGNMENT 2</a></li>
+        <li><a href="eseq/ese.php" <?php if(basename($_SERVER['PHP_SELF']) == 'eseq/ese.php') echo 'class="active"'; ?>>END SEM</a></li>
+        
+        
+        <li><a href="coursemain.php" <?php if(basename($_SERVER['PHP_SELF']) == 'coursemain.php') echo 'class="active"'; ?>>COURSE EXIT</a></li>
+        
+        <li><a href="logout.php" <?php if(basename($_SERVER['PHP_SELF']) == 'logout.php') echo 'class="active"'; ?>>LOGOUT</a></li>
+    </ul><div class="logos animate-float-in">
+    <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2"> </div>
+</nav>
 </body>
 </html> 

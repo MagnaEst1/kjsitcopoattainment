@@ -101,7 +101,7 @@
 <div class="op"> 
 <form method="post" action="practicalse.php" enctype="multipart/form-data" id="courseForm">
   
-<input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
+<input type="file" name="excel_file" accept=".xlsx" class="inputfile" required><br>
 
 <input type="submit" id="butt" onclick="updateTT1()" value="Calculate Attainment Level">
   </form>
