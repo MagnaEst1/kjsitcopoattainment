@@ -54,7 +54,7 @@ while ($semester = mysqli_fetch_array($semesters_result, MYSQLI_ASSOC)) {
     $selected = ($semester_id == $semester["semester_id"]) ? " selected" : "";
     echo "<option value='". $semester["semester_id"]. "'" . $selected . ">". $semester["semester_name"]. "</option>";
 }
-echo "</select>";
+echo "</select><br><br>";
 
 
 // Filter subjects based on department and semester
@@ -66,7 +66,7 @@ if ($department_id && $semester_id) {
         die("Subjects query failed: ". mysqli_error($con));
     }
     
-    echo "<h2 id=\"subs\" >Subjects:</h2>";
+    echo "<label >Subjects:</label>";
     echo "<select name='subject' id='subject'>";
     while ($subject = mysqli_fetch_array($subjects_result, MYSQLI_ASSOC)) {
         echo "<option value='". $subject["subject_name"]. "'>". $subject["subject_name"]. "</option>";
