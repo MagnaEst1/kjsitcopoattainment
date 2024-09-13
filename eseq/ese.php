@@ -11,7 +11,10 @@ $common_id =$_COOKIE['common_id'];
 ?><!DOCTYPE html>
 <html>
 <head>
+
+
 <link rel="stylesheet" type="text/css" href="ese.css">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <title>End Semester Exam Attainment</title>
   <style>
@@ -19,7 +22,7 @@ $common_id =$_COOKIE['common_id'];
     
     iframe {
       width: 100%;
-      height: 90%;
+      height: 100%;
       border: none;
     }
   </style>

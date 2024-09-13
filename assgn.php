@@ -79,7 +79,9 @@ $common_id =$_COOKIE['common_id'];
 } else {
   // Display the form if it hasn't been submitted
   ?>
-  <head><link rel="stylesheet" type="text/css" href="assgn.css">
+  <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" type="text/css" href="assgn.css">
 </head>
   <h1>Assignment 1</h1>
   <body>

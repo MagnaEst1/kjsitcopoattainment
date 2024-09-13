@@ -42,7 +42,9 @@ $result_dept = $stmt_dept->get_result();
 $row_dept = $result_dept->fetch_assoc();
 $department = $row_dept["department_name"];
 
-echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\"></head>";
+echo "<head>
+<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
+ <link rel=\"stylesheet\" href=\"userdash.css\"></head>";
 
 // Create a dropdown menu with the user data
 echo "<div class=\"container\">";

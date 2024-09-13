@@ -37,7 +37,8 @@ $department_id = isset($_POST["department"]) ? $_POST["department"] : '';
 $semester_id = isset($_POST["semester"]) ? $_POST["semester"] : '';
 
 // Create dropdown menus
-echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
+echo "<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
+ <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
 echo "<h1>SELECT SUBJECTS</h1>";
 echo "<form method='POST' id=\"box\">";
 echo "<label>Department:</label>";
