@@ -46,7 +46,7 @@ body{
     font-weight: 1000;
   font-size: 20px;
     cursor: pointer;
-    margin-left:30%;
+    margin-left:0%;
    width: 40%;
    align-items: center;
    justify-self: center;
@@ -124,7 +124,7 @@ body{
         
       }
   .tab{
-    margin-left:15%;
+    margin-left:0%;
   }
       .tab th {
         background-color: #f0f0f0; /* light gray background */
