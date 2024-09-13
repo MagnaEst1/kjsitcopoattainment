@@ -1,7 +1,7 @@
 <h1>Select Common ID and Subject</h1>
 <head><link rel="stylesheet" type="text/css" href="prac.css"></head>
 <div class="op">
-<form method="post" id ='common-id-form'>
+<form method="post" id ='common-id-form' class="wsatform">
   
     <?php
     // Database connection details
@@ -37,7 +37,7 @@
   
     $conn->close();
     ?>
-
+<button type="button" id="butt" onclick="window.location.href='../user_dashboard.php'">Back</button>
 </form>
 
 <?php
@@ -84,7 +84,8 @@ if ($result->num_rows > 0) {
   
     // Print headers
     echo "<tr>";
-    for ($i = 0; $i < count($headers); $i++) {
+    echo "<th>SO</th>";
+    for ($i = 1; $i < count($headers); $i++) {
       echo "<th>" . $headers[$i] . "</th>";
     }
     echo "</tr>";

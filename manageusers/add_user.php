@@ -110,18 +110,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
       border: 1px solid #ccc;
     }
 
-    input[type="submit"] {
-      background-color: #007bff;
-      color: #fff;
-      padding: 10px 20px;
-      
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    input[type="submit"]:hover {
-      background-color: #0069d9;
-    }
+   
     .existing-users-container {
   font-family: "Fira Sans Condensed", sans-serif;
   width: 800px;
@@ -148,12 +137,18 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     animation: slide-up 1s;
 
 }
+
   </style>
 </head>
-<body>
-  <div style="text-align: center;">
+<body><div class="outer-container">
+  
     <div class="container">
       <h1 id="title">Add User</h1>
+      <div style="text-align: center;"><form action="users.php" method="post" enctype="multipart/form-data">
+    <label for="excel_file">Import from Excel file:</label>
+    <input type="file" id="excel_file" name="excel_file" accept=".xlsx, .xls">
+    <input  id="butt" type="submit" value="Import Users">
+</form></div>
       <form action="process_add_user.php" method="post">
         
       <label for="name">Name:</label>
@@ -252,12 +247,12 @@ echo "<td>" . $row['username'] . "</td>";
 echo "<td>" . $row['name'] . "</td>";
 echo "<td>" . $row['department_name'] . "</td>";
 echo "<td>" . ($row['role'] == 'user' ? 'Faculty' : ($row['role'] == 'admin' ? 'Admin' : $row['role'])) . "</td>";
-echo "<td><a href='remove_user.php?id=" . $row['id'] . "'>Remove</a></td>";
+echo "<td><a id=\"butt\" href='remove_user.php?id=" . $row['id'] . "'>Remove</a></td>";
 echo "</tr>";
 }
           ?>
       </table>
-    </div>
+    </div></div>
     </div>
 
   <script>

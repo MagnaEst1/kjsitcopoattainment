@@ -42,7 +42,7 @@ echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\"></head>";
 // Display welcome message with department
 $sql = "SELECT id, common_id, subject_name, department_name FROM user_data";
 $result = $conn->query($sql);
-$sql = "SELECT id, common_id, subject_name, department_name FROM user_data WHERE username = ?";
+$sql = "SELECT id, common_id, subject_name, department_name,datetime FROM user_data WHERE username = ?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("s", $_COOKIE["username"]);
 $stmt->execute();
@@ -58,7 +58,7 @@ echo "<select name='id' onchange='this.form.submit()'>";
 
 while($row = $result->fetch_assoc()) {
   $selected = (isset($_POST["id"]) && $_POST["id"] == $row["id"]) ? "selected" : "";
-  echo "<option value='" . $row["id"] . "' $selected>" . $row["common_id"] . " - " . $row["subject_name"] . " - " . $row["department_name"] . "</option>";
+  echo "<option value='" . $row["id"] . "' $selected>" . $row["datetime"].  " - " . $row["subject_name"] . " - " . $row["department_name"] ." - ". $row["common_id"] . "</option>";
 }
 echo "</select>";
 

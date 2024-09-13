@@ -62,7 +62,7 @@
             <?php } ?>
             <input type="submit" value="Login">
         </form>
-        <button id="butt" onclick="history.go(-1)">Back</button>
+        <button id="butt" onclick="window.location.href='/'">Back</button>
 
     </div>
 

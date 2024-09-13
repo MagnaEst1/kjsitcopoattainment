@@ -8,7 +8,7 @@
       @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 
 body {
-            font-family: "Fira Sans Condensed", sans-serif;
+            font-family: "Fira Sans Condensed", sans-serif; margin: 0%;
         }
         .logos {
     display: flex;
@@ -26,7 +26,7 @@ body {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size:15px;
+            font-size:20px;
             border: none;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             border-bottom: 1px solid #cccccc;
@@ -49,6 +49,7 @@ body {
             font-weight: bold;
             text-align: center; /* Add a vertical line separator */
         }
+        
         .header li:last-child {
             border-right: none; /* Remove the vertical line separator for the last item */
         }
@@ -90,9 +91,8 @@ body {
             width: 100%;
             visibility: visible; /* Show on hover */
         }
-   
         .animate-float-in {
-  animation: float-in 1s ease-in-out;
+  animation: none;
 }
 
 @keyframes float-in {
@@ -107,7 +107,7 @@ body {
 }
 
 .animate-slide-up {
-  animation: slide-up 1s ease-in-out;
+  animation: none;
 }
 
 @keyframes slide-up {
@@ -120,28 +120,31 @@ body {
     transform: translateY(0);
   }
 }
-    
+.active {
+    color: #b6212e !important;
+    border-bottom: 2.5px solid #b6212e;
+    pointer-events: none;
+}
     </style>
 </head>
 <body>
+<nav class="header animate-slide-up">
     <div class="logos animate-float-in ">
     <img src="kjsieit-logo.svg" alt="Logo" class="logo">
-    <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2">
     </div>
-    <div  class="header animate-float-in">
         <ul>
-            </li>
-            <li><a href="add_user.php">Manage Users</a></li>
-            <li><a href="change_password.php">Change Password</a></li>
-            <li><a href="managedept.php">Manage Departments</a></li>
-            <li><a href="managesubj.php">Manage Subjects</a></li>
-            <li><a href="managepatterns.php">Manage Pattern</a></li>
+            <li><a href="add_user.php" <?php if(basename($_SERVER['PHP_SELF']) == 'add_user.php') echo 'class="active"'; ?>>Manage Users</a></li>
+            <li><a href="change_password.php"  <?php if(basename($_SERVER['PHP_SELF']) == 'change_password.php') echo 'class="active"'; ?> >Change Password</a></li>
+            <li><a href="managedept.php"  <?php if(basename($_SERVER['PHP_SELF']) == 'managedept.php') echo 'class="active"'; ?>>Manage Departments</a></li>
+            <li><a href="managesubj.php" <?php if(basename($_SERVER['PHP_SELF']) == 'managesubj.php') echo 'class="active"'; ?>>Manage Subjects</a></li>
+            <li><a href="managepatterns.php" <?php if(basename($_SERVER['PHP_SELF']) == 'managepatterns.php') echo 'class="active"'; ?>>Manage Pattern</a></li>
             <li><a href="adminlogout.php">Logout</a></li>
             
         </ul>
         
       
-    </div>
-    
+    <div class="logos animate-float-in">
+    <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2"> </div>
+</nav>
 </body>
 </html> 

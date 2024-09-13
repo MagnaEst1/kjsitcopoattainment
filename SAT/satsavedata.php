@@ -1,7 +1,7 @@
 <h1>Select Common ID and Subject</h1>
 <head><link rel="stylesheet" type="text/css" href="prac.css"></head>
 <div class="op">
-<form method="post" id ='common-id-form'>
+<form method="post" id ='common-id-form' class="wsatform">
     <?php
     // Database connection details
     $servername = "localhost";
@@ -31,7 +31,7 @@
         echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "' $selected>" . $row["datetime"]. " - " .  $row["subject_name"] . " - " . $row["common_id"].  "</option>";
       }?></select>
 
-      <button id="butt" type="submit">Show Table</button><?php
+      <button id="butt" type="submit">Show Table</button><button type="button" id="butt" onclick="window.location.href='../user_dashboard.php'">Back</button><?php
     } else {
       echo "<p>No data available</p>";
     }
@@ -85,8 +85,8 @@ if ($result->num_rows > 0) {
     echo "<table id=\"tab\" border='1'>";
   
     // Print headers
-    echo "<tr>";
-    for ($i = 0; $i < count($headers); $i++) {
+    echo "<tr>";echo "<th>SO</th>";
+    for ($i = 1; $i < count($headers); $i++) {
       echo "<th>" . $headers[$i] . "</th>";
     }
     echo "</tr>";
@@ -102,7 +102,7 @@ if ($result->num_rows > 0) {
     }
   
     echo "</table><br>";
-    ?><button type="button" id="butt" onclick="window.location.href='../user_dashboard.php?common_id=' + document.getElementById('common_id').value.split(',')[0];">Continue</button>
+    ?>
     <?php
   } else {
     echo "No data available";

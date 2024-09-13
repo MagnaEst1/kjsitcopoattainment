@@ -2,7 +2,12 @@
 <?php
 session_start();
 ob_start();
-include 'header.php'; 
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user_role'] != 'admin') {
+    // Redirect to login page if not logged in
+    header('Location: adminlogin.html');
+    exit;
+}else {
+    include 'header.php'; 
 $servername = "localhost";
 $username = "coporoot";
 $password = "ouT5sHs4UbBAKG6";
@@ -174,3 +179,23 @@ $conn->close();
 </form>
 
 </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<?php
+}
+?>

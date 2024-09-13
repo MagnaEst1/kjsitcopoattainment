@@ -25,6 +25,17 @@
   
   
 }
+@keyframes float-in {
+    0% {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
 		
 .container {
     background-color: #fff;
@@ -38,6 +49,7 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
   border-radius: 10px;
   backdrop-filter: blur(10px);
+  animation: float-in 1s ease-in-out;
   
 }
 		.button {

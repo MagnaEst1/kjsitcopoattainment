@@ -154,6 +154,10 @@ form {
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
+.wsatform{
+  display: flex;
+  justify-content: space-evenly;
+}
 
 label {
   display: block;

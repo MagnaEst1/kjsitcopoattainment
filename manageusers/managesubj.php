@@ -1,4 +1,8 @@
     <?php
+    ob_start();
+        require_once '../vendor/autoload.php';
+        use PhpOffice\PhpSpreadsheet\Spreadsheet;
+        use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 session_start();// Check if the user is logged in
 if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user_role'] != 'admin') {
     // Redirect to login page if not logged in
@@ -142,8 +146,46 @@ echo "<input type='text' id='search-input' placeholder='Search'>";?>
     } else {
         echo "<tr><td colspan='5'>No subjects found.</td></tr>";
     }
-    echo "</table>";// Display form for adding a new subject
-   
+    echo "</table>";
+    // Display form for adding a new subject
+    echo "<h2>Import from Excel File</h2>";
+echo "<form method='POST' enctype='multipart/form-data'>";
+echo "<input type='file' name='excel_file' accept='.xlsx, .xls'>";
+
+echo "<input id=\"butt\" type='submit' name='excelimport' value='Import'>";
+echo "</form>";if (isset($_SESSION['message'])) {
+    echo $_SESSION['message'];
+    unset($_SESSION['message']); // Remove the message from the session
+}
+    if (isset($_POST["excelimport"])) {
+        $excel_file = $_FILES["excel_file"]["tmp_name"];
+    
+        $reader = new Xlsx();
+        $spreadsheet = $reader->load($excel_file);
+        $sheetData = $spreadsheet->getActiveSheet()->toArray();
+    $i = 0;
+        foreach ($sheetData as $row) {
+            $i++;
+    if ($i == 1) {
+        continue; // Skip the first row
+    }
+            $subject_name = $row[0];
+            $department_id = $row[1];
+            $semester_id = $row[2];
+            if (empty($department_id) || !is_numeric($department_id)) {
+               // echo "Error: Invalid department ID '$department_id' in row " . ($i + 1) . ". Skipping this row.";
+                continue;
+            }
+            // Insert subject into the database
+            $sql = "INSERT INTO subjects (subject_name, department_id, semester_id) VALUES ('$subject_name', '$department_id', '$semester_id')";
+            $conn->query($sql);
+        }
+        $_SESSION['message'] = "Subjects imported successfully!";
+        header("Location: ".$_SERVER['REQUEST_URI']);
+        
+        exit;
+        
+    }
 
     $conn->close();
 
