@@ -52,9 +52,9 @@ if (isset($_GET['commonid'])) {
         $conn->close();
 
         // Display the data
-        ?><head><link rel="stylesheet" type="text/css" href="theoryclosurelp.css"></head><div class="op">
+        ?><head><link rel="stylesheet" type="text/css" href="theoryclosurelpsavedata.css"></head><h1>Attainment Data</h1><div class="op">
         <?php
-        echo "<h1>Attainment Data</h1>";
+        echo "";
         echo "<table class=\"tab\" border='1'>";
         echo "<tr><th>CO</th><th>Prev Yr Attainment</th><th>Current Attainment</th><th>Reason</th></tr>";
         foreach ($attainmentData as $co => $data) {
