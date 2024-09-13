@@ -12,14 +12,13 @@ body{
   }
 form { 
     
-position: absolute;
-    top: 30%;
-    left: 25%;
+position: relative;
+  
         width: 40%;
         font-size: 20px;
         margin: 20px auto;
         font-family: "Fira Sans Condensed";
-        padding: 90px;
+        padding: 50px;
         background-color: rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
@@ -28,7 +27,7 @@ position: absolute;
   font-weight: 1000;
         text-align: center;
         display: block;
-        
+        justify-items: center;
        
         backdrop-filter: blur(10px);
         animation: slide-up 1s;
@@ -55,10 +54,9 @@ label{
     border-color: black;
     align-self: center;
     cursor: pointer;
-   width:10%;
-   margin-left: 45%;
-   margin-top: 32%;
-   display: block;
+  margin-left:45%;
+  
+   
    height:50px;
     transition: 0.3s all ease-in-out;
 }
@@ -84,7 +82,7 @@ select {
     border: 1px solid #ddd;
     font-family:"Fira Sans Condensed", sans-serif;
     border-radius: 10px;
-    width: 180px;
+    width: 30%;
     font-size: 20px;
   }
 
@@ -102,3 +100,38 @@ select {
   #subject{
     width: 40%;
   }
+
+  @media only screen and (max-width: 1200px) {
+    #box {
+        width: 60%;
+      
+      /* Make the form take up 60% of the screen width on larger laptops */
+  
+}
+  }
+
+@media only screen and (max-width: 992px) {
+    #box {
+        width: 70%;
+        
+
+          /* Make the form take up 70% of the screen width on smaller laptops */
+    }
+  }
+
+@media only screen and (max-width: 768px) {
+    #box {
+        width: 80%;
+       
+         /* Make the form take up 80% of the screen width on tablets */
+    }
+}
+
+@media only screen and (max-width: 390px) {
+    #box {
+        width: 90%;
+       
+       /* Make the form take up 90% of the screen width on mobile devices */
+    }
+}
+  

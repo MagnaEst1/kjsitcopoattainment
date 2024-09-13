@@ -24,8 +24,8 @@ input[type="file"] {
     margin-bottom: 10px;
   }
   #butt{
-    background-color: #ffffff;
-    color: #000000;
+    background-color: #a50c22;
+    color: #ffffff;
     font-family:"Fira Sans Condensed", sans-serif;
     padding: 10px 20px;
     border-radius: 4px;
@@ -40,7 +40,7 @@ input[type="file"] {
 
 #butt:hover{
     background-color: #a50c22;
-    color: white;
+    color: rgb(255, 255, 255);
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
     font-size: 23px;
