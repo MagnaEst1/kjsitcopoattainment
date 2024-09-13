@@ -52,7 +52,9 @@ if (isset($_GET['commonid'])) {
         $conn->close();
 
         // Display the data
-        ?><head><link rel="stylesheet" type="text/css" href="theoryclosurelpsavedata.css"></head><h1>Attainment Data</h1><div class="op">
+        ?><head>
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <link rel="stylesheet" type="text/css" href="theoryclosurelpsavedata.css"></head><h1>Attainment Data</h1><div class="op">
         <?php
         echo "";
         echo "<table class=\"tab\" border='1'>";

@@ -60,7 +60,7 @@ body{
     font-size: 22px;
   }
 
-  .inputfile::file-selector-button{
+  input::file-selector-button{
     background-color: rgb(255, 255, 255);
     color: #000000;
     font-family: "Fira Sans Condensed", sans-serif;
@@ -76,7 +76,7 @@ body{
     animation: float-in 1s;}
   
     
-    .inputfile::file-selector-button:hover{
+    input::file-selector-button:hover{
       background-color: #a50c22;
     color: white;
     border-color: rgb(255, 255, 255);

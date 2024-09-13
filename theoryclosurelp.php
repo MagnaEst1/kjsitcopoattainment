@@ -99,7 +99,8 @@ $conn->close();
 </head>
 <body>
     <h1>Attainment Table</h1>
-    <div class="op">
+    <div  class="op">
+
            <form method="post">
         <table class="tab">
             <tr>

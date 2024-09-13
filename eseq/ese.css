@@ -124,7 +124,7 @@ text-align: center; font-family:"Fira Sans Condensed", sans-serif;
 #pattern{
   width: 180px;
 }
-.inputfile::file-selector-button{
+input::file-selector-button{
   background-color: rgb(255, 255, 255);
   color: #000000;
   font-family: "Fira Sans Condensed", sans-serif;
@@ -139,7 +139,7 @@ text-align: center; font-family:"Fira Sans Condensed", sans-serif;
   animation: float-in 1s;}
 
   
-  .inputfile::file-selector-button:hover{
+  input::file-selector-button:hover{
     background-color: #a50c22;
   color: white;
   border-color: rgb(255, 255, 255);
@@ -149,13 +149,16 @@ text-align: center; font-family:"Fira Sans Condensed", sans-serif;
 option,select{
   font-family: "Fira Sans Condensed", sans-serif;
   font-size: 20px;
-  
   padding: 10px;
   display: inline-flex;
   border: 1px solid #ddd;
   border-radius: 10px;
 }
-
+@media only screen and (max-width: 1024px){
+  iframe{
+    font-size: 12px;
+    height:100%;
+  }}
 h1{
   animation: float-in 1s ease-in-out;
 }
@@ -180,5 +183,5 @@ h1{
   100% {
       transform: translateY(0);
       opacity: 1;
-  }
-}
+
+}}

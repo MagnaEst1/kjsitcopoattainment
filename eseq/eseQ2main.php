@@ -12,6 +12,9 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 
 <head>
   <link rel="stylesheet" type="text/css" href="ese.css">
+  <style>
+    body{overflow:hidden;}
+    </style>
 
   <title>End Semester Exam Q2 Attainment</title>
 
