@@ -136,8 +136,12 @@ if ($result->num_rows > 0) {
             if ($row["sum"] == 0||$row["pso$i"]==0) {
                 echo "<td>0</td>";
             }else{ 
+                if (isset($_GET['att'])) {
+                    echo "<td>" .determineLevel(($row["pso$i"]*100 /  $row["sum"]),40,25). "</td>";
+                } 
+                else{
                 echo "<td>" . (number_format($currentYrAttainment["CO$j"],2)*determineLevel(($row["pso$i"]*100 /  $row["sum"]),40,25))/3 . "</td>";
-            }
+            }}
         }
         echo "</tr>";
     }

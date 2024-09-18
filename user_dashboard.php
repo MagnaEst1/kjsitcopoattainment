@@ -88,8 +88,11 @@ echo "<div class=\"butt-wrap\" >";
     echo "</div>";
     echo "</div><br><br>";
     echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
-    
     $conn->close();
+  
+  
+  
+  
   }
 
 /*
