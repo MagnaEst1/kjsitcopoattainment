@@ -155,11 +155,18 @@ $conn->close();
 // output the result in the container
 
 echo "<br><br>";
+if (isset($_GET['withorals'])) {
 //echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
-?><button id="butt" onclick="location.href='practicalssavedata.php'">Continue</button> </body>
+?><button id="butt" onclick="location.href='practicalswmain.php'">ContinueO</button> 
 <?php
+}
+if (isset($_GET['withoutorals'])) {
+    ?>
+    <button id="butt" onclick="location.href='practicalssavedata.php?save=true'">ContinueWO</button>
+    <?php
+    }
 echo " ";
-echo "<button onclick=\"history.go(-1)\" id=\"butt\">Back</button>";
+echo "<button onclick=\"history.go(-1)\" id=\"butt\">Back</button></body>";
 
 exit
 ?>

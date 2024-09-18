@@ -117,7 +117,17 @@ document.getElementById('courseForm').addEventListener('submit', function(event)
 
   // Send form data to course.php using AJAX
   var xhr = new XMLHttpRequest();
-  xhr.open('POST', 'practicalse.php', true);
+  <?php
+  if(isset($_GET['withoutorals'])){
+    ?>
+  xhr.open('POST', 'practicalse.php?withoutorals=true', true);
+  <?php
+  }
+  if(isset($_GET['withorals'])){?>
+    xhr.open('POST', 'practicalse.php?withorals=true', true);
+    <?php
+    }
+  ?>
   xhr.onload = function() {
     if (xhr.status === 200) {
       // Display the result
@@ -157,6 +167,6 @@ function updateTT1() {
   <?php }
   if(isset($_GET['withorals'])){
     
-    echo "hello";
+    //echo "hello";
   } exit;?>
 </html>

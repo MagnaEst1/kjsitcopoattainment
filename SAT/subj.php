@@ -76,11 +76,6 @@ if ($department_id && $semester_id) {
     echo "<br><br>";
 
 }
-echo "<label>Pattern:</label>";
-echo "<select name='pattern'>";
-echo "<option value='With TW' ". ($pattern == 'With TW' ? 'selected' : '') .">With TW</option>";
-echo "<option value='Without TW' ". ($pattern == 'Without TW' ? 'selected' : '') .">Without TW</option>";
-echo "</select>";
 
 echo "</form>";
 echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
@@ -90,17 +85,11 @@ function setCookiesAndRedirect() {
     var departmentId = document.querySelector('select[name=\"department\"]').value;
     var semesterId = document.querySelector('select[name=\"semester\"]').value;
     var subject = document.getElementById('subject').value;
-    var pattern = document.querySelector('select[name=\"pattern\"]').value;
-document.cookie = 'Pattern=' + pattern + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'semester_id=' + semesterId + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'department_name=' + getDepartmentName(departmentId) + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'subject_name=' + subject + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'department_id=' + departmentId +'; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
-    if (pattern == 'With TW') {
-        window.location.href = 'satwithtwmain.php';
-    } else if (pattern == 'Without TW') {
-        window.location.href = 'satmain.php';
-    }
+    window.location.href = 'satmain.php';
 }
 
 function getDepartmentName(departmentId) {

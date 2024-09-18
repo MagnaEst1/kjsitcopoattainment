@@ -6,6 +6,78 @@
   
   
     <?php
+if(isset($_GET['save'])){
+  $username=$_COOKIE['username'];
+  $commonid=$_COOKIE['common_id'];
+  $year = $_COOKIE['year'];
+  
+// Retrieve the year from the cookie
+$conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
+$stmt = $conn->prepare("SELECT subject_id FROM subjects WHERE subject_name = ?");
+$stmt->bind_param("s", $_COOKIE['subject_name']);
+
+$stmt->execute();
+
+$result = $stmt->get_result();
+$rowsubject= $result->fetch_assoc();
+$subject_id=$rowsubject['subject_id'];
+// Prepare the SELECT statement to retrieve the ys_id
+$stmt = $conn->prepare("SELECT ys_id FROM subjectyears WHERE year = ? AND subject_id=?");
+
+// Bind the year variable to the prepared statement
+$stmt->bind_param("ii", $year,$subject_id);
+
+// Execute the prepared statement
+$stmt->execute();
+
+// Store the result
+$result = $stmt->get_result();
+
+// Fetch the ys_id from the result
+if ($result->num_rows > 0) {
+    $row = $result->fetch_assoc();
+    $ys_id = $row['ys_id'];
+} else {
+    // Handle the case where no matching year is found
+    $ys_id = null;
+}
+
+// Close the statement and connection
+$stmt->close();
+
+// Check if a record already exists in ysuser table
+$stmt = $conn->prepare("SELECT * FROM ysuser WHERE username = ? AND commonid = ? AND ys_id = ?");
+$stmt->bind_param("ssi", $username, $commonid, $ys_id);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows > 0) {
+    // Update the existing record
+    $stmt = $conn->prepare("UPDATE ysuser SET ys_id = ? WHERE username = ? AND commonid = ?");
+    $stmt->bind_param("iss", $ys_id, $username, $commonid);
+    $stmt->execute();
+} else {
+    // Insert a new record
+    $stmt = $conn->prepare("INSERT INTO ysuser (username, commonid, ys_id) VALUES (?, ?, ?)");
+    $stmt->bind_param("ssi", $username, $commonid, $ys_id);
+    $stmt->execute();
+}
+
+// Close the statement and connection
+$stmt->close();
+
+
+}else {
+ //echo "Year not set";
+}
+    // Database connection settings
+$servername = "localhost";
+$username = "coporoot";
+$password = "ouT5sHs4UbBAKG6";
+$dbname = "coponew";
+
+// Create connection
+$connysuser = new mysqli($servername, $username, $password, $dbname);
     // Database connection details
     $servername = "localhost";
     $username = "coporoot";
@@ -28,9 +100,18 @@
     if ($result->num_rows > 0) {
       ?><select name="common_id" id="common_id" onchange="document.getElementById('common-id-form').submit()"><?php
       while($row = $result->fetch_assoc()) {
-        $selected = $_POST["common_id"] == $row["common_id"] . "," . $row["subject_name"] ? "selected" : "";
-        echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "' $selected>". $row["datetime"]. " - " .  $row["subject_name"] . " - " . $row["common_id"].  "</option>";
-      }
+        $sqlysuser = "SELECT year FROM subjectyears WHERE ys_id = (SELECT ys_id FROM ysuser WHERE username=? AND commonid=? )";
+        $stmtysuser = $connysuser->prepare($sqlysuser);
+        $stmtysuser->bind_param("ss", $_COOKIE["username"], $row["common_id"]);
+        $stmtysuser->execute();
+        $resultysuser = $stmtysuser->get_result();
+        $rowysuser = $resultysuser->fetch_assoc();
+          //echo "<option value='" . $row["id"] . "' $selected>"  . $row["subject_name"] . " - " . $rowysuser["year"]. " - "   . $row["department_name"] ." - ". $row["common_id"] . "</option>";
+        
+          $selected = $_POST["common_id"] == $row["common_id"] . "," . $row["subject_name"] ? "selected" : "";
+          echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "' $selected>".   $row["subject_name"] . " - " . $rowysuser["year"]. " - " .$row["common_id"].  "</option>";
+      
+         }
       ?></select>
 
       <button id="butt" type="submit">Show Table</button>
@@ -66,26 +147,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   }
 
   // Get data for the selected common ID
-  $sql = "SELECT id, lo1, lo2, lo3, lo4, lo5, lo6, E_LO1, E_LO2, E_LO3, E_LO4, E_LO5, E_LO6, Avg_LO1, Avg_LO2, Avg_LO3, Avg_LO4, Avg_LO5, Avg_LO6, avg_row, E_avg, T_avg
+  $sql = "SELECT id, lo1, lo2, lo3, lo4, lo5, lo6, E_LO1, E_LO2, E_LO3, E_LO4, E_LO5, E_LO6, Avg_LO1, Avg_LO2, Avg_LO3, Avg_LO4, Avg_LO5, Avg_LO6, avg_row, E_avg, T_avg, O_LO
           FROM practicals 
           WHERE common_id='" . $commonId . "' AND subject_name='" . $subjectName . "' AND username='" . $_COOKIE["username"] . "'";
   $result = $conn->query($sql);
 // Display the table
 if ($result->num_rows > 0) {
-    $headers = array("", "TW", "Exit", "Average");
-    $los = array("LO1", "LO2", "LO3", "LO4", "LO5", "LO6", "Average");
-    $data = array();
-  
-    while($row = $result->fetch_assoc()) {
-      $data["LO1"] = array($row["lo1"], $row["E_LO1"],$row["Avg_LO1"]);
-      $data["LO2"] = array($row["lo2"], $row["E_LO2"],$row["Avg_LO2"]);
-      $data["LO3"] = array($row["lo3"], $row["E_LO3"],$row["Avg_LO3"]);
-      $data["LO4"] = array($row["lo4"], $row["E_LO4"],$row["Avg_LO4"]);
-      $data["LO5"] = array($row["lo5"], $row["E_LO5"],$row["Avg_LO5"]);
-      $data["LO6"] = array($row["lo6"], $row["E_LO6"],$row["Avg_LO6"]);
-      $data["Average"] = array($row["avg_row"], $row["E_avg"],$row["T_avg"]);
-    }
-  
+  $headers = array("", "TW", "Exit","Orals", "Average");
+  $los = array("LO1", "LO2", "LO3", "LO4", "LO5", "LO6", "Average");
+  $data = array();
+
+  while($row = $result->fetch_assoc()) {
+    $data["LO1"] = array($row["lo1"], $row["E_LO1"], $row["O_LO"],  ($row["O_LO"] !== NULL) ? ($row["Avg_LO1"] * 0.4 + $row["O_LO"] * 0.6) : $row["Avg_LO1"]);
+    $data["LO2"] = array($row["lo2"], $row["E_LO2"], $row["O_LO"], ($row["O_LO"] !== NULL) ? ($row["Avg_LO2"]*0.4+$row["O_LO"]*0.6) : $row["Avg_LO2"]);
+    $data["LO3"] = array($row["lo3"], $row["E_LO3"], $row["O_LO"], ($row["O_LO"] !== NULL) ? ($row["Avg_LO3"]*0.4+$row["O_LO"]*0.6) : $row["Avg_LO3"]);
+    $data["LO4"] = array($row["lo4"], $row["E_LO4"], $row["O_LO"], ($row["O_LO"] !== NULL) ? ($row["Avg_LO4"]*0.4+$row["O_LO"]*0.6) : $row["Avg_LO4"]);
+    $data["LO5"] = array($row["lo5"], $row["E_LO5"], $row["O_LO"], ($row["O_LO"] !== NULL) ? ($row["Avg_LO5"]*0.4+$row["O_LO"]*0.6) : $row["Avg_LO5"]);
+    $data["LO6"] = array($row["lo6"], $row["E_LO6"], $row["O_LO"], ($row["O_LO"] !== NULL) ? ($row["Avg_LO6"]*0.4+$row["O_LO"]*0.6) : $row["Avg_LO6"]);
+    $data["Average"] = array($row["avg_row"], $row["E_avg"], $row["O_LO"],$row["T_avg"]);
+  }
+
     echo "<table  id=\"tab\" border='1'>";
   
     // Print headers

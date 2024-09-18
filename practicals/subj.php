@@ -3,7 +3,7 @@
 
   // Set the cookie
   setcookie('common_id', $common_id, time() + 18000, '/');
-  setcookie('pattern', 'Pattern 1', time() + 18000, '/');
+  setcookie('pattern', 'Pattern 0', time() + 18000, '/');
   if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
       // Redirect to login page if not logged in
       header('Location: login.html');
@@ -37,9 +37,11 @@ $department_id = isset($_POST["department"]) ? $_POST["department"] : '';
 $semester_id = isset($_POST["semester"]) ? $_POST["semester"] : '';
 
 // Create dropdown menus
-echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
+echo "<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
+ <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
+ echo "<div class=\"op\">";
+
 echo "<h1>SELECT SUBJECTS</h1>";
-echo "<div class=\"op\">";
 echo "<form method='POST' id=\"box\">";
 echo "<label id=\"subs\" >Department:</label><br>";
 echo "<select name='department' id=\"dep\" onchange='this.form.submit()'>";
@@ -68,14 +70,44 @@ if ($department_id && $semester_id) {
     }
     
     echo "<label id=\"subs\" >Subjects:</label><br>";
-    echo "<select name='subject' id='subject'>";
+    echo "<select name='subject' id='subject'  onchange='this.form.submit()'>";
+    echo "<option value='' >Select a subject</option>";
     while ($subject = mysqli_fetch_array($subjects_result, MYSQLI_ASSOC)) {
-        echo "<option value='". $subject["subject_name"]. "'>". $subject["subject_name"]. "</option>";
+        if (isset($_POST['subject'])) {
+            $selected = ($subject["subject_name"] == $_POST['subject']) ? " selected" : "";
+        } else {
+            $selected = ""; // or set a default value
+        }
+        echo "<option value='". $subject["subject_name"]. "'". $selected .">". $subject["subject_name"]. "</option>";
     }
-    echo "</select>";
+    echo "</select><br>";
     echo "<br>";
 
 }
+
+if (isset($_POST['subject'])) {
+echo "<label id=\"subs\">Year:</label><br>";
+echo "<select name='year' id='year'>";
+    $subject_name = $_POST['subject'];
+$years_sql = "SELECT DISTINCT year FROM subjectyears 
+              WHERE subject_id = (SELECT subject_id FROM subjects 
+                                  WHERE subject_name = '$subject_name')";
+    $years_result = mysqli_query($con, $years_sql);
+    while ($year = mysqli_fetch_array($years_result, MYSQLI_ASSOC)) {
+        echo "<option value='". $year["year"]. "'>". $year["year"]. "</option>";
+    }
+    
+echo "</select><br>";
+echo "<label id=\"subs\">Pattern:</label><br>";
+echo "<select name='pattern'>";
+echo "<option value='Only TW' ". ($pattern == 'Only TW' ? 'selected' : '') .">Only TW</option>";
+echo "<option value='With Orals' ". ($pattern == 'With Orals' ? 'selected' : '') .">With Orals</option>";
+echo "</select>";
+
+}
+
+
+
 
 echo "</form>";
 echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
@@ -86,12 +118,20 @@ function setCookiesAndRedirect() {
     var departmentId = document.querySelector('select[name=\"department\"]').value;
     var semesterId = document.querySelector('select[name=\"semester\"]').value;
     var subject = document.getElementById('subject').value;
-    
+    var year= document.getElementById('year').value;
+    var pattern = document.querySelector('select[name=\"pattern\"]').value;
+    document.cookie = 'Pattern=' + pattern + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
+    document.cookie = 'year='+year+';expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'semester_id=' + semesterId + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'department_name=' + getDepartmentName(departmentId) + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'subject_name=' + subject + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'department_id=' + departmentId +'; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
-    window.location.href = 'practicalsmain.php';
+     if (pattern == 'Only TW') {
+        window.location.href = 'practicalsmain.php?withoutorals=true';
+    } else if (pattern == 'With Orals') {
+        window.location.href = 'practicalsmain.php?withorals=true';
+    }
+    
 }
 
 function getDepartmentName(departmentId) {
