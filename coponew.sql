@@ -24,34 +24,7 @@ USE `coponew`;
 DROP TABLE IF EXISTS `subjectyears`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `subjectyears` (
-  `ys_id` int NOT NULL AUTO_INCREMENT,
-  `year` varchar(255) DEFAULT NULL,
-  `subject_id` int DEFAULT NULL,
-  PRIMARY KEY (`ys_id`),
-  KEY `subject_id` (`subject_id`),
-  CONSTRAINT `subjectyears_ibfk_1` FOREIGN KEY (`subject_id`) REFERENCES `subjects` (`subject_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `subjectyears`
---
-
-LOCK TABLES `subjectyears` WRITE;
-/*!40000 ALTER TABLE `subjectyears` DISABLE KEYS */;
-INSERT INTO `subjectyears` VALUES (4,'2024-2025',60),(5,'2023-2024',60),(7,'2024-2025',65),(8,'2023-24',43),(9,'2023-24',44),(10,'2023-24',46),(11,'2023-24',48),(12,'2023-24',51),(13,'2024-25',43),(14,'2024-25',44),(15,'2024-25',46),(16,'2024-25',48);
-/*!40000 ALTER TABLE `subjectyears` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `ysuser`
---
-
-DROP TABLE IF EXISTS `ysuser`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `ysuser` (
+CREATE TABLE `practicals` (
   `id` int NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL,
   `commonid` varchar(255) NOT NULL,
