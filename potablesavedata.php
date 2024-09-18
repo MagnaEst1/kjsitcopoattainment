@@ -177,7 +177,7 @@ if ($result->num_rows > 0) {
         echo "<br><button id=\"butt\" onclick=\"location.href='added.php'\">Back to Dashboard</button>";
     }
     if (!isset($_GET['view'])&&!isset($_GET['att'])){
-        echo "<br><button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">ContinueD</button>";
+        echo "<br><button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
     }
     if (isset($_GET['att'])) {
         echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?common_id=$commonid'\">Continue</button>";

@@ -157,12 +157,12 @@ $conn->close();
 echo "<br><br>";
 if (isset($_GET['withorals'])) {
 //echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
-?><button id="butt" onclick="location.href='practicalswmain.php'">ContinueO</button> 
+?><button id="butt" onclick="location.href='practicalswmain.php'">Continue</button> 
 <?php
 }
 if (isset($_GET['withoutorals'])) {
     ?>
-    <button id="butt" onclick="location.href='practicalssavedata.php?save=true'">ContinueWO</button>
+    <button id="butt" onclick="location.href='practicalssavedata.php?save=true'">Continue</button>
     <?php
     }
 echo " ";
