@@ -3,6 +3,14 @@
 <div class="op">
 <form method="post" id ='common-id-form' class="wsatform">
     <?php
+    // Database connection settings
+$servername = "localhost";
+$username = "coporoot";
+$password = "ouT5sHs4UbBAKG6";
+$dbname = "coponew";
+
+// Create connection
+$connysuser = new mysqli($servername, $username, $password, $dbname);
     // Database connection details
     $servername = "localhost";
     $username = "coporoot";
@@ -26,9 +34,15 @@
       <select name="common_id" id="common_id" onchange="document.getElementById('common-id-form').submit()">
   <?php
       while($row = $result->fetch_assoc()) {
+        $sqlysuser = "SELECT year FROM subjectyears WHERE ys_id = (SELECT ys_id FROM ysuser WHERE username=? AND commonid=? )";
+        $stmtysuser = $connysuser->prepare($sqlysuser);
+        $stmtysuser->bind_param("ss", $_COOKIE["username"], $row["common_id"]);
+        $stmtysuser->execute();
+        $resultysuser = $stmtysuser->get_result();
+        $rowysuser = $resultysuser->fetch_assoc();
         $selected = $selectedCommonId == $row["common_id"]? "selected" : "";
 
-        echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "' $selected>" . $row["datetime"]. " - " .  $row["subject_name"] . " - " . $row["common_id"].  "</option>";
+        echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "' $selected>" .  $row["subject_name"] . " - " . $rowysuser["year"]. " - " . $row["common_id"].  "</option>";
       }?></select>
 
       <button id="butt" type="submit">Show Table</button><button type="button" id="butt" onclick="window.location.href='../user_dashboard.php'">Back</button><?php
