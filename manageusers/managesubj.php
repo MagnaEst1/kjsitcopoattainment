@@ -211,7 +211,6 @@ if (isset($_POST["add_subject_to_year"])) {
     }
 }
 echo "<hr><h2>Add Subject to Year</h2>";
-
 echo "<h2>Import from Excel File</h2>";
 echo "<form method='POST' enctype='multipart/form-data'>";
 echo "<input type='file' name='excel_file' accept='.xlsx, .xls'>";
