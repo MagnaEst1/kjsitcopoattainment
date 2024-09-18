@@ -65,13 +65,11 @@ echo "<div class=\"butt-wrap\" >";
     echo "<label id=\"userdata1\"><u>Theory:</u></label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='subj.php'\">Add</button><br><br>";
-    
     echo "<label id=\"userdata\">Continue progress from the last session: </label>";
     echo "<button id=\"butt\" onclick='location.href=\"edit.php\"'>Edit</button><br><br>";
     echo "<label id=\"userdata\">Archives: </label>";
     echo "<button id=\"butt\" onclick=\"location.href='added.php'\">Show</button><br><br>";
     echo "</div>";
-   
     echo "<div class=\"lowbutt\">";
     echo "<label id=\"userdata1\"><u>Practicals:</u></label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
@@ -89,12 +87,7 @@ echo "<div class=\"butt-wrap\" >";
     echo "</div><br><br>";
     echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
     $conn->close();
-  
-  
-  
-  
   }
-
 /*
 <script>
   function setCookies(subjectName, departmentName, commonId) {
