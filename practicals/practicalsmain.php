@@ -154,5 +154,9 @@ function updateTT1() {
 }
 </script>
 </body> 
-  <?php } exit;?>
+  <?php }
+  if(isset($_GET['withorals'])){
+    
+    echo "hello";
+  } exit;?>
 </html>

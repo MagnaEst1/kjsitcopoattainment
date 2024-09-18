@@ -30,12 +30,62 @@
 }
 </style>
 <?php
+    $commonid = $_GET['common_id'];
+
+    // Connect to the database
+    $servername = "localhost";
+    $username = "coporoot";
+    $password = "ouT5sHs4UbBAKG6";
+    $dbname = "coposave_data";
+
+    // Create connection
+    $conn = new mysqli($servername, $username, $password, $dbname);
+
+    // Check connection
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    // Query to get the CurrentYr attainment
+    $sql = "SELECT CO, attainment AS CurrentYr FROM coattainment WHERE commonid = '$commonid' AND CO IN ('CO1', 'CO2', 'CO3', 'CO4', 'CO5', 'CO6')";
+
+    // Execute the query
+    $result = $conn->query($sql);
+
+    // Check if there are any results
+    if ($result->num_rows > 0) {
+        // Initialize an empty array to store the CurrentYr attainment
+        $currentYrAttainment = array();
+
+        // Loop through the results and store the CurrentYr attainment in the array
+        while($row = $result->fetch_assoc()) {
+            $currentYrAttainment[$row["CO"]] = $row["CurrentYr"];
+        }
+
+        // Close the connection
+        
+    } else {
+        echo "No results found";
+        $currentYrAttainment = array();
+        for ($i = 1; $i <= 6; $i++) {
+            $currentYrAttainment["CO$i"] = 0;
+        }}
+    
 // Configuration
 $db_host = 'localhost';
 $db_username = 'coporoot';
 $db_password = 'ouT5sHs4UbBAKG6';
 $db_name = 'coposave_data';
 
+function determineLevel($percentage, $upperRange, $lowerRange) {
+    if ($percentage >= $upperRange) {
+        return 3;
+    } elseif ($lowerRange <= $percentage && $percentage < $upperRange) {
+        return 2;
+    } else {
+        return 1;
+    }
+}
 // Create connection
 $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
 
@@ -54,28 +104,41 @@ if ($result->num_rows > 0) {
     echo "<table class=\"tab\" border='1' id='potable'>";
     echo "<tr>";
     echo "<th>CO</th>";
+    echo "<th>Attnmt</th>";
     for ($i = 1; $i <= 12; $i++) {
         echo "<th>PO$i</th>";
     }
     for ($i = 1; $i <= 3; $i++) {
         echo "<th>PSO$i</th>";
     }
-    echo "<th>Sum</th>";
+    //echo "<th>Sum</th>";
     echo "</tr>";
-
+    
+    $j=0;
     while ($row = $result->fetch_assoc()) {
+        $j++;
         echo "<tr>";
         echo "<td>" . $row["co"] . "</td>";
+        echo "<td>" . number_format($currentYrAttainment["CO$j"],2) . "</td>";
         for ($i = 1; $i <= 12; $i++) {
-            echo "<td>" . $row["po$i"] . "</td>";
+            if ($row["sum"] == 0||$row["po$i"]==0) {
+                echo "<td>0</td>";
+            }else{ 
+                echo "<td>" .(number_format($currentYrAttainment["CO$j"],2)*determineLevel(($row["po$i"]*100 /  $row["sum"]),40,25))/3 . "</td>";
+            }
+            
+           
         }
         for ($i = 1; $i <= 3; $i++) {
-            echo "<td>" . $row["pso$i"] . "</td>";
+            if ($row["sum"] == 0||$row["pso$i"]==0) {
+                echo "<td>0</td>";
+            }else{ 
+                echo "<td>" . (number_format($currentYrAttainment["CO$j"],2)*determineLevel(($row["pso$i"]*100 /  $row["sum"]),40,25))/3 . "</td>";
+            }
         }
-        echo "<td>" . $row["sum"] . "</td>";
         echo "</tr>";
     }
-    // Add a row for the sums
+   /* // Add a row for the sums
     echo "<tr>";
     echo "<td>Sum</td>";
     $poSums = array();
@@ -101,7 +164,7 @@ if ($result->num_rows > 0) {
     $totalSum = array_sum($poSums) + array_sum($psoSums);
     echo "<td>$totalSum</td>";
     echo "</tr>";
-
+*/
     echo "</table>";
     if (isset($_GET['view'])) { 
         echo "<br><button id=\"butt\" onclick=\"location.href='added.php'\">Back to Dashboard</button>";

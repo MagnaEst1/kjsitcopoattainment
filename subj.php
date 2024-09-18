@@ -56,8 +56,6 @@ while ($semester = mysqli_fetch_array($semesters_result, MYSQLI_ASSOC)) {
     echo "<option value='". $semester["semester_id"]. "'" . $selected . ">". $semester["semester_name"]. "</option>";
 }
 echo "</select><br><br>";
-
-
 // Filter subjects based on department and semester
 if ($department_id && $semester_id) {
     $subjects_sql = "SELECT * FROM subjects WHERE department_id = '$department_id' AND semester_id = '$semester_id'";
@@ -68,15 +66,35 @@ if ($department_id && $semester_id) {
     }
     
     echo "<label >Subjects:</label>";
-    echo "<select name='subject' id='subject'>";
+    echo "<select name='subject' id='subject'  onchange='this.form.submit()'>";
+    echo "<option value='' >Select a subject</option>";
     while ($subject = mysqli_fetch_array($subjects_result, MYSQLI_ASSOC)) {
-        echo "<option value='". $subject["subject_name"]. "'>". $subject["subject_name"]. "</option>";
+        if (isset($_POST['subject'])) {
+            $selected = ($subject["subject_name"] == $_POST['subject']) ? " selected" : "";
+        } else {
+            $selected = ""; // or set a default value
+        }
+        echo "<option value='". $subject["subject_name"]. "'". $selected .">". $subject["subject_name"]. "</option>";
     }
     echo "</select>";
     echo "<br>";
 
 }
 
+if (isset($_POST['subject'])) {
+echo "<label>Year:</label>";
+echo "<select name='year' id='year'>";
+    $subject_name = $_POST['subject'];
+$years_sql = "SELECT DISTINCT year FROM subjectyears 
+              WHERE subject_id = (SELECT subject_id FROM subjects 
+                                  WHERE subject_name = '$subject_name')";
+    $years_result = mysqli_query($con, $years_sql);
+    while ($year = mysqli_fetch_array($years_result, MYSQLI_ASSOC)) {
+        echo "<option value='". $year["year"]. "'>". $year["year"]. "</option>";
+    }
+    
+echo "</select>";
+}
 echo "</form>";
 echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
 
@@ -85,7 +103,8 @@ function setCookiesAndRedirect() {
     var departmentId = document.querySelector('select[name=\"department\"]').value;
     var semesterId = document.querySelector('select[name=\"semester\"]').value;
     var subject = document.getElementById('subject').value;
-    
+    var year= document.getElementById('year').value;
+    document.cookie = 'year='+year+';expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'semester_id=' + semesterId + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'department_name=' + getDepartmentName(departmentId) + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'subject_name=' + subject + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';

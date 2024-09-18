@@ -57,8 +57,15 @@ echo "<form method='post'>";
 echo "<select name='id' onchange='this.form.submit()'>";
 
 while($row = $result->fetch_assoc()) {
+  $sqlysuser = "SELECT year FROM subjectyears WHERE ys_id = (SELECT ys_id FROM ysuser WHERE username=? AND commonid=? )";
+$stmtysuser = $conn->prepare($sqlysuser);
+$stmtysuser->bind_param("ss", $_COOKIE["username"], $row["common_id"]);
+$stmtysuser->execute();
+$resultysuser = $stmtysuser->get_result();
+$rowysuser = $resultysuser->fetch_assoc();
   $selected = (isset($_POST["id"]) && $_POST["id"] == $row["id"]) ? "selected" : "";
-  echo "<option value='" . $row["id"] . "' $selected>" . $row["datetime"].  " - " . $row["subject_name"] . " - " . $row["department_name"] ." - ". $row["common_id"] . "</option>";
+ 
+  echo "<option value='" . $row["id"] . "' $selected>"  . $row["subject_name"] . " - " . $rowysuser["year"]. " - "   . $row["department_name"] ." - ". $row["common_id"] . "</option>";
 }
 echo "</select>";
 

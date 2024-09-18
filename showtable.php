@@ -1,6 +1,8 @@
 <?php
 $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coposave_data");
 $common_id = $_COOKIE['common_id'];
+$commonid = $_COOKIE['common_id'];
+$username=$_COOKIE['username'];
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
 }
@@ -20,7 +22,6 @@ if (isset($_GET['run_query'])) {
                 FROM (
                   SELECT ID, TT1_Level AS val FROM co_levels WHERE TT1_Level IS NOT NULL AND TT1_Level <> '' UNION ALL
                   SELECT ID, TT2_Level FROM co_levels WHERE TT2_Level IS NOT NULL AND TT2_Level <> '' UNION ALL
-                  SELECT ID, Assignment FROM co_levels WHERE Assignment IS NOT NULL AND Assignment <> '' UNION ALL
                   SELECT ID, IA FROM co_levels WHERE IA IS NOT NULL AND IA <> ''
                 ) AS subquery
                 GROUP BY ID
@@ -78,18 +79,30 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
 
     // Show the columns for the selected Common_ID
     echo "<br>";
-    echo "<table id=\"tab\" border='1'>";
+    echo "<table id=\"tab\" border='1'>";?>
+    <tr>
+    <th colspan=9>ISE</th>
+    <th rowspan=3>ESE</th>
+    <th rowspan=3>CO Attainment</th>
+    </tr>
+    <tr><th></th>
+    <th colspan=4>Direct</th>
+    <th colspan=3>Indirect</th>
+    <th rowspan=2>Average</th>
+    </tr>
+    <?php
     echo "<tr>";
     echo "<th>CO</th>";
     echo "<th>TT1_Level</th>";
     echo "<th>TT2_Level</th>";
-    echo "<th>Assignment</th>";
     echo "<th>IA</th>";
-    echo "<th>Continuous Average</th>";
-    echo "<th>Average ESE</th>";
+    echo "<th>Average TTIA</th>";
+    echo "<th>Assignment</th>";
     echo "<th>Course Exit</th>";
-    echo "<th>CO Attainment</th>";
-    echo "<th>Date</th>"; // Add Attained Date column
+    echo "<th>Average AssgnCE</th>";
+    //echo "<th>Average</th>";
+    //echo "<th>ESE</th>";
+    //echo "<th>CO Attainment</th>";
     // Add more columns as needed
     echo "</tr>";
     $sum_ce = 0;
@@ -100,17 +113,27 @@ $count_ce = 0;
         echo "<td>" . $row['CO'] . "</td>";
         echo "<td>" . $row['TT1_Level'] . "</td>";
         echo "<td>" . $row['TT2_Level'] . "</td>";
-        echo "<td>" . $row['Assignment'] . "</td>";
         echo "<td>" . $row['IA'] . "</td>";
         echo "<td>" . $row['avg_row'] . "</td>";
-        echo "<td>" . $row_ese['avg_row'] . "</td>";
         
+        echo "<td>" . $row['Assignment'] . "</td>";
         echo "<td>" . number_format($row['CE'], 2) . "</td>";
         if ($row['CE'] != '') {
           $sum_ce += $row['CE'];
           $count_ce++;
       }
-      $weighted_average = (0.4 * $row['avg_row'] + 0.6 * $row_ese['avg_row'])*0.8 + (0.2 * $row['CE']);
+      if ($row['Assignment'] == '') {
+        echo"<td>".(0.2 * $row['CE'])."</td>";
+        $avg_assgnce=(0.2 * $row['CE']);
+    }
+    else{
+      echo"<td>".((0.1 * $row['CE'])+(0.1 * $row['Assignment']))."</td>";
+      $avg_assgnce=((0.1 * $row['CE'])+(0.1 * $row['Assignment']));
+    }
+      echo"<td>".((0.8*$row['avg_row'])+$avg_assgnce)."</td>";
+      $avg_ttassgn=((0.8*$row['avg_row'])+$avg_assgnce);
+      echo "<td>" . $row_ese['avg_row'] . "</td>";
+      $weighted_average = (0.4 * $avg_ttassgn + 0.6 * $row_ese['avg_row']);
       echo "<td>" . number_format($weighted_average, 2) . "</td>"; // Added this line
       
       $username = $_COOKIE['username'];
@@ -120,7 +143,6 @@ $count_ce = 0;
     $stmt->bind_param("ssid", $row['CO'], $username, $common_id, $weighted_average);
       $stmt->execute();
     
-        echo "<td>" . $row_ese['Attained_Date'] . "</td>";
         echo "</tr>";
         
     }
@@ -142,7 +164,7 @@ $count_ce = 0;
     }
     if ($count > 0) {
         $average = $sum / $count;
-        echo "The average of the Term Tests, Assignment, IA is: ". number_format($average, 2). "<br> <br>";
+        //echo "The average of the Term Tests, Assignment, IA is: ". number_format($average, 2). "<br> <br>";
     } else {
         echo "No data available to calculate average.";
     }
@@ -169,22 +191,22 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 if ($count > 0) {
     $average = $sum / $count;
-    echo "The average of the End Sem Exam is: ". number_format($average, 2). "<br><br>";
+    //echo "The average of the End Sem Exam is: ". number_format($average, 2). "<br><br>";
 } else {
     echo "No data available to calculate average.";
 }
 $avg_ese=$average;
 
 $average=(0.4*$avg_tt+0.6*$avg_ese);
-echo "The Average Direct Attainment is: ". number_format($average, 2). "<br>";
+//echo "The Average Direct Attainment is: ". number_format($average, 2). "<br>";
 if ($count_ce > 0) {
   $ceaverage = $sum_ce / $count_ce;
-  echo "The average of the CE is: ". number_format($ceaverage, 2). "<br> <br>";
+  //echo "The average of the CE is: ". number_format($ceaverage, 2). "<br> <br>";
 } else {
   echo "No data available to calculate average.";
 }
 $daverage=(0.8*$average+0.2*$ceaverage);
-echo "The Total Attainment is: ". number_format($daverage, 2). "<br>";
+//echo "The Total Attainment is: ". number_format($daverage, 2). "<br>";
 echo "</div>";
 mysqli_close($conn);
 
@@ -232,11 +254,74 @@ if ($result->num_rows > 0) {
   $stmt = $conn->prepare($query);
   $stmt->bind_param("sssssss", $common_id, $username, $subject_name, $department_name, $avg_tt, $avg_ese, $daverage);
   $stmt->execute();
-}}
+}
+
+if(isset($_COOKIE['year'])){
+  $year = $_COOKIE['year'];
+  //SELECT ID, Assignment FROM co_levels WHERE Assignment IS NOT NULL AND Assignment <> '' UNION ALL
+// Retrieve the year from the cookie
+$conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
+$stmt = $conn->prepare("SELECT subject_id FROM subjects WHERE subject_name = ?");
+$stmt->bind_param("s", $_COOKIE['subject_name']);
+
+$stmt->execute();
+
+$result = $stmt->get_result();
+$rowsubject= $result->fetch_assoc();
+$subject_id=$rowsubject['subject_id'];
+// Prepare the SELECT statement to retrieve the ys_id
+$stmt = $conn->prepare("SELECT ys_id FROM subjectyears WHERE year = ? AND subject_id=?");
+
+// Bind the year variable to the prepared statement
+$stmt->bind_param("ii", $year,$subject_id);
+
+// Execute the prepared statement
+$stmt->execute();
+
+// Store the result
+$result = $stmt->get_result();
+
+// Fetch the ys_id from the result
+if ($result->num_rows > 0) {
+    $row = $result->fetch_assoc();
+    $ys_id = $row['ys_id'];
+} else {
+    // Handle the case where no matching year is found
+    $ys_id = null;
+}
+
+// Close the statement and connection
+$stmt->close();
+
+// Check if a record already exists in ysuser table
+$stmt = $conn->prepare("SELECT * FROM ysuser WHERE username = ? AND commonid = ? AND ys_id = ?");
+$stmt->bind_param("ssi", $username, $commonid, $ys_id);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows > 0) {
+    // Update the existing record
+    $stmt = $conn->prepare("UPDATE ysuser SET ys_id = ? WHERE username = ? AND commonid = ?");
+    $stmt->bind_param("iss", $ys_id, $username, $commonid);
+    $stmt->execute();
+} else {
+    // Insert a new record
+    $stmt = $conn->prepare("INSERT INTO ysuser (username, commonid, ys_id) VALUES (?, ?, ?)");
+    $stmt->bind_param("ssi", $username, $commonid, $ys_id);
+    $stmt->execute();
+}
+
+// Close the statement and connection
+$stmt->close();
+
+
+}else {
+ //echo "Year not set";
+}
+}
 // Close connection
 $conn->close();
 }
-
 if (isset($_GET['save'])) {
   echo "<button id=\"butt\" onclick=\"location.href='theoryclosurelp.php?commonid=$common_id'\">Continue</button>";
   
