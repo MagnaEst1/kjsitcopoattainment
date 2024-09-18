@@ -12,14 +12,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="prac.css">
-    <title>Practicals</title>
+    <title>SAT</title>
     
     
 </head>
 <body>
   <div class="op">
-    <h1>SAT Without TW</h1>
-    <form id="marks-form" action="practicals.php" method="post" enctype="multipart/form-data">
+    <h1>SAT</h1>
+    <form id="marks-form" action="sat.php" method="post" enctype="multipart/form-data">
     
     <label for="marks">Marks:</label>
     <input type="file" class="inputfile" accept=".xlsx" name="marks_file" required>
@@ -68,7 +68,7 @@
         form.addEventListener('submit', (e) => {
             e.preventDefault(); 
             const formData = new FormData(form);
-            fetch('sat.php', {
+            fetch('sat.php?save=true', {
                 method: 'POST',
                 body: formData
             })
