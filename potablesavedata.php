@@ -124,8 +124,11 @@ if ($result->num_rows > 0) {
             if ($row["sum"] == 0||$row["po$i"]==0) {
                 echo "<td>0</td>";
             }else{ 
+                if (isset($_GET['att'])) {
+                    echo "<td>" .determineLevel(($row["po$i"]*100 /  $row["sum"]),40,25). "</td>";
+                } else{
                 echo "<td>" .(number_format($currentYrAttainment["CO$j"],2)*determineLevel(($row["po$i"]*100 /  $row["sum"]),40,25))/3 . "</td>";
-            }
+            }}
             
            
         }
@@ -169,6 +172,9 @@ if ($result->num_rows > 0) {
     if (isset($_GET['view'])) { 
         echo "<br><button id=\"butt\" onclick=\"location.href='added.php'\">Back to Dashboard</button>";
     }
+    if (isset($_GET['att'])) {
+        echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?common_id=$commonid'\">Continue</button>";
+    } 
     else{
         echo "<br><button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
     }

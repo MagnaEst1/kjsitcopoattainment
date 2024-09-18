@@ -141,7 +141,7 @@ $commonid = $_GET['commonid'];
 if (isset($_POST['submit'])) {
     echo '<br>Data submitted';
     
-echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?common_id=$commonid'\">Continue</button>";
+echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?att=true&common_id=$commonid'\">Continue</button>";
     for ($j = 1; $j <= 6; $j++) {
         $co = "CO$j";
         $po1 = $_POST["po$j"][0];
