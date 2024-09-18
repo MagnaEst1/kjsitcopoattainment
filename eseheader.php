@@ -3,7 +3,7 @@
 ?>
 
 <!-- HTML code -->
-<html>
+<html><meta name="viewport" content="width=device-width, initial-scale=1" />
 <head>
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
