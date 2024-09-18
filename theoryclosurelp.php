@@ -9,7 +9,7 @@
 
 
   else{
-    include 'eseheader.php';
+    
 // Check if the commonid is set in the GET request
 if (isset($_GET['commonid'])) {
     $commonid = $_GET['commonid'];

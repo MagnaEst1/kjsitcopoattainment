@@ -9,7 +9,7 @@
 
 
   else{
-    include 'eseheader.php';?>
+    ?>
     <head> <link rel="stylesheet" type="text/css" href="potable.css"></head>
     <style>
   #potable {
