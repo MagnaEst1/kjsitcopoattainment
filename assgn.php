@@ -36,7 +36,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $data = array_slice($sheet->toArray(), 1);
   // Step 2: Define the target scores based on percentage criteria
   $target_value = $_POST['target_value'];
-  $target_score = ($target_value / 100) * 10;
+  $totalmarks = $_POST['totalmarks'];
+  $target_score = ($target_value / 100) * $totalmarks;
 
   // Step 3: Calculate the number of students meeting or exceeding target for each question
   $above_target = array_map(function($row) use ($target_score) {
@@ -88,6 +89,8 @@ $common_id =$_COOKIE['common_id'];
   <div class="op">
   <form method="post"  enctype="multipart/form-data" id="myForm">
   <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
+  <label for="totalmarks">Enter Marks:</label>
+    <input type="text" id="totalmarks" name="totalmarks" required>
   <label for="co">Select CO:</label>  
     <input type="checkbox" id="co1" name="co[]" value="CO1"> CO1
     <input type="checkbox" id="co2" name="co[]" value="CO2"> CO2

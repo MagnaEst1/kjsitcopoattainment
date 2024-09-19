@@ -35,7 +35,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   }
   // Step 2: Define the target scores based on percentage criteria
   $target_value = $_POST['target_value']; // Get the target value from a form submission
-  $target_score = ($target_value / 100) * 10;
+  $totalmarks = $_POST['totalmarks'];
+  $target_score = ($target_value / 100) * $totalmarks;
 
   // Step 1: Read the Excel data into a PhpSpreadsheet object
   //$file_path = 'IA.xlsx'; // Update the path to your file
@@ -102,6 +103,8 @@ for ($i = 1; $i <= 6; $i++) {
     <label for="file"></label>
     <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required>
     <br><br>
+    <label for="totalmarks">Enter Marks:</label>
+    <input type="text" id="totalmarks" name="totalmarks" required>
     <label for="target_value">Enter the target value:</label>
     <select name="target_value" id="target_value" required onchange="storeInputValue('target_value')">
     <?php for ($i = 50; $i <= 100; $i+=10) { ?>
