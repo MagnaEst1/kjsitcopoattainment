@@ -49,12 +49,12 @@
   <tr>
     <td>CO<?php echo $j; ?></td>
     <?php for ($i = 1; $i <= 12; $i++) { ?>
-    <td><input type="number" min="0" value="0" name="po<?php echo $j; ?>[]" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>)"></td>
+    <td><input type="number" min="0" value="0" name="po<?php echo $j; ?>[]" id="po_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>); storeInputValue(this.id);"></td>
     <?php } ?>
     <?php for ($i = 1; $i <= 3; $i++) { ?>
-    <td><input type="number" min="0"  value="0" name="pso<?php echo $j; ?>[]" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>)"></td>
+    <td><input type="number" min="0"  value="0" name="pso<?php echo $j; ?>[]" id="pso_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);"></td>
     <?php } 
-    ?><td><input type="number" min="0"  value="0" name="sum<?php echo $j; ?>" id="num_<?php echo $j; ?>" onchange="updateSum(this, 15);checkSum(this.parentNode.parentNode, <?php echo $j; ?>); "><span id="error_<?php echo $j; ?>"></span></td>
+    ?><td><input type="number" min="0"  value="0" name="sum<?php echo $j; ?>" id="num_<?php echo $j; ?>" onchange="updateSum(this, 15);checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);"><span id="error_<?php echo $j; ?>"></span></td>
     
 </tr>
   <?php } ?>
@@ -69,6 +69,20 @@
 </form>
     
 <script>
+  function storeInputValue(id) {
+  var value = document.getElementById(id).value;
+  sessionStorage.setItem(id, value);
+}
+window.onload = function() {
+  var selectFields = document.querySelectorAll('input');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+}
 function updateSum(input, index) {
   var table = document.getElementById("potable");
   var totalRow = table.rows[table.rows.length - 1];
