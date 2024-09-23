@@ -1,4 +1,7 @@
-<?php session_start();// Check if the user is logged in
+<?php ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+session_start();// Check if the user is logged in
   $common_id = mt_rand(1, 1000000);
 
   // Set the cookie
@@ -41,7 +44,7 @@ echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head
 echo "<h1>SELECT SUBJECTS</h1>";
 echo "<form method='POST' id=\"box\">";
 echo "<label>Department:</label>";
-echo "<select name='department' id=\"dep\" onchange='this.form.submit()'>";
+echo "<select name='department' id=\"dep\" onchange='this.form.submit();setdepartmentcookie();'>";
 while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
     $selected = ($department_id == $department["id"]) ? " selected" : "";
     echo "<option value='". $department["id"]. "'" . $selected . ">". $department["department_name"]. "</option>";
@@ -88,7 +91,7 @@ if (isset($_POST['subject'])) {
         $subject_name = $_POST['subject'];
     $years_sql = "SELECT DISTINCT year FROM subjectyears 
                   WHERE subject_id = (SELECT subject_id FROM subjects 
-                                      WHERE subject_name = '$subject_name')";
+                                      WHERE subject_name = '$subject_name' AND department_id='$department_id')";
         $years_result = mysqli_query($con, $years_sql);
         while ($year = mysqli_fetch_array($years_result, MYSQLI_ASSOC)) {
             echo "<option value='". $year["year"]. "'>". $year["year"]. "</option>";
@@ -122,5 +125,15 @@ function getDepartmentName(departmentId) {
     }
     return '';
 }
+
+
+
+
+
+
+
+function setdepartmentcookie(){
+ var departmentId = document.querySelector('select[name=\"department\"]').value;
+ document.cookie = 'department_id=' + departmentId +'; expires=Fri, 31 Dec 9999 23:59:59 GMT;';}
 </script>";}
 ?>
