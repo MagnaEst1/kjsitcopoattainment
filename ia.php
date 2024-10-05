@@ -102,7 +102,7 @@ for ($i = 1; $i <= 6; $i++) {
   <form method="post" enctype="multipart/form-data" id="myForm">
     <label for="file"></label>
     <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required>
-    <a href="./copoformats/theory/IA.xlsx">Format</a>
+    <a href="./copoformats/Theory/IA.xlsx">Format</a>
     <br><br>
     <label for="totalmarks">Enter Marks:</label>
     <input type="number" id="totalmarks" name="totalmarks" value="20" onchange="storeInputValue('totalmarks')"required><br>

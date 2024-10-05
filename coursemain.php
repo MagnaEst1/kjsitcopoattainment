@@ -26,7 +26,7 @@
 <form method="post" action="course.php" enctype="multipart/form-data" id="courseForm">
   
 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
-<a href="./copoformats/theory/course.xlsx">Format</a>
+<a href="./copoformats/Theory/course.xlsx">Format</a>
 <input type="submit" id="butt" onclick="updateTT1()" value="Calculate Attainment Level">
   </form>
 
