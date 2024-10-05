@@ -92,7 +92,7 @@ $common_id =$_COOKIE['common_id'];
   
   <a href="./copoformats/Theory/Assgn.xlsx">Format</a>
   <label for="totalmarks">Enter Marks:</label>
-    <input type="number" id="totalmarks" name="totalmarks" value="20" required onchange="storeInputValue('totalmarks')">
+  <input type="number" id="totalmarks" name="totalmarks" value="20" required onchange="storeInputValue('totalmarks')">
   <label for="co">Select CO:</label>  
     <input type="checkbox" id="co1" name="co[]" value="CO1" checked> CO1
     <input type="checkbox" id="co2" name="co[]" value="CO2" checked> CO2
