@@ -109,4 +109,7 @@ echo "<div class=\"butt-wrap\" >";
     }
   });
 </script>
-*/?></div> <?php include 'esefooter.php';
+*/?></div> 
+
+
+<?php include 'esefooter.php';?>

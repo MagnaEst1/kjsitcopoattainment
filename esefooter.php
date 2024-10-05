@@ -27,7 +27,7 @@
       <img src="kjsieit-logowhite.svg" alt="Logo" itemprop="logo" />
        </div>
     <div class="footer-center">
-      <h3 itemprop="name" style="font-size: 1rem;" class="p-name">Guided by:- Namrata Ansari, Dean Academics</h3>
+      <h3 itemprop="name" style="font-size: 1rem;" class="p-name">Guided by:- Dr. Namrata Ansari, Dean Academics<br> Dr. Aarti Sahitya, Faculty COMPS</h3>
       <h3 itemprop="name" style="font-size: 1rem;" class="p-name">Project Made by:- Chaitanya Katkar Soham Kadam Nayan Dodia Bhavesh Khadke</h3>
     </div>
     <div class="footer-right">
