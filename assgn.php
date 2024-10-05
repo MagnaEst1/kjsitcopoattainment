@@ -90,7 +90,7 @@ $common_id =$_COOKIE['common_id'];
   <form method="post"  enctype="multipart/form-data" id="myForm">
   <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
   
-  <a href="./copoformats/theory/Assgn.xlsx">Format</a>
+  <a href="./copoformats/Theory/Assgn.xlsx">Format</a>
   <label for="totalmarks">Enter Marks:</label>
     <input type="number" id="totalmarks" name="totalmarks" value="20" required onchange="storeInputValue('totalmarks')">
   <label for="co">Select CO:</label>  
