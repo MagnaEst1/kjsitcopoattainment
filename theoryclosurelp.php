@@ -9,7 +9,7 @@
 
 
   else{
-    
+    $dashboard = 'Theory';include 'eseheader.php';
 // Check if the commonid is set in the GET request
 if (isset($_GET['commonid'])) {
     $commonid = $_GET['commonid'];
@@ -96,9 +96,15 @@ $conn->close();
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Attainment Table</title>
     
-</head>
+</head><style>
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {
+         -webkit-appearance: none;
+      }
+
+   </style><style>body{padding: 0;}</style>
 <body>
-    <h1>Attainment Table</h1>
+    <h1>Theory Closure Table</h1>
     <div  class="op">
 
            <form method="post">
@@ -112,8 +118,8 @@ $conn->close();
             <?php for ($i = 1; $i <= 6; $i++) { ?>
             <tr>
                 <td>CO<?= $i ?></td>
-                <td><input type="number" step="0.01" name="PrevYrAttainment<?= $i ?>" value="<?php if (isset($data["CO$i"])) echo $data["CO$i"]['PrevYrAttainment']; ?>"></td>
-                <td><input type="number" step="0.01" name="CurrentAttainment<?= $i ?>" value="<?php echo number_format($currentYrAttainment["CO$i"], 2); ?>"></td>
+                <td><input type="number" min="0" max="3" step="0.01" name="PrevYrAttainment<?= $i ?>" value="<?php if (isset($data["CO$i"])) echo $data["CO$i"]['PrevYrAttainment']; ?>"></td>
+                <td><input class="attnew" type="number" min="0" max="3" step="0.01" name="CurrentAttainment<?= $i ?>" style="background-color: #f0f0f0;" value="<?php echo number_format($currentYrAttainment["CO$i"], 2); ?>"></td>
                 <td><input type="text" name="Reason<?= $i ?>" value="<?php if (isset($data["CO$i"])) echo $data["CO$i"]['Reason']; ?>"></td>
             </tr>
             <?php } ?>
@@ -121,6 +127,15 @@ $conn->close();
         <br>
         <button type="submit" id="butt">Submit</button>
     </form>
+    <script>
+   const inputs = document.querySelectorAll('input.attnew');
+
+inputs.forEach(input => {
+  input.addEventListener('keydown', (e) => {
+    e.preventDefault();
+  });
+});
+</script>
                <?php if (!empty($data)) { 
         echo '<p>Data Submitted</p>';
          

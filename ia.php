@@ -102,9 +102,10 @@ for ($i = 1; $i <= 6; $i++) {
   <form method="post" enctype="multipart/form-data" id="myForm">
     <label for="file"></label>
     <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required>
+    <a href="./copoformats/theory/IA.xlsx">Format</a>
     <br><br>
     <label for="totalmarks">Enter Marks:</label>
-    <input type="text" id="totalmarks" name="totalmarks" required>
+    <input type="number" id="totalmarks" name="totalmarks" value="20" onchange="storeInputValue('totalmarks')"required><br>
     <label for="target_value">Enter the target value:</label>
     <select name="target_value" id="target_value" required onchange="storeInputValue('target_value')">
     <?php for ($i = 50; $i <= 100; $i+=10) { ?>
@@ -112,16 +113,16 @@ for ($i = 1; $i <= 6; $i++) {
     <?php } ?></select><br>
     <label for="upper_range">Enter the upper range:</label>
     
-    <select name="upper_range" id="upper_range" required onchange="storeInputValue('upper_range')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <select name="upper_range" id="upper_range" required onchange="storeInputValue('upper_range'); updateLowerRangeOptions(this.value, 'lower_range')">
+  <?php for ($i = 60; $i <= 100; $i += 10) { ?>
     <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
   <?php } ?>
 </select><br>
 <label for="lower_range">Enter the lower range:</label>
     <select name="lower_range" id="lower_range" required onchange="storeInputValue('lower_range')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
+  <!---<?php //for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?//php echo $i; ?>"><?//php echo $i; ?></option>
+  <?php //} ?>--->
 </select><br></body><br>
 <input type="submit" value="Submit" id="butt" onclick="updateTT1()"><br>
     
@@ -131,6 +132,16 @@ for ($i = 1; $i <= 6; $i++) {
   </form>
   <div id="result"></div></div>
   <script>
+    function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
+    const lowerRangeSelect = document.getElementById(lowerRangeId);
+    lowerRangeSelect.innerHTML = ''; // clear existing options
+    for (let j = 50; j < upperRangeValue; j += 10) {
+      const option = document.createElement('option');
+      option.value = j;
+      option.text = j;
+      lowerRangeSelect.appendChild(option);
+    }
+  }
     document.getElementById('butt').addEventListener('click', function(event) {
         event.preventDefault();
         var formData = new FormData(document.getElementById('myForm'));
@@ -148,7 +159,27 @@ for ($i = 1; $i <= 6; $i++) {
   sessionStorage.setItem(id, value);
 }
 
-window.onload = function() {
+document.addEventListener('DOMContentLoaded', function() {
+   var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+  var totalmarksField = document.getElementById('totalmarks');
+var storedValue = sessionStorage.getItem(totalmarksField.id);
+if (storedValue) {
+  totalmarksField.value = storedValue;
+}
+  // Get the upper range values and update the lower range options
+  var upperRangeSelects = document.querySelectorAll('select[name^="upper_range"]');
+  upperRangeSelects.forEach(function(upperRangeSelect) {
+    var upperRangeValue = upperRangeSelect.value;
+    var lowerRangeId = 'lower_range' + upperRangeSelect.id.replace('upper_range', '');
+    updateLowerRangeOptions(upperRangeValue, lowerRangeId);
+  });
   var selectFields = document.querySelectorAll('select');
   selectFields.forEach(function(field) {
     var id = field.id;
@@ -157,7 +188,17 @@ window.onload = function() {
       field.value = storedValue;
     }
   });
-}
+});
+/*window.onload = function() {
+  var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+}*/
 </script>
 
 <script>

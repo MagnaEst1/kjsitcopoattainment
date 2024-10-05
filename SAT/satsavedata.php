@@ -1,4 +1,17 @@
-<h1>Select Common ID and Subject</h1>
+<?php
+  session_start();// Check if the user is logged in
+  ini_set('display_errors', 1);
+
+  if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+      // Redirect to login page if not logged in
+      header('Location: login.html');
+      exit;
+  } else {
+    $sat = 'SAT Archives';
+    include '../eseheader.php';
+    ?>
+    
+    <h1>Archives</h1>
 <head><link rel="stylesheet" type="text/css" href="prac.css"></head>
 <div class="op">
 <form method="post" id ='common-id-form' class="wsatform">
@@ -45,7 +58,7 @@ $connysuser = new mysqli($servername, $username, $password, $dbname);
         echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "' $selected>" .  $row["subject_name"] . " - " . $rowysuser["year"]. " - " . $row["common_id"].  "</option>";
       }?></select>
 
-      <button id="butt" type="submit">Show Table</button><button type="button" id="butt" onclick="window.location.href='../user_dashboard.php'">Back</button><?php
+      <button id="butt" type="submit">Show Table</button><button type="button" id="butt" onclick="window.location.href='../user_dashboard.php'">Back to Dashboard</button><?php
     } else {
       echo "<p>No data available</p>";
     }
@@ -127,6 +140,6 @@ $conn->close();
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     ?>
     <?php
-  }
+  }}
 ?>
 </div>

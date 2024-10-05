@@ -6,7 +6,8 @@
       header('Location: login.html');
       exit;
   } else {
-    
+    $dashboard = 'Theory Archives';
+    include 'eseheader.php';
    // Database connection settings
     $servername = "localhost";
     $username = "coporoot";
@@ -38,7 +39,21 @@ $result_dept = $stmt_dept->get_result();
 $row_dept = $result_dept->fetch_assoc();
 $department = $row_dept["department_name"];
 
-echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\"></head>";
+echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\">
+<style>
+.inbutt,select{
+font-size:1rem;
+  }
+.inbutt:hover{
+font-size:1rem;
+  }
+th,tr{
+font-size:1.35rem;
+  }
+th{
+width:auto;
+  }
+</style></head>";
 // Display welcome message with department
 $sql = "SELECT id, common_id, subject_name, department_name FROM user_data";
 $result = $conn->query($sql);
@@ -69,7 +84,7 @@ $rowysuser = $resultysuser->fetch_assoc();
 }
 echo "</select>";
 
-echo "<input type='submit' id=\"inbutt\" value='Show data'>";
+echo "<input type='submit' class=\"inbutt\" value='Show data'>";
 echo "</form>";
 }
 else {
@@ -99,12 +114,12 @@ else {
       echo "<td>" . number_format($row["average"], 2) . "</td>";
       echo "<td>";
       echo "<div class=\"incell\">";
-      echo "<button id=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'>Remove</button>";
-      echo "<button id=\"inbutt\" onclick='location.href=\"showtable.php?run_query=true&common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
-      echo "<button id=\"inbutt\" onclick='location.href=\"theoryclosurelpsavedata.php?view&commonid=" . $row["common_id"] . "\"'>Show Closure Table </button>";
-      echo "<button id=\"inbutt\" onclick='location.href=\"potablesavedata.php?view&common_id=" . $row["common_id"] . "\"'>Show PO table</button>";
+      echo "<button class=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'>Remove</button>";
+      echo "<button class=\"inbutt\" onclick='location.href=\"showtable.php?run_query=true&common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
+      echo "<button class=\"inbutt\" onclick='location.href=\"theoryclosurelpsavedata.php?view&commonid=" . $row["common_id"] . "\"'>Show Closure Table </button>";
+      echo "<button class=\"inbutt\" onclick='location.href=\"potablesavedata.php?view&common_id=" . $row["common_id"] . "\"'>Show PO table</button>";
 
-      echo "<button id=\"inbutt\" class=\"edit-button\">Edit</button>";
+      echo "<button class=\"inbutt edit-button\">Edit</button>";
       echo "</div>";
       echo "</td>"; 
       echo "</tr>";
@@ -112,7 +127,7 @@ else {
       
     }
     
-    echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Back</button>";
+    echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Back to Dashboard</button>";
     echo "</div>";
     echo "<br><br>";
     

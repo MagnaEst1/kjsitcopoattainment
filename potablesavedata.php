@@ -8,9 +8,9 @@
 }
 
 
-  else{
+  else{$dashboard = 'Theory';include 'eseheader.php';
     ?>
- <head> <link rel="stylesheet" type="text/css" href="potable.css"></head><style>
+ <head> <link rel="stylesheet" type="text/css" href="potable.css"></head><style>body{padding: 0;}</style><style>
   #potable {
     border-collapse: collapse;
     table-layout: fixed;
@@ -100,11 +100,18 @@ $result = $conn->query($query);
 
 // Display data in a table
 if ($result->num_rows > 0) {
+    
+
+    if (isset($_GET['att'])) {
+        echo "<h1>PO Attainment Levels</h1>";
+    } else{
+        echo "<h1>PO Attainment</h1>";
+    }
     echo "<div class=\"op\">";
     echo "<table class=\"tab\" border='1' id='potable'>";
     echo "<tr>";
     echo "<th>CO</th>";
-    echo "<th>Attnmt</th>";
+    echo "<th style=\"width: 10%;\">Attainment</th>";
     for ($i = 1; $i <= 12; $i++) {
         echo "<th>PO$i</th>";
     }

@@ -9,7 +9,8 @@ body{
   h1{
     position: relative;
   text-align: center;
-  margin-top:10%;
+  margin: 0;
+  margin-bottom:1%;
   }
 form { 
     
@@ -36,7 +37,7 @@ form {
         
        
         backdrop-filter: blur(10px);
-        animation: slide-up 1s;
+
       
 }
 

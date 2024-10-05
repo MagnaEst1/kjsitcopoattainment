@@ -89,13 +89,15 @@ $common_id =$_COOKIE['common_id'];
   <div class="op">
   <form method="post"  enctype="multipart/form-data" id="myForm">
   <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
+  
+  <a href="./copoformats/theory/Assgn.xlsx">Format</a>
   <label for="totalmarks">Enter Marks:</label>
-    <input type="text" id="totalmarks" name="totalmarks" required>
+    <input type="number" id="totalmarks" name="totalmarks" value="20" required onchange="storeInputValue('totalmarks')">
   <label for="co">Select CO:</label>  
-    <input type="checkbox" id="co1" name="co[]" value="CO1"> CO1
-    <input type="checkbox" id="co2" name="co[]" value="CO2"> CO2
-    <input type="checkbox" id="co3" name="co[]" value="CO3"> CO3
-    <input type="checkbox" id="co4" name="co[]" value="CO4"> CO4
+    <input type="checkbox" id="co1" name="co[]" value="CO1" checked> CO1
+    <input type="checkbox" id="co2" name="co[]" value="CO2" checked> CO2
+    <input type="checkbox" id="co3" name="co[]" value="CO3" checked> CO3
+    <input type="checkbox" id="co4" name="co[]" value="CO4" > CO4
     <input type="checkbox" id="co5" name="co[]" value="CO5"> CO5
     <input type="checkbox" id="co6" name="co[]" value="CO6"> CO6<br><br>
     
@@ -105,15 +107,15 @@ $common_id =$_COOKIE['common_id'];
       <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
     <?php } ?></select><br>
     <label for="upper_range">Enter upper range:</label>
-    <select name="upper_range" id="upper_range" required onchange="storeInputValue('upper_range')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+    <select name="upper_range" id="upper_range" required onchange="storeInputValue('upper_range'); updateLowerRangeOptions(this.value, 'lower_range')">
+    <?php for ($i = 60; $i <= 100; $i += 10) { ?>
     <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
   <?php } ?>
 </select><br><label for="lower_range">Enter lower range:</label>
     <select name="lower_range" id="lower_range" required onchange="storeInputValue('lower_range')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
-    <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
-  <?php } ?>
+ <!--- <?php //for ($i = 50; $i <= 100; $i += 10) { ?>
+    <option value="<?php //echo $i; ?>"><?php //echo $i; ?></option>
+  <?php //} ?>--->
 </select><br><br>
     
     <input type="submit" value="Submit" id="butt" onclick="updateTT1()">
@@ -122,6 +124,16 @@ $common_id =$_COOKIE['common_id'];
   <div id="result"></div>
 </div>
   <script>
+     function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
+    const lowerRangeSelect = document.getElementById(lowerRangeId);
+    lowerRangeSelect.innerHTML = ''; // clear existing options
+    for (let j = 50; j < upperRangeValue; j += 10) {
+      const option = document.createElement('option');
+      option.value = j;
+      option.text = j;
+      lowerRangeSelect.appendChild(option);
+    }
+}
     document.getElementById('butt').addEventListener('click', function(event) {
         event.preventDefault();
         var formData = new FormData(document.getElementById('myForm'));
@@ -139,7 +151,37 @@ $common_id =$_COOKIE['common_id'];
   sessionStorage.setItem(id, value);
 }
 
-window.onload = function() {
+document.addEventListener('DOMContentLoaded', function() {
+   var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+  // Get the upper range values and update the lower range options
+  var upperRangeSelects = document.querySelectorAll('select[name^="upper_range"]');
+  upperRangeSelects.forEach(function(upperRangeSelect) {
+    var upperRangeValue = upperRangeSelect.value;
+    var lowerRangeId = 'lower_range' + upperRangeSelect.id.replace('upper_range', '');
+    updateLowerRangeOptions(upperRangeValue, lowerRangeId);
+  });
+  var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+  var totalmarksField = document.getElementById('totalmarks');
+var storedValue = sessionStorage.getItem(totalmarksField.id);
+if (storedValue) {
+  totalmarksField.value = storedValue;
+}
+});
+/*window.onload = function() {
   var selectFields = document.querySelectorAll('select');
   selectFields.forEach(function(field) {
     var id = field.id;
@@ -149,6 +191,7 @@ window.onload = function() {
     }
   });
 }
+*/
 </script>
 
 <script>

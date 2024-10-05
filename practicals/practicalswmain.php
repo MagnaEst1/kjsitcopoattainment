@@ -13,7 +13,8 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 }
 else{
   if (!isset($_GET['ajax']) || $_GET['ajax'] !== '1') {
-    //include 'eseheader.php';
+    $practicals = 'Practicals';
+  include '../eseheader.php';
 }
 // Function to determine the level based on percentage and given ranges
 function determine_level($percentage, $upper_range, $lower_range) {
@@ -33,9 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     echo "Error uploading file: " . $_FILES['file']['error'];
     exit;
   }
+  $totalmarks = $_POST['totalmarks'];
   // Step 2: Define the target scores based on percentage criteria
   $target_value = $_POST['target_value']; // Get the target value from a form submission
-  $target_score = ($target_value / 100) * 10;
+  $target_score = ($target_value / 100) * $totalmarks;
 
   // Step 1: Read the Excel data into a PhpSpreadsheet object
   //$file_path = 'IA.xlsx'; // Update the path to your file
@@ -90,14 +92,20 @@ $common_id =$_COOKIE['common_id'];
   <!-- HTML form to input target value, upper range, and lower range -->
   <head>
     <link rel="stylesheet" type="text/css" href="../ia.css">
-    
+    <style>
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}</style>
     </head>
   <h1 id="title">Orals</h1>
   <body><div class="op">
   <form method="post" enctype="multipart/form-data" id="myForm">
     <label for="file"></label>
-    <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required>
+    <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required><a href="../copoformats/Practicals/PracticalsOrals.xlsx">Format</a>
     <br><br>
+    <label for="totalmarks">Enter Marks:</label>
+    <input type="number" id="totalmarks" name="totalmarks" required><br>
     <label for="target_value">Enter the target value:</label>
     <select name="target_value" id="target_value" required onchange="storeInputValue('target_value')">
     <?php for ($i = 50; $i <= 100; $i+=10) { ?>
@@ -121,7 +129,7 @@ $common_id =$_COOKIE['common_id'];
  
 
     
-  </form>
+  </form><button onclick="history.go(-1)" id="butt">Back</button>
   <div id="result"></div></div>
   <script>
     document.getElementById('butt').addEventListener('click', function(event) {

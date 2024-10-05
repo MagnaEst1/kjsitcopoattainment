@@ -1,6 +1,18 @@
-<head> <link rel="stylesheet" type="text/css" href="prac.css"></head>
+<?php
+  session_start();// Check if the user is logged in
+  ini_set('display_errors', 1);
 
-<h1>Select ID and Subject</h1>
+  if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+      // Redirect to login page if not logged in
+      header('Location: login.html');
+      exit;
+  } else {
+    $practicals = 'Practicals Archives';
+    include '../eseheader.php';
+    ?>
+    <head> <link rel="stylesheet" type="text/css" href="prac.css"></head>
+
+<h1>Archives</h1>
 <div class="op">
 <form method="post" id ='common-id-form'>
   
@@ -196,12 +208,17 @@ if ($result->num_rows > 0) {
 
 $conn->close();
 }
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+echo "<button onclick=\"history.go(-1)\" id=\"butt\">Back</button>";}
+elseif ($_SERVER["REQUEST_METHOD"] == "POST") {
+  echo "<button id=\"butt\" onclick=\"location.href='practicalssavedata.php'\">Back</button>";
+}
 
-echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
+
 
 echo "</div>";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     ?>
     <?php
-  }
+  }}
 ?>

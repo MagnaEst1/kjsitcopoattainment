@@ -12,7 +12,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
     header('Location: login.html');
     exit;
 }else {
-
+  $dashboard = 'Theory Attainment Table';include 'eseheader.php';
 
 if (isset($_GET['run_query'])) {
     $query = "UPDATE co_levels t
@@ -51,6 +51,9 @@ $sql = "SELECT DISTINCT Common_ID, Attained_Date FROM co_levels";
 $result = mysqli_query($conn, $sql);
 
 echo "<head> <link rel=\"stylesheet\" href=\"showtab.css\"></head>";
+
+  echo "<h1>Attainment Table</h1>";
+
 // Create a dropdown menu with the Common_ID values and Attained_Dates
 echo "<form method='post'>";
 echo "<div class=\"container\">";
@@ -327,6 +330,7 @@ if (isset($_GET['save'])) {
   
 }
 else{
-echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";
+echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Back to Dashboard</button>";
 }
+//echo "</div>";
 ?>

@@ -1,4 +1,11 @@
-<!DOCTYPE html>
+<?php session_start(); 
+if (isset($_SESSION['logged_in'])) {
+      // Redirect to login page if not logged in
+      header('Location: user_dashboard.php');
+      exit;
+}
+
+?><!DOCTYPE html>
 <html>
 <head>
 	<title>COPO Attainment</title>

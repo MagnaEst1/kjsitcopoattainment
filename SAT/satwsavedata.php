@@ -1,4 +1,4 @@
-<h1>Select Common ID and Subject</h1>
+<h1>Archives</h1>
 <head><link rel="stylesheet" type="text/css" href="prac.css"></head>
 <div class="op">
 <form method="post" id ='common-id-form' class="wsatform">

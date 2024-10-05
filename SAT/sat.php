@@ -189,7 +189,8 @@ $output = "<table id=\"tab\" border='1'>";
 //$output .= "<tr><th>Experiment</th>";
 $output .= "<tr>";
 foreach ($loNames as $lo) {
-    $output .= "<th>$lo</th>";
+    $so=str_replace('LO','SO',$lo);
+    $output .= "<th>$so</th>";
 }
 $output .= "</tr>";
 for ($i = 1; $i <= $numExperiments; $i++) {

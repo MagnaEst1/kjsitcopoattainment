@@ -56,6 +56,7 @@ if ($conn->connect_error) {
  ?>
 </select>
 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
+<a href="./copoformats/theory/tt.xlsx">Format</a>
 
   
 <h2>Target Values (Percentages):</h2>
@@ -90,27 +91,53 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
 
     <label for="coQ<?php echo $i;?>">CO:</label>
     <select name="coQ<?php echo $i;?>" id="coQ<?php echo $i;?>" class="targetloupco">
-      <option value="CO1">CO1</option>
-      <option value="CO2">CO2</option>
-      <option value="CO3">CO3</option>
-      <option value="CO4">CO4</option>
-      <option value="CO5">CO5</option>
-      <option value="CO6">CO6</option>
+      <?php if ($i == 1) { 
+        echo '<option value="CO1" selected>CO1</option>';
+        echo '<option value="CO2">CO2</option>';
+        echo '<option value="CO3">CO3</option>';
+        echo '<option value="CO4">CO4</option>';
+        echo '<option value="CO5">CO5</option>';
+        echo '<option value="CO6">CO6</option>';
+         } elseif ($i == 2) { 
+        echo '<option value="CO1">CO1</option>';
+        echo '<option value="CO2" selected>CO2</option>';
+        echo '<option value="CO3">CO3</option>';
+        echo '<option value="CO4">CO4</option>';
+        echo '<option value="CO5">CO5</option>';
+        echo '<option value="CO6">CO6</option>';
+         } elseif ($i == 3) { 
+          
+
+          echo '<option value="CO1">CO1</option>';
+        echo '<option value="CO2">CO2</option>';
+        echo '<option value="CO3" selected >CO3</option>';
+        echo '<option value="CO4">CO4</option>';
+        echo '<option value="CO5">CO5</option>';
+        echo '<option value="CO6">CO6</option>';
+       }  
+       else { echo '<option value="CO1" selected>CO1</option>';
+        echo '<option value="CO2">CO2</option>';
+        echo '<option value="CO3"  >CO3</option>';
+        echo '<option value="CO4">CO4</option>';
+        echo '<option value="CO5">CO5</option>';
+        echo '<option value="CO6">CO6</option>';}
+        ?>
     </select>
+    
 
     <h3><?php echo $labels[$i-1]; ?>:</h3>
 
     <label for="upperRangeQ<?php echo $i;?>">Upper Range:</label>
-    <select name="upperRangeQ<?php echo $i;?>" id="upperRangeQ<?php echo $i;?>" required onchange="storeInputValue('upperRangeQ<?php echo $i;?>')" class="targetloupco">
-      <?php for ($j = 50; $j <= 100; $j += 10) {?>
+    <select name="upperRangeQ<?php echo $i;?>" id="upperRangeQ<?php echo $i;?>" required onchange="storeInputValue('upperRangeQ<?php echo $i;?>'); updateLowerRangeOptions(this.value, 'lowerRangeQ<?php echo $i;?>')" class="targetloupco">
+      <?php for ($j = 60; $j <= 100; $j += 10) {?>
         <option value="<?php echo $j;?>"><?php echo $j;?></option>
       <?php }?>
     </select><br>
     <label for="lowerRangeQ<?php echo $i;?>">Lower Range:</label>
     <select name="lowerRangeQ<?php echo $i;?>" id="lowerRangeQ<?php echo $i;?>" required onchange="storeInputValue('lowerRangeQ<?php echo $i;?>')"class="targetloupco">
-      <?php for ($j = 50; $j <= 100; $j += 10) {?>
-        <option value="<?php echo $j;?>"><?php echo $j;?></option>
-      <?php }?>
+    <!---  <?php /* for ($j = 50; $j <= 100; $j += 10) {?>
+       <option value="<?php echo $j;?>"><?php echo $j;?></option>
+      <?php } */?>--->
     </select><br>
   </div>
   <br>
@@ -120,6 +147,16 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
   
     <!---<h2>Level Ranges:</h2>--->
     <script>
+       function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
+    const lowerRangeSelect = document.getElementById(lowerRangeId);
+    lowerRangeSelect.innerHTML = ''; // clear existing options
+    for (let j = 50; j < upperRangeValue; j += 10) {
+      const option = document.createElement('option');
+      option.value = j;
+      option.text = j;
+      lowerRangeSelect.appendChild(option);
+    }
+  }
   function showQuestions(pattern) {
     var xhr = new XMLHttpRequest();
     xhr.open('POST', 'get_qpattern.php', true);
@@ -130,13 +167,21 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
       if (xhr.status === 200) {
         var response = xhr.responseText;
         document.getElementById('ques').innerHTML = response;
+        setTimeout(function() {
+        var upperRangeSelects = document.querySelectorAll('select[name^="upperRangeQ"]');
+        upperRangeSelects.forEach(function(upperRangeSelect) {
+          var upperRangeValue = upperRangeSelect.value;
+          var lowerRangeId = 'lowerRangeQ' + upperRangeSelect.id.replace('upperRangeQ', '');
+          updateLowerRangeOptions(upperRangeValue, lowerRangeId);
+        });
+      }, 20);
       }
     }
   }
   document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('pattern').addEventListener('change', function(){
     var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'get_qpattern.php', true);
+    xhr.open('POST', 'get_qpattern.php?tt1=true', true);
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     xhr.send('pattern=' + this.value);
 
@@ -210,7 +255,24 @@ function storeInputValue(id) {
   sessionStorage.setItem(id, value);
 }
 
-window.onload = function() {
+//window.onload = function() {
+//}
+document.addEventListener('DOMContentLoaded', function() {
+   var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+  // Get the upper range values and update the lower range options
+  var upperRangeSelects = document.querySelectorAll('select[name^="upperRangeQ"]');
+  upperRangeSelects.forEach(function(upperRangeSelect) {
+    var upperRangeValue = upperRangeSelect.value;
+    var lowerRangeId = 'lowerRangeQ' + upperRangeSelect.id.replace('upperRangeQ', '');
+    updateLowerRangeOptions(upperRangeValue, lowerRangeId);
+  });
   var selectFields = document.querySelectorAll('select');
   selectFields.forEach(function(field) {
     var id = field.id;
@@ -219,7 +281,7 @@ window.onload = function() {
       field.value = storedValue;
     }
   });
-}
+});
 </script>
 </body>
   <?php 

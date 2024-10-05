@@ -29,7 +29,7 @@ if (isset($_COOKIE['pattern'])&& $_COOKIE['pattern']!='Pattern 0') {?>
 
 <form method="post" action="at1.php" enctype="multipart/form-data" id="atForm">
   <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
-  
+  <a href="./copoformats/theory/tt.xlsx">Format</a>
 
   <h2>Target Values (Percentages):</h2>
   <div class="ques" id='ques'>
@@ -46,19 +46,63 @@ if (isset($_COOKIE['pattern'])&& $_COOKIE['pattern']!='Pattern 0') {?>
   </div>
   
   <script>
-    function showQuestions(pattern) {
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'get_qpattern.php', true);
-    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    xhr.send('pattern=' + pattern);
+   function showQuestions(pattern, callback) {
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', 'get_qpattern.php?tt2=true', true);
+  xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+  xhr.send('pattern=' + pattern);
 
-    xhr.onload = function() {
-      if (xhr.status === 200) {
-        var response = xhr.responseText;
-        document.getElementById('ques').innerHTML = response;
-      }
+  xhr.onload = function() {
+    if (xhr.status === 200) {
+      var response = xhr.responseText;
+      document.getElementById('ques').innerHTML = response;
+      callback(); // Call the callback function
     }
   }
+}
+function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
+    const lowerRangeSelect = document.getElementById(lowerRangeId);
+    lowerRangeSelect.innerHTML = ''; // clear existing options
+    for (let j = 50; j < upperRangeValue; j += 10) {
+      const option = document.createElement('option');
+      option.value = j;
+      option.text = j;
+      lowerRangeSelect.appendChild(option);
+    }
+  }
+
+window.onload = function() {
+  
+  var selectedPattern = '<?php echo $_COOKIE['pattern']; ?>';
+  console.log(selectedPattern);
+  showQuestions(selectedPattern, function() {
+    var selectFields = document.querySelectorAll('select');
+    selectFields.forEach(function(field) {
+      var id = field.id;
+      var storedValue = sessionStorage.getItem(id);
+      if (storedValue) {
+        field.value = storedValue;
+      }
+    });
+    // Get the upper range values and update the lower range options
+  var upperRangeSelects = document.querySelectorAll('select[name^="upperRangeQ"]');
+  upperRangeSelects.forEach(function(upperRangeSelect) {
+    var upperRangeValue = upperRangeSelect.value;
+    var lowerRangeId = 'lowerRangeQ' + upperRangeSelect.id.replace('upperRangeQ', '');
+    updateLowerRangeOptions(upperRangeValue, lowerRangeId);
+  });
+  var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+  });
+  
+   
+}
 
   </script>
 
@@ -87,9 +131,9 @@ function storeInputValue(id) {
   sessionStorage.setItem(id, value);
 }
 
-window.onload = function() {
+/*window.onload = function() {
     
-    var selectedPattern = '<?php echo $_COOKIE['pattern']; ?>';
+    var selectedPattern = '<?php //echo $_COOKIE['pattern']; ?>';
     console.log(selectedPattern);
     showQuestions(selectedPattern);
   var selectFields = document.querySelectorAll('select');
@@ -100,7 +144,7 @@ window.onload = function() {
       field.value = storedValue;
     }
   });
-}
+}*/
 </script>
 
 <script>

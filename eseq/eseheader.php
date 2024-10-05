@@ -98,12 +98,12 @@ body {
 
 @keyframes float-in {
   0% {
-    opacity: 0;
-    transform: translateX(-100%);
+      transform: translateY(-20px);
+      opacity: 0;
   }
   100% {
-    opacity: 1;
-    transform: translateX(0);
+      transform: translateY(0);
+      opacity: 1;
   }
 }
 
@@ -131,7 +131,7 @@ body {
 <body>
 <nav class="header animate-slide-up">
     <div class="logos animate-float-in">
-        <img src="kjsieit-logo.svg" alt="Logo" class="logo">
+    <img src="kjsieit-logo.svg" alt="Logo" class="logo" onclick="location.href='../user_dashboard.php'" style="cursor:pointer;">
     </div>
     <ul>
         <li><a href="../user_dashboard.php" <?php if(basename($_SERVER['PHP_SELF']) == 'user_dashboard.php') echo 'class="active"'; ?>>DASHBOARD</a></li>

@@ -8,6 +8,8 @@
       header('Location: login.html');
       exit;
   } else {
+    $dashboard = 'User Dashboard';
+    include 'eseheader.php';
     
    // Database connection settings
     $servername = "localhost";
@@ -107,4 +109,4 @@ echo "<div class=\"butt-wrap\" >";
     }
   });
 </script>
-*/?>
+*/?></div> <?php include 'esefooter.php';

@@ -106,9 +106,8 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
   </select>
 
   <h2>Level Ranges:</h2>
-  <label for="upperRangeQ1">Upper Range:</label>
-  <select name="upperRangeQ1" id="upperRangeQ1">
-    <option value="50">50</option>
+  <label for="upperRangeQ2">Upper Range:</label>
+  <select name="upperRangeQ2" id="upperRangeQ2" onchange="storeInputValue('upperRangeQ2');updateLowerRangeOptions(this.value, 'lowerRangeQ2')">
     <option value="60">60</option>
     <option value="70">70</option>
     <option value="80">80</option>
@@ -117,14 +116,9 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
   </select>
   <br>
 
-  <label for="lowerRangeQ1">Lower Range:</label>
-  <select name="lowerRangeQ1" id="lowerRangeQ1">
-    <option value="50">50</option>
-    <option value="60">60</option>
-    <option value="70">70</option>
-    <option value="80">80</option>
-    <option value="90">90</option>
-    <option value="100">100</option>
+  <label for="lowerRangeQ2">Lower Range:</label>
+  <select name="lowerRangeQ2" id="lowerRangeQ2">
+
   </select>
   <br><br>
   <input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
@@ -134,7 +128,48 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 
 <div id="result"></div>
 
-</body>
+</body><script>
+  function storeInputValue(id) {
+  var value = document.getElementById(id).value;
+  sessionStorage.setItem(id, value);
+}
+       function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
+    const lowerRangeSelect = document.getElementById(lowerRangeId);
+    lowerRangeSelect.innerHTML = ''; // clear existing options
+    for (let j = 50; j < upperRangeValue; j += 10) {
+      const option = document.createElement('option');
+      option.value = j;
+      option.text = j;
+      lowerRangeSelect.appendChild(option);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+   var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+  // Get the upper range values and update the lower range options
+  var upperRangeSelects = document.querySelectorAll('select[name^="upperRangeQ"]');
+  upperRangeSelects.forEach(function(upperRangeSelect) {
+    var upperRangeValue = upperRangeSelect.value;
+    var lowerRangeId = 'lowerRangeQ' + upperRangeSelect.id.replace('upperRangeQ', '');
+    updateLowerRangeOptions(upperRangeValue, lowerRangeId);
+  });
+  var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+});
+  </script> 
+
 </html>
 
 <?php }?>

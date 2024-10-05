@@ -151,9 +151,12 @@ label {
   margin-bottom: 0.5rem;
 }
 
-input[type="number"] {
+
+input[type="number"], input[type="text"] {
   padding: 0.5rem;
+  font-size: 1.5rem;
   width: 100%;
+  text-align: center;
 }
 
 select {
@@ -178,95 +181,39 @@ input[type="submit"] {
   margin-right:28%;
   width:70%;
 }
+.tab th, .tab td {
+  padding: 10px;
+  border: 1px solid #ddd; /* light gray border */
+  text-align: center;
+  font-size: 1.5rem;
 
-/* Responsive styles */
 
-/* For screens smaller than 768px (tablets and mobiles) */
-@media only screen and (max-width: 1024px) {
-  form {
-      grid-template-columns: 1fr;
-  }
-  table{
-    
-    width: 100%;
-  }
-      .tab th {
-        background-color: #f0f0f0; /* light gray background */
-        color: #a50c22; /* dark gray text */
-      }
-      
-      .tab tr:nth-child(even) {
-        background-color: #f5f5f5; /* light gray background */
-      }
-      
-      .tab tr:hover {
-        background-color: #ccc; /* dark gray background */
-        cursor:pointer;
-      }
 
-      #targetPercentage, #lowerRange, #upperRange{
-        width: 30%;
-      }
+  
+}
+.tab{
+margin-left:0%;
+}
+table{
+width: 100%;
+}
+.tab th {
+  background-color: #f0f0f0; /* light gray background */
+  color: #a50c22; /* dark gray text */
+}
 
-        body {
-            font-family: "Fira Sans Condensed";
-            
-            margin: 0 auto;
-            padding: 2rem;
-        }
+.tab tr:nth-child(even) {
+  background-color: #f5f5f5; /* light gray background */
+}
 
-        h1 {
-            text-align: center;
-            margin-bottom: 2rem;
-            
-            
-        }
+.tab tr:hover {
+  background-color: #ccc; /* dark gray background */
+  cursor:pointer;
+}
 
-        form {
-          display: block; 
-          margin: 0;
-          padding: 0;
-        }
 
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        input[type="number"],input[type="text"] {
-            padding: 0.5rem;
-            font-size: 1.5rem;
-            width: 100%;
-        }
-        
-
-        select {
-            width: 100%;
-        }
-
-        input[type="submit"] {
-            margin-top: 2rem;
-        }
-      }
-      /* For screens smaller than 480px (mobiles) */
-@media only screen and (max-width: 768px) {
-  body {
-      padding: 1rem;
-  }
-  h1 {
-      margin-bottom: 1rem;
-  }
-  form {
-      gap: 0.5rem;
-  }
-  label {
-      margin-bottom: 0.2rem;
-  }
-  input[type="number"], select {
-      padding: 0.2rem;
-  }
-  #result, #result1{
-      margin-top: 1rem;
-      padding: 0.5rem;
-  }
+form{
+  display: block;
+  width: 100%;
+ 
 }

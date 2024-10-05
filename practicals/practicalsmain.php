@@ -6,64 +6,79 @@
       exit;
 }
   else{
+    $practicals = 'Practicals';
+    include '../eseheader.php';
     ?><!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><style>body{padding: 0;}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="prac.css">
     <title>Practicals</title>
     
     
+    <style>
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}</style>
 </head>
-<body>
+<body><h1>Practicals Attainment</h1>
   <div class="op">
-    <h1>Practicals</h1>
+    
     <form id="marks-form" action="practicals.php" method="post" enctype="multipart/form-data">
     
     <label for="marks">Marks:</label>
-    <input type="file" class="inputfile" accept=".xlsx" name="marks_file" required>
+    <input type="file" class="inputfile" accept=".xlsx" name="marks_file" required><a href="../copoformats/Practicals/PracticalsMarks.xlsx">Format</a>
     
     <label for="marks">Mapping:</label>
-    <input type="file" class="inputfile" accept=".xlsx" name="mapping_file" required>
+    <input type="file" class="inputfile" accept=".xlsx" name="mapping_file" required><a href="../copoformats/Practicals/PracticalsMapping.xlsx">Format</a>
         <label for="marks">Total Marks:</label>
-        <input type="number" id="marks" name="marks" required>
+        <input type="number" id="marks" name="marks" value="20" required onchange="storeInputValue('marks'); "><br>
 
         <label for="targetPercentage">Target Percentage:</label>
-        <select id="targetPercentage" name="targetPercentage">
+        <select id="targetPercentage" name="targetPercentage" onchange="storeInputValue('targetPercentage'); ">
             <?php for ($i = 50; $i <= 100; $i += 10) : ?>
                 <option value="<?php echo $i; ?>"><?php echo $i; ?>%</option>
             <?php endfor; ?>
-        </select>
+        </select><br>
 
 
         <label for="upperRange">Upper Range:</label>
-        <select id="upperRange" name="upperRange">
-            <?php for ($i = 50; $i <= 100; $i += 10) : ?>
+        <select id="upperRange" name="upperRange" onchange="storeInputValue('upperRange'); updateLowerRangeOptions(this.value, 'lowerRange');">
+            <?php for ($i = 60; $i <= 100; $i += 10) : ?>
                 <option value="<?php echo $i; ?>"><?php echo $i; ?>%</option>
             <?php endfor; ?>
-        </select>
+        </select><br>
         
         <label for="lowerRange">Lower Range:</label>
         <select id="lowerRange" name="lowerRange">
-            <?php for ($i = 50; $i <= 100; $i += 10) : ?>
-                <option value="<?php echo $i; ?>"><?php echo $i; ?>%</option>
-            <?php endfor; ?>
-        </select>
+           
+        </select><br>
 
         
 
         <input type="submit" id="butt"  value="Submit">
     </form>
     
-
+    <?php echo "<button id=\"butt\" onclick=\"location.href='../user_dashboard.php'\">Back to Dashboard</button>";?>
     <div id="result"></div>
             </div>
 
-    
+           
 </body>
 
 <script>
+   function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
+    const lowerRangeSelect = document.getElementById(lowerRangeId);
+    lowerRangeSelect.innerHTML = ''; // clear existing options
+    for (let j = 50; j < upperRangeValue; j += 10) {
+      const option = document.createElement('option');
+      option.value = j;
+      option.text = j +'%';
+      lowerRangeSelect.appendChild(option);
+    }
+  }
         const form = document.getElementById('marks-form');
         const resultDiv = document.getElementById('result');
 
@@ -82,6 +97,40 @@
                 console.error(error);
             });
         });
+        function storeInputValue(id) {
+  var value = document.getElementById(id).value;
+  sessionStorage.setItem(id, value);
+}
+        document.addEventListener('DOMContentLoaded', function() {
+   var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+  var totalmarksField = document.getElementById('marks');
+var storedValue = sessionStorage.getItem(totalmarksField.id);
+if (storedValue) {
+  totalmarksField.value = storedValue;
+}
+  // Get the upper range values and update the lower range options
+  var upperRangeSelects = document.querySelectorAll('select[name^="upperRange"]');
+  upperRangeSelects.forEach(function(upperRangeSelect) {
+    var upperRangeValue = upperRangeSelect.value;
+    var lowerRangeId = 'lowerRange' + upperRangeSelect.id.replace('upperRange', '');
+    updateLowerRangeOptions(upperRangeValue, lowerRangeId);
+  });
+  var selectFields = document.querySelectorAll('select');
+  selectFields.forEach(function(field) {
+    var id = field.id;
+    var storedValue = sessionStorage.getItem(id);
+    if (storedValue) {
+      field.value = storedValue;
+    }
+  });
+});
     </script>
 </html>
 
@@ -101,7 +150,7 @@
 <div class="op"> 
 <form method="post" action="practicalse.php" enctype="multipart/form-data" id="courseForm">
   
-<input type="file" name="excel_file" accept=".xlsx" class="inputfile" required><br>
+<input type="file" name="excel_file" accept=".xlsx" class="inputfile" required><a href="../copoformats/Practicals/PracticalsCourseExit.xlsx">Format</a><br>
 
 <input type="submit" id="butt" onclick="updateTT1()" value="Calculate Attainment Level">
   </form>
@@ -163,6 +212,7 @@ function updateTT1() {
   xhr.send("common_id=" + idValue);
 }
 </script>
+
 </body> 
   <?php }
   if(isset($_GET['withorals'])){

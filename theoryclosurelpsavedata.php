@@ -9,7 +9,7 @@
 }
 
   else{
-    
+    $dashboard = 'Theory';include 'eseheader.php';
 // Check if the commonid is set in the GET request
 if (isset($_GET['commonid'])) {
     $commonid = $_GET['commonid'];
@@ -54,7 +54,7 @@ if (isset($_GET['commonid'])) {
         // Display the data
         ?><head>
             <meta name="viewport" content="width=device-width, initial-scale=1" />
-            <link rel="stylesheet" type="text/css" href="theoryclosurelpsavedata.css"></head><h1>Attainment Data</h1><div class="op">
+            <link rel="stylesheet" type="text/css" href="theoryclosurelpsavedata.css"></head><h1>Theory Closure Table</h1><style>body{padding: 0;}</style><div class="op">
         <?php
         echo "";
         echo "<table class=\"tab\" border='1'>";

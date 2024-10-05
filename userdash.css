@@ -48,7 +48,8 @@
         display: inline-block; /* make the boxes inline */
         vertical-align: top; /* align the boxes to the top */
         backdrop-filter: blur(10px); /* add glassmorphism effect */
-        position: relative; /* add relative positioning */
+        margin-top: 2%;
+        margin-bottom: 2%;
         animation: slide-up 1s; /* add slide-up animation */
         justify-content: space-evenly;
     font-family: "Fira Sans Condensed";
@@ -82,7 +83,7 @@
     align-content: center;
 }
 
-#inbutt{
+.inbutt{
     background-color: rgb(255, 255, 255);
     color: #000000;
     font-size: 0.65rem;
@@ -92,12 +93,13 @@
     border-color: black;
     padding:10px;
     cursor: pointer;
-   
+    width:auto;
    height:2.5rem;
     transition: 0.3s all ease-in-out;
+    margin-bottom: 2%;
 }
 
-#inbutt:hover{
+.inbutt:hover{
     background-color: #a50c22;
     color: white;
     border-color: rgb(255, 255, 255);
@@ -105,6 +107,7 @@
     font-size: 0.75rem;
     justify-items: center;
     text-align: center;
+    width:auto;
 }
 
 #tab {
@@ -222,6 +225,8 @@
 
 .incell{
   display:flex;
+  flex-direction: column;
+
   justify-content: space-evenly;
 }
 

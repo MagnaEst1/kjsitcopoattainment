@@ -9,8 +9,9 @@
 
 
   else{
+    $dashboard = 'Theory';include 'eseheader.php';
     ?>
-    <head> <link rel="stylesheet" type="text/css" href="potable.css"></head>
+    <head> <link rel="stylesheet" type="text/css" href="potable.css"><style>body{padding: 0;}</style></head>
     <style>
   #potable {
     border-collapse: collapse;
@@ -29,7 +30,7 @@
   -webkit-appearance: none;
   margin: 0;
 }
-</style>
+</style><h1>PO Table</h1>
 <div class="op">
 <form method="post" id="potableform" onsubmit="return validateChecksums()">
 <table border="1" id="potable" class="tab">
@@ -41,7 +42,7 @@
     <?php for ($i = 1; $i <= 3; $i++) { ?>
     <th>PSO<?php echo $i; ?></th>
     <?php } ?>
-    <th>Totallectures</th>
+    <th style="width: 10%;">Total Lectures</th>
   </tr>
   <?php
   $sumArray = array_fill(0, 15, 0); // Initialize an array to store the sum
@@ -49,12 +50,12 @@
   <tr>
     <td>CO<?php echo $j; ?></td>
     <?php for ($i = 1; $i <= 12; $i++) { ?>
-    <td><input type="number" min="0" value="0" name="po<?php echo $j; ?>[]" id="po_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>); storeInputValue(this.id);"></td>
+    <td><input type="number" min="0" value="0" name="po<?php echo $j; ?>[]" id="po_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>); storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
     <?php } ?>
     <?php for ($i = 1; $i <= 3; $i++) { ?>
-    <td><input type="number" min="0"  value="0" name="pso<?php echo $j; ?>[]" id="pso_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);"></td>
+    <td><input type="number" min="0"  value="0" name="pso<?php echo $j; ?>[]" id="pso_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
     <?php } 
-    ?><td><input type="number" min="0"  value="0" name="sum<?php echo $j; ?>" id="num_<?php echo $j; ?>" onchange="updateSum(this, 15);checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);"><span id="error_<?php echo $j; ?>"></span></td>
+    ?><td><input type="number" min="0"  value="0" name="sum<?php echo $j; ?>" id="num_<?php echo $j; ?>" onchange="updateSum(this, 15);checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"><span id="error_<?php echo $j; ?>"></span></td>
     
 </tr>
   <?php } ?>
@@ -69,6 +70,21 @@
 </form>
     
 <script>
+  setInterval(checkEmptyFields, 1); // Check every 100ms
+  function clearDefaultValue(inputField) {
+    if (inputField.value === '0') {
+        inputField.value = '';
+    }
+}
+
+function checkEmptyFields() {
+    var inputFields = document.querySelectorAll('input[type="number"]');
+    inputFields.forEach(function(inputField) {
+        if (inputField.value === '' && document.activeElement !== inputField) {
+            inputField.value = '0';
+        }
+    });
+}
   function storeInputValue(id) {
   var value = document.getElementById(id).value;
   sessionStorage.setItem(id, value);

@@ -18,6 +18,14 @@ body {
     justify-content: space-between;
     background-color: #f8f4f4;
 }
+#header{
+ 
+ text-align: center;
+ color: #a50c22;
+ font-size: 2.75rem;
+ font-family: "Fira Sans Condensed";
+
+}
 
         .header {
             background-color: #f8f4f4; /* White */
@@ -96,31 +104,6 @@ body {
   animation: none;
 }
 
-@keyframes float-in {
-  0% {
-    opacity: 0;
-    transform: translateX(-100%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.animate-slide-up {
-  animation: none;
-}
-
-@keyframes slide-up {
-  0% {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 .active {
     color: #b6212e !important;
     border-bottom: 2.5px solid #b6212e;
@@ -128,12 +111,25 @@ body {
 }
     </style>
 </head>
-<body>
+<body><?php if(isset($practicals)|| isset($sat)){?>
 <nav class="header animate-slide-up">
     <div class="logos animate-float-in">
-        <img src="kjsieit-logo.svg" alt="Logo" class="logo">
+        <img src="../kjsieit-logo.svg" alt="Logo" class="logo" onclick="location.href='../user_dashboard.php'" style="cursor:pointer;">
+    </div><h1 id="header">
+    <?php
+    echo isset($practicals) ? $practicals : (isset($sat) ? $sat : '');
+    ?>
+</h1>
+  <div class="logos animate-float-in">
+    <img class="somaiyatrust" src="../somaiyatrust.svg" alt="Logo 2"> </div>
+</nav><?php } else{ ?>
+
+<nav class="header animate-slide-up">
+    <div class="logos animate-float-in">
+        <img src="kjsieit-logo.svg" alt="Logo" class="logo" onclick="location.href='user_dashboard.php'" style="cursor:pointer;">
     </div>
-    <ul>
+    <?php if(isset($dashboard)){?> <h1 id="header"><?php echo $dashboard?></h1><?php }?>
+   <?php if(!isset($dashboard) &&!isset($practicals) && !isset($sat) ){?> <ul>
         <li><a href="user_dashboard.php" <?php if(basename($_SERVER['PHP_SELF']) == 'user_dashboard.php') echo 'class="active"'; ?>>DASHBOARD</a></li>
         <li><a href="at.html" <?php if(basename($_SERVER['PHP_SELF']) == 'atmainnew.php') echo 'class="active"'; ?>>TERM TEST 1</a></li>
         <li><a href="at1.html" <?php if(basename($_SERVER['PHP_SELF']) == 'at1mainnew.php') echo 'class="active"'; ?>>TERM TEST 2</a></li>
@@ -147,8 +143,10 @@ body {
         <li><a href="coursemain.php" <?php if(basename($_SERVER['PHP_SELF']) == 'coursemain.php') echo 'class="active"'; ?>>COURSE EXIT</a></li>
         
         <li><a href="logout.php" <?php if(basename($_SERVER['PHP_SELF']) == 'logout.php') echo 'class="active"'; ?>>LOGOUT</a></li>
-    </ul><div class="logos animate-float-in">
+    </ul><?php }?><div class="logos animate-float-in">
     <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2"> </div>
 </nav>
 </body>
 </html> 
+
+<?php } ?>

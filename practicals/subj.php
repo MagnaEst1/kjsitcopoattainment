@@ -8,8 +8,8 @@
       // Redirect to login page if not logged in
       header('Location: login.html');
       exit;
-  } else {
-
+  } else { $practicals = 'Practicals';
+    include '../eseheader.php';
 // Connect to database
 $con = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
 
@@ -41,7 +41,7 @@ echo "<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=
  <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
  echo "<div class=\"op\">";
 
-echo "<h1>SELECT SUBJECTS</h1>";
+echo "<h1>SELECT SUBJECT</h1>";
 echo "<form method='POST' id=\"box\">";
 echo "<label id=\"subs\" >Department:</label><br>";
 echo "<select name='department' id=\"dep\" onchange='this.form.submit();setdepartmentcookie();'>";
@@ -84,8 +84,7 @@ if ($department_id && $semester_id) {
     echo "<br>";
 
 }
-
-if (isset($_POST['subject'])) {
+if (isset($_POST['subject']) && $_POST['subject']!= "") {
 echo "<label id=\"subs\">Year:</label><br>";
 echo "<select name='year' id='year'>";
     $subject_name = $_POST['subject'];
@@ -110,8 +109,10 @@ echo "</select>";
 
 
 echo "</form>";
+if (isset($_POST['subject']) && $_POST['subject']!= "") {
 echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
-echo "</div>";
+}
+echo "</div>";echo "<button id=\"butt\" onclick=\"location.href='../user_dashboard.php'\">Back to Dashboard</button>";
 
 echo "<script>
 function setCookiesAndRedirect() {

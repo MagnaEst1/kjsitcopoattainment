@@ -12,7 +12,7 @@ session_start();// Check if the user is logged in
       header('Location: login.html');
       exit;
   } else {
-
+    $sat = 'SAT';include '../eseheader.php';
 // Connect to database
 $con = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
 
@@ -41,8 +41,7 @@ $semester_id = isset($_POST["semester"]) ? $_POST["semester"] : '';
 
 // Create dropdown menus
 echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
-echo "<h1>SELECT SUBJECTS</h1>";
-echo "<form method='POST' id=\"box\">";
+echo "<form method='POST' id=\"box\">";echo "<h1>SELECT SUBJECTS</h1>";
 echo "<label>Department:</label>";
 echo "<select name='department' id=\"dep\" onchange='this.form.submit();setdepartmentcookie();'>";
 while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
@@ -69,7 +68,7 @@ if ($department_id && $semester_id) {
     if (!$subjects_result) {
         die("Subjects query failed: ". mysqli_error($con));
     }
-    
+    if (isset($_POST['semester']) && $_POST['semester']!= "") {
     echo "<h2 id=\"subs\" >Subjects:</h2>";
     echo "<select name='subject' id='subject' onchange='this.form.submit()'>";
     echo "<option value='' >Select a subject</option>";
@@ -83,9 +82,9 @@ if ($department_id && $semester_id) {
     }
     echo "</select>";
     echo "<br><br>";
-
+    }
 }
-if (isset($_POST['subject'])) {
+if (isset($_POST['subject']) && $_POST['subject']!= "") {
     echo "<label id=\"subs\">Year:</label><br>";
     echo "<select name='year' id='year'>";
         $subject_name = $_POST['subject'];
@@ -99,9 +98,11 @@ if (isset($_POST['subject'])) {
         
     echo "</select><br>";
 }
-echo "</form>";
+echo "</form>"; if (isset($_POST['subject']) && $_POST['subject']!= "") {
 echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
+}
 
+echo "</div>";echo "<button id=\"butt\" onclick=\"location.href='../user_dashboard.php'\">Back to Dashboard</button>";
 echo "<script>
 function setCookiesAndRedirect() {
     var departmentId = document.querySelector('select[name=\"department\"]').value;

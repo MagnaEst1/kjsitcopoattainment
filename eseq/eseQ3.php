@@ -33,12 +33,12 @@ $targetValueQ1 = (float) $_POST['targetValueQ1'];
 $targetValueQ2 = $targetValueQ1;
 $targetValueQ3 = $targetValueQ1;
 
-$upperRangeQ1 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ1 = (float) $_POST['lowerRangeQ1'];
-$upperRangeQ2 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ2 = (float) $_POST['lowerRangeQ1'];
-$upperRangeQ3 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ3 = (float) $_POST['lowerRangeQ1'];
+$upperRangeQ3 = (float) $_POST['upperRangeQ3'];
+$lowerRangeQ3 = (float) $_POST['lowerRangeQ3'];
+$upperRangeQ2 = (float) $_POST['upperRangeQ3'];
+$lowerRangeQ2 = (float) $_POST['lowerRangeQ3'];
+$upperRangeQ3 = (float) $_POST['upperRangeQ3'];
+$lowerRangeQ3 = (float) $_POST['lowerRangeQ3'];
 
 
 //$pattern = $_POST['pattern']; // Get the selected pattern from the form
@@ -102,7 +102,7 @@ $percentageQ3 = ($q3AboveTarget / $numStudents) * 100;
 
 
 
-$levelQ1 = determineLevel($percentageQ1, $upperRangeQ1, $lowerRangeQ1);
+$levelQ1 = determineLevel($percentageQ1, $upperRangeQ3, $lowerRangeQ3);
 $levelQ2 = determineLevel($percentageQ2, $upperRangeQ2, $lowerRangeQ2);
 $levelQ3 = determineLevel($percentageQ3, $upperRangeQ3, $lowerRangeQ3);
 

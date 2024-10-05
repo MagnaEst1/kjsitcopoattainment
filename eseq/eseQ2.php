@@ -37,18 +37,18 @@ $targetValueQ5 = $targetValueQ1;
 $targetValueQ6 = (float) $_POST['targetValueQ1'];
 
 
-$upperRangeQ1 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ1 = (float) $_POST['lowerRangeQ1'];
-$upperRangeQ2 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ2 = (float) $_POST['lowerRangeQ1'];
-$upperRangeQ3 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ3 = (float) $_POST['lowerRangeQ1'];
-$upperRangeQ4 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ4 = (float) $_POST['lowerRangeQ1'];
-$upperRangeQ5 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ5 = (float) $_POST['lowerRangeQ1'];
-$upperRangeQ6 = (float) $_POST['upperRangeQ1'];
-$lowerRangeQ6 = (float) $_POST['lowerRangeQ1'];
+$upperRangeQ2 = (float) $_POST['upperRangeQ2'];
+$lowerRangeQ2 = (float) $_POST['lowerRangeQ2'];
+$upperRangeQ2 = (float) $_POST['upperRangeQ2'];
+$lowerRangeQ2 = (float) $_POST['lowerRangeQ2'];
+$upperRangeQ3 = (float) $_POST['upperRangeQ2'];
+$lowerRangeQ3 = (float) $_POST['lowerRangeQ2'];
+$upperRangeQ4 = (float) $_POST['upperRangeQ2'];
+$lowerRangeQ4 = (float) $_POST['lowerRangeQ2'];
+$upperRangeQ5 = (float) $_POST['upperRangeQ2'];
+$lowerRangeQ5 = (float) $_POST['lowerRangeQ2'];
+$upperRangeQ6 = (float) $_POST['upperRangeQ2'];
+$lowerRangeQ6 = (float) $_POST['lowerRangeQ2'];
 
 //$pattern = $_POST['pattern'];  Get the selected pattern from the form
 //setcookie('pattern', $pattern, time() + 3600);
@@ -143,7 +143,7 @@ $percentageQ5 = ($q5AboveTarget / $numStudents) * 100;
 $percentageQ6 = ($q6AboveTarget / $numStudents) * 100;
 
 
-$levelQ1 = determineLevel($percentageQ1, $upperRangeQ1, $lowerRangeQ1);
+$levelQ1 = determineLevel($percentageQ1, $upperRangeQ2, $lowerRangeQ2);
 $levelQ2 = determineLevel($percentageQ2, $upperRangeQ2, $lowerRangeQ2);
 $levelQ3 = determineLevel($percentageQ3, $upperRangeQ3, $lowerRangeQ3);
 $levelQ4 = determineLevel($percentageQ4, $upperRangeQ4, $lowerRangeQ4);
