@@ -149,10 +149,11 @@ $count_ce = 0;
         echo "</tr>";
         
     }
-    
     echo "</table><br>";
     
+    
     $query = "SELECT avg_row FROM co_levels WHERE common_id = '$common_id'";
+    
     $result = mysqli_query($conn, $query);
 
     if (!$result) {
@@ -325,6 +326,7 @@ $stmt->close();
 // Close connection
 $conn->close();
 }
+
 if (isset($_GET['save'])) {
   echo "<button id=\"butt\" onclick=\"location.href='theoryclosurelp.php?commonid=$common_id'\">Continue</button>";
   
