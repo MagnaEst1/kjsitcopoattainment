@@ -26,7 +26,6 @@ body {
  font-family: "Fira Sans Condensed";
 
 }
-
         .header {
             background-color: #f8f4f4; /* White */
             padding: 10px;

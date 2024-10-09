@@ -118,7 +118,7 @@ else {
       echo "<button class=\"inbutt\" onclick='location.href=\"showtable.php?run_query=true&common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
       echo "<button class=\"inbutt\" onclick='location.href=\"theoryclosurelpsavedata.php?view&commonid=" . $row["common_id"] . "\"'>Show Closure Table </button>";
       echo "<button class=\"inbutt\" onclick='location.href=\"potablesavedata.php?view&common_id=" . $row["common_id"] . "\"'>Show PO table</button>";
-
+      echo "<button class=\"inbutt\" onclick='location.href=\"theorysavedata.php?view&common_id=" . $row["common_id"] . "\"'>Download</button>";
       echo "<button class=\"inbutt edit-button\">Edit</button>";
       echo "</div>";
       echo "</td>"; 
