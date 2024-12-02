@@ -6,27 +6,36 @@ body{
   padding: 0;
   }
   
-.op{ 
+  form { 
     
-        
-        width: 40%;
-        font-size: 1.25rem;
-        margin: 1.25rem auto;
-        font-family: "Fira Sans Condensed";
-        padding: 5.625rem;
-        background-color: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  box-shadow: 0 0 0.625rem rgba(0, 0, 0, 1.0);
-  border-radius: 0.625rem;
-  backdrop-filter: blur(0.625rem);
-  font-weight: 1000;
-        text-align: center;
-        display: block;
-        
-       
-        backdrop-filter: blur(0.625rem);margin-top: 7%; 
-      
+
+    width: 60%;
+    margin: 0 auto;
+
+    font-size: 20px;
+ 
+    
+    display: flex;
+    flex-direction: column
+    ;
+    align-items: center;
+    font-family: "Fira Sans Condensed";
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.2);
+border: 1px solid rgba(255, 255, 255, 0.5);
+box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
+border-radius: 10px;
+backdrop-filter: blur(10px);
+font-weight: 1000;
+margin-top: 5%;
+ 
+    
+   
+    backdrop-filter: blur(10px);
+
+  
 }
+
 
 #subs{
   font-size: 1.5rem;
@@ -36,35 +45,40 @@ body{
     font-size: 5.625rem;
 }
 
-#butt{
-   
-    
-    
-    background-color: rgb(255, 255, 255);
-    color: #000000;
-    font-family:"Fira Sans Condensed", sans-serif;
-    font-size: 1.25rem;
-    padding: 0.625rem 1.25rem;
-    border-radius: 0.25rem;
-    border-color: black;
-    align-self: center;
-    cursor: pointer;
-   align-items: center;
-   justify-content: center;
+.centerbutton{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
   
-   margin-left: 42%;
-   margin-top: 5%;
-   display: block;
-   height:3.125rem;
-    transition: 0.3s all ease-in-out;
+  background-color: rgb(255, 255, 255);
+  color: #000000;
+  font-family:"Fira Sans Condensed", sans-serif;
+  font-size: 20px;
+  padding: 10px 20px;
+  border-radius: 4px;
+  border-color: black;
+  align-self: center;
+  cursor: pointer;
+width:15%;
+ 
+ margin: 50 auto;
+ height:50px;
+  transition: 0.3s all ease-in-out;
 }
 
-#butt:hover{
+#butt{
+  
+    
+    
+}
+
+.centerbutton:hover{
     background-color: #a50c22;
     color: white;
     border-color: rgb(255, 255, 255);
-    border-radius: 0.25rem;
-    font-size: 1.5625rem;
+    border-radius: 4px;
+    font-size: 25px;
 }
 
 h1{

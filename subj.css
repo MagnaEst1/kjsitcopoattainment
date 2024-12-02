@@ -16,7 +16,8 @@ form {
     
 
         width: 60%;
-        margin-left: 20%;
+        margin: 0 auto;
+    
         font-size: 20px;
      
         
@@ -45,27 +46,35 @@ form {
     font-size: 90px;
 }
 
+.centerbutton{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  
+  background-color: rgb(255, 255, 255);
+  color: #000000;
+  font-family:"Fira Sans Condensed", sans-serif;
+  font-size: 20px;
+  padding: 10px 20px;
+  border-radius: 4px;
+  border-color: black;
+  align-self: center;
+  cursor: pointer;
+width:15%;
+ 
+ margin: 20 auto;
+ height:50px;
+  transition: 0.3s all ease-in-out;
+}
+
 #butt{
   
     
     
-    background-color: rgb(255, 255, 255);
-    color: #000000;
-    font-family:"Fira Sans Condensed", sans-serif;
-    font-size: 20px;
-    padding: 10px 20px;
-    border-radius: 4px;
-    border-color: black;
-    align-self: center;
-    cursor: pointer;
-   width:auto;
-   
-   margin-left: 48%;
-   height:50px;
-    transition: 0.3s all ease-in-out;
 }
 
-#butt:hover{
+.centerbutton:hover{
     background-color: #a50c22;
     color: white;
     border-color: rgb(255, 255, 255);
@@ -90,7 +99,7 @@ select {
     font-size: 20px;
   }
 
-  #dep{
+  #dep,#year{
     padding-right: 30px;
     display: inline-flex;
     border: 1px solid #ddd;

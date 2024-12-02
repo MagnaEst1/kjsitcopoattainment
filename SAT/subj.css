@@ -15,7 +15,7 @@ form {
     
 position: relative;
   
-        width: 40%;
+        width: 60%;
         font-size: 20px;
         margin: 20px auto;
         font-family: "Fira Sans Condensed";
@@ -44,25 +44,35 @@ label{
   font-family: "Fira Sans Condensed";
 }
 
-#butt{
-    
-    background-color: rgb(255, 255, 255);
-    color: #000000;
-    font-family:"Fira Sans Condensed", sans-serif;
-    font-size: 20px;
-    padding: 10px 20px;
-    border-radius: 4px;
-    border-color: black;
-    align-self: center;
-    cursor: pointer;
-  margin-left:45%;
+.centerbutton{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
   
-   
-   height:50px;
-    transition: 0.3s all ease-in-out;
+  background-color: rgb(255, 255, 255);
+  color: #000000;
+  font-family:"Fira Sans Condensed", sans-serif;
+  font-size: 20px;
+  padding: 10px 20px;
+  border-radius: 4px;
+  border-color: black;
+  align-self: center;
+  cursor: pointer;
+width:15%;
+ 
+ margin: 50 auto;
+ height:50px;
+  transition: 0.3s all ease-in-out;
 }
 
-#butt:hover{
+#butt{
+  
+    
+    
+}
+
+.centerbutton:hover{
     background-color: #a50c22;
     color: white;
     border-color: rgb(255, 255, 255);
@@ -83,24 +93,11 @@ select {
     border: 1px solid #ddd;
     font-family:"Fira Sans Condensed", sans-serif;
     border-radius: 10px;
-    width: 30%;
+    width: 70%;
     font-size: 20px;
   }
 
-  #dep{
-    padding-right: 30px;
-    display: inline-flex;
-    border: 1px solid #ddd;
-    font-family:"Fira Sans Condensed", sans-serif;
-    border-radius: 10px;
-    font-size: 20px;
-    width: 20%;
-  
-  }
 
-  #subject{
-    width: 40%;
-  }
 
   @media only screen and (max-width: 1200px) {
     #box {

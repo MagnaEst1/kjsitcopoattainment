@@ -1,3 +1,5 @@
+
+
 <?php session_start();// Check if the user is logged in
   $common_id = mt_rand(1, 1000000);
 
@@ -39,7 +41,9 @@ $semester_id = isset($_POST["semester"]) ? $_POST["semester"] : '';
 $year_id=isset($_POST["year"]) ? $_POST["year"] : '';
 // Create dropdown menus
 echo "<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
- <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
+ <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>
+ <link rel=\"stylesheet\" type=\"text/css\" href=\"bootstrap\\css\\bootstrap.css\"></head>";
+echo "<div class=\"container\">";
 echo "<form method='POST' id=\"box\">";
 echo "<h1>SELECT SUBJECT</h1>";
 echo "<label>Department:</label>";
@@ -49,16 +53,16 @@ while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
     $selected = ($department_id == $department["id"]) ? " selected" : "";
     echo "<option value='". $department["id"]. "'" . $selected . ">". $department["department_name"]. "</option>";
 }
-echo "</select><br><br>";
+echo "</select><br>";
 
 echo "<label>Semester:</label>";
-echo "<select name='semester' onchange='this.form.submit()'>";
+echo "<select name='semester' id='dep' onchange='this.form.submit()'>";
 echo "<option value=''>Select a semester</option>";
 while ($semester = mysqli_fetch_array($semesters_result, MYSQLI_ASSOC)) {
     $selected = ($semester_id == $semester["semester_id"]) ? " selected" : "";
     echo "<option value='". $semester["semester_id"]. "'" . $selected . ">". $semester["semester_name"]. "</option>";
 }
-echo "</select><br><br>";
+echo "</select><br>";
 
 echo "<label>Year:</label>";
 echo "<select name='year' id='year' onchange='this.form.submit()'>";
@@ -72,7 +76,7 @@ $years_sql = "SELECT DISTINCT year FROM subjects
         echo "<option value='". $year["year"]. "'" . $selected . ">". $year["year"]. "</option>";}
     }
     
-echo "</select>";
+echo "</select><br>";
 // Filter subjects based on department and semester
 if ($department_id && $semester_id) {
     
@@ -115,12 +119,12 @@ if ($department_id && $semester_id) {
 // }
 echo "</form>";
 if (isset($_POST['subject']) && $_POST['subject']!= "") {
-echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
+echo "<button class=\"centerbutton\" onclick=\"setCookiesAndRedirect()\">Continue</button>";
 }
 
 
 
-echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Back to Dashboard</button>";
+echo "<button class=\"centerbutton\" onclick=\"location.href='user_dashboard.php'\">Back to Dashboard</button>";
 echo "<script>
 function setCookiesAndRedirect() {
     var departmentId = document.querySelector('select[name=\"department\"]').value;

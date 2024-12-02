@@ -112,7 +112,7 @@ echo "</form>";
 if (isset($_POST['subject']) && $_POST['subject']!= "") {
 echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
 }
-echo "</div>";echo "<button id=\"butt\" onclick=\"location.href='../user_dashboard.php'\">Back to Dashboard</button>";
+echo "</div>";echo "<button class=\"centerbutton\" onclick=\"location.href='../user_dashboard.php'\">Back to Dashboard</button>";
 
 echo "<script>
 function setCookiesAndRedirect() {
