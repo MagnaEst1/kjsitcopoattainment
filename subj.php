@@ -96,7 +96,7 @@ if ($department_id && $semester_id) {
         } else {
             $selected = ""; // or set a default value
         }
-        echo "<option value='". $subject["subject_name"]. "'". $selected .">". $subject["subject_name"]. "</option>";
+        echo "<option value='". $subject["subject_name"]. "'  data-id='" . $subject["subject_id"]. "'" . $selected .">". $subject["subject_name"]. "</option>";
     }
     echo "</select>";
     echo "<br>";
@@ -127,6 +127,13 @@ echo "<button class=\"centerbutton\" onclick=\"setCookiesAndRedirect()\">Continu
 echo "<button class=\"centerbutton\" onclick=\"location.href='user_dashboard.php'\">Back to Dashboard</button>";
 echo "<script>
 function setCookiesAndRedirect() {
+    var subjectSelect = document.getElementById('subject');
+    var selectedOption = subjectSelect.options[subjectSelect.selectedIndex];
+
+    if (selectedOption) {
+        var subjectId = selectedOption.getAttribute('data-id'); // Get the subject_id from data-id
+        document.cookie = 'subject_id=' + subjectId + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;'; // Set subject_id cookie
+    }
     var departmentId = document.querySelector('select[name=\"department\"]').value;
     var semesterId = document.querySelector('select[name=\"semester\"]').value;
     var subject = document.getElementById('subject').value;

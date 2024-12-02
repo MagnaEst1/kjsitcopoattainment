@@ -74,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   echo "<br><br>";
   $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coposave_data");
   
-  echo "<button id=\"butt\" onclick=\"location.href='eseq/ese.php'\">Continue</button>";
+  echo "<button id=\"butt\" onclick=\"location.href='assgn.php'\">Continue</button>";
 
 
 if (!$conn) {
@@ -231,7 +231,7 @@ SET t.avg_row = avg_table.avg_val;
   exit; */
   }?>
 
-<?php echo"<br><br><br><br>"; include 'esefooter.php';?>
+<?php echo"<br><br><br><br>"; if (!isset($_GET['ajax']) || $_GET['ajax'] !== '1') {include 'esefooter.php';}?>
 
 
 

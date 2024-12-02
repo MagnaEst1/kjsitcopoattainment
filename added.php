@@ -55,9 +55,9 @@ width:auto;
   }
 </style></head>";
 // Display welcome message with department
-$sql = "SELECT id, common_id, subject_name, department_name FROM user_data";
-$result = $conn->query($sql);
-$sql = "SELECT id, common_id, subject_name, department_name,datetime FROM user_data WHERE username = ?";
+// $sql = "SELECT id, common_id, s.subject_name, department_name FROM user_data u JOIN subjects s ON u.subject_id=s.subject_id";
+// $result = $conn->query($sql);
+$sql = "SELECT id, common_id, s.subject_name, s.year, department_name,datetime FROM user_data u JOIN subjects s ON u.subject_id=s.subject_id WHERE username = ?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("s", $_COOKIE["username"]);
 $stmt->execute();
@@ -72,15 +72,15 @@ echo "<form method='post'>";
 echo "<select name='id' onchange='this.form.submit()'>";
 
 while($row = $result->fetch_assoc()) {
-  $sqlysuser = "SELECT year FROM subjectyears WHERE ys_id = (SELECT ys_id FROM ysuser WHERE username=? AND commonid=? )";
-$stmtysuser = $conn->prepare($sqlysuser);
-$stmtysuser->bind_param("ss", $_COOKIE["username"], $row["common_id"]);
-$stmtysuser->execute();
-$resultysuser = $stmtysuser->get_result();
-$rowysuser = $resultysuser->fetch_assoc();
+//   $sqlysuser = "SELECT year FROM subjects WHERE ys_id = (SELECT ys_id FROM ysuser WHERE username=? AND commonid=? )";
+// $stmtysuser = $conn->prepare($sqlysuser);
+// $stmtysuser->bind_param("ss", $_COOKIE["username"], $row["common_id"]);
+// $stmtysuser->execute();
+// $resultysuser = $stmtysuser->get_result();
+// $rowysuser = $resultysuser->fetch_assoc();
   $selected = (isset($_POST["id"]) && $_POST["id"] == $row["id"]) ? "selected" : "";
  
-  echo "<option value='" . $row["id"] . "' $selected>"  . $row["subject_name"] . " - " . $rowysuser["year"]. " - "   . $row["department_name"] ." - ". $row["common_id"] . "</option>";
+  echo "<option value='" . $row["id"] . "' $selected>"  . $row["subject_name"] . " - " . $row["year"]. " - "   . $row["department_name"] ." - ". $row["common_id"] . "</option>";
 }
 echo "</select>";
 
@@ -97,6 +97,7 @@ else {
     if (isset($_POST["id"])) {
       $id = $_POST["id"];
       $sql = "SELECT * FROM user_data WHERE id = ?";
+      $sql = "SELECT *, s.subject_name FROM user_data u JOIN subjects s ON u.subject_id=s.subject_id WHERE id=?";
       $stmt = $conn->prepare($sql);
       $stmt->bind_param("i", $id);
       $stmt->execute();
@@ -136,10 +137,12 @@ else {
   }
 ?>
 <script>
-  function setCookies(subjectName, departmentName, commonId) {
+  function setCookies(subjectName, departmentName, commonId, subject_id) {
     document.cookie = 'subject_name=' + subjectName;
     document.cookie = 'department_name=' + departmentName;
     document.cookie = 'common_id=' + commonId;
+
+    document.cookie = 'subject_id=' +subject_id;
     location.href = 'at.html'; // redirect to edit entry page
   }
 
@@ -150,7 +153,8 @@ else {
         var subjectName = '<?php echo $row["subject_name"];?>';
         var departmentName = '<?php echo $row["department_name"];?>';
         var commonId = '<?php echo $row["common_id"];?>';
-        setCookies(subjectName, departmentName, commonId);
+        var subject_id = '<?php echo $row["subject_id"] ?>';
+        setCookies(subjectName, departmentName, commonId, subject_id);
       });
     }
   });

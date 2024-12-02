@@ -35,7 +35,7 @@ if (!$semesters_result) {
 // Set default values for department and semester
 $department_id = isset($_POST["department"]) ? $_POST["department"] : '';
 $semester_id = isset($_POST["semester"]) ? $_POST["semester"] : '';
-
+$year_id=isset($_POST["year"]) ? $_POST["year"] : '';
 // Create dropdown menus
 echo "<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
  <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
@@ -45,6 +45,7 @@ echo "<h1>SELECT SUBJECT</h1>";
 echo "<form method='POST' id=\"box\">";
 echo "<label id=\"subs\" >Department:</label><br>";
 echo "<select name='department' id=\"dep\" onchange='this.form.submit();setdepartmentcookie();'>";
+echo "<option value='' >Select a department</option>";
 while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
     $selected = ($department_id == $department["id"]) ? " selected" : "";
     echo "<option value='". $department["id"]. "'" . $selected . ">". $department["department_name"]. "</option>";
@@ -53,16 +54,38 @@ echo "</select><br><br>";
 
 echo "<label id=\"subs\" >Semester:</label><br>";
 echo "<select name='semester' id=\"sem\" onchange='this.form.submit()'>";
+echo "<option value=''>Select a semester</option>";
 while ($semester = mysqli_fetch_array($semesters_result, MYSQLI_ASSOC)) {
     $selected = ($semester_id == $semester["semester_id"]) ? " selected" : "";
     echo "<option value='". $semester["semester_id"]. "'" . $selected . ">". $semester["semester_name"]. "</option>";
 }
 echo "</select><br><br>";
 
+echo "<label>Year:</label>";
+echo "<select name='year' id='year' onchange='this.form.submit()'>";
 
+// Add a default option
+echo "<option value=''>Select a year</option>";
+
+// Fetch distinct years based on selected department and semester
+$years_sql = "SELECT DISTINCT year FROM subjects 
+              WHERE department_id='$department_id' AND semester_id='$semester_id'";
+$years_result = mysqli_query($con, $years_sql);
+
+// Loop through the years and create options
+while ($year = mysqli_fetch_array($years_result, MYSQLI_ASSOC)) {
+    if ($year["year"]!=NULL) {
+    // Check if this year is the selected year
+    $selected = ($year_id == $year["year"]) ? " selected" : "";
+    echo "<option value='". $year["year"]. "'" . $selected . ">". $year["year"]. "</option>";    
+    }
+    
+}
+
+echo "</select>";
 // Filter subjects based on department and semester
 if ($department_id && $semester_id) {
-    $subjects_sql = "SELECT * FROM subjects WHERE department_id = '$department_id' AND semester_id = '$semester_id'";
+    $subjects_sql = "SELECT * FROM subjectspracticals WHERE department_id = '$department_id' AND semester_id = '$semester_id' AND year='$year_id'";
     $subjects_result = mysqli_query($con, $subjects_sql);
 
     if (!$subjects_result) {
@@ -85,18 +108,18 @@ if ($department_id && $semester_id) {
 
 }
 if (isset($_POST['subject']) && $_POST['subject']!= "") {
-echo "<label id=\"subs\">Year:</label><br>";
-echo "<select name='year' id='year'>";
-    $subject_name = $_POST['subject'];
-$years_sql = "SELECT DISTINCT year FROM subjectyears 
-              WHERE subject_id = (SELECT subject_id FROM subjects 
-                                  WHERE subject_name = '$subject_name' AND department_id='$department_id')";
-    $years_result = mysqli_query($con, $years_sql);
-    while ($year = mysqli_fetch_array($years_result, MYSQLI_ASSOC)) {
-        echo "<option value='". $year["year"]. "'>". $year["year"]. "</option>";
-    }
+// echo "<label id=\"subs\">Year:</label><br>";
+// echo "<select name='year' id='year'>";
+//     $subject_name = $_POST['subject'];
+// $years_sql = "SELECT DISTINCT year FROM subjectyears 
+//               WHERE subject_id = (SELECT subject_id FROM subjectspracticals 
+//                                   WHERE subject_name = '$subject_name' AND department_id='$department_id')";
+//     $years_result = mysqli_query($con, $years_sql);
+//     while ($year = mysqli_fetch_array($years_result, MYSQLI_ASSOC)) {
+//         echo "<option value='". $year["year"]. "'>". $year["year"]. "</option>";
+//     }
     
-echo "</select><br>";
+// echo "</select><br>";
 echo "<label id=\"subs\">Pattern:</label><br>";
 echo "<select name='pattern'>";
 echo "<option value='Only TW' ". ($pattern == 'Only TW' ? 'selected' : '') .">Only TW</option>";
@@ -110,7 +133,7 @@ echo "</select>";
 
 echo "</form>";
 if (isset($_POST['subject']) && $_POST['subject']!= "") {
-echo "<button id='butt' onclick=\"setCookiesAndRedirect()\">Continue</button>";
+echo "<button class='centerbutton' onclick=\"setCookiesAndRedirect()\">Continue</button>";
 }
 echo "</div>";echo "<button class=\"centerbutton\" onclick=\"location.href='../user_dashboard.php'\">Back to Dashboard</button>";
 
