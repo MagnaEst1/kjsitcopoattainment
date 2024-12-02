@@ -231,7 +231,7 @@ SET t.avg_row = avg_table.avg_val;
   exit; */
   }?>
 
-
+<?php echo"<br><br><br><br>"; include 'esefooter.php';?>
 
 
 

@@ -166,3 +166,5 @@ function updateTT1() {
 } }
 
 exit; ?>
+
+<?php  include 'esefooter.php';?>

@@ -313,3 +313,5 @@ function updateTT1() {
 <?php
 } exit;?>
 </html>
+
+<?php  include 'esefooter.php';?>
