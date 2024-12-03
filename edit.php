@@ -50,12 +50,15 @@ $subject_id = $row['subject_id'];
 $query = "SELECT department_name FROM departments WHERE id = '$department_id'";
 $result = mysqli_query($conn, $query);
 $department_name = mysqli_fetch_assoc($result)['department_name'];
-$query = "SELECT subject_name FROM subjects WHERE subject_id = '$subject_id'";
+$query = "SELECT subject_name,year FROM subjects WHERE subject_id = '$subject_id'";
 $result = mysqli_query($conn, $query);
 $subject_name = mysqli_fetch_assoc($result)['subject_name'];
-
+$result = mysqli_query($conn, $query);
+$year = mysqli_fetch_assoc($result)['year'];
 setcookie("department_name", $department_name);
 setcookie("subject_name", $subject_name);
+
+setcookie("year", $year);
         // Display table
         echo "<table id=\"tab\" border='1'>";
         echo "<tr><th>Column</th><th>Value</th><th>Actions</th></tr>";
