@@ -39,7 +39,7 @@ $connysuser = new mysqli($servername, $username, $password, $dbname);
     }
 
     // Get unique common_ids and subjects
-    $sql = "SELECT DISTINCT common_id, subject_name,datetime FROM sat WHERE username='" . $_COOKIE["username"] . "'";
+    $sql = "SELECT DISTINCT common_id, subject_id,datetime FROM sat WHERE username='" . $_COOKIE["username"] . "'";
     $result = $conn->query($sql);
     $selectedCommonId = isset($_GET['common_id'])? $_GET['common_id'] : (isset($_POST['common_id'])? explode(',', $_POST['common_id'])[0] : '');
     // Populate the dropdown with unique values
@@ -47,15 +47,25 @@ $connysuser = new mysqli($servername, $username, $password, $dbname);
       <select name="common_id" id="common_id" onchange="document.getElementById('common-id-form').submit()">
   <?php
       while($row = $result->fetch_assoc()) {
-        $sqlysuser = "SELECT year FROM subjectyears WHERE ys_id = (SELECT ys_id FROM ysuser WHERE username=? AND commonid=? )";
-        $stmtysuser = $connysuser->prepare($sqlysuser);
-        $stmtysuser->bind_param("ss", $_COOKIE["username"], $row["common_id"]);
-        $stmtysuser->execute();
-        $resultysuser = $stmtysuser->get_result();
-        $rowysuser = $resultysuser->fetch_assoc();
+        // Fetch the subject name based on subject_id
+        $subjectId = $row["subject_id"];
+$subjectQuery = "SELECT subject_name, year FROM subjects WHERE subject_id = ?";
+$stmt = $connysuser->prepare($subjectQuery);
+$stmt->bind_param("s", $subjectId);
+$stmt->execute();
+$subjectResult = $stmt->get_result();
+
+if ($subjectResult->num_rows > 0) {
+    $subjectData = $subjectResult->fetch_assoc();
+    $subject = $subjectData['subject_name'];
+    $year = $subjectData['year'];
+} else {
+    $subject = 'Unknown Subject';
+    $year = 'Unknown Year';
+}
         $selected = $selectedCommonId == $row["common_id"]? "selected" : "";
 
-        echo "<option value='" . $row["common_id"] . "," . $row["subject_name"] . "' $selected>" .  $row["subject_name"] . " - " . $rowysuser["year"]. " - " . $row["common_id"].  "</option>";
+        echo "<option value='" . $row["common_id"] . "," . $row["subject_id"] . "' $selected>" .  $subject . " - " . $year. " - " . $row["common_id"].  "</option>";
       }?></select>
 
       <button id="butt" type="submit">Show Table</button><button type="button" id="butt" onclick="window.location.href='../user_dashboard.php'">Back to Dashboard</button><?php
@@ -72,7 +82,7 @@ $connysuser = new mysqli($servername, $username, $password, $dbname);
 <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $selectedValue = $_POST["common_id"];
-  list($commonId, $subjectName) = explode(",", $selectedValue);
+  list($commonId, $subject_id) = explode(",", $selectedValue);
 
   // Database connection details
   $servername = "localhost";
@@ -91,7 +101,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   // Get data for the selected common ID
   $sql = "SELECT id, lo1, lo2, lo3, lo4, lo5, lo6
           FROM sat 
-          WHERE common_id='" . $commonId . "' AND subject_name='" . $subjectName . "' AND username='" . $_COOKIE["username"] . "'";
+          WHERE common_id='" . $commonId . "' AND subject_id='" . $subject_id . "' AND username='" . $_COOKIE["username"] . "'";
   $result = $conn->query($sql);
 // Display the table
 if ($result->num_rows > 0) {

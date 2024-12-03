@@ -16,72 +16,72 @@ function determineLevel($percentage, $upperRange, $lowerRange) {
 }
 
 $common_id = $_COOKIE['common_id'];
-$subject_name = $_COOKIE['subject_name'];
+$subject_id = $_COOKIE['subject_id'];
 $department_id = $_COOKIE['department_id'];
-if(isset($_GET['save'])){
-    $username=$_COOKIE['username'];
-    $commonid=$_COOKIE['common_id'];
-    $year = $_COOKIE['year'];
+// if(isset($_GET['save'])){
+//     $username=$_COOKIE['username'];
+//     $commonid=$_COOKIE['common_id'];
+//     $year = $_COOKIE['year'];
     
-  // Retrieve the year from the cookie
-  $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
-  $stmt = $conn->prepare("SELECT subject_id FROM subjects WHERE subject_name = ?");
-  $stmt->bind_param("s", $_COOKIE['subject_name']);
+//   // Retrieve the year from the cookie
+//   $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
+//   $stmt = $conn->prepare("SELECT subject_id FROM subjects WHERE subject_id = ?");
+//   $stmt->bind_param("s", $_COOKIE['subject_id']);
   
-  $stmt->execute();
+//   $stmt->execute();
   
-  $result = $stmt->get_result();
-  $rowsubject= $result->fetch_assoc();
-  $subject_id=$rowsubject['subject_id'];
-  // Prepare the SELECT statement to retrieve the ys_id
-  $stmt = $conn->prepare("SELECT ys_id FROM subjectyears WHERE year = ? AND subject_id=?");
+//   $result = $stmt->get_result();
+//   $rowsubject= $result->fetch_assoc();
+//   $subject_id=$rowsubject['subject_id'];
+//   // Prepare the SELECT statement to retrieve the ys_id
+//   $stmt = $conn->prepare("SELECT ys_id FROM subjectyears WHERE year = ? AND subject_id=?");
   
-  // Bind the year variable to the prepared statement
-  $stmt->bind_param("ii", $year,$subject_id);
+//   // Bind the year variable to the prepared statement
+//   $stmt->bind_param("ii", $year,$subject_id);
   
-  // Execute the prepared statement
-  $stmt->execute();
+//   // Execute the prepared statement
+//   $stmt->execute();
   
-  // Store the result
-  $result = $stmt->get_result();
+//   // Store the result
+//   $result = $stmt->get_result();
   
-  // Fetch the ys_id from the result
-  if ($result->num_rows > 0) {
-      $row = $result->fetch_assoc();
-      $ys_id = $row['ys_id'];
-  } else {
-      // Handle the case where no matching year is found
-      $ys_id = null;
-  }
+//   // Fetch the ys_id from the result
+//   if ($result->num_rows > 0) {
+//       $row = $result->fetch_assoc();
+//       $ys_id = $row['ys_id'];
+//   } else {
+//       // Handle the case where no matching year is found
+//       $ys_id = null;
+//   }
   
-  // Close the statement and connection
-  $stmt->close();
+//   // Close the statement and connection
+//   $stmt->close();
   
-  // Check if a record already exists in ysuser table
-  $stmt = $conn->prepare("SELECT * FROM ysuser WHERE username = ? AND commonid = ? AND ys_id = ?");
-  $stmt->bind_param("ssi", $username, $commonid, $ys_id);
-  $stmt->execute();
-  $result = $stmt->get_result();
+//   // Check if a record already exists in ysuser table
+//   $stmt = $conn->prepare("SELECT * FROM ysuser WHERE username = ? AND commonid = ? AND ys_id = ?");
+//   $stmt->bind_param("ssi", $username, $commonid, $ys_id);
+//   $stmt->execute();
+//   $result = $stmt->get_result();
   
-  if ($result->num_rows > 0) {
-      // Update the existing record
-      $stmt = $conn->prepare("UPDATE ysuser SET ys_id = ? WHERE username = ? AND commonid = ?");
-      $stmt->bind_param("iss", $ys_id, $username, $commonid);
-      $stmt->execute();
-  } else {
-      // Insert a new record
-      $stmt = $conn->prepare("INSERT INTO ysuser (username, commonid, ys_id) VALUES (?, ?, ?)");
-      $stmt->bind_param("ssi", $username, $commonid, $ys_id);
-      $stmt->execute();
-  }
+//   if ($result->num_rows > 0) {
+//       // Update the existing record
+//       $stmt = $conn->prepare("UPDATE ysuser SET ys_id = ? WHERE username = ? AND commonid = ?");
+//       $stmt->bind_param("iss", $ys_id, $username, $commonid);
+//       $stmt->execute();
+//   } else {
+//       // Insert a new record
+//       $stmt = $conn->prepare("INSERT INTO ysuser (username, commonid, ys_id) VALUES (?, ?, ?)");
+//       $stmt->bind_param("ssi", $username, $commonid, $ys_id);
+//       $stmt->execute();
+//   }
   
-  // Close the statement and connection
-  $stmt->close();
+//   // Close the statement and connection
+//   $stmt->close();
   
   
-  }else {
-   //echo "Year not set";
-  }
+//   }else {
+//    //echo "Year not set";
+//   }
 // Database connection settings
 $servername = "localhost";
 $username = "coporoot";
@@ -223,7 +223,7 @@ for ($i = 1; $i <= $numExperiments; $i++) {
                         echo "Error: ". $sql. "<br>". $conn->error;
                     }
                 } else {
-                    $sql = "INSERT INTO sat (common_id, username, experiment_id, subject_name, department_id, `$lo`) VALUES ('$common_id', '$username', '$i', '$subject_name', '$department_id', '$ze')";
+                    $sql = "INSERT INTO sat (common_id, username, experiment_id, subject_id, department_id, `$lo`) VALUES ('$common_id', '$username', '$i', '$subject_id', '$department_id', '$ze')";
                     if ($conn->query($sql) === TRUE) {
                        // echo "Record inserted successfully";
                     } else {
@@ -246,7 +246,7 @@ for ($i = 1; $i <= $numExperiments; $i++) {
                             echo "Error: ". $sql. "<br>". $conn->error;
                         }
                     } else {
-                        $sql = "INSERT INTO sat (common_id, username, experiment_id, subject_name, department_id, `$lo`) VALUES ('$common_id', '$username', '$i','$subject_name', '$department_id',  '$level')";
+                        $sql = "INSERT INTO sat (common_id, username, experiment_id, subject_id, department_id, `$lo`) VALUES ('$common_id', '$username', '$i','$subject_id', '$department_id',  '$level')";
                         if ($conn->query($sql) === TRUE) {
                            // echo "Record inserted successfully";
                         } else {
@@ -290,7 +290,7 @@ foreach ($loNames as $loIndex => $lo) {
         $average = number_format($sum / $count, 2);
         $output .= "<td>$average</td>";
         // Insert or update data into database
-    $sql = "INSERT INTO practicals (common_id, username, subject_name, department_id, lo" . ($loIndex + 1) . ") VALUES ('$common_id', '$username', '$subject_name', '$department_id', '$average') ON DUPLICATE KEY UPDATE lo" . ($loIndex + 1) . " = '$average'";
+    $sql = "INSERT INTO practicals (common_id, username, subject_id, department_id, lo" . ($loIndex + 1) . ") VALUES ('$common_id', '$username', '$subject_id', '$department_id', '$average') ON DUPLICATE KEY UPDATE lo" . ($loIndex + 1) . " = '$average'";
     if ($conn->query($sql) === TRUE) {
       //echo "Record updated or created successfully";
     } else {

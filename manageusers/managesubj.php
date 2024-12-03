@@ -129,10 +129,9 @@ echo "<input type='text' id='search-input' placeholder='Search'>";?>
     });
 </script><?php
     // Retrieve subjects from the database
-$sql = "SELECT s.subject_id, s.subject_name, d.department_name, s.semester_id, sy.year 
+$sql = "SELECT s.subject_id, s.subject_name, d.department_name, s.semester_id, s.year 
 FROM subjects s 
-LEFT JOIN departments d ON s.department_id = d.id 
-LEFT JOIN subjectyears sy ON s.subject_id = sy.subject_id";
+LEFT JOIN departments d ON s.department_id = d.id ";
 $result = $conn->query($sql);
 
 echo "<table border='1' id=\"department-table\" >";
@@ -182,13 +181,26 @@ echo "</form>";
             $subject_name = $row[0];
             $department_id = $row[1];
             $semester_id = $row[2];
+            $year=$row[3];
+            $p=$row[4];
             if (empty($department_id) || !is_numeric($department_id)) {
                // echo "Error: Invalid department ID '$department_id' in row " . ($i + 1) . ". Skipping this row.";
                 continue;
             }
-            // Insert subject into the database
-            $sql = "INSERT INTO subjects (subject_name, department_id, semester_id) VALUES ('$subject_name', '$department_id', '$semester_id')";
+            if($p=='p' || $p == 'P'){
+                // Insert subject into the database
+            $sql = "INSERT INTO subjectspracticals (subject_name, department_id, semester_id, year) VALUES ('$subject_name', '$department_id', '$semester_id', '$year')";
             $conn->query($sql);
+            }
+            if ($p=='s' || $p =='S') {
+                // Insert subject into the database
+            $sql = "INSERT INTO subjectssat (subject_name, department_id, semester_id, year) VALUES ('$subject_name', '$department_id', '$semester_id', '$year')";
+            $conn->query($sql);
+            }
+            if($p==''){
+            // Insert subject into the database
+            $sql = "INSERT INTO subjects (subject_name, department_id, semester_id, year) VALUES ('$subject_name', '$department_id', '$semester_id', '$year')";
+            $conn->query($sql);}
         }
         $_SESSION['message'] = "Subjects imported successfully!";
         header("Location: ".$_SERVER['REQUEST_URI']);
@@ -196,138 +208,7 @@ echo "</form>";
         exit;
         
     }
-// Handle add subject to year request
-if (isset($_POST["add_subject_to_year"])) {
-    $subject_id = $_POST["subject_id"];
-    $year = $_POST["year"];
 
-    // Insert subject to year into the database
-    $sql = "INSERT INTO subjectyears (year, subject_id) VALUES ('$year', '$subject_id')";
-
-    if ($conn->query($sql) === TRUE) {
-        echo "Subject added to year successfully!";
-    } else {
-        echo "Error: " . $sql . "<br>" . $conn->error;
-    }
-}
-echo "<hr><h2>Add Subject to Year</h2>";
-
-
-echo "<h2>Import from Excel File</h2>";
-echo "<form method='POST' enctype='multipart/form-data'>";
-echo "<input type='file' name='excel_file' accept='.xlsx, .xls'>";
-
-echo "<input id=\"butt\" type='submit' name='subjectyrimprt' value='Import'>";
-echo "</form>";
-
-if (isset($_POST["subjectyrimprt"])) {
-    $excel_file = $_FILES["excel_file"]["tmp_name"];
-    
-    $reader = new \PhpOffice\PhpSpreadsheet\Reader\Xlsx();
-    $spreadsheet = $reader->load($excel_file);
-    $sheetData = $spreadsheet->getActiveSheet()->toArray();
-    
-    $i = 0;
-    foreach ($sheetData as $row) {
-        $i++;
-        if ($i == 1) {
-            continue; // Skip the first row
-        }
-        $year = $row[0];
-        $subject_name = $row[1];
-        // Retrieve subject_id from subjects table
-        $sql_subject_id = "SELECT subject_id FROM subjects WHERE subject_name = '$subject_name'";
-        $result_subject_id = $conn->query($sql_subject_id);
-        $subject_id_row = $result_subject_id->fetch_assoc();
-        $subject_id = $subject_id_row["subject_id"];
-
-        // Insert subject year into the database
-        $sql = "INSERT INTO subjectyears (year, subject_id) VALUES ('$year', '$subject_id')";
-        $conn->query($sql);
-    }
-    $_SESSION['message'] = "Subject years imported successfully!";
-    header("Location: ".$_SERVER['REQUEST_URI']);
-    exit;
-}
-
-echo "<form method='POST'>";?>
-<?php
-echo "Subject: <select id=\"subject-select\" name=\"subject_id\">";
-// Retrieve subjects from the database
-$sql = "SELECT * FROM subjects";
-$result = $conn->query($sql);
-
-if ($result->num_rows > 0) {
-    // Output data of each row
-    while($row = $result->fetch_assoc()) {
-        echo "<option value='". $row["subject_id"]. "'>". $row["subject_name"]. "</option>";
-    }
-}
-
-echo "</select><br><br>";
-echo "Year: <select name='year'>";
-
-// Get the current year
-$current_year = date("Y");
-
-// Generate the year options
-for ($i = 0; $i <= 3; $i++) {
-    $year = $current_year - $i;
-    echo "<option value='". $year . "-" . ($year + 1) . "'>". $year . "-" . ($year + 1) . "</option>";
-}
-
-echo "</select><br><br>";
-echo "<input type='submit' name='add_subject_to_year' value='Add'>";
-echo "</form>";
-
-echo "<table border='1' id=\"department-table\" >";
-echo "<tr><th>YS ID</th><th>Year</th><th>Subject</th><th>Actions</th></tr>";
-
-
-
-// Handle remove subject from year request
-if (isset($_POST["remove_subject_from_year"])) {
-    $ys_id = $_POST["ys_id"];
-
-    // Delete subject from year from the database
-    $sql = "DELETE FROM subjectyears WHERE ys_id = '$ys_id'";
-
-    if ($conn->query($sql) === TRUE) {
-        echo "Subject removed from year successfully!";
-    } else {
-        echo "Error: " . $sql . "<br>" . $conn->error;
-    }
-}
-
-if ($result->num_rows > 0) {
-    // Output data of each row
-    
-$sql = "SELECT * FROM subjectyears";
-$result = $conn->query($sql);
-
-    while($row = $result->fetch_assoc()) {
-        $subject_id = $row["subject_id"];
-        $sql_subj = "SELECT subject_name FROM subjects WHERE subject_id = '$subject_id'";
-        $result_subj = $conn->query($sql_subj);
-        $subj_row = $result_subj->fetch_assoc();
-        $subject_name = $subj_row["subject_name"];
-
-        echo "<tr>";
-        echo "<td>" . $row["ys_id"] . "</td>";
-        echo "<td>" . $row["year"] . "</td>";
-        echo "<td>" . $subject_name . "</td>";
-        echo "<td>";
-        echo "<form method='POST'>";
-        echo "<input type='hidden' name='ys_id' value='" . $row["ys_id"] . "'>";
-        echo "<input type='submit' name='remove_subject_from_year' id=\"butt\" value='Remove'>";
-        echo "</form>";
-        echo "</td>";
-        echo "</tr>";
-    }
-} else {
-    echo "<tr><td colspan='4'>No subjects found.</td></tr>";
-}
-echo "</table>";
     $conn->close();
 
- } ?>
+ } ?> 

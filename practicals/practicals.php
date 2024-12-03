@@ -16,7 +16,7 @@ function determineLevel($percentage, $upperRange, $lowerRange) {
 }
 
 $common_id = $_COOKIE['common_id'];
-$subject_name = $_COOKIE['subject_name'];
+$subject_id = $_COOKIE['subject_id'];
 $department_id = $_COOKIE['department_id'];
 // Database connection settings
 $servername = "localhost";
@@ -226,7 +226,7 @@ foreach ($loNames as $loIndex => $lo) {
         $average = number_format($sum / $count, 2);
         $output .= "<td>$average</td>";
         // Insert or update data into database
-    $sql = "INSERT INTO practicals (common_id, username, subject_name, department_id, lo" . ($loIndex + 1) . ") VALUES ('$common_id', '$username', '$subject_name', '$department_id', '$average') ON DUPLICATE KEY UPDATE lo" . ($loIndex + 1) . " = '$average'";
+    $sql = "INSERT INTO practicals (common_id, username, subject_id, department_id, lo" . ($loIndex + 1) . ") VALUES ('$common_id', '$username', '$subject_id', '$department_id', '$average') ON DUPLICATE KEY UPDATE lo" . ($loIndex + 1) . " = '$average'";
     if ($conn->query($sql) === TRUE) {
       //echo "Record updated or created successfully";
     } else {
