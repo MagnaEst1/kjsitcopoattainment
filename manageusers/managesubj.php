@@ -33,9 +33,9 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
         $subject_name = $_POST["subject_name"];
         $department_id = $_POST["department_id"];
         $semester_id = $_POST["semester_id"];
-
+        $year= $_POST["year"];
         // Insert subject into the database
-        $sql = "INSERT INTO subjects (subject_name, department_id, semester_id) VALUES ('$subject_name', '$department_id', '$semester_id')";
+        $sql = "INSERT INTO subjects (subject_name, department_id, semester_id,year) VALUES ('$subject_name', '$department_id', '$semester_id','$year')";
 
         if ($conn->query($sql) === TRUE) {
             
@@ -96,6 +96,37 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     }
     
     echo "</select><br><br>";
+    
+    // Get the current year
+    $currentYear = date("Y");
+    
+    // Define the number of years to show before and after the current year
+    $yearsToShowBefore = 2; // Last 2 years
+    $yearsToShowAfter = 2;  // Upcoming 2 years
+    
+    echo "Year: ";
+    echo "<select name='year'>";
+    
+    // Loop for the last 2 years
+    for ($i = $yearsToShowBefore; $i > 0; $i--) {
+        $year = $currentYear - $i;
+        $formattedYear = $year . '-' . substr($year + 1, 2);
+        echo "<option value='$year'>$formattedYear</option>";
+    }
+    
+    // Current year
+    $formattedYear = $currentYear . '-' . substr($currentYear + 1, 2);
+    echo "<option value='$currentYear'>$formattedYear</option>";
+    
+    // Loop for the upcoming 2 years
+    for ($i = 1; $i <= $yearsToShowAfter; $i++) {
+        $year = $currentYear + $i;
+        $formattedYear = $year . '-' . substr($year + 1, 2);
+        echo "<option value='$year'>$formattedYear</option>";
+    }
+    
+    echo "</select><br>";
+    
     echo "<input type='submit' name='add_subject' value='Add' id='butt'>";
     echo "</form>";
     echo "</div>";
