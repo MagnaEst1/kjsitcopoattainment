@@ -49,7 +49,7 @@ $connysuser = new mysqli($servername, $username, $password, $dbname);
       while($row = $result->fetch_assoc()) {
         // Fetch the subject name based on subject_id
         $subjectId = $row["subject_id"];
-$subjectQuery = "SELECT subject_name, year FROM subjects WHERE subject_id = ?";
+$subjectQuery = "SELECT subject_name, year FROM subjectssat WHERE subject_id = ?";
 $stmt = $connysuser->prepare($subjectQuery);
 $stmt->bind_param("s", $subjectId);
 $stmt->execute();

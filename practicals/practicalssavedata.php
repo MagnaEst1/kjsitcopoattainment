@@ -113,7 +113,7 @@ $connysuser = new mysqli($servername, $username, $password, $dbname);
       ?><select name="common_id" id="common_id" onchange="document.getElementById('common-id-form').submit()"><?php
       while($row = $result->fetch_assoc()) {
         $subjectId = $row["subject_id"];
-$subjectQuery = "SELECT subject_name, year FROM subjects WHERE subject_id = ?";
+$subjectQuery = "SELECT subject_name, year FROM subjectspracticals WHERE subject_id = ?";
 $stmt = $connysuser->prepare($subjectQuery);
 $stmt->bind_param("s", $subjectId);
 $stmt->execute();
