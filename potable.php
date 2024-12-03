@@ -216,5 +216,65 @@ echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?att=t
 
 // Close the connection
 $conn->close();
+if (isset($_GET['t'])) {
+  ?>
+  
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Example 2D array with values to fill the table
+    const da = [
+        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3], // CO1
+        [0, 5, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 7], // CO2
+        [1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5], // CO3
+        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3], // CO4
+        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3], // CO5
+        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3], // CO6
+    ];
+
+    // Loop through each row of the 2D array
+    for (let j = 0; j < 6; j++) {
+        // Loop through each column of the current row
+        for (let i = 0; i < 12; i++) {
+            const inputField = document.getElementById(`po_${j + 1}_${i + 1}`);
+            if (inputField) {
+                inputField.value = da[j][i]; // Set the value from the array
+            }
+        }
+        // Loop through PSO inputs
+        for (let i = 0; i < 3; i++) {
+            const inputField = document.getElementById(`pso_${j + 1}_${i + 1}`);
+            if (inputField) {
+                inputField.value = da[j][i + 12]; // Set the value from the array
+            }
+        }
+        // Set the total sum field
+        const sumField = document.getElementById(`num_${j + 1}`);
+        if (sumField) {
+            sumField.value = da[j][15]; // Set the total value from the array
+        }
+    }
+
+    // Update the total row sums
+    updateTotalRow();
+});
+
+function updateTotalRow() {
+    const totalRow = document.getElementById('totalRow');
+    const sumCells = totalRow.getElementsByTagName('td');
+    
+    for (let i = 0; i < 16; i++) {
+        let sum = 0;
+        for (let j = 1; j <= 6; j++) {
+            const inputField = document.getElementById(`po_${j}_${i + 1}`) || document.getElementById(`pso_${j}_${i - 11}`);
+            if (inputField) {
+                sum += Number(inputField.value) || 0;
+            }
+        }
+        sumCells[i+1].innerText = sum; // Update the sum in the table
+    }
+}
+</script>
+  <?php
+}
 }
 ?></div>

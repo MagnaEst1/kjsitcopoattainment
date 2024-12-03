@@ -158,6 +158,25 @@ echo "<button id=\"butt\" class=\"continue\" onclick=\"location.href='theoryclos
         <?php }
     </table>*/ ?>
     <?php }} ?>
+    <?php if (isset($_GET['t'])) {
+        ?>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Values to populate
+            const prevYrAttainmentValues = [1, 2, 3, 1, 3, 3];
+            const reasonValues = ['A', 'B', 'C', 'D', 'E', 'E'];
+
+            // Populate the fields
+            for (let i = 0; i < prevYrAttainmentValues.length; i++) {
+                // Set PrevYrAttainment value
+                document.querySelector(`input[name="PrevYrAttainment${i + 1}"]`).value = prevYrAttainmentValues[i];
+                // Set Reason value
+                document.querySelector(`input[name="Reason${i + 1}"]`).value = reasonValues[i];
+            }
+        });
+    </script>
+        <?php
+    }?>
     </div>
     </body>
 </html>
