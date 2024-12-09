@@ -50,12 +50,12 @@
   <tr>
     <td>CO<?php echo $j; ?></td>
     <?php for ($i = 1; $i <= 12; $i++) { ?>
-    <td><input type="number" min="0" value="0" name="po<?php echo $j; ?>[]" id="po_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>); storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
+    <td><input type="number" min="0" value="0" step="0.5" oninput="validity.valid||(value='');"  name="po<?php echo $j; ?>[]" id="po_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>); storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
     <?php } ?>
     <?php for ($i = 1; $i <= 3; $i++) { ?>
-    <td><input type="number" min="0"  value="0" name="pso<?php echo $j; ?>[]" id="pso_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
+    <td><input type="number" min="0"  value="0" step="0.5" oninput="validity.valid||(value='');"  name="pso<?php echo $j; ?>[]" id="pso_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
     <?php } 
-    ?><td><input type="number" min="0"  value="0" name="sum<?php echo $j; ?>" id="num_<?php echo $j; ?>" onchange="updateSum(this, 15);checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"><span id="error_<?php echo $j; ?>"></span></td>
+    ?><td><input type="number" min="0"  value="0" step="0.5"  oninput="validity.valid||(value='');"  name="sum<?php echo $j; ?>" id="num_<?php echo $j; ?>" onchange="updateSum(this, 15);checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"><span id="error_<?php echo $j; ?>"></span></td>
     
 </tr>
   <?php } ?>
@@ -103,14 +103,14 @@ function updateSum(input, index) {
   var table = document.getElementById("potable");
   var totalRow = table.rows[table.rows.length - 1];
   var sumCell = totalRow.cells[index + 1];
-  var currentValue = parseInt(input.value);
+  var currentValue = parseFloat(input.value);
   if (isNaN(currentValue)|| currentValue < 0) {
     input.value = 0;
     currentValue = 0; // Set to 0 if NaN
   }
   var sum = 0;
   for (var i = 0; i < table.rows.length - 1; i++) {
-    var cellValue = parseInt(table.rows[i].cells[index + 1].firstChild.value);
+    var cellValue = parseFloat(table.rows[i].cells[index + 1].firstChild.value);
     if (!isNaN(cellValue)) {
       sum += cellValue;
     }
@@ -120,7 +120,7 @@ function updateSum(input, index) {
 function checkSum(row, rowNumber) {
   var sum = 0;
   for (var i = 1; i < row.cells.length - 1; i++) {
-    sum += parseInt(row.cells[i].firstChild.value);
+    sum += parseFloat(row.cells[i].firstChild.value);
   }
   var numInput = row.cells[row.cells.length - 1].firstChild;
   if (numInput.value != sum) {
