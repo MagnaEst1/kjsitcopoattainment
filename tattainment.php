@@ -36,9 +36,6 @@ echo "<button type='submit' class=\"inbutt\" hx-post=\"/attainment.php\" hx-targ
 else {
   echo "No data available";
 }
-
-
-
 }
 ?><script>
 // Get all elements with the class 'subjectPracticals'
