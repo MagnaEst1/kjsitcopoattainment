@@ -164,7 +164,4 @@ function updateTT1() {
     echo "No pattern selected<br>";
     echo "Choose pattern in TT1 page";
 } }
-
-exit; ?>
-
-<?php  include 'esefooter.php';?>
+include 'esefooter.php'; exit; ?>

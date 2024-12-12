@@ -98,7 +98,7 @@ $common_id =$_COOKIE['common_id'];
   margin: 0;
 }</style>
     </head>
-  <h1 id="title">Orals</h1>
+  <h1 id="title">Assignments</h1>
   <body><div class="op">
   <form method="post" enctype="multipart/form-data" id="myForm">
     <label for="file"></label>

@@ -125,7 +125,11 @@ echo "<select name='pattern'>";
 echo "<option value='Only TW' ". ($pattern == 'Only TW' ? 'selected' : '') .">Only TW</option>";
 echo "<option value='With Orals' ". ($pattern == 'With Orals' ? 'selected' : '') .">With Orals</option>";
 echo "</select>";
-
+echo "<label id=\"subs\">Assignment:</label><br>";
+echo "<select name='assignment'>";
+echo "<option value='No'>No</option>";
+echo "<option value='Yes'>Yes</option>";
+echo "</select>";
 }
 
 
@@ -152,17 +156,24 @@ function setCookiesAndRedirect() {
     var subject = document.getElementById('subject').value;
     var year= document.getElementById('year').value;
     var pattern = document.querySelector('select[name=\"pattern\"]').value;
+    var assignment = document.querySelector('select[name=\"assignment\"]').value;
     document.cookie = 'Pattern=' + pattern + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'year='+year+';expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'semester_id=' + semesterId + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'department_name=' + getDepartmentName(departmentId) + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'subject_name=' + subject + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'department_id=' + departmentId +'; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
+    if (assignment == 'Yes') {
      if (pattern == 'Only TW') {
-        window.location.href = 'practicalsmain.php?withoutorals=true';
+        window.location.href = 'practicalsmain.php?withoutorals=true&&withassgn=true';
     } else if (pattern == 'With Orals') {
-        window.location.href = 'practicalsmain.php?withorals=true';
-    }
+        window.location.href = 'practicalsmain.php?withorals=true&&withassgn=true';
+}} else{
+    if (pattern == 'Only TW') {
+        window.location.href = 'practicalsmain.php?withoutorals=true&&withoutassgn=true';
+    } else if (pattern == 'With Orals') {
+        window.location.href = 'practicalsmain.php?withorals=true&&withoutassgn=true';
+}}
     
 }
 

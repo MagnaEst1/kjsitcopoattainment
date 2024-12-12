@@ -74,9 +74,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   echo "Level for Question: $level";
   echo "<br><br>";
   $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coposave_data");
-  
+  if (isset($_GET['withassgn'])) {
+    echo "<button id=\"butt\" onclick=\"location.href='practicalsassgn.php'\">Continue</button>";
+}else{
   echo "<button id=\"butt\" onclick=\"location.href='practicalssavedata.php?save=true'\">Continue</button>";
-  
+}
 if (!$conn) {
     die("Connection failed: ". mysqli_connect_error());
 }
@@ -136,7 +138,7 @@ $common_id =$_COOKIE['common_id'];
         event.preventDefault();
         var formData = new FormData(document.getElementById('myForm'));
         var xhr = new XMLHttpRequest();
-        xhr.open('POST', './practicalswmain.php?ajax=1', true);
+        xhr.open('POST', './practicalswmain.php?ajax=1<?php if (isset($_GET['withassgn'])) { echo '&&withassgn=true'; }?>', true);
         xhr.onload = function() {
             if (xhr.status === 200) {
                 document.getElementById('result').innerHTML = xhr.responseText;
@@ -161,15 +163,15 @@ window.onload = function() {
 }
 </script>
 
-<script>
+<!---<script>
 function updateTT1() {
-  const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
+  const idValue = '<?php //echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
   const xhr = new XMLHttpRequest();
   xhr.open("POST", "update_ia.php", true);
   xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
   xhr.send("common_id=" + idValue);
 }
-</script>
+</script>--->
   <?php
    
    

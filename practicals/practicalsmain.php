@@ -57,7 +57,6 @@
         </select><br>
 
         
-
         <input type="submit" id="butt"  value="Submit">
     </form>
     
@@ -167,13 +166,23 @@ document.getElementById('courseForm').addEventListener('submit', function(event)
   // Send form data to course.php using AJAX
   var xhr = new XMLHttpRequest();
   <?php
-  if(isset($_GET['withoutorals'])){
+  if(isset($_GET['withorals']) && isset($_GET['withassgn'])){
     ?>
-  xhr.open('POST', 'practicalse.php?withoutorals=true', true);
+  xhr.open('POST', 'practicalse.php?withorals=true&&withassgn=true', true);
   <?php
   }
-  if(isset($_GET['withorals'])){?>
-    xhr.open('POST', 'practicalse.php?withorals=true', true);
+  if(isset($_GET['withoutorals']) && isset($_GET['withassgn'])){?>
+    xhr.open('POST', 'practicalse.php?withoutorals=true&&withassgn=true', true);
+    <?php
+    }
+  ?><?php
+  if(isset($_GET['withorals']) && isset($_GET['withoutassgn'])){
+    ?>
+  xhr.open('POST', 'practicalse.php?withorals=true&&withoutassgn=true', true);
+  <?php
+  }
+  if(isset($_GET['withoutorals']) && isset($_GET['withoutassgn'])){?>
+    xhr.open('POST', 'practicalse.php?withoutorals=true&&withoutassgn=true', true);
     <?php
     }
   ?>
