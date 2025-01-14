@@ -43,7 +43,7 @@
              ?>
         </select>
         <form action="/eseqsave.php" method="post" enctype="multipart/form-data" id="atForm"><input type="file" name="excel_file" accept=".xlsx" class="inputfile" required><div class="ques" id="ques"></div></form></div>
-        <div id="result" style="height: auto"></div></body><script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <div id="result" class="op"></div></body><script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() {
     $('#atForm').on('submit', function(event) {
