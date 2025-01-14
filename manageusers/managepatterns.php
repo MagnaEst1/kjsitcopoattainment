@@ -59,14 +59,14 @@ $result = $conn->query($sql);
 if ($result->num_rows > 0) {
     
     echo "<table id=\"tab\" class=\"department-table\" border='1'>";
-    echo "<tr><th>Pattern Name</th><th>Number of Questions</th><th>Labels</th><th>Max Marks</th><th>Pattern Labels</th><th>Edit</th><th>Delete</th></tr>";
+    echo "<tr><th>Pattern Name</th><th>Number of Questions</th><th>Labels</th><th>Max Marks</th><th>Edit</th><th>Delete</th></tr>";
     while($row = $result->fetch_assoc()) {
         echo "<tr>";
-        echo "<td>" . $row["pattern_name"] . "</td>";
+        echo "<td>" . $row["pattern_labels"] . "</td>";
+        //echo "<td>" . $row["pattern_name"] . "</td>";
         echo "<td>" . $row["num_questions"] . "</td>";
         echo "<td>" . $row["labels"] . "</td>";
         echo "<td>" . $row["max_marks"] . "</td>";
-        echo "<td>" . $row["pattern_labels"] . "</td>";
         echo "<td><button id=\"inbutt\" onclick=\"window.location.href='?edit=" . $row["id"] . "'\">Edit</buttton></td>";
         echo "<td><button id=\"inbutt\" onclick=\"window.location.href='?delete_id=" . $row["id"] . "'\">Delete</a></td>";
         echo "</tr>";
@@ -101,17 +101,17 @@ if (isset($_GET["edit"])) {
     echo "<h2>Edit Pattern</h2>";
     echo "<form method='POST'>";
     echo "<input type='hidden' name='id' value='" . $row["id"] . "'>";
-    echo "<label for='pattern_name'>Pattern Name:</label>";
-    echo "<input type='text' id='pattern_name' name='pattern_name' value='" . $row["pattern_name"] . "'>";
+    echo "<label for='name'>Name:</label>";
+    echo "<input id='name' name='name' value='" . htmlspecialchars($row["pattern_labels"], ENT_QUOTES) . "'>";
     echo "<br><br>";
+    //echo "<label for='pattern_name'>Pattern Name:</label>";
+    //echo "<input type='text' id='pattern_name' name='pattern_name' value='" . $row["pattern_name"] . "'>";
+    //echo "<br><br>";
     echo "<label for='num_questions'>Number of Questions:</label>";
     echo "<input type='number' id='num_questions' name='num_questions' value='" . $row["num_questions"] . "'>";
     echo "<br><br>";
     echo "<label for='labels'>Labels:</label>";
     echo "<input id='labels' name='labels' value=" . $row["labels"] . ">";
-    echo "<br><br>";
-    echo "<label for='labels'>Name:</label>";
-    echo "<input id='name' name='name' value=" . $row["pattern_labels"] . ">";
     echo "<br><br>";
     echo "<label for='max_marks'>Max Marks:</label>";
     echo "<input type='text' id='max_marks' name='max_marks' value='" . $row["max_marks"] . "'>";
@@ -123,15 +123,15 @@ if (isset($_GET["edit"])) {
 // Update pattern
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["id"])) {
     $id = $_POST["id"];
-    $pattern_name = $_POST["pattern_name"];
+    //$pattern_name = $_POST["pattern_name"];
     $num_questions = $_POST["num_questions"];
     $labels = $_POST["labels"];
     $max_marks = $_POST["max_marks"];
     $pattern_labels = $_POST["name"];
 
-    $sql = "UPDATE patterns SET pattern_name = ?, num_questions = ?, labels = ?, max_marks = ?, pattern_labels = ? WHERE id = ?";
+    $sql = "UPDATE patterns SET num_questions = ?, labels = ?, max_marks = ?, pattern_labels = ? WHERE id = ?";
     $stmt = $conn->prepare($sql);
-    $stmt->bind_param("sisssi", $pattern_name, $num_questions, $labels, $max_marks, $pattern_labels, $id);
+    $stmt->bind_param("isssi",  $num_questions, $labels, $max_marks, $pattern_labels, $id);
     $stmt->execute();
 
     $_SESSION["message"] = "Pattern updated successfully!";
@@ -141,15 +141,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["id"])) {
 }
 
 // Add new pattern
-if ($_SERVER["REQUEST_METHOD"] == "POST" && !isset($_POST["id"]) && isset($_POST["pattern_name"]) && isset($_POST["num_questions"]) && isset($_POST["labels"]) && isset($_POST["max_marks"])) {
-    $pattern_name = $_POST["pattern_name"];
+if ($_SERVER["REQUEST_METHOD"] == "POST" && !isset($_POST["id"]) && isset($_POST["num_questions"]) && isset($_POST["labels"]) && isset($_POST["max_marks"])) {
+    //$pattern_name = $_POST["pattern_name"];
     $num_questions = $_POST["num_questions"];
     $labels = $_POST["labels"];
     $max_marks = $_POST["max_marks"];
     $pattern_labels = $_POST["name"];
-    $sql = "INSERT INTO patterns (pattern_name, num_questions, labels, max_marks, pattern_labels) VALUES (?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO patterns (num_questions, labels, max_marks, pattern_labels) VALUES ( ?, ?, ?, ?)";
     $stmt = $conn->prepare($sql);
-    $stmt->bind_param("sisss", $pattern_name, $num_questions, $labels, $max_marks,$pattern_labels);
+    $stmt->bind_param("isss", $num_questions, $labels, $max_marks,$pattern_labels);
     $stmt->execute();
 
     $_SESSION["message"] = "Pattern added successfully!";
@@ -162,8 +162,7 @@ $conn->close();
 ?>
 <h2>Add New Pattern</h2>
 <form method="POST">
-    <label for="pattern_name">Pattern No:</label>
-    <input type="text" id="pattern_name" name="pattern_name"><br><br>
+   
     <label for="num_questions">Number of Questions:</label>
     <input type="number" id="num_questions" name="num_questions"><br><br>
     <label for="labels">Labels:</label>

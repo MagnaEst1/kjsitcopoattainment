@@ -31,7 +31,7 @@ function determineLevel($percentage, $upperRange, $lowerRange) {
         return 1;
     }
 }
-$query = "SELECT * FROM patterns WHERE pattern_name = '$pattern'";
+$query = "SELECT * FROM patterns WHERE id = '$pattern'";
 $result = $conn->query($query);
 $patterns = $result->fetch_assoc();
 
@@ -171,7 +171,7 @@ foreach ($coLevels as $co => $data) {
 //echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
 echo $result;
 echo "<br><br>";
-echo "<button onclick=\"location.href='at1.html'\" id=\"butt\">Continue</button>";
+echo "<button onclick=\"location.href='at1mainnew.php'\" id=\"butt\">Continue</button>";
 echo " ";
 echo "<button onclick=\"location.href='atmainnew.php'\" id=\"butt\">Back</button>";
 
@@ -247,7 +247,7 @@ foreach ($coLevels as $co => $data) {
 
 mysqli_close($conn);
 
-//header('Location: at1.html');
+//header('Location: at1mainnew.php');
 exit;
 }
 ?>

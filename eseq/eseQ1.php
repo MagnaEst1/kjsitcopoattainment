@@ -86,7 +86,7 @@ if (isset($_FILES['excel_file'])) {
     $targetScoreQ2 = ($targetValueQ2 / 100) * 2;
     $targetScoreQ3 = ($targetValueQ3 / 100) * 2;
     $targetScoreQ4 = ($targetValueQ4 / 100) * 2;
-    $targetScoreQ5 = ($targetValueQ1 / 100) * 2;
+    $targetScoreQ5 = ($targetValueQ5 / 100) * 2;
     $targetScoreQ6 = ($targetValueQ6 / 100) * 2;
     $targetScoreQ7 = ($targetValueQ7 / 100) * 2;
     $targetScoreQ8 = ($targetValueQ8 / 100) * 2;
@@ -259,6 +259,6 @@ foreach ($coLevels as $co => $data) {
 
 mysqli_close($conn);
 
-//header('Location: at1.html');
+//header('Location: at1mainnew.php');
 exit
 ?>

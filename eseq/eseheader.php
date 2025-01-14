@@ -135,8 +135,8 @@ body {
     </div>
     <ul>
         <li><a href="../user_dashboard.php" <?php if(basename($_SERVER['PHP_SELF']) == 'user_dashboard.php') echo 'class="active"'; ?>>DASHBOARD</a></li>
-        <li><a href="../at.html" <?php if(basename($_SERVER['PHP_SELF']) == 'atmainnew.php') echo 'class="active"'; ?>>TERM TEST 1</a></li>
-        <li><a href="../at1.html" <?php if(basename($_SERVER['PHP_SELF']) == 'at1mainnew.php') echo 'class="active"'; ?>>TERM TEST 2</a></li>
+        <li><a href="../atmainnew.php" <?php if(basename($_SERVER['PHP_SELF']) == 'atmainnew.php') echo 'class="active"'; ?>>TERM TEST 1</a></li>
+        <li><a href="../at1mainnew.php" <?php if(basename($_SERVER['PHP_SELF']) == 'at1mainnew.php') echo 'class="active"'; ?>>TERM TEST 2</a></li>
         
         <li><a href="../ia.php" <?php if(basename($_SERVER['PHP_SELF']) == 'ia.php') echo 'class="active"'; ?>>IA</a></li>
         <li><a href="../assgn.php" <?php if(basename($_SERVER['PHP_SELF']) == 'assgn.php') echo 'class="active"'; ?>>ASSIGNMENT 1</a></li>

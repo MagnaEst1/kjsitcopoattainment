@@ -16,16 +16,16 @@ if ($conn->connect_error) {
 // Retrieve question settings from database
 if (isset($_POST['pattern'])) {
   $pattern = $_POST['pattern'];
-  $query = "SELECT * FROM patterns WHERE pattern_name = '$pattern'";
+  $query = "SELECT * FROM patterns WHERE id = '$pattern'";
   $result = $conn->query($query);
 
   if ($result) {
     $patterns = $result->fetch_assoc();
-    $pattern_name = $patterns['pattern_name'];
+    $pattern_id = $patterns['id'];
     $num_questions = $patterns['num_questions'];
     $labels = explode(',', $patterns['labels']);
   } else {
-    $pattern_name = 'Pattern 0';
+    $pattern_id = 'Pattern 0';
     $num_questions = 3;
     $labels = array('Q1a', 'Q1b', 'Q1c');
   }

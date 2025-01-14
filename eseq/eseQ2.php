@@ -75,7 +75,7 @@ if (file_exists($upload_file)) {
     $targetScoreQ2 = ($targetValueQ2 / 100) * 4;
     $targetScoreQ3 = ($targetValueQ3 / 100) * 4;
     $targetScoreQ4 = ($targetValueQ4 / 100) * 4;
-    $targetScoreQ5 = ($targetValueQ1 / 100) * 4;
+    $targetScoreQ5 = ($targetValueQ5 / 100) * 4;
     $targetScoreQ6 = ($targetValueQ6 / 100) * 4;
 
     
@@ -225,6 +225,6 @@ foreach ($coLevels as $co => $data) {
 
 mysqli_close($conn);
 
-//header('Location: at1.html');
+//header('Location: at1mainnew.php');
 exit
 ?>

@@ -67,7 +67,7 @@ setcookie("year", $year);
         echo "<tr><td>A1</td><td>". (boolval($row['A1'])? "&#10004;" : ""). "</td><td><a href='assgn.php'>Edit</a></td></tr>";
         echo "<tr><td>A2</td><td>". (boolval($row['A2'])? "&#10004;" : ""). "</td><td><a href='assgn1.php'>Edit</a></td></tr>";
         echo "<tr><td>IA</td><td>". (boolval($row['IA'])? "&#10004;" : ""). "</td><td><a href='ia.php'>Edit</a></td></tr>";
-        echo "<tr><td>ESE</td><td>". (boolval($row['ESE'])? "&#10004;" : ""). "</td><td><a href='eseq/ese.php'>Edit</a></td></tr>";
+        echo "<tr><td>ESE</td><td>". (boolval($row['ESE'])? "&#10004;" : ""). "</td><td><a href='eseq.php'>Edit</a></td></tr>";
         echo "<tr><td>CE</td><td>". (boolval($row['CE'])? "&#10004;" : ""). "</td><td><a href='coursemain.php'>Edit</a></td></tr>";
         echo "</table>";
     } else {

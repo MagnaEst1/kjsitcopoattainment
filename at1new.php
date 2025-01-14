@@ -30,7 +30,7 @@ if (isset($_COOKIE['pattern']) && $_COOKIE['pattern']!='Pattern 0') {
           return 1;
       }
   }
-  $query = "SELECT * FROM patterns WHERE pattern_name = '$pattern'";
+  $query = "SELECT * FROM patterns WHERE id = '$pattern'";
   $result = $conn->query($query);
   $patterns = $result->fetch_assoc();
   

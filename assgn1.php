@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   echo "Level for Question: $level";
   echo "<br><br>";
   $pattern =$_COOKIE['pattern'];
-  echo "<button id=\"butt\"  onclick=\"location.href='eseq/ese.php'\">Continue</button>";
+  echo "<button id=\"butt\"  onclick=\"location.href='eseq.php'\">Continue</button>";
   echo " ";
 
   $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coposave_data");

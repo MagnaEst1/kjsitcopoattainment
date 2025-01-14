@@ -29,7 +29,7 @@ if (isset($_GET['run_query'])) {
               ON t.ID = avg_table.ID
               SET t.avg_row = avg_table.avg_val";
     mysqli_query($conn, $query);
-    $query = " UPDATE co_levelsese t
+    /* $query = " UPDATE co_levelsese t
     JOIN (
       SELECT ID,
       AVG(val) AS avg_val
@@ -44,7 +44,7 @@ if (isset($_GET['run_query'])) {
     ON t.ID = avg_table.ID
     SET t.avg_row = avg_table.avg_val;
     ";
-    mysqli_query($conn, $query);
+    mysqli_query($conn, $query); */
   }
 // Get all unique Common_ID values from the table
 $sql = "SELECT DISTINCT Common_ID, Attained_Date FROM co_levels";
@@ -77,8 +77,8 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
     $sql = "SELECT * FROM co_levels WHERE Common_ID = '$common_id'";
     $result = mysqli_query($conn, $sql);
 
-    $sql_ese = "SELECT * FROM co_levelsese WHERE Common_ID = '$common_id'";
-    $result_ese = mysqli_query($conn, $sql_ese);
+    /* $sql_ese = "SELECT * FROM co_levelsese WHERE Common_ID = '$common_id'";
+    $result_ese = mysqli_query($conn, $sql_ese); */
 
     // Show the columns for the selected Common_ID
     echo "<br>";
@@ -111,7 +111,7 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
     $sum_ce = 0;
 $count_ce = 0;
     while ($row = mysqli_fetch_assoc($result)) {
-        $row_ese = mysqli_fetch_assoc($result_ese);
+        // $row_ese = mysqli_fetch_assoc($result_ese);
         echo "<tr>";
         echo "<td>" . $row['CO'] . "</td>";
         echo "<td>" . $row['TT1_Level'] . "</td>";
@@ -120,7 +120,13 @@ $count_ce = 0;
         echo "<td>" . $row['avg_row'] . "</td>";
         
         echo "<td>" . $row['Assignment'] . "</td>";
-        echo "<td>" . number_format($row['CE'], 2) . "</td>";
+        if ($row['CE']!= '') {
+          echo "<td>" . number_format($row['CE'], 2) . "</td>";
+        }
+        else{
+          $row['CE']=0;
+          echo "<td>" . $row['CE']. "</td>";
+        }
         if ($row['CE'] != '') {
           $sum_ce += $row['CE'];
           $count_ce++;
@@ -135,8 +141,8 @@ $count_ce = 0;
     }
       echo"<td>".((0.8*$row['avg_row'])+$avg_assgnce)."</td>";
       $avg_ttassgn=((0.8*$row['avg_row'])+$avg_assgnce);
-      echo "<td>" . $row_ese['avg_row'] . "</td>";
-      $weighted_average = (0.4 * $avg_ttassgn + 0.6 * $row_ese['avg_row']);
+      echo "<td>" . $row['ESE'] . "</td>";
+      $weighted_average = (0.4 * $avg_ttassgn + 0.6 * $row['ESE']);
       echo "<td>" . number_format($weighted_average, 2) . "</td>"; // Added this line
       
       $username = $_COOKIE['username'];
@@ -179,7 +185,7 @@ $count_ce = 0;
 
 
 $avg_tt=$average;
-$query = "SELECT avg_row FROM co_levelsese WHERE common_id = '$common_id'";
+$query = "SELECT ESE FROM co_levels WHERE common_id = '$common_id'";
 $result = mysqli_query($conn, $query);
 
 if (!$result) {
@@ -189,7 +195,7 @@ if (!$result) {
 $sum = 0;
 $count = 0;
 while ($row = mysqli_fetch_assoc($result)) {
-    $sum += $row['avg_row'];
+    $sum += $row['ESE'];
     $count++;
 }
 

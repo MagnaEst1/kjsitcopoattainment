@@ -29,6 +29,6 @@ $insert_result = mysqli_query($con, $insert_sql);
 mysqli_close($con);
 
 // redirect to the next page
-header('Location: at.html');
+header('Location: atmainnew.php');
 exit;
 ?>

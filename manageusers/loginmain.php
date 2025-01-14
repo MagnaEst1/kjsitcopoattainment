@@ -89,7 +89,7 @@
      data-client_id="446155203969-tgdnsrqn857a0e5ca4if6fqmj19mk0ie.apps.googleusercontent.com"
      data-context="signin"
      data-ux_mode="popup"
-     data-login_uri="https://copo.kjsieit.in/manageusers/login.php"
+     data-login_uri="/manageusers/login.php"
      data-hd="*"
      data-itp_support="true">
 </div>

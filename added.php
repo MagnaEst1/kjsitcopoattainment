@@ -143,7 +143,7 @@ else {
     document.cookie = 'common_id=' + commonId;
 
     document.cookie = 'subject_id=' +subject_id;
-    location.href = 'at.html'; // redirect to edit entry page
+    location.href = 'atmainnew.php'; // redirect to edit entry page
   }
 
   document.addEventListener('DOMContentLoaded', function() {

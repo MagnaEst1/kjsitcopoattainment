@@ -49,9 +49,9 @@ if ($conn->connect_error) {
   $result = $conn->query($query);
 
   while ($row = $result->fetch_assoc()) {
-    $pattern_name = $row['pattern_name'];
+    $pattern_id = $row['id'];
     $pattern_labels = $row['pattern_labels'];
-    echo "<option value='$pattern_name'>$pattern_labels</option>";
+    echo "<option value='$pattern_id'>$pattern_labels</option>";
   }
  ?>
 </select>
@@ -72,11 +72,11 @@ $result = $conn->query($query);
 $patterns = $result->fetch_assoc();
 
 if ($patterns) {
-  $pattern_name = $patterns['pattern_name'];
+  $pattern_id = $patterns['id'];
   $num_questions = $patterns['num_questions'];
   $labels = explode(',', $patterns['labels']);
 } else {
-  $pattern_name = 'Pattern 0';
+  $pattern_id = 'Pattern 0';
   $num_questions = 8;
   $labels = array('Q1a', 'Q1b', 'Q1c', 'Q2a', 'Q2b', 'Q2c', 'Q3a', 'Q3b');
 }
@@ -88,7 +88,7 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
         <option value="<?php echo $j;?>"><?php echo $j;?></option>
       <?php }?>
     </select><br>
-
+        
     <label for="coQ<?php echo $i;?>">CO:</label>
     <select name="coQ<?php echo $i;?>" id="coQ<?php echo $i;?>" class="targetloupco">
       <?php if ($i == 1) { 
