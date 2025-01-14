@@ -176,7 +176,7 @@ $conn->close();
     <input type="hidden" name="add" value="true">
     <input type="submit" id="butt" value="Add">
 </form>
-
+<button id="butt" onclick="location.href='./eseqpatterns.php'">ESE Patterns</button>';
 </div>
 
 

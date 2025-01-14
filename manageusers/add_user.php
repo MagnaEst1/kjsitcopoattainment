@@ -6,8 +6,8 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     exit;
 }else {
   include 'header.php';
-?>
-  <html>
+?> 
+<html>
 <head>
   <script>
     function validatePassword(password) {
