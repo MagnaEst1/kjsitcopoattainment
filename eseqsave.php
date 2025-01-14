@@ -268,6 +268,6 @@ echo "<div class=\"result\">";
 //echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
 echo $result;
 echo "<br><br>";
-echo '<button id="butt" onclick="history.go(-1)">Back</button>';
+/* echo '<button id="butt" onclick="history.go(-1)">Back</button>'; */
 echo '<button id="butt" onclick="location.href=\'./coursemain.php\'">Continue</button>';
 echo "</div>";
