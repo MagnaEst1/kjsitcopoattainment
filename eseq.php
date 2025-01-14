@@ -42,8 +42,32 @@
     }
              ?>
         </select>
-        <form action="/eseqsave.php" method="post" enctype="multipart/form-data"><input type="file" name="excel_file" accept=".xlsx" class="inputfile" required><div class="ques" id="ques"></div></form></div>
-        <div id="result"></div></body>
+        <form action="/eseqsave.php" method="post" enctype="multipart/form-data" id="atForm"><input type="file" name="excel_file" accept=".xlsx" class="inputfile" required><div class="ques" id="ques"></div></form></div>
+        <div id="result" style="height: auto"></div></body><script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    $('#atForm').on('submit', function(event) {
+        event.preventDefault(); // Prevent the default form submission
+
+        // Create a FormData object to hold the form data
+        var formData = new FormData(this);
+
+        $.ajax({
+            url: 'eseqsave.php', // The URL to send the request to
+            type: 'POST', // The request type
+            data: formData, // Use FormData object
+            processData: false, // Prevent jQuery from automatically transforming the data into a query string
+            contentType: false, // Set content type to false to let the browser set it
+            success: function(response) {
+                $('#result').html(response); // Replace the content of the result div with the response
+            },
+            error: function(xhr, status, error) {
+                $('#result').html('An error occurred: ' + error); // Handle errors
+            }
+        });
+    });
+});
+</script>
 <script>
     function storeInputValue(id) {
   var value = document.getElementById(id).value;

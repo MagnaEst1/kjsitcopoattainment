@@ -225,9 +225,8 @@ foreach ($averagePercentages as $co => $totalPercentage) {
         $totalAverageLevel = 0; // or handle as needed
     }
 
-    // Output the total averages
-    $result .= "TOTAL AVERAGE FOR " . $co . 
-               " IS " . number_format($totalAveragePercentage, 2) . 
+    // Output the total averages " IS " . number_format($totalAveragePercentage, 2) . 
+    $result .=  $co .
                " Average level is " . number_format($totalAverageLevel, 2) . "<br>"; 
 
     // Prepare to check if the record exists
@@ -240,7 +239,7 @@ foreach ($averagePercentages as $co => $totalPercentage) {
         // If the record exists, perform an UPDATE
         $updateSql = "UPDATE co_levels SET ESE=$totalAverageLevel WHERE common_id='$commonId' AND CO='$co'";
         if ($conn->query($updateSql) === TRUE) {
-            $result .= "Record updated successfully for CO: $co<br>";
+            //$result .= "Record updated successfully for CO: $co<br>";
         } else {
             $result .= "Error updating record: " . $conn->error . "<br>";
         }
@@ -248,7 +247,7 @@ foreach ($averagePercentages as $co => $totalPercentage) {
         // If the record does not exist, perform an INSERT
         $insertSql = "INSERT INTO co_levels (CO, ESE, common_id) VALUES ('$co', $totalAverageLevel, '$commonId')";
         if ($conn->query($insertSql) === TRUE) {
-            $result .= "New record created successfully for CO: $co<br>";
+            //$result .= "New record created successfully for CO: $co<br>";
         } else {
             $result .= "Error inserting record: " . $conn->error . "<br>";
         }
@@ -263,11 +262,12 @@ $conn->close();
 echo "<head>";
 echo "    <link rel='stylesheet' type='text/css' href='at.css'>";
 echo "</head>";
-echo "<div class=\"colevelstt\">";
+echo "<div class=\"result\">";
 
 // Output the result in the container
-echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
+//echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
 echo $result;
 echo "<br><br>";
-echo "<button id=\"butt\" location.href='./coursemain.php'\">Continue</button>";
+echo '<button id="butt" onclick="history.go(-1)">Back</button>';
+echo '<button id="butt" onclick="location.href=\'./coursemain.php\'">Continue</button>';
 echo "</div>";
