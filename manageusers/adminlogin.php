@@ -21,7 +21,7 @@ if (substr($username, -12) != "@somaiya.edu") {
 $db_host = 'localhost';
 $db_username = 'coporoot';
 $db_password = 'ouT5sHs4UbBAKG6';
-$db_name = 'coponew';
+$db_name = 'coponew'; 
 
 // Create connection
 $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
