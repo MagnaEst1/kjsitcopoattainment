@@ -126,7 +126,7 @@ $html .= '</select>';
    }
   $html .= '</select></div><div style="flex-basis: 100%; height: 1px; background-color: #ccc; margin: 20px 0;"></div>';
 }
-  $html .= '<button type="submit">Calculate Attainment</button>';
+  $html .= '<button type="submit" id="butt">Calculate Attainment</button>';
   echo $html;
 } else {
   echo 'No pattern selected';
