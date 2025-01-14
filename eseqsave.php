@@ -261,7 +261,7 @@ $conn->close();
 
 
 echo "<head>";
-echo "    <link rel='stylesheet' type='text/css' href='ese.css'>";
+echo "    <link rel='stylesheet' type='text/css' href='at.css'>";
 echo "</head>";
 echo "<div class=\"colevelstt\">";
 
@@ -269,5 +269,5 @@ echo "<div class=\"colevelstt\">";
 echo "<script>document.getElementById('result').innerHTML = '$result';</script>";
 echo $result;
 echo "<br><br>";
-echo "<button id=\"butt\" location.href='coursemain.php'\">Continue</button>";
+echo "<button id=\"butt\" location.href='./coursemain.php'\">Continue</button>";
 echo "</div>";
