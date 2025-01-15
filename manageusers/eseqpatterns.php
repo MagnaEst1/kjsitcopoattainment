@@ -1,6 +1,6 @@
-<?php
+<?php ob_start();
   session_start();// Check if the user is logged in
-  
+
   if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
       // Redirect to login page if not logged in
       header('Location: login.html');
@@ -16,7 +16,7 @@
 <head><link rel="stylesheet" type="text/css" href="../at.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dynamic Question Loader</title>
+    <title>ESE Patterns</title>
     <script>
         function generateQuestions() {
             const questionCount = document.getElementById('questionCountInput').value;
@@ -57,10 +57,56 @@
         <div id="questionContainer"></div>
         <button type="submit">Submit</button>
     </form><script src="htmx.js"></script>
+    <table border="1">
+    <tr>
+        <th>Pattern Name</th>
+        <th>Actions</th>
+    </tr>
+    <?php
+    // Database connection
+    $db_host = 'localhost';
+    $db_username = 'coporoot';
+    $db_password = 'ouT5sHs4UbBAKG6';
+    $db_name = 'coponew'; 
+    $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
+    
+    // Check connection
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    // Fetch existing patterns
+    $query = "SELECT * FROM esepatterns WHERE id IN (SELECT MAX(id) FROM esepatterns GROUP BY pattern_labels) ";
+    $result = $conn->query($query);
+
+    if ($result->num_rows > 0) {
+        while ($row = $result->fetch_assoc()) {
+            echo "<tr>";
+            echo "<td>" . htmlspecialchars($row['pattern_labels']) . "</td>";
+            echo "<td>
+                    <form action='' method='post' style='display:inline;'>
+                        <input type='hidden' name='action' value='edit'>
+                        <input type='hidden' name='pattern_labels' value='" . $row['pattern_labels'] . "'>
+                        <input type='text' name='pattern_name' value='" . htmlspecialchars($row['pattern_labels']) . "' required>
+                        <button type='submit'>Edit</button>
+                    </form>
+                    <form action='' method='post' style='display:inline;'>
+                        <input type='hidden' name='pattern_labels' value='" . $row['pattern_labels'] . "'>
+                        <input type='hidden' name='action' value='delete'>
+                        <button type='submit' onclick='return confirm(\"Are you sure you want to delete this pattern?\");'>Delete</button>
+                    </form>
+                  </td>";
+            echo "</tr>";
+        }
+    } else {
+        echo "<tr><td colspan='2'>No patterns found.</td></tr>";
+    }
+    ?>
+</table>
 </body>
 
 <?php 
-if ($_SERVER["REQUEST_METHOD"] == "POST" && $_POST['qnum'] && $_POST['pattern_name']) {
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['qnum']) && isset($_POST['pattern_name'])) {
     $db_host = 'localhost';
     $db_username = 'coporoot';
     $db_password = 'ouT5sHs4UbBAKG6';
@@ -120,4 +166,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && $_POST['qnum'] && $_POST['pattern_na
     }
 
 }
+// Handle form submissions
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['pattern_labels'])) {
+    $pattern_labels = $_POST['pattern_labels'];
+    
+    if ($_POST['action'] == 'edit') {
+        $pattern_name = $_POST['pattern_name'];
+
+        // Update the pattern in the database
+        $stmt = $conn->prepare("UPDATE esepatterns SET pattern_labels = ? WHERE pattern_labels = ?");
+        $stmt->bind_param("ss", $pattern_name, $pattern_labels);
+        $stmt->execute();
+        $stmt->close();
+        
+    } elseif ($_POST['action'] == 'delete') {
+        // Handle delete logic
+        $stmt = $conn->prepare("DELETE FROM esepatterns WHERE pattern_labels = ?");
+        $stmt->bind_param("s", $pattern_labels);
+        $stmt->execute();
+        $stmt->close();
+    }
+    ob_clean();
+    header("Location: " . $_SERVER['PHP_SELF']);
+    exit; // Ensure no further code is executed after the redirect
+}
+    
 ?>
