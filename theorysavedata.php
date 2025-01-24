@@ -38,14 +38,10 @@ if (isset($common_id)) {
 $sql = "SELECT * FROM co_levels WHERE Common_ID = '$common_id'";
 $result = mysqli_query($conn, $sql);
 
-$sql_ese = "SELECT * FROM co_levelsese WHERE Common_ID = '$common_id'";
-$result_ese = mysqli_query($conn, $sql_ese);
-
 // Set the data
 $row = 2;
 while ($row_data = mysqli_fetch_assoc($result)) {
-    
-    $row_ese = mysqli_fetch_assoc($result_ese);
+
     $worksheet1->setCellValue('A' . $row, $row_data['CO']);
     $worksheet1->setCellValue('B' . $row, $row_data['TT1_Level']);
     $worksheet1->setCellValue('C' . $row, $row_data['TT2_Level']);
@@ -63,8 +59,8 @@ while ($row_data = mysqli_fetch_assoc($result)) {
     
     $avg_ttassgn=((0.8*$row_data['avg_row'])+$avg_assgnce);
     $worksheet1->setCellValue('I' . $row, $avg_ttassgn);
-    $worksheet1->setCellValue('J' . $row, $row_ese['avg_row']);
-      $weighted_average = (0.4 * $avg_ttassgn + 0.6 * $row_ese['avg_row']);
+    $worksheet1->setCellValue('J' . $row, $row_data['ESE']);
+      $weighted_average = (0.4 * $avg_ttassgn + 0.6 * $row_data['ESE']);
     $worksheet1->setCellValue('K' . $row, number_format($weighted_average,2));
     $row++;
 }
