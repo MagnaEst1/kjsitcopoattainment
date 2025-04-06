@@ -132,11 +132,11 @@ $count_ce = 0;
           $count_ce++;
       }
       if ($row['Assignment'] == '') {
-        echo"<td>".(0.2 * $row['CE'])."</td>";
+        echo"<td>".($row['CE'])."</td>";
         $avg_assgnce=(0.2 * $row['CE']);
     }
     else{
-      echo"<td>".((0.1 * $row['CE'])+(0.1 * $row['Assignment']))."</td>";
+      echo"<td>".(( $row['CE'] + $row['Assignment'])/2)."</td>";
       $avg_assgnce=((0.1 * $row['CE'])+(0.1 * $row['Assignment']));
     }
       echo"<td>".((0.8*$row['avg_row'])+$avg_assgnce)."</td>";

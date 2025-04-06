@@ -59,14 +59,15 @@ if ($subjectResult->num_rows > 0) {
     $subjectData = $subjectResult->fetch_assoc();
     $subject = $subjectData['subject_name'];
     $year = $subjectData['year'];
+    
+    $selected = $selectedCommonId == $row["common_id"]? "selected" : "";
+
+    echo "<option value='" . $row["common_id"] . "," . $row["subject_id"] . "' $selected>" .  $subject . " - " . $year. " - " . $row["common_id"].  "</option>";
+ 
 } else {
     $subject = 'Unknown Subject';
     $year = 'Unknown Year';
-}
-        $selected = $selectedCommonId == $row["common_id"]? "selected" : "";
-
-        echo "<option value='" . $row["common_id"] . "," . $row["subject_id"] . "' $selected>" .  $subject . " - " . $year. " - " . $row["common_id"].  "</option>";
-      }?></select>
+} }?></select>
 
       <button id="butt" type="submit">Show Table</button><button type="button" id="butt" onclick="window.location.href='../user_dashboard.php'">Back to Dashboard</button><?php
     } else {
@@ -141,6 +142,7 @@ if ($result->num_rows > 0) {
     echo "</table><br>";
     ?>
     <?php
+    echo "<button id=\"butt\" onclick='location.href=\"potablesavedata.php?view&common_id=" . $commonId . "\"'>Show PO table</button>";
   } else {
     echo "No data available";
   }

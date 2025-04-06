@@ -209,6 +209,7 @@ if ($result->num_rows > 0) {
     echo "</table><br>";
     ?><button type="button" id="butt" onclick="window.location.href='practicalsshowtable.php?common_id=' + document.getElementById('common_id').value.split(',')[0];">Show Full Table</button>
     <?php
+    echo "<button id=\"butt\" onclick='location.href=\"potablesavedata.php?view&common_id=" . $commonId . "\"'>Show PO table</button>";
   } else {
     echo "No data available";
   }
