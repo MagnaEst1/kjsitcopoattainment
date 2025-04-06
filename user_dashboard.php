@@ -59,9 +59,10 @@ echo "<h2 id='i'>Welcome, $name from $department!</h2>";
 // $result = $stmt->get_result();
 
 echo "<div class=\"butt-wrap\" >";
+echo "<div class=\"butt-wrap-internal\" >";
+// echo "<h1 style=\"align-items=\"center\",justify-content=\"center\">Direct</h1>";
+
     echo "<div class=\"lowbutt\">";
-    /*echo "<h3 id=\"userdata\">Calculate Attainment for new subject</h3>";*/
-    
     echo "<label id=\"userdata1\"><u>Theory:</u></label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='subj.php'\">Add</button><br><br>";
@@ -70,6 +71,7 @@ echo "<div class=\"butt-wrap\" >";
     echo "<label id=\"userdata\">Archives: </label>";
     echo "<button id=\"butt\" onclick=\"location.href='added.php'\">Show</button><br><br>";
     echo "</div>";
+
     echo "<div class=\"lowbutt\">";
     echo "<label id=\"userdata1\"><u>Practicals:</u></label>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
@@ -77,6 +79,7 @@ echo "<div class=\"butt-wrap\" >";
     echo "<label id=\"userdata\">Archives:  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='practicals/practicalssavedata.php'\">Show</button><br><br>";
     echo "</div>";
+
     echo "<div class=\"lowbutt\">";
     echo "<label id=\"userdata1\"><u>SAT: </label></u>"; echo"<br>";
     echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
@@ -84,6 +87,24 @@ echo "<div class=\"butt-wrap\" >";
     echo "<label id=\"userdata\">Archives:  </label>";
     echo "<button id=\"butt\" onclick=\"location.href='SAT/satsavedata.php'\">Show</button><br><br>";
     echo "</div>";
+
+    echo "</div>";
+
+    echo "<div class=\"butt-wrap-internal\" >";
+    // echo "<h1 style=\"align-items=\"center\",justify-content=\"center\">Indirect</h1>";
+    echo "<div class=\"lowbutt\">";
+    echo "<label id=\"userdata1\"><u>Indirect: </label></u>"; echo"<br>";
+    echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
+    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='subjindirect.php'\">Add</button><br><br>";
+    echo "<label id=\"userdata\">Archives:  </label>";
+    echo "<button id=\"butt\" onclick=\"location.href='indirectsavedata.php'\">Show</button><br><br>";
+    echo "</div>";
+
+    echo "</div>";
+
+
+
+    
     echo "</div><br><br>";
     echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
     $conn->close();

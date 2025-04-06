@@ -56,6 +56,28 @@
       
 }
 
+.butt-wrap-internal{
+    
+  background-color: rgba(255, 255, 255, 0.2); /* transparent white background */
+  border: 1px solid rgba(255, 255, 255, 0.5); /* 1px white border */
+  padding: 20px;
+ 
+  
+  width: 100%; /* make the box 40% of the screen width */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 1.0); /* add shadow effect */
+  border-radius: 10px;
+  text-align: center; /* center elements inside the box */
+  display: flex; /* make the boxes inline */
+  vertical-align: top; /* align the boxes to the top */
+  backdrop-filter: blur(10px); /* add glassmorphism effect */
+  margin-top: 2%;
+  margin-bottom: 2%;
+  animation: slide-up 1s; /* add slide-up animation */
+  justify-content: space-evenly;
+font-family: "Fira Sans Condensed";
+
+}
+
 #butt{
     background-color: rgb(255, 255, 255);
     color: #000000;
@@ -178,7 +200,8 @@
 
 
 .lowbutt{
-  justify-content: center;
+  margin: 1%;
+  justify-content: space-evenly;
   align-items: center;
   align-content: center;
   
@@ -194,8 +217,8 @@
   */
   
 
-    width: 60%;
-    margin-left: 5%;
+    width: 70%;
+    
     justify-content: center;
     
   
@@ -215,12 +238,13 @@
 
 .butt-wrap{
   margin-top: 15px;
-  margin-left:-5%;
+  
   width:100%;
   display: inline-flex;
+  flex-wrap: wrap;
   
   
-  justify-content: center;
+  justify-content: space-evenly;
 }
 
 .incell{

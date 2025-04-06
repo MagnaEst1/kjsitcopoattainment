@@ -1,8 +1,13 @@
+<?php
+include 'eseheader.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" type="text/css" href="at.css">
   <title>Excel Data Calculator</title>
   <style>
     .data-table {
@@ -44,7 +49,7 @@
 
 <div class="input-container">
   <textarea id="dataInput" rows="10" cols="80" placeholder="Paste 2 tab-separated rows with 15 columns each"></textarea><br><br>
-  <button class="action-button" onclick="processData()">Calculate</button>
+  <button class="action-button" id="butt" onclick="processData()">Calculate</button>
   <button class="action-button" onclick="downloadExcel()" style="display:none;" id="downloadBtn">Download as Excel</button>
 </div>
 
@@ -113,6 +118,9 @@ function downloadExcel() {
 </script>
 
 </body>
+<br><br><br><br><br><br><br><br>
 </html>
 
-
+<?php
+include 'esefooter.php';
+?>
