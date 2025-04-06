@@ -93,7 +93,7 @@ input[type="submit"]:hover, #butt:hover {
     background-color: #a50c22;
     color: white;
     border-color: white;
-    font-size: 18px;
+    scale:110%;
 }
 
 

@@ -9,6 +9,7 @@
     include 'eseheader.php';
 
 }
+
 ?>
 <html lang="en">
 <head><link rel="stylesheet" type="text/css" href="at.css">
@@ -127,3 +128,7 @@ function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
   });
 });
 </script>
+
+<?php
+include 'esefooter.php';
+?>

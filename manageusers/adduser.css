@@ -45,7 +45,7 @@ a{
 #butt:hover{
     background-color: #a50c22;
     color: white;
-    font-size: 17px;
+    scale:110%;
     border-color: rgb(255, 255, 255);
     border-radius: 4px;
 }

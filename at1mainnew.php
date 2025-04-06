@@ -22,6 +22,7 @@
 
 </head>
 <body>
+<main class="content">
 <h1>Test 2 Attainment</h1>
 <?php 
 if (isset($_COOKIE['pattern'])&& $_COOKIE['pattern']!='Pattern 0') {?>
@@ -157,6 +158,7 @@ function updateTT1() {
 }
 </script>
 
+</main>
 </body>
 
 </html>
@@ -164,4 +166,5 @@ function updateTT1() {
     echo "No pattern selected<br>";
     echo "Choose pattern in TT1 page";
 } }
-include 'esefooter.php'; exit; ?>
+
+include 'esefooter.php'; ?>

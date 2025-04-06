@@ -1,5 +1,13 @@
+
+
 <?php 
+include 'eseheader.php';
 // Theory (common_id selection)
+echo '<head>';
+echo '<meta name="viewport" content="width=device-width, initial-scale=1" />';
+echo '<link rel="stylesheet" type="text/css" href="at.css">';
+echo '<style>@import url("https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap");</style>';
+echo '</head>';
 echo "<div id='generated-url'></div>";
 echo "<form method='POST' id='theory-form'>";
 
@@ -16,6 +24,7 @@ $sql = "SELECT id, common_id, s.subject_name, s.year, department_name, datetime 
 $stmt = $conn->prepare($sql);
 $stmt->execute();
 $result = $stmt->get_result();
+echo "<div class='op'>";
 echo "<h3>Theory Section</h3>"; // Label for Theory
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
@@ -119,12 +128,15 @@ if ($result->num_rows > 0) {
 
       
     }
-    
-    echo "<button type='button' class='generate-url-btn'>Generate URL</button>";
+    echo "</div><br>";
+    echo "<button type='button' id='butt'>Generate URL</button>";
     echo "</form>";
 } else {
     echo "<p>No data available for SAT section</p>";
 }
+
+
+include 'esefooter.php';
 ?>
 
 <script>

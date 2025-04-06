@@ -79,4 +79,8 @@ function updateTT1() {
 </script>
 </body> 
   <?php } exit;?>
+
+  <?php
+  include 'esefooter.php';
+  ?>
 </html>

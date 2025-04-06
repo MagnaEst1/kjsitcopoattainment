@@ -1,13 +1,27 @@
 <style>
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+#page-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 .footer-container {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
   padding: 20px;
-
   background-color: #00397a;
   color: white;
+  margin-top: auto;
 }
 
 .footer-left {

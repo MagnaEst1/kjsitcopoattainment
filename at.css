@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
-
+*{
+  font-family: "Fira Sans Condensed", sans-serif;
+}
 
 /* Add CSS for form elements */
 body {
@@ -9,8 +11,12 @@ body {
   background-size: cover;
   
 }
+
+label{
+  font-family: "Fira Sans Condensed", sans-serif;
+}
 body {background-image: url("back.jpg");}
-.op {
+.op, .checkbox-container{
   width: 70%;
   margin-top: 10px;
   margin-left: 15%;
@@ -185,7 +191,7 @@ font-size: 20px;
   color: white;
   border-color: rgb(255, 255, 255);
   border-radius: 4px;
-  font-size: 22px;
+  scale: 105%;
 }
 
 #pattern {

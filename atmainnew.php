@@ -227,7 +227,10 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
   </form>
   
 <div id="result"></div>
+
   </div>
+  <br>
+  <br><br>
   <script>
 document.getElementById('atForm').addEventListener('submit', function(event) {
   event.preventDefault();
@@ -284,6 +287,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 </body>
+<br><br>
   <?php 
 
 // Configuration

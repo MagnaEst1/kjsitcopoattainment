@@ -1,4 +1,10 @@
 <?php 
+include 'eseheader.php';
+echo '<head>';
+echo '<meta name="viewport" content="width=device-width, initial-scale=1" />';
+echo '<link rel="stylesheet" type="text/css" href="at.css">';
+echo '<style>@import url("https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap");</style>';
+echo '</head>';
 
 $servername = "localhost";
 $username = "coporoot";
@@ -45,11 +51,11 @@ if ($result->num_rows > 0) {
 }
 
 
-echo "<button type='submit'>Submit</button>";
+echo "<br><button id='butt' type='submit'>Submit</button>";
 
 // End the form
 echo "</form>";
-
+include 'esefooter.php';
 ?>
 
 <script>
