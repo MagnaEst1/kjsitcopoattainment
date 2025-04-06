@@ -20,20 +20,66 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-$sql = "SELECT id, common_id, s.subject_name, s.year, department_name, datetime FROM user_data u JOIN subjects s ON u.subject_id = s.subject_id";
+$filter_year = $_POST['filter_year'] ?? '';
+$department_id = $_POST['department'] ?? '';
+
+$sql = "SELECT id, common_id, s.subject_name, s.year, department_name, datetime 
+        FROM user_data u 
+        JOIN subjects s ON u.subject_id = s.subject_id 
+        WHERE 1";
+
+if (!empty($filter_year)) {
+    $sql .= " AND s.year = '" . $conn->real_escape_string($filter_year) . "'";
+}
+if (!empty($department_id)) {
+    $sql .= " AND s.department_id = '" . $conn->real_escape_string($department_id) . "'";
+}
+
 $stmt = $conn->prepare($sql);
 $stmt->execute();
 $result = $stmt->get_result();
 echo "<div class='op'>";
+$con = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
+$departments_sql = "SELECT * FROM departments";
+$departments_result = mysqli_query($con, $departments_sql);
+if (!$departments_result) {
+    die("Departments query failed: ". mysqli_error($con));
+}?>
+<form method='POST' id='theory-form'>
+    <div class='form-filter'>
+        <label for='year'>Select Year:</label>
+        <select name='filter_year' id='year'>
+            <option value=''>-- Select Year --</option>
+            <option value='2022-23'>2022-23</option>
+            <option value='2023-24'>2023-24</option>
+            <option value='2024-25'>2024-25</option>
+            <option value='2025-26'>2025-26</option>
+        </select>
+
+        <label>Department:</label>
+        <select name='department' id="dep">
+            <option value=''>-- Select Department --</option>
+            <?php
+            while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
+                $selected = (isset($_POST['department']) && $_POST['department'] == $department["id"]) ? " selected" : "";
+                echo "<option value='". $department["id"]. "'$selected>". $department["department_name"]. "</option>";
+            }
+            ?>
+        </select>
+
+        <button type='submit' id="butt" name='filter_submit'>Filter</button>
+    </div>
+</form>
+<?php
 echo "<h3>Theory Section</h3>"; // Label for Theory
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
         echo "<div class='checkbox-container'>"; 
-        echo "<label><input type='checkbox' name='common_id[]' value='" . $row["common_id"] . "' class='theory-checkbox'> " . $row["subject_name"] . " - " . $row["year"] . " - " . $row["department_name"] . "</label>";
+        echo "<label><input type='checkbox' name='common_id[]' value='" . $row["common_id"] . "' class='theory-checkbox'> " . $row["subject_name"] . " - " . $row["year"] . " - " .$row["common_id"]. " - " . $row["department_name"] . "</label>";
         echo "</div>";
     }
 } else {
-    echo "No data available";
+    //echo "No data available";
 }
 ?>
 
@@ -50,6 +96,20 @@ if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
         $subjectId = $row["subject_id"];
         $subjectQuery = "SELECT subject_name, year FROM subjectspracticals WHERE subject_id = ?";
+
+if (!empty($filter_year) || !empty($department_id)) {
+    $subjectQuery .= " AND";
+
+    $conditions = [];
+    if (!empty($filter_year)) {
+        $conditions[] = " year = '" . $conn->real_escape_string($filter_year) . "'";
+    }
+    if (!empty($department_id)) {
+        $conditions[] = " department_id = '" . $conn->real_escape_string($department_id) . "'";
+    }
+    $subjectQuery .= implode(" AND", $conditions);
+}
+
         $stmt = $conn->prepare($subjectQuery);
         $stmt->bind_param("s", $subjectId);
         $stmt->execute();
@@ -108,10 +168,25 @@ if ($result->num_rows > 0) {
         // Fetch the subject name and year based on subject_id
         $subjectId = $row["subject_id"];
         $subjectQuery = "SELECT subject_name, year FROM subjectssat WHERE subject_id = ?";
+        $params = [$subjectId];
+        $types = "s"; // for subject_id (string)
+        
+        if (!empty($filter_year)) {
+            $subjectQuery .= " AND year = ?";
+            $params[] = $filter_year;
+            $types .= "s";
+        }
+        
+        if (!empty($department_id)) {
+            $subjectQuery .= " AND department_id = ?";
+            $params[] = $department_id;
+            $types .= "s";
+        }
         $stmt = $connysuser->prepare($subjectQuery);
-        $stmt->bind_param("s", $subjectId);
-        $stmt->execute();
-        $subjectResult = $stmt->get_result();
+$stmt->bind_param($types, ...$params);
+$stmt->execute();
+$subjectResult = $stmt->get_result();
+
 
         if ($subjectResult->num_rows > 0) {
             $subjectData = $subjectResult->fetch_assoc();
@@ -128,9 +203,9 @@ if ($result->num_rows > 0) {
 
       
     }
-    echo "</div><br>";
-    echo "<button type='button' id='butt'>Generate URL</button>";
-    echo "</form>";
+    echo "<br>";
+    echo "<button type='button' class='generate-url-btn' id='butt'>Submit</button>";
+    echo "</form></div>";
 } else {
     echo "<p>No data available for SAT section</p>";
 }
@@ -164,10 +239,22 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('.sat-checkbox:checked').forEach(function (checkbox) {
             selectedSatCommonIds.push(checkbox.value);
         });
-
+        
         // Construct the URL if there are selected common_ids
         if (selectedTheoryCommonIds.length > 0 || selectedPracticalsCommonIds.length > 0 || selectedSatCommonIds.length > 0) {
-            let url = 'http://localhost:5500/potableexcelfile.php?' + 
+            const baseUrl = "<?php
+    $host = $_SERVER['HTTP_HOST'];
+    $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+
+    if ($host === 'localhost') {
+        echo $protocol . '://localhost:5500';
+    } elseif ($host === 'copo.kjsieit.in') {
+        echo $protocol . '://copo.kjsieit.in';
+    } else {
+        echo $protocol . '://' . $host;
+    }
+?>";
+            let url =  baseUrl + '/potableexcelfile.php?' + 
                       (selectedTheoryCommonIds.length > 0 ? 'common_id=' + selectedTheoryCommonIds.join(',') : '') +
                       (selectedPracticalsCommonIds.length > 0 ? '&practicalscommon_id=' + selectedPracticalsCommonIds.join(',') : '') +
                       (selectedSatCommonIds.length > 0 ? '&satcommon_id=' + selectedSatCommonIds.join(',') : '');

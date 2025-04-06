@@ -189,7 +189,7 @@ if ($result->num_rows > 0) {
 */
     echo "</table>";
     if (isset($_GET['view'])) { 
-        echo "<br><button id=\"butt\" onclick=\"location.href='added.php'\">Back to Dashboard</button>";
+        echo "<br><button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Back to Dashboard</button>";
     }
     if (!isset($_GET['view'])&&!isset($_GET['att'])){
         echo "<br><button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Continue</button>";

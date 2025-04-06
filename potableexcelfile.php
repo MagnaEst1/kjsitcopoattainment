@@ -29,7 +29,8 @@ function determineLevel($percentage, $upperRange, $lowerRange) {
     elseif ($lowerRange <= $percentage && $percentage < $upperRange) return 2;
     else return 1;
 }
-
+if (isset($_GET['common_id'])) {
+   
 $common_ids = explode(',', $_GET['common_id']);
 $currentRow = 1;
 $averageRowIndexes = [];
@@ -151,7 +152,9 @@ for ($col = 4; $col <= 19; $col++) { // Columns B to Q
 $currentRow += 2; // Leave a blank row before the next table */
 
 }
-$common_ids = explode(',', $_GET['practicalscommon_id']);
+}
+if (isset($_GET['practicalscommon_id'])) {
+    $common_ids = explode(',', $_GET['practicalscommon_id']);
 
 
 
@@ -299,7 +302,10 @@ $currentRow += 1; // Leave a blank row before the next table
 }
 
 
-$common_ids = explode(',', $_GET['satcommon_id']);
+}
+
+if (isset($_GET['satcommon_id'])) {
+    $common_ids = explode(',', $_GET['satcommon_id']);
 
 
 foreach ($common_ids as $common_id) {
@@ -436,6 +442,8 @@ for ($col = 4; $col <= 19; $col++) { // Columns B to Q
     $formula = "=IF($count=0,0,($sumFormula)/$count)";
     $worksheet->setCellValue($colLetter . $currentRow, $formula);
 } */
+}
+
 
 // Add Total Average row
 $worksheet->setCellValue('A' . $currentRow, 'Total Average');
