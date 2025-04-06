@@ -73,7 +73,6 @@ foreach ($common_ids as $common_id) {
     }
     
 
-    
     $currentYrAttainment = array(
         "CO1" => 0,
         "CO2" => 0,

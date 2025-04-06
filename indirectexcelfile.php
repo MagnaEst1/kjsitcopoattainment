@@ -44,7 +44,7 @@ if ($result->num_rows > 0) {
     echo "<p>No data available</p>";
 }
 
-// Add a submit button
+
 echo "<button type='submit'>Submit</button>";
 
 // End the form

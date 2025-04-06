@@ -90,7 +90,6 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
                 echo "<p>Error preparing SQL statement: " . $conn->error . "</p>";
             }
         }
-
         echo "</table>";
         echo "<br><button id=\"butt\" onclick=\"location.href='potableindirect.php?commonid=$common_id'\">Continue</button>";
     } else {
