@@ -57,11 +57,11 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 
         $selected_co = $_POST['co'];
 
-        echo "<h2>Results</h2>";
-        echo "<table border='1'>
+        echo "<h2>Results</h2> ";
+        echo "<table class='tab' border='1' style='margin: 0 auto;'>
                 <tr>
-                    <th>Selected CO</th>
-                    <th>Level</th>
+                    <th>CO</th>
+                    <th>Attainment</th>
                 </tr>";
 
         foreach ($selected_co as $co) {
@@ -135,7 +135,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
                 
                 <input type="submit" value="Submit" id="butt" onclick="updateTT1()">
             </form>
-            <div id="result"></div>
+            <div id="result" style="display:block; ; margin-left:0%;"></div>
         </div>
         <script>
             function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {

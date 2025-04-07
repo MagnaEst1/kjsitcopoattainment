@@ -48,6 +48,29 @@ input[type="file"] {
     border-radius: 4px;
     scale:110%;
   }
+  .tab th, .tab td {
+    padding: 10px;
+    border: 1px solid #ddd; /* light gray border */
+    text-align: center;
+    font-size: 1.5rem;
+  width:auto;
+    
+  }
+
+  .tab th {
+    background-color: #f0f0f0; /* light gray background */
+    color: #a50c22; /* dark gray text */
+  }
+  
+  .tab tr:nth-child(even) {
+    background-color: #f5f5f5; /* light gray background */
+  }
+  
+  .tab tr:hover {
+    background-color: #ccc; /* dark gray background */
+    cursor:pointer;
+  }
+  
  
 input[type="number"] {
     border: 1px solid #ddd;
