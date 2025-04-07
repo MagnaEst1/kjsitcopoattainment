@@ -12,7 +12,7 @@
     ?>
     
     <h1>Archives</h1>
-<head><link rel="stylesheet" type="text/css" href="sat/prac.css"></head>
+<head><link rel="stylesheet" type="text/css" href="SAT/prac.css"></head>
 <div class="op">
 <form method="post" id ='common-id-form' class="wsatform">
     <?php
