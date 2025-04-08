@@ -1,10 +1,14 @@
 <?php session_start(); 
-if (isset($_SESSION['logged_in'])) {
+if (isset($_SESSION['logged_in']) && $_SESSION['user_role'] == 'user') {
       // Redirect to login page if not logged in
       header('Location: user_dashboard.php');
       exit;
 }
-
+if (isset($_SESSION['logged_in']) && $_SESSION['user_role'] == 'admin') {
+  // Redirect to login page if not logged in
+  header('Location: manageusers/dashboard.php');
+  exit;
+}
 ?><!DOCTYPE html>
 <html>
 <head>

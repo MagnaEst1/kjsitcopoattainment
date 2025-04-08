@@ -15,19 +15,27 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
   $dashboard = 'Theory Attainment Table';include 'eseheader.php';
 
 if (isset($_GET['run_query'])) {
-    $query = "UPDATE co_levels t
-              JOIN (
-                SELECT ID,
-                AVG(val) AS avg_val
-                FROM (
-                  SELECT ID, TT1_Level AS val FROM co_levels WHERE TT1_Level IS NOT NULL AND TT1_Level <> '' UNION ALL
-                  SELECT ID, TT2_Level FROM co_levels WHERE TT2_Level IS NOT NULL AND TT2_Level <> '' UNION ALL
-                  SELECT ID, IA FROM co_levels WHERE IA IS NOT NULL AND IA <> ''
-                ) AS subquery
-                GROUP BY ID
-              ) AS avg_table
-              ON t.ID = avg_table.ID
-              SET t.avg_row = avg_table.avg_val";
+    $query = "UPDATE co_levels t 
+JOIN (
+    SELECT ID,
+           AVG(val) AS avg_val
+    FROM (
+        SELECT ID, TT1_Level AS val FROM co_levels WHERE TT1_Level IS NOT NULL AND TT1_Level <> '' 
+        UNION ALL
+        SELECT ID, TT2_Level FROM co_levels WHERE TT2_Level IS NOT NULL AND TT2_Level <> '' 
+    ) AS subquery
+    GROUP BY ID
+) AS avg_table ON t.ID = avg_table.ID
+LEFT JOIN (
+    SELECT ID, IA FROM co_levels
+) AS ia_table ON t.ID = ia_table.ID
+SET t.avg_row = CASE 
+    WHEN ia_table.IA IS NOT NULL AND ia_table.IA <> '' THEN 
+        avg_table.avg_val * 0.8 + ia_table.IA * 0.2 
+    ELSE 
+        avg_table.avg_val 
+END
+";
     mysqli_query($conn, $query);
     /* $query = " UPDATE co_levelsese t
     JOIN (
