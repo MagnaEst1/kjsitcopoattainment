@@ -336,7 +336,7 @@ $conn->close();
 
 if (isset($_GET['save'])) {
   echo "<button id=\"butt\" onclick=\"location.href='theoryclosurelp.php?commonid=$common_id'\">Continue</button>";
-  
+  echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
 }
 else{
 echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Back to Dashboard</button>";

@@ -171,8 +171,9 @@ if (isset($_GET['withorals']) && isset($_GET['withoutassgn'])) {
 <?php 
 }
 if (isset($_GET['withoutorals']) && isset($_GET['withoutassgn'])) {
+    echo "<button id=\"butt\" onclick=\"location.href='potable.php?commonid=$common_id'\">Continue</button>";
+
     ?>
-    <button id="butt" onclick="location.href='practicalssavedata.php?save=true'">Continue</button>
     <?php
 }
 echo " ";

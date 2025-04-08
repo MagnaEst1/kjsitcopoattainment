@@ -58,7 +58,7 @@ if (isset($_GET['commonid'])) {
         <?php
         echo "";
         echo "<table class=\"tab\" border='1'>";
-        echo "<tr><th>CO</th><th>Prev Yr Attainment</th><th>Current Attainment</th><th>Reason</th></tr>";
+        echo "<tr><th>CO</th><th>Prev Yr Attainment</th><th>Current Attainment<br>". $_COOKIE['year'] ."</th><th>Reason</th></tr>";
         foreach ($attainmentData as $co => $data) {
             echo "<tr><td>$co</td><td>{$data['PrevYrAttainment']}</td><td>{$data['CurrentAttainment']}</td><td>{$data['Reason']}</td></tr>";
         }

@@ -70,19 +70,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     
     
   <br></html><?php
+$common_id =$_COOKIE['common_id'];
 
   echo "Level for Question: $level";
   echo "<br><br>";
   $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coposave_data");
   
-  echo "<button id=\"butt\" onclick=\"location.href='practicalssavedata.php?save=true'\">Continue</button>";
+  echo "<button id=\"butt\" onclick=\"location.href='potable.php?commonid=$common_id'\">Continue</button>";
   
 if (!$conn) {
     die("Connection failed: ". mysqli_connect_error());
 }
 
 //$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
-$common_id =$_COOKIE['common_id'];
 
   $sql = "UPDATE practicals SET Assgn_LO= '$level' WHERE common_id='$common_id'";
   mysqli_query($conn, $sql);

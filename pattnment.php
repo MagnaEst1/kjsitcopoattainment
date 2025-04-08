@@ -8,7 +8,7 @@ include 'eseheader.php';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <link rel="stylesheet" type="text/css" href="at.css">
-  <title>Excel Data Calculator</title>
+  <title>COPO Attainment</title>
   <style>
     .data-table {
       border-collapse: collapse;
@@ -45,11 +45,12 @@ include 'eseheader.php';
 </head>
 <body>
 
-<h2 class="page-title">Excel Data Calculator</h2>
+<h2 class="page-title">Attainment</h2>
 
 <div class="input-container">
-  <textarea id="dataInput" rows="10" cols="80" placeholder="Paste 2 tab-separated rows with 15 columns each"></textarea><br><br>
-  <button class="action-button" id="butt" onclick="processData()">Calculate</button>
+  <textarea id="directInput" rows="5" cols="80" placeholder="Paste Direct row (15 tab-separated values)"></textarea><br><br>
+  <textarea id="indirectInput" rows="5" cols="80" placeholder="Paste Indirect row (15 tab-separated values)"></textarea><br><br>
+  <button class="action-button" onclick="processData()">Calculate</button>
   <button class="action-button" onclick="downloadExcel()" style="display:none;" id="downloadBtn">Download as Excel</button>
 </div>
 
@@ -60,20 +61,12 @@ include 'eseheader.php';
 
 <script>
 function processData() {
-  const input = document.getElementById('dataInput').value;
-  const rows = input.trim().split('\n');
+  const directRow = document.getElementById('directInput').value.trim().split('\t');
+  const indirectRow = document.getElementById('indirectInput').value.trim().split('\t');
   const outputBody = document.getElementById('outputBody');
   outputBody.innerHTML = '';
 
-  if (rows.length !== 2) {
-    alert("Please paste exactly 2 rows of data.");
-    return;
-  }
-
-  const row1 = rows[0].split('\t');
-  const row2 = rows[1].split('\t');
-
-  if (row1.length !== 15 || row2.length !== 15) {
+  if (directRow.length !== 15 || indirectRow.length !== 15) {
     alert("Each row must contain exactly 15 columns.");
     return;
   }
@@ -81,8 +74,8 @@ function processData() {
   const direct = [], indirect = [], results = [];
 
   for (let i = 0; i < 15; i++) {
-    const a = parseFloat(row1[i]) || 0;
-    const b = parseFloat(row2[i]) || 0;
+    const a = parseFloat(directRow[i]) || 0;
+    const b = parseFloat(indirectRow[i]) || 0;
     const res = (a * 0.8 + b * 0.2).toFixed(2);
     direct.push(a);
     indirect.push(b);

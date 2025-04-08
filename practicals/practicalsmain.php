@@ -57,7 +57,7 @@
         </select><br>
 
         
-        <input type="submit" id="butt"  value="Submit">
+        <input type="submit" id="butt" style=''  value="Submit">
     </form>
     
     <?php echo "<button id=\"butt\" onclick=\"location.href='../user_dashboard.php'\">Back to Dashboard</button>";?>

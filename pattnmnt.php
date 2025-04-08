@@ -15,7 +15,6 @@ $selectedValue = $_POST["common_id"];
   if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
   }
-
   // Get data for the selected common ID
   $sql = "SELECT id, lo1, lo2, lo3, lo4, lo5, lo6, E_LO1, E_LO2, E_LO3, E_LO4, E_LO5, E_LO6, Avg_LO1, Avg_LO2, Avg_LO3, Avg_LO4, Avg_LO5, Avg_LO6, avg_row, E_avg, T_avg, O_LO
           FROM practicals 

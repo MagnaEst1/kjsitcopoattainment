@@ -42,7 +42,7 @@
     <?php for ($i = 1; $i <= 3; $i++) { ?>
     <th>PSO<?php echo $i; ?></th>
     <?php } ?>
-    <th style="width: 10%;">Total Lectures</th>
+    
   </tr>
   <?php
   $sumArray = array_fill(0, 15, 0); // Initialize an array to store the sum
@@ -50,18 +50,18 @@
   <tr>
     <td>SO<?php echo $j; ?></td>
     <?php for ($i = 1; $i <= 12; $i++) { ?>
-    <td><input type="number" min="0" value="0" step="0.5" oninput="validity.valid||(value='');"  name="po<?php echo $j; ?>[]" id="po_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>); storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
+    <td><input type="number" min="0" value="0" step="0.5" name="po<?php echo $j; ?>[]" id="po_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>); storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
     <?php } ?>
     <?php for ($i = 1; $i <= 3; $i++) { ?>
-    <td><input type="number" min="0"  value="0" step="0.5" oninput="validity.valid||(value='');"  name="pso<?php echo $j; ?>[]" id="pso_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
+    <td><input type="number" min="0"  value="0" step="0.5" name="pso<?php echo $j; ?>[]" id="pso_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
     <?php } 
-    ?><td><input type="number" min="0"  value="0" step="0.5"  oninput="validity.valid||(value='');"  name="sum<?php echo $j; ?>" id="num_<?php echo $j; ?>" onchange="updateSum(this, 15);checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"><span id="error_<?php echo $j; ?>"></span></td>
+    ?>
     
 </tr>
   <?php } ?>
   <tr id="totalRow">
     <td>Sum</td>
-    <?php for ($i = 0; $i < 16; $i++) { ?>
+    <?php for ($i = 0; $i < 15; $i++) { ?>
     <td id="sum_<?php echo $i; ?>">0</td>
     <?php } ?>
   </tr>
@@ -189,10 +189,10 @@ echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?att=t
         $pso1 = $_POST["pso$j"][0];
         $pso2 = $_POST["pso$j"][1];
         $pso3 = $_POST["pso$j"][2];
-        $sum = $_POST["sum$j"];
+       
 
-        $query = "INSERT INTO co_pso_data (commonid, co, po1, po2, po3, po4, po5, po6, po7, po8, po9, po10, po11, po12, pso1, pso2, pso3, sum) 
-                   VALUES ('$commonid', '$co', '$po1', '$po2', '$po3', '$po4', '$po5', '$po6', '$po7', '$po8', '$po9', '$po10', '$po11', '$po12', '$pso1', '$pso2', '$pso3', '$sum')
+        $query = "INSERT INTO co_pso_data (commonid, co, po1, po2, po3, po4, po5, po6, po7, po8, po9, po10, po11, po12, pso1, pso2, pso3) 
+                   VALUES ('$commonid', '$co', '$po1', '$po2', '$po3', '$po4', '$po5', '$po6', '$po7', '$po8', '$po9', '$po10', '$po11', '$po12', '$pso1', '$pso2', '$pso3')
                    ON DUPLICATE KEY UPDATE 
                    po1 = '$po1', 
                    po2 = '$po2', 
@@ -208,8 +208,7 @@ echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?att=t
                    po12 = '$po12', 
                    pso1 = '$pso1', 
                    pso2 = '$pso2', 
-                   pso3 = '$pso3', 
-                   sum = '$sum'";
+                   pso3 = '$pso3'";
         $conn->query($query);
     }
 }
@@ -223,12 +222,12 @@ if (isset($_GET['t'])) {
 document.addEventListener('DOMContentLoaded', function() {
     // Example 2D array with values to fill the table
     const da = [
-        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3], // CO1
-        [0, 5, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 7], // CO2
-        [1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5], // CO3
-        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3], // CO4
-        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3], // CO5
-        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3], // CO6
+        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], // CO1
+        [0, 5, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0], // CO2
+        [1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1], // CO3
+        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], // CO4
+        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], // CO5
+        [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], // CO6
     ];
 
     // Loop through each row of the 2D array

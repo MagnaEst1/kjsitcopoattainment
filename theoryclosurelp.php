@@ -112,7 +112,7 @@ $conn->close();
             <tr>
                 <th>CO</th>
                 <th>PrevYrAttainment</th>
-                <th>CurrentAttainment</th>
+                <th>CurrentAttainment<br><?php echo $_COOKIE['year'] ?></th>
                 <th>Reason</th>
             </tr>
             <?php for ($i = 1; $i <= 6; $i++) { ?>

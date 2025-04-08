@@ -333,8 +333,12 @@ $output .= "</tr>"; */
 $output .= "</table>";
 
 echo $output;
+echo "<button id=\"butt\" onclick=\"location.href='potable.php?commonid=$common_id'\">Continue</button>";
+
 ?>
-<button id="butt" onclick="location.href='../user_dashboard.php'">Continue</button> </body>
+
+<!-- <button id="butt" onclick="location.href='../user_dashboard.php'">Continue</button>  -->
+</body>
 <?php
 echo " ";
 
