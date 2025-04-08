@@ -81,6 +81,27 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
             "window.location.href = 'managepatterns.php';"
         >
             Manage Patterns
+        </button><br><hr>
+        <button
+            class="buttons" id="butt"
+            onclick=
+            "window.location.href = '../excelfile.php';"
+        >
+            Direct Attainment
+        </button><br>
+        <button
+            class="buttons" id="butt"
+            onclick=
+            "window.location.href = '../indirectexcelfile.php';"
+        >
+            Indirect Attainment
+        </button><br>
+        <button
+            class="buttons" id="butt"
+            onclick=
+            "window.location.href = '../pattnment.php';"
+        >
+            Total Attainment
         </button>
 </div>
     </body>

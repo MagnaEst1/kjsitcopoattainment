@@ -199,6 +199,30 @@ font-size: 20px;
   font-family: "Fira Sans Condensed", sans-serif;
   font-size: 20px;
 }
+.butt {
+  background-color:  #ffffff;
+  color: #000000;
+  text-decoration: solid;
+  font-family: "Fira Sans Condensed", sans-serif;
+  padding: 10px 20px;
+  border-radius: 4px;
+  border-color: black;
+  font-weight: 1000;
+font-size: 20px;
+  cursor: pointer;
+  width: auto;
+  height: 50px;
+  transition: 0.3s all ease-in-out;
+  animation: float-in 1s;
+}
+
+.butt:hover {
+  background-color: #a50c22;
+  color: white;
+  border-color: rgb(255, 255, 255);
+  border-radius: 4px;
+  scale: 105%;
+}
 
 input::file-selector-button{
   background-color: rgb(255, 255, 255);

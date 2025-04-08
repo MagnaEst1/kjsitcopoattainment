@@ -13,16 +13,16 @@ include 'eseheader.php';
     .data-table {
       border-collapse: collapse;
       margin: 20px auto;
-      width: 90%;
+      width: 95%;
     }
-    .data-table th,
     .data-table td {
       border: 1px solid #999;
       padding: 8px;
       text-align: center;
     }
-    .data-table th {
-      background-color: #f0f0f0;
+    .label-cell {
+      background-color: #e0e0e0;
+      font-weight: bold;
     }
     .page-title {
       text-align: center;
@@ -31,10 +31,6 @@ include 'eseheader.php';
     .input-container {
       text-align: center;
       margin: 20px;
-    }
-    .input-container textarea {
-      width: 80%;
-      max-width: 100%;
     }
     .action-button {
       margin: 10px;
@@ -45,73 +41,99 @@ include 'eseheader.php';
 </head>
 <body>
 
-<h2 class="page-title">Attainment</h2>
+<h2 class="page-title">Attainment Calculator</h2>
 
-<div class="input-container">
-  <textarea id="directInput" rows="5" cols="80" placeholder="Paste Direct row (15 tab-separated values)"></textarea><br><br>
-  <textarea id="indirectInput" rows="5" cols="80" placeholder="Paste Indirect row (15 tab-separated values)"></textarea><br><br>
-  <button class="action-button" onclick="processData()">Calculate</button>
-  <button class="action-button" onclick="downloadExcel()" style="display:none;" id="downloadBtn">Download as Excel</button>
-</div>
+
+<!-- Direct Table -->
+<table id="directTable" class="data-table tab">
+  <tr>
+    <td class="label-cell">Direct</td>
+    <?php for ($i = 0; $i < 15; $i++): ?>
+      <td contenteditable="true" class="editable-cell" data-row="direct"></td>
+    <?php endfor; ?>
+  </tr>
+</table>
+
+<!-- Indirect Table -->
+<table id="indirectTable" class="data-table">
+  <tr>
+    <td class="label-cell">Indirect</td>
+    <?php for ($i = 0; $i < 15; $i++): ?>
+      <td contenteditable="true" class="editable-cell" data-row="indirect"></td>
+    <?php endfor; ?>
+  </tr>
+</table>
 
 <!-- Output Table -->
 <table id="outputTable" class="data-table" style="display:none;">
-  <tbody id="outputBody"></tbody>
+  <tr>
+    <td class="label-cell">Score</td>
+    <?php for ($i = 0; $i < 15; $i++): ?>
+      <td id="score-<?= $i ?>"></td>
+    <?php endfor; ?>
+  </tr>
 </table>
 
 <script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.editable-cell').forEach(cell => {
+    cell.addEventListener('paste', function (e) {
+      e.preventDefault();
+      const clipboard = (e.clipboardData || window.clipboardData).getData('text');
+      const values = clipboard.split(/\t|\n/).map(val => val.trim()).filter(val => val !== '');
+      const currentRow = this.closest('tr').cells;
+      let startIdx = Array.from(currentRow).indexOf(this);
+
+      for (let i = 0; i < values.length && (startIdx + i) < currentRow.length; i++) {
+        currentRow[startIdx + i].innerText = values[i];
+      }
+    });
+  });
+});
+
 function processData() {
-  const directRow = document.getElementById('directInput').value.trim().split('\t');
-  const indirectRow = document.getElementById('indirectInput').value.trim().split('\t');
-  const outputBody = document.getElementById('outputBody');
-  outputBody.innerHTML = '';
+  const directCells = document.getElementById('directTable').rows[0].cells;
+  const indirectCells = document.getElementById('indirectTable').rows[0].cells;
 
-  if (directRow.length !== 15 || indirectRow.length !== 15) {
-    alert("Each row must contain exactly 15 columns.");
-    return;
-  }
+  const direct = [], indirect = [], result = [];
 
-  const direct = [], indirect = [], results = [];
+  for (let i = 1; i <= 15; i++) {
+    const d = parseFloat(directCells[i].innerText) || 0;
+    const ind = parseFloat(indirectCells[i].innerText) || 0;
+    const final = (d * 0.8 + ind * 0.2).toFixed(2);
+    document.getElementById('score-' + (i - 1)).innerText = final;
 
-  for (let i = 0; i < 15; i++) {
-    const a = parseFloat(directRow[i]) || 0;
-    const b = parseFloat(indirectRow[i]) || 0;
-    const res = (a * 0.8 + b * 0.2).toFixed(2);
-    direct.push(a);
-    indirect.push(b);
-    results.push(res);
-  }
-
-  const labels = ['Direct', 'Indirect', 'Score'];
-  const data = [direct, indirect, results];
-
-  for (let i = 0; i < data.length; i++) {
-    const row = document.createElement('tr');
-    row.innerHTML = `<td><strong>${labels[i]}</strong></td>` + data[i].map(v => `<td>${v}</td>`).join('');
-    outputBody.appendChild(row);
+    direct.push(d);
+    indirect.push(ind);
+    result.push(final);
   }
 
   document.getElementById('outputTable').style.display = 'table';
   document.getElementById('downloadBtn').style.display = 'inline-block';
 
-  // Save for Excel
   window.outputData = [
     ['Direct', ...direct],
     ['Indirect', ...indirect],
-    ['Score', ...results]
+    ['Score', ...result]
   ];
 }
 
 function downloadExcel() {
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.aoa_to_sheet(window.outputData);
-  XLSX.utils.book_append_sheet(wb, ws, 'Results');
-  XLSX.writeFile(wb, 'results.xlsx');
+  XLSX.utils.book_append_sheet(wb, ws, 'Attainment');
+  XLSX.writeFile(wb, 'attainment_results.xlsx');
 }
 </script>
 
+
+
+<div class="input-container">
+  <button class="action-button butt" onclick="processData()">Calculate</button>
+  <button class="action-button butt" onclick="downloadExcel()" id="downloadBtn" style="display:none;">Download Excel</button>
+</div>
+
 </body>
-<br><br><br><br><br><br><br><br>
 </html>
 
 <?php
