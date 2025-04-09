@@ -42,7 +42,7 @@
     <?php for ($i = 1; $i <= 3; $i++) { ?>
     <th>PSO<?php echo $i; ?></th>
     <?php } ?>
-    <th style="width: 10%;">Total Lectures</th>
+    <th style="width: 10%;">Sum</th>
   </tr>
   <?php
   $sumArray = array_fill(0, 15, 0); // Initialize an array to store the sum
