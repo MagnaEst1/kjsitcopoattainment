@@ -1,6 +1,6 @@
 
 
-<?php 
+<?php $dashboard = 'Direct';
 include 'eseheader.php';
 // Theory (common_id selection)
 echo '<head>';
@@ -34,6 +34,11 @@ if (!empty($filter_year)) {
 if (!empty($department_id)) {
     $sql .= " AND s.department_id = '" . $conn->real_escape_string($department_id) . "'";
 }
+$selected_year = '';
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Get the selected year and department from the POST data
+    $selected_year = isset($_POST['filter_year']) ? $_POST['filter_year'] : '';
+    }
 
 $stmt = $conn->prepare($sql);
 $stmt->execute();
@@ -49,12 +54,12 @@ if (!$departments_result) {
     <div class='form-filter'>
         <label for='year'>Select Year:</label>
         <select name='filter_year' id='year'>
-            <option value=''>-- Select Year --</option>
-            <option value='2022-23'>2022-23</option>
-            <option value='2023-24'>2023-24</option>
-            <option value='2024-25'>2024-25</option>
-            <option value='2025-26'>2025-26</option>
-        </select>
+        <option value=''>-- Select Year --</option>
+        <option value='2022-23' <?php echo ($selected_year == '2022-23') ? 'selected' : ''; ?>>2022-23</option>
+        <option value='2023-24' <?php echo ($selected_year == '2023-24') ? 'selected' : ''; ?>>2023-24</option>
+        <option value='2024-25' <?php echo ($selected_year == '2024-25') ? 'selected' : ''; ?>>2024-25</option>
+        <option value='2025-26' <?php echo ($selected_year == '2025-26') ? 'selected' : ''; ?>>2025-26</option>
+    </select>
 
         <label>Department:</label>
         <select name='department' id="dep">

@@ -1,5 +1,5 @@
 <?php
-
+$dashboard = 'Indirect';
 require_once 'vendor/autoload.php';
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
@@ -98,7 +98,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <link rel="stylesheet" type="text/css" href="assgn.css">
         </head>
-        <h1>Indirect</h1>
+        
         <body>
         <div class="op">
             <form method="post" enctype="multipart/form-data" id="myForm">
