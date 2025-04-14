@@ -1,3 +1,7 @@
+<script> if (window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.href);
+}
+</script>
 <?php
 // Configuration
 $db_host = 'localhost';

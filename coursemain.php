@@ -22,11 +22,11 @@
 <body>
 <h1>Course Exit Attainment</h1>
 
-<div class="op"> 
+<div class="op" style="margin-bottom:18%;"> 
 <form method="post" action="course.php" enctype="multipart/form-data" id="courseForm">
   
 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
-<a href="./copoformats/Theory/course.xlsx">Format</a>
+<a href="./copoformats/Theory/course.xlsx">Format</a><br>
 <input type="submit" id="butt" onclick="updateTT1()" value="Calculate Attainment Level">
   </form>
 
@@ -78,9 +78,7 @@ function updateTT1() {
 }
 </script>
 </body> 
-  <?php } exit;?>
+  <?php } include 'esefooter.php'; exit;?>
 
-  <?php
-  include 'esefooter.php';
-  ?>
+ 
 </html>

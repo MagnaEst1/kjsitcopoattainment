@@ -1,3 +1,8 @@
+
+<script> if (window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.href);
+}
+</script>
 <?php session_start();// Check if the user is logged in
   $common_id = mt_rand(1, 1000000);
 

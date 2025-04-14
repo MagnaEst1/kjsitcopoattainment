@@ -1,4 +1,8 @@
-<?php
+
+<script> if (window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.href);
+}
+</script><?php
 $dashboard = 'Indirect';
 require_once 'vendor/autoload.php';
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -135,6 +139,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
                 
                 <input type="submit" value="Submit" id="butt" onclick="updateTT1()">
             </form>
+            <button id="butt" onclick='window.history.go(-1)'>Back</button><br>
             <div id="result" style="display:block; ; margin-left:0%;"></div>
         </div>
         <script>

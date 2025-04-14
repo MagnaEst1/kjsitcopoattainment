@@ -136,7 +136,12 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
 
     // Display subjects in a table
     echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subjstyle.css\"></head>";
+    echo "<h2>Import from Excel File</h2>";
+    echo "<form method='POST' enctype='multipart/form-data'>";
+    echo "<input type='file' name='excel_file' accept='.xlsx, .xls'>";
     
+    echo "<input id=\"butt\" type='submit' name='excelimport' value='Import'>";
+    echo "</form>";
     echo "<h2>Existing Subjects</h2>";
     
 echo "<input type='text' id='search-input' placeholder='Search'>";?>
@@ -165,6 +170,7 @@ FROM subjects s
 LEFT JOIN departments d ON s.department_id = d.id ";
 $result = $conn->query($sql);
 
+
 echo "<table border='1' id=\"department-table\" >";
 echo "<tr><th>Subject ID</th><th>Subject Name</th><th>Department</th><th>Semester</th><th>Year</th><th>Actions</th></tr>";
 
@@ -190,12 +196,7 @@ echo "<tr><td colspan='6'>No subjects found.</td></tr>";
 }
 echo "</table>";
 // Display form for adding a new subject
-    echo "<h2>Import from Excel File</h2>";
-echo "<form method='POST' enctype='multipart/form-data'>";
-echo "<input type='file' name='excel_file' accept='.xlsx, .xls'>";
 
-echo "<input id=\"butt\" type='submit' name='excelimport' value='Import'>";
-echo "</form>";
 
     if (isset($_POST["excelimport"])) {
         $excel_file = $_FILES["excel_file"]["tmp_name"];

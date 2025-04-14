@@ -1,3 +1,8 @@
+<script> if (window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.href);
+}
+</script>
+
 <?php
   session_start();// Check if the user is logged in
   
@@ -113,7 +118,7 @@ $conn->close();
                 <th>CO</th>
                 <th>PrevYrAttainment</th>
                 <th>CurrentAttainment<br><?php echo $_COOKIE['year'] ?></th>
-                <th>Reason</th>
+                <th>Action/Justification/Reason</th>
             </tr>
             <?php for ($i = 1; $i <= 6; $i++) { ?>
             <tr>
@@ -126,7 +131,9 @@ $conn->close();
         </table>
         <br>
         <button type="submit" id="butt">Submit</button>
+        
     </form>
+    <button id="butt" onclick='window.history.go(-1)'>Back</button>
     <script>
    const inputs = document.querySelectorAll('input.attnew');
 
@@ -140,6 +147,7 @@ inputs.forEach(input => {
         echo '<p>Data Submitted</p>';
          
 echo "<button id=\"butt\" class=\"continue\" onclick=\"location.href='theoryclosurelpsavedata.php?commonid=$commonid'\">Continue</button>";
+
     /*<h2>Submitted Data:</h2>
     <table>
         <tr>
@@ -178,5 +186,12 @@ echo "<button id=\"butt\" class=\"continue\" onclick=\"location.href='theoryclos
         <?php
     }?>
     </div>
+   
     </body>
+
+ 
 </html>
+
+<?php
+include 'esefooter.php';
+?>

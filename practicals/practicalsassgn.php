@@ -1,4 +1,7 @@
-<?php
+<script> if (window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.href);
+}
+</script><?php
 require_once '../vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -105,7 +108,7 @@ if (!$conn) {
     <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required><a href="../copoformats/Practicals/PracticalsOrals.xlsx">Format</a>
     <br><br>
     <label for="totalmarks">Enter Marks:</label>
-    <input type="number" id="totalmarks" name="totalmarks" required><br>
+    <input type="number" id="totalmarks" name="totalmarks" required value="20"><br>
     <label for="target_value">Enter the target value:</label>
     <select name="target_value" id="target_value" required onchange="storeInputValue('target_value')">
     <?php for ($i = 50; $i <= 100; $i+=10) { ?>

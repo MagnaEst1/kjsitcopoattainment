@@ -1,3 +1,7 @@
+<script> if (window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.href);
+}
+</script>
 <?php
   session_start();// Check if the user is logged in
   
@@ -67,7 +71,9 @@
   </tr>
 </table> <br>
 <button type="submit" id="butt" name="submit">Save Data</button>
+
 </form>
+<br><button id="butt" onclick='window.history.go(-1)'>Back</button><br>
     
 <script>
   setInterval(checkEmptyFields, 1); // Check every 100ms
@@ -172,6 +178,7 @@ if (isset($_POST['submit'])) {
     echo '<br>Data submitted';
     
 echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?att=true&common_id=$commonid'\">Continue</button>";
+
     for ($j = 1; $j <= 6; $j++) {
         $co = "CO$j";
         $po1 = $_POST["po$j"][0];

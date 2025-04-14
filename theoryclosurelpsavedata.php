@@ -1,4 +1,7 @@
-
+<script> if (window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.href);
+}
+</script>
 <?php
   session_start();// Check if the user is logged in
   
@@ -68,6 +71,7 @@ if (isset($_GET['commonid'])) {
         }
         else{
             echo "<button id=\"butt\" class=\"continue\" onclick=\"location.href='potable.php?commonid=$commonid'\">Continue</button>";
+            echo "<br><br><button id=\"butt\" onclick='window.history.go(-1)'>Back</button>";
         }
     } else {
         echo "No results found";

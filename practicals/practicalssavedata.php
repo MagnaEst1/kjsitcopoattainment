@@ -1,3 +1,7 @@
+<script> if (window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.href);
+}
+</script>
 <?php
   session_start();// Check if the user is logged in
   ini_set('display_errors', 1);

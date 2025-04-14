@@ -177,7 +177,7 @@ if (isset($_GET['withoutorals']) && isset($_GET['withoutassgn'])) {
     <?php
 }
 echo " ";
-echo "<button onclick=\"history.go(-1)\" id=\"butt\">Back</button></body>";
+// echo "<button onclick=\"history.go(-1)\" id=\"butt\">Back</button></body>";
 
 exit
 ?>

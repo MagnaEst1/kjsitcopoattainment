@@ -1,3 +1,7 @@
+<script> if (window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.href);
+}
+</script>
 <?php
   session_start();// Check if the user is logged in
   
@@ -208,13 +212,15 @@ if ($result->num_rows > 0) {
 */
     echo "</table>";
     if (isset($_GET['view'])) { 
-        echo "<br><button id=\"butt\" onclick=\"location.href='added.php'\">Back to Dashboard</button>";
+        echo "<br><br><button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
     }
     if (!isset($_GET['view'])&&!isset($_GET['att'])){
         echo "<br><button id=\"butt\" onclick=\"location.href='../user_dashboard.php'\">Continue</button>";
+        echo "<br><br><button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
     }
     if (isset($_GET['att'])) {
         echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?common_id=$commonid'\">Continue</button>";
+        echo "<br><br><button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
     } 
     
 } else {

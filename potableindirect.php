@@ -1,3 +1,7 @@
+<script> if (window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.href);
+}
+</script>
 <?php
   session_start();// Check if the user is logged in
   
@@ -68,7 +72,7 @@
 </table> <br>
 <button type="submit" id="butt" name="submit">Save Data</button>
 </form>
-    
+<br><button id="butt" onclick='window.history.go(-1)'>Back</button><br>
 <script>
   setInterval(checkEmptyFields, 1); // Check every 100ms
   function clearDefaultValue(inputField) {

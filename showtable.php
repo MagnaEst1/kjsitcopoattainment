@@ -1,3 +1,8 @@
+
+<script> if (window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.href);
+}
+</script>
 <?php
 $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coposave_data");
 $common_id = $_COOKIE['common_id'];
@@ -348,6 +353,10 @@ if (isset($_GET['save'])) {
 }
 else{
 echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Back to Dashboard</button>";
+
 }
+echo "<div style='margin-bottom:2%' ></div>";
 //echo "</div>";
+
+include 'esefooter.php';
 ?>

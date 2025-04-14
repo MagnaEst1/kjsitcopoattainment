@@ -6,17 +6,19 @@
       header('Location: login.html');
       exit;
   } else {
-    include 'eseheader.php';
+    include 'header.php';
 
 }
 ?>
 
 
 <html lang="en">
-<head><link rel="stylesheet" type="text/css" href="../at.css">
+<head><link rel="stylesheet" type="text/css" href="deptstyle.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>ESE Patterns</title>
+
     <script>
         function generateQuestions() {
             const questionCount = document.getElementById('questionCountInput').value;
@@ -48,16 +50,29 @@
             }
         }
     </script>
+
+    <style>
+         input[type="number"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 170px;
+  }
+    </style>
 </head>
 <body>
+    <div class="glassmorphism-box">
     <form action="" method="post">
-        <input type="text" name="pattern_name" id="name" placeholder="Name">
+        <label for="name">Pattern Name: </label>
+        <input type="text" name="pattern_name" id="name" >
+        <br>
         <label for="questionCountInput">Enter Number of Questions:</label>
         <input type="number" name="qnum" id="questionCountInput" min="1" required onchange="generateQuestions();">
         <div id="questionContainer"></div>
-        <button type="submit">Submit</button>
+        <br>
+        <button id="butt" type="submit">Submit</button>
     </form><script src="htmx.js"></script>
-    <table border="1">
+    <table id="department-table">
     <tr>
         <th>Pattern Name</th>
         <th>Actions</th>
@@ -88,12 +103,12 @@
                         <input type='hidden' name='action' value='edit'>
                         <input type='hidden' name='pattern_labels' value='" . $row['pattern_labels'] . "'>
                         <input type='text' name='pattern_name' value='" . htmlspecialchars($row['pattern_labels']) . "' required>
-                        <button type='submit'>Edit</button>
+                        <button id='butt' type='submit'>Edit</button>
                     </form>
                     <form action='' method='post' style='display:inline;'>
                         <input type='hidden' name='pattern_labels' value='" . $row['pattern_labels'] . "'>
                         <input type='hidden' name='action' value='delete'>
-                        <button type='submit' onclick='return confirm(\"Are you sure you want to delete this pattern?\");'>Delete</button>
+                        <button id= 'butt' type='submit' onclick='return confirm(\"Are you sure you want to delete this pattern?\");'>Delete</button>
                     </form>
                   </td>";
             echo "</tr>";
@@ -103,6 +118,7 @@
     }
     ?>
 </table>
+</div>
 </body>
 
 <?php 
