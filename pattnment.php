@@ -1,5 +1,7 @@
 <?php
+$dashboard = 'Attainment';
 include 'eseheader.php';
+
 ?>
 
 <!DOCTYPE html>

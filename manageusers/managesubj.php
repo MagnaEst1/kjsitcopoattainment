@@ -66,8 +66,10 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     echo "<h2>Add Subject</h2>";
     echo "<form method='POST'>";
     echo "<div id=\"box\">";
-    echo "Subject Name: <input type='text' name='subject_name' ><br><br>";
-    echo "Department: <select name='department_id'>";
+    echo "<i class='fas fa-book'></i> Subject Name: <input type='text' name='subject_name'><br><br>";
+
+echo "<i class='fas fa-building'></i> Department: <select name='department_id'>";
+
    
     
     // Retrieve departments from the database
@@ -82,7 +84,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     }
     
     echo "</select><br><br>";
-    echo "Semester: <select name='semester_id'>";
+    echo "<i class='fas fa-calendar-alt'></i> Semester: <select name='semester_id'>";
     
     // Retrieve semesters from the database
     $sql = "SELECT * FROM semesters";
@@ -104,7 +106,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     $yearsToShowBefore = 2; // Last 2 years
     $yearsToShowAfter = 2;  // Upcoming 2 years
     
-    echo "Year: ";
+    echo "<i class='fas fa-calendar'></i> Year: ";
     echo "<select name='year'>";
     
     // Loop for the last 2 years
@@ -127,7 +129,9 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     
     echo "</select><br>";
     
-    echo "<input type='submit' name='add_subject' value='Add' id='butt'>";
+    echo "<button type='submit' name='add_subject' id='butt'>
+        <i class='fas fa-plus'></i> Add
+      </button>";
     echo "</form>";
     echo "</div>";
     // Retrieve subjects from the database
@@ -186,7 +190,12 @@ echo "<td>" . $row["year"] . "</td>";
 echo "<td>";
 echo "<form method='POST'>";
 echo "<input type='hidden' name='subject_id' value='" . $row["subject_id"] . "'>";
-echo "<input type='submit' name='remove_subject' id=\"butt\" value='Remove'>";
+echo "<form method='POST' style='display:inline;'>";
+echo "<input type='hidden' name='subject_id' value='" . $row["subject_id"] . "'>";
+echo "<button type='submit' name='remove_subject' id='butt' style='background-color: #e74c3c; color:white; border:none; padding: 5px 10px; cursor:pointer;'>
+        <i class='fas fa-trash'></i> Remove
+      </button>";
+echo "</form>";
 echo "</form>";
 echo "</td>";
 echo "</tr>";

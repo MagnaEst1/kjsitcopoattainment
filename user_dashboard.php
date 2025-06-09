@@ -44,93 +44,58 @@ $department = $row_dept["department_name"];
 
 echo "<head>
 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
- <link rel=\"stylesheet\" href=\"userdash.css\"></head>";
-
-// Create a dropdown menu with the user data
+<link rel=\"stylesheet\" href=\"userdash.css\">
+<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">
+</head>";
 echo "<div class=\"container\">";
-// Display welcome message with department
 echo "<h2 id='i'>Welcome, $name from $department!</h2>";
-// $sql = "SELECT id, common_id, subject_name, department_name FROM user_data";
-// $result = $conn->query($sql);
-// $sql = "SELECT id, common_id, subject_name, department_name FROM user_data WHERE username = ?";
-// $stmt = $conn->prepare($sql);
-// $stmt->bind_param("s", $_COOKIE["username"]);
-// $stmt->execute();
-// $result = $stmt->get_result();
 
-echo "<div class=\"butt-wrap\" >";
-echo "<div class=\"butt-wrap-internal\" >";
-// echo "<h1 style=\"align-items=\"center\",justify-content=\"center\">Direct</h1>";
+echo "<div class=\"butt-wrap\">";
+echo "<div class=\"butt-wrap-internal\">";
 
-    echo "<div class=\"lowbutt\">";
-    echo "<label id=\"userdata1\"><u>Theory:</u></label>"; echo"<br>";
-    echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
-    echo "<button id=\"butt\" onclick=\"location.href='subj.php'\">Add</button><br><br>";
-    echo "<label id=\"userdata\">Continue progress from the last session: </label>";
-    echo "<button id=\"butt\" onclick='location.href=\"edit.php\"'>Edit</button><br><br>";
-    echo "<label id=\"userdata\">Archives: </label>";
-    echo "<button id=\"butt\" onclick=\"location.href='added.php'\">Show</button><br><br>";
-    echo "</div>";
+echo "<div class=\"lowbutt\">";
+echo "<label id=\"userdata1\"><u>Theory: </u></label><br>";
+echo "<label id=\"userdata\">Calculate Attainment for a new subject: </label>";
+echo "<button id=\"butt\" onclick=\"location.href='subj.php'\"><i class='fas fa-plus'></i> Add</button><br><br>";
+echo "<label id=\"userdata\">Continue progress from the last session: </label>";
+echo "<button id=\"butt\" onclick='location.href=\"edit.php\"'><i class='fas fa-edit'></i> Edit</button><br><br>";
+echo "<label id=\"userdata\">Archives: </label>";
+echo "<button id=\"butt\" onclick=\"location.href='added.php'\"><i class='fas fa-folder-open'></i> Show</button><br><br>";
+echo "</div>";
 
-    echo "<div class=\"lowbutt\">";
-    echo "<label id=\"userdata1\"><u>Practicals:</u></label>"; echo"<br>";
-    echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
-    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='practicals/subj.php'\">Add</button><br><br>";
-    echo "<label id=\"userdata\">Archives:  </label>";
-    echo "<button id=\"butt\" onclick=\"location.href='practicals/practicalssavedata.php'\">Show</button><br><br>";
-    echo "</div>";
+echo "<div class=\"lowbutt\">";
+echo "<label id=\"userdata1\"><u>Practicals: </u></label><br>";
+echo "<label id=\"userdata\">Calculate Attainment for a new subject: </label>";
+echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='practicals/subj.php'\"><i class='fas fa-plus'></i> Add</button><br><br>";
+echo "<label id=\"userdata\">Archives: </label>";
+echo "<button id=\"butt\" onclick=\"location.href='practicals/practicalssavedata.php'\"><i class='fas fa-folder-open'></i> Show</button><br><br>";
+echo "</div>";
 
-    echo "<div class=\"lowbutt\">";
-    echo "<label id=\"userdata1\"><u>SAT: </label></u>"; echo"<br>";
-    echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
-    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='SAT/subj.php'\">Add</button><br><br>";
-    echo "<label id=\"userdata\">Archives:  </label>";
-    echo "<button id=\"butt\" onclick=\"location.href='SAT/satsavedata.php'\">Show</button><br><br>";
-    echo "</div>";
+echo "<div class=\"lowbutt\">";
+echo "<label id=\"userdata1\"><u>SAT: </u></label><br>";
+echo "<label id=\"userdata\">Calculate Attainment for a new subject: </label>";
+echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='SAT/subj.php'\"><i class='fas fa-plus'></i> Add</button><br><br>";
+echo "<label id=\"userdata\">Archives: </label>";
+echo "<button id=\"butt\" onclick=\"location.href='SAT/satsavedata.php'\"><i class='fas fa-folder-open'></i> Show</button><br><br>";
+echo "</div>";
 
-    echo "</div>";
+echo "</div>";
 
-    echo "<div class=\"butt-wrap-internal\" >";
-    // echo "<h1 style=\"align-items=\"center\",justify-content=\"center\">Indirect</h1>";
-    echo "<div class=\"lowbutt\">";
-    echo "<label id=\"userdata1\"><u>Indirect: </label></u>"; echo"<br>";
-    echo "<label id=\"userdata\">Calculate Attainment for a new subject :  </label>";
-    echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='subjindirect.php'\">Add</button><br><br>";
-    echo "<label id=\"userdata\">Archives:  </label>";
-    echo "<button id=\"butt\" onclick=\"location.href='indirectsavedata.php'\">Show</button><br><br>";
-    echo "</div>";
+echo "<div class=\"butt-wrap-internal\">";
 
-    echo "</div>";
+echo "<div class=\"lowbutt\">";
+echo "<label id=\"userdata1\"><u>Indirect: </u></label><br>";
+echo "<label id=\"userdata\">Calculate Attainment for a new subject: </label>";
+echo "<button id=\"butt\" onclick=\"sessionStorage.clear(); location.href='subjindirect.php'\"><i class='fas fa-plus'></i> Add</button><br><br>";
+echo "<label id=\"userdata\">Archives: </label>";
+echo "<button id=\"butt\" onclick=\"location.href='indirectsavedata.php'\"><i class='fas fa-folder-open'></i> Show</button><br><br>";
+echo "</div>";
 
+echo "</div>";
+echo "</div><br><br>";
 
-
-    
-    echo "</div><br><br>";
-    echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'>Logout</button>";
-    $conn->close();
+echo "<button id=\"butt\" onclick='location.href=\"logout.php\"'><i class='fas fa-sign-out-alt'></i> Logout</button>";
+$conn->close();
   }
-/*
-<script>
-  function setCookies(subjectName, departmentName, commonId) {
-    document.cookie = 'subject_name=' + subjectName;
-    document.cookie = 'department_name=' + departmentName;
-    document.cookie = 'common_id=' + commonId;
-    location.href = 'atmain.php'; // redirect to edit entry page
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var editButtons = document.getElementsByClassName('edit-button');
-    for (var i = 0; i < editButtons.length; i++) {
-      editButtons[i].addEventListener('click', function() {
-        var subjectName = '<?php echo $row["subject_name"];?>';
-        var departmentName = '<?php echo $row["department_name"];?>';
-        var commonId = '<?php echo $row["common_id"];?>';
-        setCookies(subjectName, departmentName, commonId);
-      });
-    }
-  });
-</script>
-*/?></div> 
-
-
+  ?></div> 
 <?php  include 'esefooter.php';?>

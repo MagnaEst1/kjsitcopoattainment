@@ -14,21 +14,28 @@ $username = $_COOKIE['username'];
 $query = "SELECT DISTINCT common_id, updated_at FROM entries WHERE username = '$username' ORDER BY updated_at DESC";
 $result = mysqli_query($conn, $query);
 
+
+$htmls = '<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" type="text/css" href="edit.css">
+</head>';
+
 // Create dropdown menu
-echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"edit.css\"> </head>";
-echo "<body> <h1>Continue from Previous Session<h1>";
-echo "<div class=\"op\">";
-echo "<form method='post'>";
-echo "<label for='common_id' name='common_id'>Choose Session : </label>";
-echo "<select name='common_id' onchange='this.form.submit()'>";
+$htmls.= "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"edit.css\"> </head>";
+$htmls.= "<body> <h1>Continue from Previous Session<h1>";
+$htmls.= "<div class=\"op\">";
+$htmls.= "<form method='post'>";
+$htmls.= "<label for='common_id' name='common_id'>Choose Session : </label>";
+$htmls.= "<select name='common_id' onchange='this.form.submit()'>";
 while ($row = mysqli_fetch_assoc($result)) {
     $datetime = date("Y-m-d H:i:s", strtotime($row['updated_at'])); // format the timestamp
-    $selected = ($row['common_id'] == $_POST['common_id']) ? ' selected' : ''; // check if this option was previously selected
-    echo "<option value='". $row['common_id']. "'$selected>". $row['common_id']. " (". $datetime. ")" . "</option>";
+    $selected = (isset($_POST['common_id']) && $row['common_id'] == $_POST['common_id']) ? ' selected' : '';
+ // check if this option was previously selected
+    $htmls.= "<option value='". $row['common_id']. "'$selected>". $row['common_id']. " (". $datetime. ")" . "</option>";
 }
-echo "</select>";
-echo "<input type='submit' id=\"butt\" value='Submit'>";
-echo "</form>";
+$htmls.= "</select>";
+$htmls.= "<input type='submit' id=\"butt\" value='Submit'>";
+$htmls.= "</form>";
 
 // Check if form is submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -52,32 +59,42 @@ $result = mysqli_query($conn, $query);
 $department_name = mysqli_fetch_assoc($result)['department_name'];
 $query = "SELECT subject_name,year FROM subjects WHERE subject_id = '$subject_id'";
 $result = mysqli_query($conn, $query);
-$subject_name = mysqli_fetch_assoc($result)['subject_name'];
-$result = mysqli_query($conn, $query);
-$year = mysqli_fetch_assoc($result)['year'];
+$subject_data = mysqli_fetch_assoc($result);
+$subject_name = $subject_data['subject_name'] ?? '';
+$year = $subject_data['year'] ?? '';
 setcookie("department_name", $department_name);
 setcookie("subject_name", $subject_name);
 
 setcookie("year", $year);
         // Display table
-        echo "<table id=\"tab\" border='1'>";
-        echo "<tr><th>Column</th><th>Value</th><th>Actions</th></tr>";
-        echo "<tr><td>TT1</td><td>". (boolval($row['TT1'])? "&#10004;" : ""). "</td><td><a href='atmainnew.php'>Edit</a></td></tr>";
-        echo "<tr><td>TT2</td><td>". (boolval($row['TT2'])? "&#10004;" : ""). "</td><td><a href='at1mainnew.php'>Edit</a></td></tr>";
-        echo "<tr><td>A1</td><td>". (boolval($row['A1'])? "&#10004;" : ""). "</td><td><a href='assgn.php'>Edit</a></td></tr>";
-        echo "<tr><td>A2</td><td>". (boolval($row['A2'])? "&#10004;" : ""). "</td><td><a href='assgn1.php'>Edit</a></td></tr>";
-        echo "<tr><td>IA</td><td>". (boolval($row['IA'])? "&#10004;" : ""). "</td><td><a href='ia.php'>Edit</a></td></tr>";
-        echo "<tr><td>ESE</td><td>". (boolval($row['ESE'])? "&#10004;" : ""). "</td><td><a href='eseq.php'>Edit</a></td></tr>";
-        echo "<tr><td>CE</td><td>". (boolval($row['CE'])? "&#10004;" : ""). "</td><td><a href='coursemain.php'>Edit</a></td></tr>";
-        echo "</table>";
+        $htmls .= "<table id=\"tab\" border='1'>";
+$htmls .= "<tr><th>Column</th><th>Value</th><th>Actions</th></tr>";
+
+$htmls .= "<tr><td><i class='fas fa-pen'></i> TT1</td><td>" . (boolval($row['TT1']) ? "<i class='fas fa-check text-green'></i>" : "") . "</td><td><a href='atmainnew.php'><i class='fas fa-edit'></i> Edit</a></td></tr>";
+
+$htmls .= "<tr><td><i class='fas fa-pen'></i> TT2</td><td>" . (boolval($row['TT2']) ? "<i class='fas fa-check text-green'></i>" : "") . "</td><td><a href='at1mainnew.php'><i class='fas fa-edit'></i> Edit</a></td></tr>";
+
+$htmls .= "<tr><td><i class='fas fa-file-alt'></i> A1</td><td>" . (boolval($row['A1']) ? "<i class='fas fa-check text-green'></i>" : "") . "</td><td><a href='assgn.php'><i class='fas fa-edit'></i> Edit</a></td></tr>";
+
+$htmls .= "<tr><td><i class='fas fa-file-alt'></i> A2</td><td>" . (boolval($row['A2']) ? "<i class='fas fa-check text-green'></i>" : "") . "</td><td><a href='assgn1.php'><i class='fas fa-edit'></i> Edit</a></td></tr>";
+
+$htmls .= "<tr><td><i class='fas fa-clipboard-check'></i> IA</td><td>" . (boolval($row['IA']) ? "<i class='fas fa-check text-green'></i>" : "") . "</td><td><a href='ia.php'><i class='fas fa-edit'></i> Edit</a></td></tr>";
+
+$htmls .= "<tr><td><i class='fas fa-graduation-cap'></i> ESE</td><td>" . (boolval($row['ESE']) ? "<i class='fas fa-check text-green'></i>" : "") . "</td><td><a href='eseq.php'><i class='fas fa-edit'></i> Edit</a></td></tr>";
+
+$htmls .= "<tr><td><i class='fas fa-award'></i> CE</td><td>" . (boolval($row['CE']) ? "<i class='fas fa-check text-green'></i>" : "") . "</td><td><a href='coursemain.php'><i class='fas fa-edit'></i> Edit</a></td></tr>";
+
+$htmls .= "</table>";
+
     } else {
-        echo "No data found for common_id: $common_id";
+        $htmls.= "No data found for common_id: $common_id";
         
     }
 }
 
-echo "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
-echo "</div>";
+$htmls.= "<button id=\"butt\" onclick=\"history.go(-1)\">Back</button>";
+$htmls.= "</div>";
+echo $htmls;
 // Close connection
 mysqli_close($conn);
 ?>

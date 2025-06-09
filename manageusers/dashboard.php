@@ -9,7 +9,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
 
 <!DOCTYPE html>
 <link rel="stylesheet" href="dashboard.css">
-    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">    
 <style>
     .buttons {
         background-color: #007bff;
@@ -40,69 +40,43 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
       </div>
    
     <div class="container" id="box">
-        <button
-        class="buttons" id="butt"
-        onclick=
-        "window.location.href = 'adminlogout.php';"
-    >
-        Logout
-    </button><br>
-        <button
-            class="buttons"id="butt"
-            onclick=
-            "window.location.href = 'add_user.php';"
-        >
-            Manage Users
-        </button><br>
-        <button
-            class="buttons" id="butt"
-            onclick=
-            "window.location.href = 'change_password.php';"
-        >
-            Change Password
-        </button><br>
-        <button
-            class="buttons" id="butt"
-            onclick=
-            "window.location.href = 'managesubj.php';"
-        >
-            Manage Subjects
-        </button><br>
-        <button
-            class="buttons" id="butt"
-            onclick=
-            "window.location.href = 'managedept.php';"
-        >
-            Manage Departments
-        </button><br>
-        <button
-            class="buttons" id="butt"
-            onclick=
-            "window.location.href = 'managepatterns.php';"
-        >
-            Manage Patterns
-        </button><br><hr>
-        <button
-            class="buttons" id="butt"
-            onclick=
-            "window.location.href = '../excelfile.php';"
-        >
-            Direct Attainment
-        </button><br>
-        <button
-            class="buttons" id="butt"
-            onclick=
-            "window.location.href = '../indirectexcelfile.php';"
-        >
-            Indirect Attainment
-        </button><br>
-        <button
-            class="buttons" id="butt"
-            onclick=
-            "window.location.href = '../pattnment.php';"
-        >
-            Total Attainment
-        </button>
+        <button class="buttons" id="butt" onclick="window.location.href = 'adminlogout.php';">
+    <i class="fas fa-sign-out-alt"></i> Logout
+</button><br>
+
+<button class="buttons" id="butt" onclick="window.location.href = 'add_user.php';">
+    <i class="fas fa-users-cog"></i> Manage Users
+</button><br>
+
+<button class="buttons" id="butt" onclick="window.location.href = 'change_password.php';">
+    <i class="fas fa-key"></i> Change Password
+</button><br>
+
+<button class="buttons" id="butt" onclick="window.location.href = 'managesubj.php';">
+    <i class="fas fa-book"></i> Manage Subjects
+</button><br>
+
+<button class="buttons" id="butt" onclick="window.location.href = 'managedept.php';">
+    <i class="fas fa-building"></i> Manage Departments
+</button><br>
+
+<button class="buttons" id="butt" onclick="window.location.href = 'managepatterns.php';">
+    <i class="fas fa-project-diagram"></i> Manage Patterns
+</button><br><hr>
+
+<button class="buttons" id="butt" onclick="window.location.href = '../excelfile.php';">
+    <i class="fas fa-bullseye"></i> Direct Attainment
+</button><br>
+
+
+<button class="buttons" id="butt" onclick="window.location.href = '../indirectexcelfile.php';">
+    <i class="fas fa-file-alt"></i> Indirect Attainment
+</button><br>
+
+<button class="buttons" id="butt" onclick="window.location.href = '../pattnment.php';">
+    <i class="fas fa-chart-line"></i> Total Attainment
+</button>
+
 </div>
     </body>
     <?php

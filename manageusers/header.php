@@ -3,7 +3,7 @@
 
 <!-- HTML code -->
 <html>
-<head>
+<head><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 
@@ -129,22 +129,73 @@ body {
 </head>
 <body>
 <nav class="header animate-slide-up">
-    <div class="logos animate-float-in ">
-    <img src="kjsieit-logo.svg" alt="Logo" class="logo">
-    </div>
-        <ul>
-            <li><a href="add_user.php" <?php if(basename($_SERVER['PHP_SELF']) == 'add_user.php') echo 'class="active"'; ?>>Manage Users</a></li>
-            <li><a href="change_password.php"  <?php if(basename($_SERVER['PHP_SELF']) == 'change_password.php') echo 'class="active"'; ?> >Change Password</a></li>
-            <li><a href="managedept.php"  <?php if(basename($_SERVER['PHP_SELF']) == 'managedept.php') echo 'class="active"'; ?>>Manage Departments</a></li>
-            <li><a href="managesubj.php" <?php if(basename($_SERVER['PHP_SELF']) == 'managesubj.php') echo 'class="active"'; ?>>Manage Subjects</a></li>
-            <li><a href="managepatterns.php" <?php if(basename($_SERVER['PHP_SELF']) == 'managepatterns.php') echo 'class="active"'; ?>>Manage Pattern</a></li>
-            <li><a href="adminlogout.php">Logout</a></li>
-            
-        </ul>
-        
-      
-    <div class="logos animate-float-in">
-    <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2"> </div>
+  <div class="logos animate-float-in">
+    <img
+      src="kjsieit-logo.svg"
+      alt="Logo"
+      class="logo"
+      onclick="location.href='dashboard.php'"
+      style="cursor:pointer;"
+    >
+  </div>
+
+  <ul>
+    <li>
+      <a
+        href="add_user.php"
+        <?php if(basename($_SERVER['PHP_SELF'])=='add_user.php') echo 'class="active"';?>
+      >
+        <i class="fas fa-users-cog"></i> Manage Users
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="change_password.php"
+        <?php if(basename($_SERVER['PHP_SELF'])=='change_password.php') echo 'class="active"';?>
+      >
+        <i class="fas fa-key"></i> Change Password
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="managedept.php"
+        <?php if(basename($_SERVER['PHP_SELF'])=='managedept.php') echo 'class="active"';?>
+      >
+        <i class="fas fa-building"></i> Manage Departments
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="managesubj.php"
+        <?php if(basename($_SERVER['PHP_SELF'])=='managesubj.php') echo 'class="active"';?>
+      >
+        <i class="fas fa-book"></i> Manage Subjects
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="managepatterns.php"
+        <?php if(basename($_SERVER['PHP_SELF'])=='managepatterns.php') echo 'class="active"';?>
+      >
+        <i class="fas fa-project-diagram"></i> Manage Patterns
+      </a>
+    </li>
+
+    <li>
+      <a href="adminlogout.php">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </li>
+  </ul>
+
+  <div class="logos animate-float-in">
+    <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2">
+  </div>
 </nav>
+
 </body>
 </html> 

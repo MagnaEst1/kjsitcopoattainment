@@ -12,6 +12,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['user_role'] == 'admin') {
 ?><!DOCTYPE html>
 <html>
 <head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 	<title>COPO Attainment</title>
 	<style>@import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 		body {
@@ -302,13 +303,14 @@ if (isset($_SESSION['logged_in']) && $_SESSION['user_role'] == 'admin') {
 	<div class="container">
 		<h1 id="title1">COPO Attainment</h1>
 		<p>Please select a login option:</p>
-		<button class="button" onclick="window.location.href = 'manageusers/login.html';">
-			Faculty Login
-		</button>
+<button class="button" onclick="window.location.href = 'manageusers/login.html';">
+  <i class="fa-solid fa-chalkboard-user" style="margin-right: 8px;"></i>
+  Faculty Login
+</button>
 		<button class="button" onclick="window.location.href = 'manageusers/adminlogin.html';">
-			Admin Login
-      
-		</button>
+  <i class="fa-solid fa-user-shield" style="margin-right: 8px;"></i>
+  Admin Login
+</button>
 	</div>
 </body>
 </html>

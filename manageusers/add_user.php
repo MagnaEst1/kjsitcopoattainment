@@ -143,39 +143,39 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
 <body><div class="outer-container">
   
     <div class="container">
-      <h1 id="title">Add User</h1>
+      <h1 id="title"><i class="fas fa-user-plus"></i> Add User</h1>
       <div style="text-align: center;"><form action="users.php" method="post" enctype="multipart/form-data">
-    <label for="excel_file">Import from Excel file:</label>
+    <label for="excel_file"><i class="fas fa-upload"></i> Import from Excel file:</label>
     <input type="file" id="excel_file" name="excel_file" accept=".xlsx, .xls">
     <input  id="butt" type="submit" value="Import Users">
 </form></div>
       <form action="process_add_user.php" method="post">
         
-      <label for="name">Name:</label>
+      <label for="name"><i class="fas fa-user"></i> Name:</label>
 <input type="text" id="name" name="name" required><br>
-        <label for="username">Email Address:</label>
+        <label for="username"><i class="fas fa-envelope"></i> Email Address:</label>
         <input type="text" id="username" name="username" placeholder="name@somaiya.edu" value="@somaiya.edu" onchange="checkEmail()" required>
         <span id="email-error" style="color: red;"></span>
 
         <br><br>
-        <label for="password">Password:</label>
+        <label for="password"><i class="fas fa-lock"></i> Password:</label>
         <input type="password" id="password" name="password" required onchange="checkPassword()" oncopy="return false" onpaste="return false" >
         
         <button type="button" id="butt" onclick="togglePassword('password')">Show Password</button>
         <span id="password-error" style="color: red;"></span>
         <br><br>
-        <label for="confirm_password">Confirm Password:</label>
+        <label for="confirm_password"><i class="fas fa-lock"></i> Confirm Password:</label>
         <input type="password" id="confirm_password" name="confirm_password" required onchange="checkConfirmPassword()" oncopy="return false" onpaste="return false" >
         <button type="button" id="butt" onclick="togglePassword('confirm_password')">Show Password</button>
         <span id="confirm-password-error" style="color: red;"></span>
         <br><br>
-        <label for="role">Add Role for User:</label>
+        <label for="role"><i class="fas fa-user-tag"></i> Add Role for User:</label>
         <select name="role" id="role" required>
           <option value="user">Faculty</option><br>
           <option value="admin">Admin</option>
          </select>
 
-<label for="department_id">Department:</label>
+<label for="department_id"><i class="fas fa-building"></i> Department:</label>
 <select name="department_id" id="department_id" required>
   <?php
   $conn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
@@ -198,7 +198,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
       </form>
     </div>
     <div class="existing-users-container">
-      <h1 id="title">Existing Users:</h1>
+      <h1 id="title"><i class="fas fa-users"></i> Existing Users:</h1>
       <input type='text' id='search-input' placeholder='Search'>
 <script>
     var searchInput = document.getElementById('search-input');
@@ -247,7 +247,7 @@ echo "<td>" . $row['username'] . "</td>";
 echo "<td>" . $row['name'] . "</td>";
 echo "<td>" . $row['department_name'] . "</td>";
 echo "<td>" . ($row['role'] == 'user' ? 'Faculty' : ($row['role'] == 'admin' ? 'Admin' : $row['role'])) . "</td>";
-echo "<td><a id=\"butt\" href='remove_user.php?id=" . $row['id'] . "'>Remove</a></td>";
+echo "<td><a id=\"butt\" href='remove_user.php?id=" . $row['id'] . "'><i class='fas fa-trash-alt'></i> Remove</a></td>";
 echo "</tr>";
 }
           ?>
