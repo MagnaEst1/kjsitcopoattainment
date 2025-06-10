@@ -337,10 +337,9 @@ echo "<button id=\"butt\" onclick=\"location.href='potable.php?commonid=$common_
 
 ?>
 
-<!-- <button id="butt" onclick="location.href='../user_dashboard.php'">Continue</button>  -->
 </body>
 <?php
 echo " ";
-
 exit
+
 ?>
