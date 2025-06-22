@@ -247,7 +247,7 @@ echo "<td>" . $row['username'] . "</td>";
 echo "<td>" . $row['name'] . "</td>";
 echo "<td>" . $row['department_name'] . "</td>";
 echo "<td>" . ($row['role'] == 'user' ? 'Faculty' : ($row['role'] == 'admin' ? 'Admin' : $row['role'])) . "</td>";
-echo "<td><a id=\"butt\" href='remove_user.php?id=" . $row['id'] . "'><i class='fas fa-trash-alt'></i> Remove</a></td>";
+echo "<td><a id=\"butt\" href='remove_user.php?id=" . $row['id'] . "'>Remove</a></td>";
 echo "</tr>";
 }
           ?>
