@@ -1,4 +1,21 @@
 <?php 
+session_start();
+// Check if the user is logged in
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+    header('Location: manageusers/login.html');
+    exit;
+}
+
+// Check if username cookie exists
+if (!isset($_COOKIE['username'])) {
+    header('Location: manageusers/login.html');
+    exit;
+}
+
+// Check if user is admin or regular user
+$is_admin = isset($_SESSION['user_role']) && $_SESSION['user_role'] == 'admin';
+$current_username = $_COOKIE['username'];
+
 $dashboard = 'Indirect';
 include 'eseheader.php';
 echo '<head>';
@@ -25,7 +42,25 @@ if (!$departments_result) {
 echo "<h3>Indirect Section</h3>"; 
 $connsavedata = new mysqli($servername, $username, $password, "coposave_data");
 
-$sql = "SELECT DISTINCT common_id, subject_id FROM indirect";
+// For regular users, get their common_ids from entries table first
+if (!$is_admin) {
+    $entries_sql = "SELECT DISTINCT common_id FROM entries WHERE username = '" . $conn->real_escape_string($current_username) . "'";
+    $entries_result = $conn->query($entries_sql);
+    $user_common_ids = array();
+    while ($entry_row = $entries_result->fetch_assoc()) {
+        $user_common_ids[] = "'" . $connsavedata->real_escape_string($entry_row['common_id']) . "'";
+    }
+    
+    if (count($user_common_ids) > 0) {
+        $sql = "SELECT DISTINCT common_id, subject_id FROM indirect WHERE common_id IN (" . implode(',', $user_common_ids) . ")";
+    } else {
+        // No entries for this user, return empty result
+        $sql = "SELECT DISTINCT common_id, subject_id FROM indirect WHERE 1=0";
+    }
+} else {
+    // Admin sees all
+    $sql = "SELECT DISTINCT common_id, subject_id FROM indirect";
+}
 $result = $connsavedata->query($sql);
 ?>
 <form method='POST' id='theory-form'>
@@ -102,6 +137,10 @@ echo "<br><button id='butt' type='submit'>Submit</button>";
 
 // End the form
 echo "</form>";
+// Determine back button based on user role
+$back_url = $is_admin ? 'manageusers/dashboard.php' : 'user_dashboard.php';
+echo "<div style='text-align: center;'><button id=\"butt\" style=\"width:30%\" onclick=\"location.href='$back_url'\">Back to Dashboard</button></div>";
+
 include 'esefooter.php';
 ?>
 

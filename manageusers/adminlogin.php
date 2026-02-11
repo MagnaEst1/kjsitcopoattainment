@@ -55,6 +55,7 @@ if ($result->num_rows > 0) {
 			// Admin user, allow access to dashboard
 			$_SESSION['logged_in'] = true;
 			$_SESSION['user_role'] = 'admin';
+			setcookie('username', $username, time() + 18000, '/');
 		   ?>
 			<html>
 				<head>

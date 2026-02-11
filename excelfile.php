@@ -1,6 +1,24 @@
 
 
-<?php $dashboard = 'Direct';
+<?php 
+session_start();
+// Check if the user is logged in
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+    header('Location: manageusers/login.html');
+    exit;
+}
+
+// Check if username cookie exists
+if (!isset($_COOKIE['username'])) {
+    header('Location: manageusers/login.html');
+    exit;
+}
+
+// Check if user is admin or regular user
+$is_admin = isset($_SESSION['user_role']) && $_SESSION['user_role'] == 'admin';
+$current_username = $_COOKIE['username'];
+
+$dashboard = 'Direct';
 include 'eseheader.php';
 // Theory (common_id selection)
 echo '<head>';
@@ -27,6 +45,11 @@ $sql = "SELECT id, common_id, s.subject_name, s.year, department_name, datetime
         FROM user_data u 
         JOIN subjects s ON u.subject_id = s.subject_id 
         WHERE 1";
+
+// Add username filter for regular users
+if (!$is_admin) {
+    $sql .= " AND u.username = '" . $conn->real_escape_string($current_username) . "'";
+}
 
 if (!empty($filter_year)) {
     $sql .= " AND s.year = '" . $conn->real_escape_string($filter_year) . "'";
@@ -95,6 +118,10 @@ echo "<h3>Practicals Section</h3>"; // Label for Theory
 $connsavedata = new mysqli($servername, $username, $password, "coposave_data");
 
 $sql = "SELECT DISTINCT common_id, subject_id, datetime FROM practicals";
+// Add username filter for regular users
+if (!$is_admin) {
+    $sql .= " WHERE username = '" . $connsavedata->real_escape_string($current_username) . "'";
+}
 $result = $connsavedata->query($sql);
 
 if ($result->num_rows > 0) {
@@ -165,6 +192,10 @@ if ($conn->connect_error) {
 
 // Get unique common_ids and subjects from SAT table in coposave_data
 $sql = "SELECT DISTINCT common_id, subject_id, datetime FROM sat";
+// Add username filter for regular users
+if (!$is_admin) {
+    $sql .= " WHERE username = '" . $conn->real_escape_string($current_username) . "'";
+}
 $result = $conn->query($sql);
 
 // Populate the dropdown with unique values from SAT
@@ -215,7 +246,9 @@ $subjectResult = $stmt->get_result();
     echo "<p>No data available for SAT section</p>";
 }
 
-
+// Determine back button based on user role
+$back_url = $is_admin ? 'manageusers/dashboard.php' : 'user_dashboard.php';
+echo "<div style='text-align: center;'><button id=\"butt\" style=\"width:30%\" onclick=\"location.href='$back_url'\">Back to Dashboard</button></div>";
 include 'esefooter.php';
 ?>
 

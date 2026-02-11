@@ -1,4 +1,15 @@
 <?php
+session_start();
+// Check if the user is logged in
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+    header('Location: manageusers/login.html');
+    exit;
+}
+
+// Check if user is admin or regular user
+$is_admin = isset($_SESSION['user_role']) && $_SESSION['user_role'] == 'admin';
+$back_url = $is_admin ? 'manageusers/dashboard.php' : 'user_dashboard.php';
+
 $dashboard = 'Attainment';
 include 'eseheader.php';
 
@@ -133,6 +144,8 @@ function downloadExcel() {
 <div class="input-container">
   <button class="action-button butt" onclick="processData()">Calculate</button>
   <button class="action-button butt" onclick="downloadExcel()" id="downloadBtn" style="display:none;">Download Excel</button>
+  <button class="action-button butt" onclick="location.href='<?php echo $back_url; ?>'">Back to Dashboard</button>
+
 </div>
 
 </body>

@@ -9,6 +9,16 @@
   } else {
     $sat = 'Indirect Archives';
     include 'eseheader.php';
+    
+    // Check if username cookie exists
+    if (!isset($_COOKIE['username'])) {
+        header('Location: login.html');
+        exit;
+    }
+    
+    // Check if user is admin or regular user
+    $is_admin = isset($_SESSION['user_role']) && $_SESSION['user_role'] == 'admin';
+    $current_username = $_COOKIE['username'];
     ?>
     
     <h1>Archives</h1>
@@ -39,7 +49,25 @@ $connysuser = new mysqli($servername, $username, $password, $dbname);
     }
 
     // Get unique common_ids and subjects
-    $sql = "SELECT DISTINCT common_id, subject_id FROM indirect";
+    // For regular users, get their common_ids from entries table first
+    if (!$is_admin) {
+        $entries_sql = "SELECT DISTINCT common_id FROM entries WHERE username = '" . $connysuser->real_escape_string($current_username) . "'";
+        $entries_result = $connysuser->query($entries_sql);
+        $user_common_ids = array();
+        while ($entry_row = $entries_result->fetch_assoc()) {
+            $user_common_ids[] = "'" . $conn->real_escape_string($entry_row['common_id']) . "'";
+        }
+        
+        if (count($user_common_ids) > 0) {
+            $sql = "SELECT DISTINCT common_id, subject_id FROM indirect WHERE common_id IN (" . implode(',', $user_common_ids) . ")";
+        } else {
+            // No entries for this user, return empty result
+            $sql = "SELECT DISTINCT common_id, subject_id FROM indirect WHERE 1=0";
+        }
+    } else {
+        // Admin sees all
+        $sql = "SELECT DISTINCT common_id, subject_id FROM indirect";
+    }
     $result = $conn->query($sql);
     $selectedCommonId = isset($_GET['common_id'])? $_GET['common_id'] : (isset($_POST['common_id'])? explode(',', $_POST['common_id'])[0] : '');
     // Populate the dropdown with unique values
