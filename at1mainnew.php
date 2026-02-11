@@ -30,7 +30,7 @@ if (isset($_COOKIE['pattern'])&& $_COOKIE['pattern']!='Pattern 0') {?>
 
 <form method="post" action="at1.php" enctype="multipart/form-data" id="atForm">
   <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
-  <a href="./copoformats/Theory/tt.xlsx">Format</a>
+  <a class="format-btn" href="./copoformats/Theory/tt.xlsx">Format</a>
 
   <h2>Target Values (Percentages):</h2>
   <div class="ques" id='ques'>

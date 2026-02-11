@@ -64,6 +64,10 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     <i class="fas fa-project-diagram"></i> Manage Patterns
 </button><br><hr>
 
+
+<button class="buttons" id="butt" onclick="window.location.href = '../totalattainment.php';">
+    <i class="fas fa-file-excel"></i> Total Attainment
+</button><br>
 <button class="buttons" id="butt" onclick="window.location.href = '../excelfile.php';">
     <i class="fas fa-bullseye"></i> Direct Attainment
 </button><br>
@@ -74,11 +78,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
 </button><br>
 
 <button class="buttons" id="butt" onclick="window.location.href = '../pattnment.php';">
-    <i class="fas fa-chart-line"></i> Total Attainment
-</button><br>
-
-<button class="buttons" id="butt" onclick="window.location.href = '../totalattainment.php';">
-    <i class="fas fa-file-excel"></i> Total Report
+    <i class="fas fa-chart-line"></i> Total Attainment Calculator
 </button>
 
 </div>

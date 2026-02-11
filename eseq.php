@@ -41,7 +41,7 @@
         echo '<option value="'. $row["pattern_labels"]. '">'. $row["pattern_labels"].'</option>';
     }
              ?>
-        </select><a href="./copoformats/Theory/ESE.xlsx">Format</a>
+        </select><a class="format-btn" href="./copoformats/Theory/ESE.xlsx">Format</a>
         <form action="/eseqsave.php" method="post" enctype="multipart/form-data" id="atForm"><input type="file" name="excel_file" accept=".xlsx" class="inputfile" required><div class="ques" id="ques" style="flex-wrap:wrap"></div></form>
         <div id="result"></div></div></body><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>

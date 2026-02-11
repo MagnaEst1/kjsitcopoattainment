@@ -107,7 +107,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
         <div class="op">
             <form method="post" enctype="multipart/form-data" id="myForm">
                 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
-                <a href="./copoformats/Theory/Assgn.xlsx">Format</a>
+                <a class="format-btn" href="./copoformats/Theory/Assgn.xlsx">Format</a>
                 <label for="totalmarks">Enter Marks:</label>
                 <input type="number" id="totalmarks" name="totalmarks" value="20" required onchange="storeInputValue('totalmarks')">
                 <label for="co">Select CO:</label>

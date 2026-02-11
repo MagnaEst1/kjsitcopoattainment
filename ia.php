@@ -102,7 +102,7 @@ for ($i = 1; $i <= 6; $i++) {
   <form method="post" enctype="multipart/form-data" id="myForm">
     <label for="file"></label>
     <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required>
-    <a href="./copoformats/Theory/IA.xlsx">Format</a>
+    <a class="format-btn" href="./copoformats/Theory/IA.xlsx">Format</a>
     <br><br>
     <label for="totalmarks">Enter Marks:</label>
     <input type="number" id="totalmarks" name="totalmarks" value="20" onchange="storeInputValue('totalmarks')"required><br>
@@ -124,7 +124,8 @@ for ($i = 1; $i <= 6; $i++) {
     <option value="<?//php echo $i; ?>"><?//php echo $i; ?></option>
   <?php //} ?>--->
 </select><br></body><br>
-<input type="submit" value="Submit" id="butt" onclick="updateTT1()"><br>
+<input type="submit" value="Submit" id="butt" onclick="updateTT1()">
+<button type="button" class="skip-btn" onclick="location.href='assgn.php'">Skip</button><br>
     
  
 

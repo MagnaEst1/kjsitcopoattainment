@@ -108,7 +108,7 @@ if (!$conn) {
   <body><div class="op">
   <form method="post" enctype="multipart/form-data" id="myForm">
     <label for="file"></label>
-    <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required><a href="../copoformats/Practicals/PracticalsOrals.xlsx">Format</a>
+    <input type="file" id="file" name="file" accept=".xlsx" class="inputfile" required><a class="format-btn" href="../copoformats/Practicals/PracticalsOrals.xlsx">Format</a>
     <br><br>
     <label for="totalmarks">Enter Marks:</label>
     <input type="number" id="totalmarks" name="totalmarks" value="20"><br>

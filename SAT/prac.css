@@ -60,6 +60,28 @@ h1 {
   scale:110%;
 }
 
+.format-btn {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: "Fira Sans Condensed", sans-serif;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid #000000;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  margin: 6px 0 14px 0;
+  transition: 0.3s all ease-in-out;
+}
+
+.format-btn:hover {
+  background-color: #a50c22;
+  color: #ffffff;
+  border-color: #ffffff;
+  scale: 105%;
+}
+
 input::file-selector-button {
   background-color: rgb(255, 255, 255);
   color: #000000;

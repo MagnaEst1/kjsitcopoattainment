@@ -33,10 +33,10 @@
     <form id="marks-form" action="practicals.php" method="post" enctype="multipart/form-data">
     
     <label for="marks">Marks:</label>
-    <input type="file" class="inputfile" accept=".xlsx" name="marks_file" required><a href="../copoformats/Practicals/PracticalsMarks.xlsx">Format</a>
+    <input type="file" class="inputfile" accept=".xlsx" name="marks_file" required><a class="format-btn" href="../copoformats/Practicals/PracticalsMarks.xlsx">Format</a>
     
     <label for="marks">Mapping:</label>
-    <input type="file" class="inputfile" accept=".xlsx" name="mapping_file" required><a href="../copoformats/Practicals/PracticalsMapping.xlsx">Format</a>
+    <input type="file" class="inputfile" accept=".xlsx" name="mapping_file" required><a class="format-btn" href="../copoformats/Practicals/PracticalsMapping.xlsx">Format</a>
         <label for="marks">Total Marks:</label>
         <input type="number" id="marks" name="marks" value="20" required onchange="storeInputValue('marks'); "><br>
 
@@ -153,7 +153,7 @@ if (storedValue) {
 <div class="op"> 
 <form method="post" action="practicalse.php" enctype="multipart/form-data" id="courseForm">
   
-<input type="file" name="excel_file" accept=".xlsx" class="inputfile" required><a href="../copoformats/Practicals/PracticalsCourseExit.xlsx">Format</a><br>
+<input type="file" name="excel_file" accept=".xlsx" class="inputfile" required><a class="format-btn" href="../copoformats/Practicals/PracticalsCourseExit.xlsx">Format</a><br>
 
 <input type="submit" id="butt" onclick="updateTT1()" value="Calculate Attainment Level">
   </form>

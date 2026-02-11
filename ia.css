@@ -97,6 +97,50 @@ h1{
     border-radius: 4px;
     scale:110%;
 }
+
+  .format-btn{
+    display: inline-block;
+    background-color: #ffffff;
+    color: #000000;
+    font-family:"Fira Sans Condensed", sans-serif;
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: 1px solid #000000;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    margin: 6px 0 14px 0;
+    transition: 0.3s all ease-in-out;
+  }
+
+  .format-btn:hover{
+    background-color: #a50c22;
+    color: #ffffff;
+    border-color: #ffffff;
+    scale: 105%;
+  }
+
+  .skip-btn{
+    background-color: #ffffff;
+    color: #000000;
+    font-family:"Fira Sans Condensed", sans-serif;
+    padding: 10px 20px;
+    border-radius: 4px;
+    border-color: black;
+    font-weight: 1000;
+    font-size: 20px;
+    height:50px;
+    margin-left: 8px;
+    transition: 0.3s all ease-in-out;
+  }
+
+  .skip-btn:hover{
+    background-color: #666666;
+    color: #ffffff;
+    border-color: #ffffff;
+    border-radius: 4px;
+    scale:110%;
+  }
 .op {
  
    /* width:75%;

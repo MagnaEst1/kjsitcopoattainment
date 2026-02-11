@@ -56,7 +56,7 @@ if ($conn->connect_error) {
  ?>
 </select>
 <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
-<a href="./copoformats/Theory/tt.xlsx">Format</a>
+<a class="format-btn" href="./copoformats/Theory/tt.xlsx">Format</a>
 
   
 <h2>Target Values (Percentages):</h2>

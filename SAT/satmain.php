@@ -23,7 +23,7 @@
     <form id="marks-form" action="sat.php" method="post" enctype="multipart/form-data">
     
     <label for="marks">Marks:</label>
-    <input type="file" class="inputfile" accept=".xlsx" name="marks_file" required><a href="../copoformats/SAT/satmarks.xlsx">Format</a>
+    <input type="file" class="inputfile" accept=".xlsx" name="marks_file" required><a class="format-btn" href="../copoformats/SAT/satmarks.xlsx">Format</a>
     
         <label for="marks">Total Marks:</label>
         <input type="number" id="marks" name="marks" required value="20" onchange="storeInputValue('marks');"><br>

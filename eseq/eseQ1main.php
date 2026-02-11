@@ -24,7 +24,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
 <div class="op">
 <form method="post" action="eseQ1.php" enctype="multipart/form-data">
   <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
-  <a href="../copoformats/Theory/ESE.xlsx">Format</a>
+  <a class="format-btn" href="../copoformats/Theory/ESE.xlsx">Format</a>
   
   <h2>Target Values (Percentages):</h2>
   <label>Target Percentage</label><select name="targetValueQ1" id="targetValueQ1">
