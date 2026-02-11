@@ -75,6 +75,10 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
 
 <button class="buttons" id="butt" onclick="window.location.href = '../pattnment.php';">
     <i class="fas fa-chart-line"></i> Total Attainment
+</button><br>
+
+<button class="buttons" id="butt" onclick="window.location.href = '../totalattainment.php';">
+    <i class="fas fa-file-excel"></i> Total Report
 </button>
 
 </div>

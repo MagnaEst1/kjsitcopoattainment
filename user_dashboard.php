@@ -98,6 +98,9 @@ echo "<div class=\"butt-wrap-internal\">";
 
 echo "<div class=\"lowbutt\">";
 echo "<label id=\"userdata1\"><u>Attainment Reports: </u></label><br>";
+echo "<label id=\"userdata\">Total Attainment: </label>";
+echo "<button id=\"butt\" onclick=\"location.href='totalattainment.php'\"><i class='fas fa-file-excel'></i> Generate</button><br><br>";
+
 echo "<label id=\"userdata\">View Direct Attainment: </label>";
 echo "<button id=\"butt\" onclick=\"location.href='excelfile.php'\"><i class='fas fa-bullseye'></i> Direct</button><br><br>";
 echo "<label id=\"userdata\">View Indirect Attainment: </label>";
