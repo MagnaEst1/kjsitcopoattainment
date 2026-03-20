@@ -4,6 +4,7 @@
     <title>COPO</title>
     <link rel="stylesheet" href="adminlogin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         .password-input {
             position: relative;
@@ -19,6 +20,14 @@
         }
         .password-input button:focus {
             outline: none;
+        }
+
+        .centered {
+            text-align: center;
+        }
+
+        .g_id_signin {
+            display: inline-block;
         }
     </style>
 </head>
@@ -63,6 +72,28 @@
             <input type="submit" value="Login">
         </form>
         <button id="butt" onclick="window.location.href='/'">Back</button>
+
+        <hr class="hr-text" data-content="or">
+        <div class="centered">
+            <div id="g_id_onload"
+                 data-client_id="446155203969-tgdnsrqn857a0e5ca4if6fqmj19mk0ie.apps.googleusercontent.com"
+                 data-context="signin"
+                 data-ux_mode="popup"
+                 data-login_uri="/manageusers/adminlogin.php"
+                 data-hd="*"
+                 data-itp_support="true">
+            </div>
+
+            <div class="g_id_signin"
+                 data-type="standard"
+                 data-shape="rectangular"
+                 data-theme="outline"
+                 data-text="signin_with"
+                 data-size="large"
+                 data-logo_alignment="center"
+                 data-width="400">
+            </div>
+        </div>
 
     </div>
 

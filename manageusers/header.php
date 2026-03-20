@@ -1,4 +1,7 @@
 <?php
+$isManageusersContext = strpos($_SERVER['PHP_SELF'], '/manageusers/') !== false;
+$adminPrefix = $isManageusersContext ? '' : 'manageusers/';
+$rootPrefix = $isManageusersContext ? '../' : '';
 ?>
 
 <!-- HTML code -->
@@ -196,10 +199,10 @@ body {
 <nav class="header animate-slide-up">
   <div class="logos animate-float-in">
     <img
-      src="kjsieit-logo.svg"
+      src="<?php echo $adminPrefix; ?>kjsieit-logo.svg"
       alt="Logo"
       class="logo"
-      onclick="location.href='dashboard.php'"
+      onclick="location.href='<?php echo $adminPrefix; ?>dashboard.php'"
       style="cursor:pointer;"
     >
   </div>
@@ -207,7 +210,7 @@ body {
   <ul>
     <li>
       <a
-        href="add_user.php"
+        href="<?php echo $adminPrefix; ?>add_user.php"
         <?php if(basename($_SERVER['PHP_SELF'])=='add_user.php') echo 'class="active"';?>
       >
         <i class="fas fa-users-cog"></i> Manage Users
@@ -216,7 +219,7 @@ body {
 
     <li>
       <a
-        href="change_password.php"
+        href="<?php echo $adminPrefix; ?>change_password.php"
         <?php if(basename($_SERVER['PHP_SELF'])=='change_password.php') echo 'class="active"';?>
       >
         <i class="fas fa-key"></i> Change Password
@@ -225,7 +228,7 @@ body {
 
     <li>
       <a
-        href="managesubj.php"
+        href="<?php echo $adminPrefix; ?>managesubj.php"
         <?php if(basename($_SERVER['PHP_SELF'])=='managesubj.php') echo 'class="active"';?>
       >
         <i class="fas fa-book"></i> Manage Subjects
@@ -234,7 +237,7 @@ body {
 
     <li>
       <a
-        href="managedept.php"
+        href="<?php echo $adminPrefix; ?>managedept.php"
         <?php if(basename($_SERVER['PHP_SELF'])=='managedept.php') echo 'class="active"';?>
       >
         <i class="fas fa-building"></i> Manage Departments
@@ -243,7 +246,7 @@ body {
 
     <li>
       <a
-        href="managepatterns.php"
+        href="<?php echo $adminPrefix; ?>managepatterns.php"
         <?php if(basename($_SERVER['PHP_SELF'])=='managepatterns.php') echo 'class="active"';?>
       >
         <i class="fas fa-project-diagram"></i> Manage Patterns
@@ -252,7 +255,7 @@ body {
 
     <li>
       <a
-        href="../totalattainment.php"
+        href="<?php echo $rootPrefix; ?>totalattainment.php"
         <?php if(basename($_SERVER['PHP_SELF'])=='totalattainment.php') echo 'class="active"';?>
       >
         <i class="fas fa-file-excel"></i> Total Attainment
@@ -260,20 +263,20 @@ body {
     </li>
 
     <li>
-      <a href="../user_dashboard.php">
+      <a href="<?php echo $rootPrefix; ?>user_dashboard.php">
         <i class="fas fa-exchange-alt"></i> Switch to User Dashboard
       </a>
     </li>
 
     <li>
-      <a href="adminlogout.php">
+      <a href="<?php echo $adminPrefix; ?>adminlogout.php">
         <i class="fas fa-sign-out-alt"></i> Logout
       </a>
     </li>
   </ul>
 
   <div class="logos animate-float-in">
-    <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2">
+    <img class="somaiyatrust" src="<?php echo $adminPrefix; ?>somaiyatrust.svg" alt="Logo 2">
   </div>
 </nav>
 
