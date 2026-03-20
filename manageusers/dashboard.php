@@ -44,6 +44,10 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     <i class="fas fa-sign-out-alt"></i> Logout
 </button><br>
 
+<button class="buttons" id="butt" onclick="window.location.href = '../user_dashboard.php';">
+    <i class="fas fa-exchange-alt"></i> Switch to User Dashboard
+</button><br>
+
 <button class="buttons" id="butt" onclick="window.location.href = 'add_user.php';">
     <i class="fas fa-users-cog"></i> Manage Users
 </button><br>
@@ -62,13 +66,13 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
 
 <button class="buttons" id="butt" onclick="window.location.href = 'managepatterns.php';">
     <i class="fas fa-project-diagram"></i> Manage Patterns
-</button><br><hr>
+</button><br>
 
 
 <button class="buttons" id="butt" onclick="window.location.href = '../totalattainment.php';">
     <i class="fas fa-file-excel"></i> Total Attainment
 </button><br>
-<button class="buttons" id="butt" onclick="window.location.href = '../excelfile.php';">
+<!-- <button class="buttons" id="butt" onclick="window.location.href = '../excelfile.php';">
     <i class="fas fa-bullseye"></i> Direct Attainment
 </button><br>
 
@@ -79,7 +83,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
 
 <button class="buttons" id="butt" onclick="window.location.href = '../pattnment.php';">
     <i class="fas fa-chart-line"></i> Total Attainment Calculator
-</button>
+</button> -->
 
 </div>
     </body>

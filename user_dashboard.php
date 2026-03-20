@@ -78,10 +78,14 @@ echo "</div>";
 
 echo "<div class=\"dash-card\">";
 echo "<h3 class=\"dash-title\">Attainment Reports</h3>";
-echo "<div class=\"dash-action\"><span class=\"dash-label\">Total Attainment</span><button class=\"butt\" onclick=\"location.href='totalattainment.php'\"><i class='fas fa-file-excel'></i> Generate</button></div>";
+echo "<div class=\"dash-action\"><span class=\"dash-label\">Total Attainment</span><button class=\"butt\" onclick=\"location.href='totalattainment.php?view=user'\"><i class='fas fa-file-excel'></i> Generate</button></div>";
 echo "</div>";
 
 echo "</div>";
+
+if (isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin') {
+echo "<button class=\"butt logout-btn\" onclick='location.href=\"manageusers/dashboard.php\"'><i class='fas fa-user-shield'></i> Switch to Admin Dashboard</button>";
+}
 
 echo "<button class=\"butt logout-btn\" onclick='location.href=\"logout.php\"'><i class='fas fa-sign-out-alt'></i> Logout</button>";
 $conn->close();

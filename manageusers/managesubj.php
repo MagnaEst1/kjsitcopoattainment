@@ -141,6 +141,9 @@ echo "<i class='fas fa-building'></i> Department: <select name='department_id'>"
     // Display subjects in a table
     echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subjstyle.css\"></head>";
     echo "<h2>Import from Excel File</h2>";
+        echo "<div style='margin-bottom:10px;'>";
+        echo "<a id=\"butt\" href='download_subject_template.php'><i class='fas fa-download'></i> Download Subject Template</a>";
+        echo "</div>";
     echo "<form method='POST' enctype='multipart/form-data'>";
     echo "<input type='file' name='excel_file' accept='.xlsx, .xls'>";
     

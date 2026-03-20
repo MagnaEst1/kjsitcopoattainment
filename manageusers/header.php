@@ -23,10 +23,11 @@ body {
             padding: 10px;
             
             /*margin-top: 30px; /* Add this line */
-            display: flex;
-            justify-content: space-between;
+          display: grid;
+          grid-template-columns: auto 1fr auto;
+          column-gap: 14px;
             align-items: center;
-            font-size:20px;
+          font-size: 18px;
             border: none;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             border-bottom: 1px solid #cccccc;
@@ -38,14 +39,14 @@ body {
             padding: 0;
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
+            justify-content: center;
+            gap: 8px 12px;
             align-items: center;
         }
         .header li {
-            margin-right: 20px;
-            padding-right: 20px;
+            margin-right: 0;
+            padding-right: 12px;
             border-right: 2px solid #000000;
-            padding-right: 10px;
             font-weight: bold;
             text-align: center; /* Add a vertical line separator */
         }
@@ -54,14 +55,14 @@ body {
             border-right: none; /* Remove the vertical line separator for the last item */
         }
         .logo {
-    width: 300;
-    height: 100px;
+      width: 235px;
+      height: auto;
     
 }
 .somaiyatrust {
-
-    width: 195;
-    height: 50px;
+  width: 195px;
+  height: 50px;
+  object-fit: contain;
 }
         .header a:hover {
     color: #b6212e;
@@ -72,6 +73,8 @@ body {
             color: #333333; /* Dark Gray */
             text-decoration: none;
             position: relative; /* Add this */
+          font-size: 1rem;
+          white-space: nowrap;
         }
         .header a::before {
             text-align: center;
@@ -125,6 +128,68 @@ body {
     border-bottom: 2.5px solid #b6212e;
     pointer-events: none;
 }
+
+@media only screen and (max-width: 1450px) {
+  .header {
+    font-size: 16px;
+  }
+
+  .header a {
+    font-size: 0.9rem;
+  }
+
+  .header li {
+    padding-right: 10px;
+  }
+
+  .logo {
+    width: 200px;
+  }
+
+  .somaiyatrust {
+    width: 195px;
+    height: 50px;
+  }
+}
+
+@media only screen and (max-width: 1180px) {
+  .header {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 8px;
+  }
+
+  .header > .logos:first-child {
+    justify-content: flex-start;
+  }
+
+  .header > .logos:last-child {
+    justify-content: flex-end;
+  }
+
+  .header ul {
+    grid-column: 1 / 3;
+  }
+}
+
+@media only screen and (max-width: 760px) {
+  .header li {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .header ul {
+    gap: 6px 10px;
+  }
+
+  .logo {
+    width: 160px;
+  }
+
+  .somaiyatrust {
+    width: 195px;
+    height: 50px;
+  }
+}
     </style>
 </head>
 <body>
@@ -160,15 +225,6 @@ body {
 
     <li>
       <a
-        href="managedept.php"
-        <?php if(basename($_SERVER['PHP_SELF'])=='managedept.php') echo 'class="active"';?>
-      >
-        <i class="fas fa-building"></i> Manage Departments
-      </a>
-    </li>
-
-    <li>
-      <a
         href="managesubj.php"
         <?php if(basename($_SERVER['PHP_SELF'])=='managesubj.php') echo 'class="active"';?>
       >
@@ -178,10 +234,34 @@ body {
 
     <li>
       <a
+        href="managedept.php"
+        <?php if(basename($_SERVER['PHP_SELF'])=='managedept.php') echo 'class="active"';?>
+      >
+        <i class="fas fa-building"></i> Manage Departments
+      </a>
+    </li>
+
+    <li>
+      <a
         href="managepatterns.php"
         <?php if(basename($_SERVER['PHP_SELF'])=='managepatterns.php') echo 'class="active"';?>
       >
         <i class="fas fa-project-diagram"></i> Manage Patterns
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="../totalattainment.php"
+        <?php if(basename($_SERVER['PHP_SELF'])=='totalattainment.php') echo 'class="active"';?>
+      >
+        <i class="fas fa-file-excel"></i> Total Attainment
+      </a>
+    </li>
+
+    <li>
+      <a href="../user_dashboard.php">
+        <i class="fas fa-exchange-alt"></i> Switch to User Dashboard
       </a>
     </li>
 

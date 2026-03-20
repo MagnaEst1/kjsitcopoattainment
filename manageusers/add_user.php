@@ -141,9 +141,16 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
   </style>
 </head>
 <body><div class="outer-container">
+  <?php
+  ?>
   
     <div class="container">
       <h1 id="title"><i class="fas fa-user-plus"></i> Add User</h1>
+      <div style="margin-bottom: 10px;">
+        <a id="butt" href="download_user_template.php">
+          <i class="fas fa-download"></i> Download User Template
+        </a>
+      </div>
       <div style="text-align: center;"><form action="users.php" method="post" enctype="multipart/form-data">
     <label for="excel_file"><i class="fas fa-upload"></i> Import from Excel file:</label>
     <input type="file" id="excel_file" name="excel_file" accept=".xlsx, .xls">

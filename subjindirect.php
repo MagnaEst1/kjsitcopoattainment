@@ -45,30 +45,37 @@ $semester_id = isset($_POST["semester"]) ? $_POST["semester"] : '';
 $year_id=isset($_POST["year"]) ? $_POST["year"] : '';
 // Create dropdown menus
 echo "<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
- <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>
- <link rel=\"stylesheet\" type=\"text/css\" href=\"bootstrap\\css\\bootstrap.css\"></head>";
+ <link rel=\"stylesheet\" type=\"text/css\" href=\"bootstrap\\css\\bootstrap.css\">
+ <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">
+ <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
 echo "<div class=\"container\">";
 echo "<form method='POST' id=\"box\">";
-echo "<h1>SELECT SUBJECT</h1>";
-echo "<label>Department:</label>";
+echo "<h1><i class='fa-solid fa-arrows-turn-to-dots'></i> Select Subject</h1>";
+echo "<p class='sub-note'>Choose Department, Semester, Year, and Subject to continue.</p>";
+echo "<div class='field-row'>";
+echo "<label for='department'><i class='fa-solid fa-building'></i> Department</label>";
 echo "<select name='department' id=\"dep\" onchange='this.form.submit();setdepartmentcookie();'>";
 echo "<option value=''>Select a department</option>";
 while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
     $selected = ($department_id == $department["id"]) ? " selected" : "";
     echo "<option value='". $department["id"]. "'" . $selected . ">". $department["department_name"]. "</option>";
 }
-echo "</select><br>";
+echo "</select>";
+echo "</div>";
 
-echo "<label>Semester:</label>";
+echo "<div class='field-row'>";
+echo "<label for='semester'><i class='fa-solid fa-calendar-days'></i> Semester</label>";
 echo "<select name='semester' id='dep' onchange='this.form.submit()'>";
 echo "<option value=''>Select a semester</option>";
 while ($semester = mysqli_fetch_array($semesters_result, MYSQLI_ASSOC)) {
     $selected = ($semester_id == $semester["semester_id"]) ? " selected" : "";
     echo "<option value='". $semester["semester_id"]. "'" . $selected . ">". $semester["semester_name"]. "</option>";
 }
-echo "</select><br>";
+echo "</select>";
+echo "</div>";
 
-echo "<label>Year:</label>";
+echo "<div class='field-row'>";
+echo "<label for='year'><i class='fa-solid fa-layer-group'></i> Year</label>";
 echo "<select name='year' id='year' onchange='this.form.submit()'>";
 echo "<option value=''>Select a year</option>";
 $years_sql = "SELECT DISTINCT year FROM subjects 
@@ -80,7 +87,8 @@ $years_sql = "SELECT DISTINCT year FROM subjects
         echo "<option value='". $year["year"]. "'" . $selected . ">". $year["year"]. "</option>";}
     }
     
-echo "</select><br>";
+echo "</select>";
+echo "</div>";
 // Filter subjects based on department and semester
 if ($department_id && $semester_id) {
     
@@ -91,7 +99,8 @@ if ($department_id && $semester_id) {
         die("Subjects query failed: ". mysqli_error($con));
     }
     
- if (isset($_POST['semester']) && $_POST['semester']!= "") {   echo "<label >Subjects:</label>";
+ if (isset($_POST['semester']) && $_POST['semester']!= "") {   echo "<div class='field-row'>";
+     echo "<label for='subject'><i class='fa-solid fa-book'></i> Subject</label>";
     echo "<select name='subject' id='subject'  onchange='this.form.submit()'>";
     echo "<option value='' >Select a subject</option>";
     while ($subject = mysqli_fetch_array($subjects_result, MYSQLI_ASSOC)) {
@@ -103,7 +112,7 @@ if ($department_id && $semester_id) {
         echo "<option value='". $subject["subject_name"]. "'  data-id='" . $subject["subject_id"]. "'" . $selected .">". $subject["subject_name"]. "</option>";
     }
     echo "</select>";
-    echo "<br>";
+    echo "</div>";
  }
 }
 
@@ -122,13 +131,15 @@ if ($department_id && $semester_id) {
 // echo "</select>";
 // }
 echo "</form>";
+echo "<div class='action-row'>";
 if (isset($_POST['subject']) && $_POST['subject']!= "") {
-echo "<button class=\"centerbutton\" onclick=\"setCookiesAndRedirect()\">Continue</button>";
+echo "<button class=\"centerbutton primary\" onclick=\"setCookiesAndRedirect()\"><i class='fa-solid fa-arrow-right'></i> Continue</button>";
 }
 
 
 
-echo "<button class=\"centerbutton\" onclick=\"location.href='user_dashboard.php'\">Back to Dashboard</button>";
+echo "<button class=\"centerbutton secondary\" onclick=\"location.href='user_dashboard.php'\"><i class='fa-solid fa-house'></i> Dashboard</button>";
+echo "</div>";
 echo "<script>
 function setCookiesAndRedirect() {
     var subjectSelect = document.getElementById('subject');

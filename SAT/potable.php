@@ -70,7 +70,7 @@
     <?php } ?>
   </tr>
 </table> <br>
-<button type="submit" id="butt" name="submit">Save Data</button>
+<button type="submit" id="butt" name="submit">Continue</button>
 </form>
 <br><button id="butt" onclick='window.history.go(-1)'>Back</button><br>
 <script>
@@ -173,9 +173,6 @@ if ($conn->connect_error) {
 
 $commonid = $_GET['commonid'];
 if (isset($_POST['submit'])) {
-    echo '<br>Data submitted';
-    
-echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?att=true&common_id=$commonid'\">Continue</button>";
     for ($j = 1; $j <= 6; $j++) {
         $co = "SO$j";
         $po1 = $_POST["po$j"][0];
@@ -216,6 +213,9 @@ echo "<br><button id=\"butt\" onclick=\"location.href='potablesavedata.php?att=t
                    sum = '$sum'";
         $conn->query($query);
     }
+
+            echo "<script>window.location.href='potablesavedata.php?common_id=$commonid';</script>";
+            exit;
 }
 
 // Close the connection

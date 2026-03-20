@@ -23,7 +23,6 @@ $payload = $client->verifyIdToken($id_token);
 if ($payload) {
    
 	$_SESSION['logged_in'] = true;
-	$_SESSION['user_role'] = 'user';
 	$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
 		setcookie('common_id', $common_id, time() + 18000, '/');
 		
@@ -49,6 +48,8 @@ if ($payload) {
     $result = $conn->query($query);
 
     if ($result->num_rows > 0) {
+		$userData = $result->fetch_assoc();
+		$_SESSION['user_role'] = $userData['role'];
         // User exists, proceed with login
         header('Location: ../user_dashboard.php');
         exit;
@@ -109,11 +110,8 @@ if ($result->num_rows > 0) {
 		$user_role = $row['role'];
 		
 		if ($user_role == 'user' || $user_role == 'admin') {
-			// Admin user, allow access to dashboard	
-		if ($user_role == 'admin') {header('Location: adminloginmain.php');
-		exit;}
 			$_SESSION['logged_in'] = true;
-			$_SESSION['user_role'] = 'user';
+			$_SESSION['user_role'] = $user_role;
 			
 		$common_id =  mt_rand(1, 1000000); // Generate a unique Common_ID
 		setcookie('common_id', $common_id, time() + 18000, '/');
