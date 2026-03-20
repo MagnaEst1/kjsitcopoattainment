@@ -91,6 +91,9 @@ $sql .= implode(", ", $values);
 $sql .= " ON DUPLICATE KEY UPDATE prevyr_attainment = VALUES(prevyr_attainment), reason = VALUES(reason)";
 $conn->query($sql);
 
+echo "<script>window.location.href='theoryclosurelpsavedata.php?commonid=$commonid';</script>";
+exit;
+
 }
 $conn->close();
 ?>
@@ -143,11 +146,7 @@ inputs.forEach(input => {
   });
 });
 </script>
-               <?php if (!empty($data)) { 
-        echo '<p>Data Submitted</p>';
-         
-echo "<button id=\"butt\" class=\"continue\" onclick=\"location.href='theoryclosurelpsavedata.php?commonid=$commonid'\">Continue</button>";
-
+               <?php if (!empty($data)) {
     /*<h2>Submitted Data:</h2>
     <table>
         <tr>

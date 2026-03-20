@@ -65,7 +65,136 @@ $result = mysqli_query($conn, $sql);
 
 echo "<head> <link rel=\"stylesheet\" href=\"showtab.css\"></head>";
 
-  echo "<h1>Attainment Table</h1>";
+  echo "<div id='formulaHeaderRow'><h1 id='formulaTitle'>Attainment Table</h1><button id='formulaInfoBtn' type='button' onclick='openFormulaPopup()'>Info</button></div>";
+  echo "
+  <style>
+    #formulaHeaderRow {
+      width: 70%;
+      margin: 4% auto 12px auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #formulaTitle {
+      margin: 0;
+      color: #a50c22;
+      font-family: 'Fira Sans Condensed', sans-serif;
+      font-size: 2rem;
+      text-align: left;
+    }
+    #formulaInfoBtn {
+      background: #0f4c81;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Fira Sans Condensed', sans-serif;
+      font-size: 1rem;
+    }
+    #formulaInfoBtn:hover {
+      background: #0b3b63;
+    }
+    #formulaPopup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 30, 0.52);
+      z-index: 9999;
+      padding: 16px;
+    }
+    #formulaCard {
+      background: #ffffff;
+      max-width: 520px;
+      margin: 5vh auto;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      max-height: 82vh;
+      overflow: auto;
+      border: 1px solid #d9e2ec;
+    }
+    #formulaCard h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.1rem;
+      color: #102a43;
+    }
+    #formulaCard p {
+      margin: 8px 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f7fafc;
+      border-left: 3px solid #0f4c81;
+      line-height: 1.35;
+      font-size: 0.94rem;
+      color: #243b53;
+    }
+    #formulaPopupClose {
+      background: #334e68;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 13px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #formulaPopupClose:hover {
+      background: #243b53;
+    }
+  </style>
+  <div id='formulaPopup'>
+    <div id='formulaCard'>
+      <h2>Calculation Formulas</h2>
+      <p><strong>1) TTIA </strong><br>
+      IA available: (Average of TT1_Level and TT2_Level) x 80% + IA x 20%<br>
+      IA not available: Average of TT1_Level and TT2_Level</p>
+
+      <p><strong>2) AssgnCE</strong><br>
+      Assignment available: Assignment x 10% + CE x 10%<br>
+      Assignment not available: CE x 20%</p>
+
+      <p><strong>3) ISE Attainment</strong><br>
+      ISE Attainment = TTIA x 80% + AssgnCE</p>
+
+      <p><strong>4) CO Attainment (Final)</strong><br>
+      CO Attainment = ISE Attainment x 40% + ESE x 60%</p>
+
+      <p><strong>5) Overall Direct Average</strong><br>
+      (Average of all CO ISE values) x 40% + (Average of all CO ESE values) x 60%</p>
+
+      <p><strong>6) Total Attainment Used for Save</strong><br>
+      Overall Direct Average x 80% + (Average CE) x 20%</p>
+
+      <div style='display:flex;justify-content:flex-end;margin-top:10px;'>
+        <button id='formulaPopupClose' type='button' onclick='closeFormulaPopup()'>Close</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    function openFormulaPopup() {
+      var popup = document.getElementById('formulaPopup');
+      if (popup) {
+        popup.style.display = 'block';
+      }
+    }
+
+    function closeFormulaPopup() {
+      var popup = document.getElementById('formulaPopup');
+      if (popup) {
+        popup.style.display = 'none';
+      }
+    }
+
+    window.addEventListener('click', function (event) {
+      var popup = document.getElementById('formulaPopup');
+      if (popup && event.target === popup) {
+        closeFormulaPopup();
+      }
+    });
+  </script>";
 
 // Create a dropdown menu with the Common_ID values and Attained_Dates
 echo "<form method='post'>";
@@ -104,7 +233,7 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
     <tr><th></th>
     <th colspan=4>Direct</th>
     <th colspan=3>Indirect</th>
-    <th rowspan=2>Average</th>
+    <th rowspan=2>ISE Attainment</th>
     </tr>
     <?php
     echo "<tr>";
@@ -112,10 +241,10 @@ if (isset($_POST['common_id'])|| isset($_GET['common_id'])) {
     echo "<th>TT1_Level</th>";
     echo "<th>TT2_Level</th>";
     echo "<th>IA</th>";
-    echo "<th>Average TTIA</th>";
+    echo "<th>TTIA</th>";
     echo "<th>Assignment</th>";
     echo "<th>Course Exit</th>";
-    echo "<th>Average AssgnCE</th>";
+    echo "<th>AssgnCE</th>";
     //echo "<th>Average</th>";
     //echo "<th>ESE</th>";
     //echo "<th>CO Attainment</th>";

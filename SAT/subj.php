@@ -47,7 +47,7 @@ $year_id=isset($_POST["year"]) ? $_POST["year"] : '';
 echo "<head> <link rel=\"stylesheet\" type=\"text/css\" href=\"subj.css\"></head>";
 echo "<form method='POST' id=\"box\">";echo "<h1>SELECT SUBJECTS</h1>";
 
-echo "<label>Department:</label>";
+echo "<label id=\"subs\">Department:</label><br><br>";
 echo "<select name='department' id=\"dep\" onchange='this.form.submit();setdepartmentcookie();'>";
 echo "<option value=''>Select a department</option>";
 while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
@@ -56,7 +56,7 @@ while ($department = mysqli_fetch_array($departments_result, MYSQLI_ASSOC)) {
 }
 echo "</select><br><br>";
 
-echo "<label>Semester:</label>";
+echo "<label id=\"subs\">Semester:</label><br><br>";
 echo "<select name='semester' onchange='this.form.submit()'>";
 
 
@@ -67,7 +67,7 @@ while ($semester = mysqli_fetch_array($semesters_result, MYSQLI_ASSOC)) {
 }
 echo "</select><br><br>";
 
-echo "<label>Year:</label>";
+echo "<label id=\"subs\">Year:</label><br><br>";
 echo "<select name='year' id='year' onchange='this.form.submit()'>";
 echo "<option value=''>Select a year</option>";
 $years_sql = "SELECT DISTINCT year FROM subjects 
@@ -79,10 +79,10 @@ $years_sql = "SELECT DISTINCT year FROM subjects
         echo "<option value='". $year["year"]. "'" . $selected . ">". $year["year"]. "</option>";}
     }
     
-echo "</select><br>";
+echo "</select><br><br>";
 
 // Filter subjects based on department and semester
-if ($department_id && $semester_id) {
+if ($department_id && $semester_id && $year_id) {
     $subjects_sql = "SELECT * FROM subjectssat WHERE department_id = '$department_id' AND semester_id = '$semester_id' AND year='$year_id'";
     $subjects_result = mysqli_query($con, $subjects_sql);
 
@@ -90,7 +90,7 @@ if ($department_id && $semester_id) {
         die("Subjects query failed: ". mysqli_error($con));
     }
     if (isset($_POST['semester']) && $_POST['semester']!= "") {
-    echo "<h2 id=\"subs\" >Subjects:</h2>";
+    echo "<label id=\"subs\" >Subjects:</label><br><br>";
     echo "<select name='subject' id='subject' onchange='this.form.submit()'>";
     echo "<option value='' >Select a subject</option>";
     while ($subject = mysqli_fetch_array($subjects_result, MYSQLI_ASSOC)) {

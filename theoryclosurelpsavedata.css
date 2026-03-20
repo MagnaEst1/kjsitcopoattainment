@@ -19,9 +19,10 @@ body{
 
 .op {
   display: block;
-    width: 40%;
+    width: min(96%, 1100px);
     margin-top: 10px;
-    margin-left: 30%;
+    margin-left: auto;
+    margin-right: auto;
     font-family: "Fira Sans Condensed";
     padding: 10px;
     background-color: rgba(255, 255, 255, 0.2);
@@ -34,6 +35,7 @@ body{
     align-items: center;
     backdrop-filter: blur(10px);
     animation: slide-up 1s 0.1s;;
+    overflow-x: auto;
   }
 
   
@@ -98,6 +100,7 @@ body{
   table{
     
     width: 100%;
+    min-width: 760px;
   }
       .tab th {
         background-color: #f0f0f0; /* light gray background */
@@ -144,9 +147,20 @@ body{
 
         input[type="number"],input[type="text"] {
             padding: 0.5rem;
-            font-size: 1.5rem;
+            font-size: 1.1rem;
             width: 100%;
         }
+
+@media only screen and (max-width: 900px) {
+  .tab th, .tab td {
+    font-size: 1rem;
+    padding: 8px;
+  }
+
+  #butt {
+    width: 70%;
+  }
+}
         
 
         select {

@@ -108,6 +108,56 @@ body {
     border-bottom: 2.5px solid #b6212e;
     pointer-events: none;
 }
+
+.header-context {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 12px 6px 12px;
+}
+
+.header-context-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #fff;
+    border: 1px solid #e5d4d7;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    line-height: 1.2;
+    color: #2f2f2f;
+    white-space: nowrap;
+}
+
+.header-context-label {
+    font-weight: 700;
+    color: #a50c22;
+}
+
+.header-context-value {
+    max-width: 145px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media only screen and (max-width: 1200px) {
+    .header-context-value {
+        max-width: 130px;
+    }
+}
+
+@media only screen and (max-width: 900px) {
+    .header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .header-context-value {
+        max-width: 120px;
+    }
+}
     </style>
 </head>
 <body><?php if(isset($practicals)|| isset($sat)){?>
@@ -142,9 +192,35 @@ body {
         <li><a href="coursemain.php" <?php if(basename($_SERVER['PHP_SELF']) == 'coursemain.php') echo 'class="active"'; ?>>COURSE EXIT</a></li>
         
         <li><a href="logout.php" <?php if(basename($_SERVER['PHP_SELF']) == 'logout.php') echo 'class="active"'; ?>>LOGOUT</a></li>
-    </ul><?php }?><div class="logos animate-float-in">
+    </ul><?php }?>
+    <div class="logos animate-float-in">
     <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2"> </div>
 </nav>
+<?php
+$current_page = basename($_SERVER['PHP_SELF']);
+$context_pages = array(
+    'atmainnew.php',
+    'at1mainnew.php',
+    'ia.php',
+    'assgn.php',
+    'assgn1.php',
+    'eseq.php',
+    'coursemain.php'
+);
+
+if (!isset($practicals) && !isset($sat) && in_array($current_page, $context_pages, true)) {
+    $theory_department = $_COOKIE['department_name'] ?? 'N/A';
+    $theory_year = $_COOKIE['year'] ?? 'N/A';
+    $theory_semester = $_COOKIE['semester_id'] ?? 'N/A';
+    $theory_subject = $_COOKIE['subject_name'] ?? 'N/A';
+?>
+<div class="header-context" aria-label="Current Selection Context">
+    <span class="header-context-item"><span class="header-context-label">Dept</span><span class="header-context-value"><?php echo htmlspecialchars($theory_department); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Year</span><span class="header-context-value"><?php echo htmlspecialchars($theory_year); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Sem</span><span class="header-context-value"><?php echo htmlspecialchars($theory_semester); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Subject</span><span class="header-context-value"><?php echo htmlspecialchars($theory_subject); ?></span></span>
+</div>
+<?php } ?>
 </body>
 </html> 
 

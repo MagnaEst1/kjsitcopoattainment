@@ -39,20 +39,98 @@ $result_dept = $stmt_dept->get_result();
 $row_dept = $result_dept->fetch_assoc();
 $department = $row_dept["department_name"];
 
-echo "<head> <link rel=\"stylesheet\" href=\"userdash.css\">
+echo "<head>
+<link rel=\"stylesheet\" href=\"userdash.css\">
+<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">
 <style>
-.inbutt,select{
-font-size:1rem;
+.container {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 78%;
+}
+
+.archive-subtitle {
+  margin-top: -10px;
+  margin-bottom: 20px;
+  color: #5c5c5c;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.archive-filter {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.archive-filter select {
+  min-width: 380px;
+  max-width: 100%;
+  font-size: 1rem;
+  height: 44px;
+  padding: 0 12px;
+}
+
+.archive-filter .inbutt {
+  min-width: 145px;
+  margin-bottom: 0;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.archive-filter .inbutt i {
+  margin-right: 8px;
+}
+
+.archive-table th,
+.archive-table td {
+  font-size: 1.1rem;
+  padding: 12px 10px;
+}
+
+.archive-table th i {
+  color: #a50c22;
+  margin-right: 6px;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.action-grid .inbutt {
+  width: 100%;
+  margin: 0;
+  height: 44px;
+  font-size: 0.95rem;
+}
+
+.action-grid .inbutt i {
+  margin-right: 8px;
+}
+
+@media only screen and (max-width: 900px) {
+  .container {
+    max-width: 95%;
   }
-.inbutt:hover{
-font-size:1rem;
+
+  .archive-filter select {
+    min-width: 100%;
   }
-th,tr{
-font-size:1.35rem;
+
+  .action-grid {
+    grid-template-columns: 1fr;
   }
-th{
-width:auto;
-  }
+}
 </style></head>";
 // Display welcome message with department
 // $sql = "SELECT id, common_id, s.subject_name, department_name FROM user_data u JOIN subjects s ON u.subject_id=s.subject_id";
@@ -67,8 +145,9 @@ $result = $stmt->get_result();
 echo "<div class=\"container\">";
 
 echo "<h2 class=\"userdata\">Archives:</h2>";
+echo "<p class=\"archive-subtitle\"><i class='fa-solid fa-folder-open'></i> Select a saved record to view tables, download report, or continue editing.</p>";
 if ($result->num_rows > 0) {
-echo "<form method='post'>";
+echo "<form method='post' class='archive-filter'>";
 echo "<select name='id' onchange='this.form.submit()'>";
 
 while($row = $result->fetch_assoc()) {
@@ -84,11 +163,11 @@ while($row = $result->fetch_assoc()) {
 }
 echo "</select>";
 
-echo "<input type='submit' class=\"inbutt\" value='Show data'>";
+echo "<button type='submit' class=\"inbutt\"><i class='fa-solid fa-table-list'></i> Show Data</button>";
 echo "</form>";
 }
 else {
-  echo "No data available";
+  echo "<p><i class='fa-regular fa-folder-open'></i> No archived data available.</p>";
 }
 
 
@@ -105,8 +184,8 @@ else {
       $row = $result->fetch_assoc();
       
       // Show the data for the selected id
-      echo "<table id=\"tab\" border='1'>";
-      echo "<tr><th>Subject</th><th>Department</th><th>Internal Average</th><th>End Semester Average</th><th>Direct Attainment</th><th>Actions</th></tr>";
+      echo "<table id=\"tab\" class=\"archive-table\" border='1'>";
+      echo "<tr><th><i class='fa-solid fa-book'></i>Subject</th><th><i class='fa-solid fa-building'></i>Department</th><th><i class='fa-solid fa-chart-line'></i>Internal Average</th><th><i class='fa-solid fa-graduation-cap'></i>End Semester Average</th><th><i class='fa-solid fa-bullseye'></i>Direct Attainment</th><th><i class='fa-solid fa-screwdriver-wrench'></i>Actions</th></tr>";
       echo "<tr>";
       echo "<td>" . $row["subject_name"] . "</td>";
       echo "<td>" . $row["department_name"] . "</td>";
@@ -114,13 +193,13 @@ else {
       echo "<td>" . number_format($row["avg_ese"], 2) . "</td>";
       echo "<td>" . number_format($row["average"], 2) . "</td>";
       echo "<td>";
-      echo "<div class=\"incell\">";
-      echo "<button class=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'>Remove</button>";
-      echo "<button class=\"inbutt\" onclick='location.href=\"showtable.php?run_query=true&common_id=" . $row["common_id"] . "\"'>Show Full Table</button>";
-      echo "<button class=\"inbutt\" onclick='location.href=\"theoryclosurelpsavedata.php?view&commonid=" . $row["common_id"] . "\"'>Show Closure Table </button>";
-      echo "<button class=\"inbutt\" onclick='location.href=\"potablesavedata.php?view&common_id=" . $row["common_id"] . "\"'>Show PO table</button>";
-      echo "<button class=\"inbutt\" onclick='location.href=\"theorysavedata.php?view&common_id=" . $row["common_id"] . "\"'>Download</button>";
-      echo "<button class=\"inbutt edit-button\">Edit</button>";
+      echo "<div class=\"action-grid\">";
+      echo "<button class=\"inbutt\" onclick='location.href=\"showtable.php?run_query=true&common_id=" . $row["common_id"] . "\"'><i class='fa-solid fa-table'></i> Attainment Table</button>";
+      echo "<button class=\"inbutt\" onclick='location.href=\"theoryclosurelpsavedata.php?view&commonid=" . $row["common_id"] . "\"'><i class='fa-solid fa-list-check'></i> Closure Table</button>";
+      echo "<button class=\"inbutt\" onclick='location.href=\"potablesavedata.php?view&common_id=" . $row["common_id"] . "\"'><i class='fa-solid fa-diagram-project'></i> PO Table</button>";
+      echo "<button class=\"inbutt\" onclick='location.href=\"theorysavedata.php?view&common_id=" . $row["common_id"] . "\"'><i class='fa-solid fa-download'></i> Download Excel Sheet</button>";
+      echo "<button class=\"inbutt edit-button\" data-subject=\"" . htmlspecialchars($row["subject_name"], ENT_QUOTES) . "\" data-department=\"" . htmlspecialchars($row["department_name"], ENT_QUOTES) . "\" data-common=\"" . htmlspecialchars($row["common_id"], ENT_QUOTES) . "\" data-subjectid=\"" . htmlspecialchars($row["subject_id"], ENT_QUOTES) . "\"><i class='fa-solid fa-pen-to-square'></i> Edit</button>";
+      echo "<button class=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'><i class='fa-solid fa-trash'></i> Remove</button>";
       echo "</div>";
       echo "</td>"; 
       echo "</tr>";
@@ -150,10 +229,10 @@ else {
     var editButtons = document.getElementsByClassName('edit-button');
     for (var i = 0; i < editButtons.length; i++) {
       editButtons[i].addEventListener('click', function() {
-        var subjectName = '<?php echo $row["subject_name"];?>';
-        var departmentName = '<?php echo $row["department_name"];?>';
-        var commonId = '<?php echo $row["common_id"];?>';
-        var subject_id = '<?php echo $row["subject_id"] ?>';
+        var subjectName = this.dataset.subject;
+        var departmentName = this.dataset.department;
+        var commonId = this.dataset.common;
+        var subject_id = this.dataset.subjectid;
         setCookies(subjectName, departmentName, commonId, subject_id);
       });
     }
