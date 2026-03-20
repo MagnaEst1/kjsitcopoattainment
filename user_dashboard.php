@@ -100,14 +100,14 @@ echo "<div class=\"lowbutt\">";
 echo "<label id=\"userdata1\"><u>Attainment Reports: </u></label><br>";
 echo "<label id=\"userdata\">Total Attainment: </label>";
 echo "<button id=\"butt\" onclick=\"location.href='totalattainment.php'\"><i class='fas fa-file-excel'></i> Generate</button><br><br>";
-
+/* 
 echo "<label id=\"userdata\">View Direct Attainment: </label>";
 echo "<button id=\"butt\" onclick=\"location.href='excelfile.php'\"><i class='fas fa-bullseye'></i> Direct</button><br><br>";
 echo "<label id=\"userdata\">View Indirect Attainment: </label>";
 echo "<button id=\"butt\" onclick=\"location.href='indirectexcelfile.php'\"><i class='fas fa-file-alt'></i> Indirect</button><br><br>";
 echo "<label id=\"userdata\">Total Attainment Calculator: </label>";
 echo "<button id=\"butt\" onclick=\"location.href='pattnment.php'\"><i class='fas fa-chart-line'></i> Calculate</button><br><br>";
-echo "</div>";
+*/echo "</div>"; 
 
 echo "</div><br><br>";
 

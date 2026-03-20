@@ -10,8 +10,12 @@ if (!$conn) {
 // Get current username from cookie
 $username = $_COOKIE['username'];
 
-// Query to get common_id values for current username, sorted by updated_at
-$query = "SELECT DISTINCT common_id, updated_at FROM entries WHERE username = '$username' ORDER BY updated_at DESC";
+// Query to get sessions for current username with subject names, sorted by updated_at
+$query = "SELECT DISTINCT e.common_id, e.updated_at, s.subject_name
+          FROM entries e
+          LEFT JOIN subjects s ON e.subject_id = s.subject_id
+          WHERE e.username = '$username'
+          ORDER BY e.updated_at DESC";
 $result = mysqli_query($conn, $query);
 
 
@@ -30,8 +34,9 @@ $htmls.= "<select name='common_id' onchange='this.form.submit()'>";
 while ($row = mysqli_fetch_assoc($result)) {
     $datetime = date("Y-m-d H:i:s", strtotime($row['updated_at'])); // format the timestamp
     $selected = (isset($_POST['common_id']) && $row['common_id'] == $_POST['common_id']) ? ' selected' : '';
+    $subject_label = !empty($row['subject_name']) ? $row['subject_name'] : $row['common_id'];
  // check if this option was previously selected
-    $htmls.= "<option value='". $row['common_id']. "'$selected>". $row['common_id']. " (". $datetime. ")" . "</option>";
+    $htmls.= "<option value='". $row['common_id']. "'$selected>". $subject_label. " (". $datetime. ")" . "</option>";
 }
 $htmls.= "</select>";
 $htmls.= "<input type='submit' id=\"butt\" value='Submit'>";
