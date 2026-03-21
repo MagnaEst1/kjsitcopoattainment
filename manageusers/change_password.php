@@ -12,12 +12,16 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
 <head>
   <title>Change Password</title>
   <link rel="stylesheet" href="chngpswrd.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
   <div class="container">
-    <h1 id="title">Change Password</h1>
+    <h1 id="title"><i class="fas fa-key"></i> Change Password</h1>
     <form action="change_password.php" method="post">
-    <input type="text" id="search-input" placeholder="Search" onkeyup="searchUser(this.value)">
+    <div class="field-block">
+      <label for="search-input"><i class="fas fa-magnifying-glass"></i> Search User</label>
+      <input type="text" id="search-input" placeholder="Search by username" onkeyup="searchUser(this.value)">
+    </div>
    <script>
   function searchUser(searchTerm) {
     var options = document.getElementById('user_id').options;
@@ -36,8 +40,9 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     }
   }
 </script>
-      <label for="user_id">Select User:</label>
-      <select id="user_id" name="user_id">
+  <div class="field-block">
+  <label for="user_id"><i class="fas fa-user"></i> Select User:</label>
+  <select id="user_id" name="user_id">
         <?php
         // Connect to database
         $db_host = 'localhost';
@@ -63,16 +68,18 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
         $conn->close();
       ?>
       </select>
-      <br><br>
-      <label for="new_password">New Password:</label>
+      </div>
+      <div class="field-block">
+      <label for="new_password"><i class="fas fa-lock"></i> New Password:</label>
       <input type="password" id="new_password" name="new_password">
       <button type="button" id="butt" onclick="togglePassword('new_password')">Show Password</button>
       <span id="password-error" style="color: red;"></span>
-      <br><br>
-      <label for="confirm_password">Confirm Password:</label>
+      </div>
+      <div class="field-block">
+      <label for="confirm_password"><i class="fas fa-check-circle"></i> Confirm Password:</label>
       <input type="password" id="confirm_password" name="confirm_password">
       <button type="button" id="butt" onclick="togglePassword('confirm_password')">Show Password</button>
-      <br><br>
+      </div>
       <input type="submit" id="butt" name="submit" value="Change Password">
     </form>
 

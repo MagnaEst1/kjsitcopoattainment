@@ -58,7 +58,7 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
         margin: 0 0 16px;
         color: #333;
         font-size: 17px;
-        text-align: left;
+        text-align: center;
     }
     .add-subject-form {
         max-width: 700px;

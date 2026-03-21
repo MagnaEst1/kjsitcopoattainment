@@ -24,21 +24,57 @@ if (isset($_SESSION["message"])) {
     echo $_SESSION["message"];
     unset($_SESSION["message"]);
 }
-// Display all patterns
-$sql = "SELECT * FROM patterns";
-$result = $conn->query($sql);
+$showPatterns = (isset($_GET['show_patterns']) && $_GET['show_patterns'] === '1') || isset($_GET['edit']);
 ?>
 <head>
 <link rel="stylesheet" type="text/css" href="pattern.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<h1>Manage Patterns</h1>
-<div class="op"><script>
+<div class="outer-container">
+<div class="container">
+<h1 id="title"><i class="fas fa-diagram-project"></i> Manage Patterns</h1>
+<p class="subtext">Create, edit, and organize question patterns with the same workflow as your other admin pages.</p>
+
+<h2><i class="fas fa-circle-plus"></i> Add New Pattern</h2>
+<form method="POST" class="add-pattern-form">
+    <label for="num_questions"><i class="fas fa-list-ol"></i> Number of Questions:</label>
+    <input type="number" id="num_questions" name="num_questions"><br><br>
+    <label for="labels"><i class="fas fa-font"></i> Labels:</label>
+    <input id="labels" name="labels"><br><br>
+    <label for="max_marks"><i class="fas fa-square-poll-horizontal"></i> Max Marks:</label>
+    <input type="text" id="max_marks" name="max_marks"><br><br>
+    <label for="pattern_name"><i class="fas fa-tag"></i> Pattern Name:</label>
+    <input type="text" id="name" name="name"><br><br>
+    <input type="hidden" name="add" value="true">
+    <input type="submit" id="butt" value="Add">
+</form>
+<button id="butt" onclick="location.href='./eseqpatterns.php'"><i class="fas fa-file-lines"></i> ESE Patterns</button>
+
+<div class='patterns-toggle-row'>
+<?php
+if ($showPatterns) {
+    echo "<button id=\"butt\" class='existing-patterns-toggle' type='button' onclick=\"window.location.href='managepatterns.php'\"><i class=\"fas fa-angle-double-down arrow\"></i> Hide Existing Patterns</button>";
+} else {
+    echo "<button id=\"butt\" class='existing-patterns-toggle' type='button' onclick=\"window.location.href='managepatterns.php?show_patterns=1'\"><i class=\"fas fa-angle-double-right arrow\"></i> Show Existing Patterns</button>";
+}
+?>
+</div>
+</div>
+
+<?php
+if ($showPatterns) {
+    $sql = "SELECT * FROM patterns";
+    $result = $conn->query($sql);
+?>
+<div class="existing-patterns-container">
+<script>
     document.addEventListener("DOMContentLoaded", function() {
         var searchInput = document.getElementById('search-input');
+        if (!searchInput) return;
         searchInput.addEventListener('keyup', function() {
             var searchTerm = searchInput.value.toLowerCase();
             var tableRows = document.getElementById('tab').rows;
-            
+
             for (var i = 1; i < tableRows.length; i++) {
                 var rowText = '';
                 for (var j = 0; j < tableRows[i].cells.length; j++) {
@@ -53,27 +89,26 @@ $result = $conn->query($sql);
         });
     });
 </script>
-
-<h2>Existing Patterns</h2>
-<input type="text" id="search-input" placeholder="Search"><?php
-if ($result->num_rows > 0) {
-    
-    echo "<table id=\"tab\" class=\"department-table\" border='1'>";
-    echo "<tr><th>Pattern Name</th><th>Number of Questions</th><th>Labels</th><th>Max Marks</th><th>Edit</th><th>Delete</th></tr>";
-    while($row = $result->fetch_assoc()) {
-        echo "<tr>";
-        echo "<td>" . $row["pattern_labels"] . "</td>";
-        //echo "<td>" . $row["pattern_name"] . "</td>";
-        echo "<td>" . $row["num_questions"] . "</td>";
-        echo "<td>" . $row["labels"] . "</td>";
-        echo "<td>" . $row["max_marks"] . "</td>";
-        echo "<td><button id=\"inbutt\" onclick=\"window.location.href='?edit=" . $row["id"] . "'\">Edit</buttton></td>";
-        echo "<td><button id=\"inbutt\" onclick=\"window.location.href='?delete_id=" . $row["id"] . "'\">Delete</a></td>";
-        echo "</tr>";
+<?php
+    echo "<h2><i class=\"fas fa-table-list\"></i> Existing Patterns</h2>";
+    echo "<input type=\"text\" id=\"search-input\" placeholder=\"Search\">";
+    if ($result->num_rows > 0) {
+        echo "<table id=\"tab\" class=\"department-table\" border='1'>";
+        echo "<tr><th><i class='fas fa-tag'></i> Pattern Name</th><th><i class='fas fa-list-ol'></i> Number of Questions</th><th><i class='fas fa-font'></i> Labels</th><th><i class='fas fa-square-poll-horizontal'></i> Max Marks</th><th><i class='fas fa-pen-to-square'></i> Edit</th><th><i class='fas fa-trash'></i> Delete</th></tr>";
+        while($row = $result->fetch_assoc()) {
+            echo "<tr>";
+            echo "<td>" . $row["pattern_labels"] . "</td>";
+            echo "<td>" . $row["num_questions"] . "</td>";
+            echo "<td>" . $row["labels"] . "</td>";
+            echo "<td>" . $row["max_marks"] . "</td>";
+            echo "<td><button id=\"inbutt\" onclick=\"window.location.href='?show_patterns=1&edit=" . $row["id"] . "'\"><i class='fas fa-pen-to-square'></i> Edit</buttton></td>";
+            echo "<td><button id=\"inbutt\" onclick=\"window.location.href='?show_patterns=1&delete_id=" . $row["id"] . "'\"><i class='fas fa-trash'></i> Delete</a></td>";
+            echo "</tr>";
+        }
+        echo "</table>";
+    } else {
+        echo "No patterns found";
     }
-    echo "</table>";
-} else {
-    echo "No patterns found";
 }
 
 // Handle delete request
@@ -85,7 +120,7 @@ if (isset($_GET["delete_id"])) {
     $stmt->execute();
     $_SESSION["message"]= "Pattern deleted successfully!";
     ob_end_clean();
-    header("Location: " . $_SERVER["PHP_SELF"]);
+    header("Location: " . $_SERVER["PHP_SELF"] . "?show_patterns=1");
     exit;
 }
 // Edit pattern
@@ -98,25 +133,25 @@ if (isset($_GET["edit"])) {
     $result = $stmt->get_result();
     $row = $result->fetch_assoc();
 
-    echo "<h2>Edit Pattern</h2>";
+    echo "<h2><i class='fas fa-pen'></i> Edit Pattern</h2>";
     echo "<form method='POST'>";
     echo "<input type='hidden' name='id' value='" . $row["id"] . "'>";
-    echo "<label for='name'>Name:</label>";
+    echo "<label for='name'><i class='fas fa-tag'></i> Name:</label>";
     echo "<input id='name' name='name' value='" . htmlspecialchars($row["pattern_labels"], ENT_QUOTES) . "'>";
     echo "<br><br>";
     //echo "<label for='pattern_name'>Pattern Name:</label>";
     //echo "<input type='text' id='pattern_name' name='pattern_name' value='" . $row["pattern_name"] . "'>";
     //echo "<br><br>";
-    echo "<label for='num_questions'>Number of Questions:</label>";
+    echo "<label for='num_questions'><i class='fas fa-list-ol'></i> Number of Questions:</label>";
     echo "<input type='number' id='num_questions' name='num_questions' value='" . $row["num_questions"] . "'>";
     echo "<br><br>";
-    echo "<label for='labels'>Labels:</label>";
+    echo "<label for='labels'><i class='fas fa-font'></i> Labels:</label>";
     echo "<input id='labels' name='labels' value=" . $row["labels"] . ">";
     echo "<br><br>";
-    echo "<label for='max_marks'>Max Marks:</label>";
+    echo "<label for='max_marks'><i class='fas fa-square-poll-horizontal'></i> Max Marks:</label>";
     echo "<input type='text' id='max_marks' name='max_marks' value='" . $row["max_marks"] . "'>";
     echo "<br><br>";
-    echo "<input type='submit' value='Update'>";
+    echo "<input type='submit' id='butt' value='Update'>";
     echo "</form>";
 }
 
@@ -136,7 +171,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["id"])) {
 
     $_SESSION["message"] = "Pattern updated successfully!";
     ob_end_clean();
-    header("Location: " . $_SERVER["PHP_SELF"]);
+    header("Location: " . $_SERVER["PHP_SELF"] . "?show_patterns=1");
     exit;
 }
 
@@ -160,23 +195,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !isset($_POST["id"]) && isset($_POST
 
 $conn->close();
 ?>
-<h2>Add New Pattern</h2>
-<form method="POST">
-   
-    <label for="num_questions">Number of Questions:</label>
-    <input type="number" id="num_questions" name="num_questions"><br><br>
-    <label for="labels">Labels:</label>
-    <input id="labels" name="labels"><br><br>
-    <label for="max_marks">Max Marks:</label>
-    <input type="text" id="max_marks" name="max_marks"><br><br>
-    
-    <label for="pattern_name">Pattern Name:</label>
-    <input type="text" id="name" name="name"><br><br>
-    
-    <input type="hidden" name="add" value="true">
-    <input type="submit" id="butt" value="Add">
-</form>
-<button id="butt" onclick="location.href='./eseqpatterns.php'">ESE Patterns</button>
+</div>
+</div>
 </div>
 
 
