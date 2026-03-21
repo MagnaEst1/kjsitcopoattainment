@@ -41,6 +41,7 @@ $stmt_dept->execute();
 $result_dept = $stmt_dept->get_result();
 $row_dept = $result_dept->fetch_assoc();
 $department = $row_dept["department_name"];
+$displayDepartment = (stripos($department, 'BSH') === 0) ? 'BSH' : $department;
 
 echo "<head>
 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
@@ -48,7 +49,7 @@ echo "<head>
 <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">
 </head>";
 echo "<div class=\"container\">";
-echo "<h2 id='i'>Welcome, $name from $department!</h2>";
+echo "<h2 id='i'>Welcome, $name from $displayDepartment!</h2>";
 echo "<div class=\"dashboard-grid\">";
 
 echo "<div class=\"dash-card\">";
