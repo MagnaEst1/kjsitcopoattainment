@@ -387,12 +387,11 @@ LEFT JOIN departments d ON s.department_id = d.id ";
                 continue;
             }
 
-            if ($year === '' || !ctype_digit($year)) {
+            if ($year === '') {
                 continue;
             }
 
             if (!$isBshUpload && ($department_id === '' || !ctype_digit($department_id))) {
-               // echo "Error: Invalid department ID '$department_id' in row " . ($i + 1) . ". Skipping this row.";
                 continue;
             }
 

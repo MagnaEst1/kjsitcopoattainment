@@ -97,24 +97,88 @@ text-align: center;
 
 }
 
-.op {
+.add-pattern-form {
+  max-width: 700px;
+  margin: 0 auto 16px;
+  text-align: left;
+}
 
+.add-pattern-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.add-pattern-form input {
   width: 100%;
-  margin-top: 10px;
-  margin-left: 0;
-   
-    font-family: "Fira Sans Condensed";
-    padding: 10px;
-    background-color: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
-    border-radius: 10px;
-    text-align: center;
+  box-sizing: border-box;
+}
+
+.existing-patterns-container {
+  font-family: "Fira Sans Condensed", sans-serif;
+  width: min(980px, 95%);
+  text-align: center;
+  padding: 30px;
   font-size: 20px;
-    vertical-align: top;
-    backdrop-filter: blur(10px);
-    animation: slide-up 1s 0.1s;;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 1.0);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  animation: slide-up 1s;
+  overflow-x: auto;
+}
+
+#search-input {
+  width: min(360px, 100%);
+  margin-bottom: 10px;
+}
+
+.existing-patterns-container .department-table {
+  margin-top: 12px;
+  min-width: 760px;
+}
+
+.existing-patterns-container form {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.existing-patterns-container form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.existing-patterns-container form input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.existing-patterns-container #inbutt {
+  font-size: 15px;
+  padding: 5px 10px;
+}
+
+.existing-patterns-container #inbutt:hover {
+  font-size: 16px;
+}
+
+@media (max-width: 760px) {
+  .container,
+  .existing-patterns-container {
+    width: 95%;
   }
+}
+
+@media (max-width: 520px) {
+  #butt,
+  #inbutt {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+}
 
 .patterns-toggle-row {
   width: 100%;

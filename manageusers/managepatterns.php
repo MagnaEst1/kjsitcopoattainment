@@ -32,10 +32,10 @@ $showPatterns = (isset($_GET['show_patterns']) && $_GET['show_patterns'] === '1'
 </head>
 <div class="outer-container">
 <div class="container">
-<h1 id="title"><i class="fas fa-diagram-project"></i> Manage Patterns</h1>
-<p class="subtext">Create, edit, and organize question patterns with the same workflow as your other admin pages.</p>
+<h1><i class="fas fa-diagram-project"></i> Manage Patterns</h1>
+<p class="subtext">Create, edit, and organize question patterns.</p>
 
-<h2><i class="fas fa-circle-plus"></i> Add New Pattern</h2>
+<h1><i class="fas fa-circle-plus"></i> Add New Pattern</h1>
 <form method="POST" class="add-pattern-form">
     <label for="num_questions"><i class="fas fa-list-ol"></i> Number of Questions:</label>
     <input type="number" id="num_questions" name="num_questions"><br><br>
@@ -195,7 +195,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !isset($_POST["id"]) && isset($_POST
 
 $conn->close();
 ?>
+<?php if ($showPatterns) { ?>
 </div>
+<?php } ?>
 </div>
 </div>
 
