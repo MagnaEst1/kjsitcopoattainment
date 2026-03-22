@@ -79,7 +79,8 @@ echo "<option value=''>Select a year</option>";
 
 // Fetch distinct years based on selected department and semester
 $years_sql = "SELECT DISTINCT year FROM subjects 
-              WHERE department_id='$department_id' AND semester_id='$semester_id'";
+              WHERE department_id='$department_id' AND semester_id='$semester_id'
+              ORDER BY CAST(SUBSTRING_INDEX(year, '-', 1) AS UNSIGNED) ASC";
 $years_result = mysqli_query($con, $years_sql);
 
 // Loop through the years and create options

@@ -80,7 +80,8 @@ echo "<label for='year'><i class='fa-solid fa-layer-group'></i> Year</label>";
 echo "<select name='year' id='year' onchange='this.form.submit()'>";
 echo "<option value=''>Select a year</option>";
 $years_sql = "SELECT DISTINCT year FROM subjects 
-              WHERE department_id='$department_id' AND semester_id='$semester_id'";
+              WHERE department_id='$department_id' AND semester_id='$semester_id'
+              ORDER BY CAST(SUBSTRING_INDEX(year, '-', 1) AS UNSIGNED) ASC";
     $years_result = mysqli_query($con, $years_sql);
     while ($year = mysqli_fetch_array($years_result, MYSQLI_ASSOC)) {
         if($year["year"]!=NULL){

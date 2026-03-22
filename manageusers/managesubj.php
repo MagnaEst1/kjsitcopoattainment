@@ -135,6 +135,39 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
         backdrop-filter: blur(10px);
         animation: slide-up 1s;
     }
+    .filters-row {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+    .existing-subjects-filters {
+        width: min(920px, 100%);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+    .existing-subjects-filters .filter-block {
+        text-align: left;
+        min-width: 170px;
+    }
+    .existing-subjects-filters .filter-block label {
+        display: block;
+        margin-bottom: 4px;
+        font-weight: 700;
+        font-size: 15px;
+    }
+    .existing-subjects-filters .filter-block select {
+        width: 100%;
+    }
+    .filter-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
     #search-input {
         width: min(360px, 100%);
         margin-bottom: 10px;
@@ -269,8 +302,84 @@ echo "<div class='field-block'><label for='department_id'><i class='fas fa-build
     echo "</div>";
 
     if ($showSubjects) {
+        $filterDepartment = isset($_GET['filter_department']) ? (int)$_GET['filter_department'] : 0;
+        $filterSemester = isset($_GET['filter_semester']) ? (int)$_GET['filter_semester'] : 0;
+        $filterYear = isset($_GET['filter_year']) ? trim($_GET['filter_year']) : '';
+
+        $departmentFilterOptions = array();
+        $departmentFilterSql = "SELECT DISTINCT d.id, d.department_name
+                                FROM subjects s
+                                LEFT JOIN departments d ON s.department_id = d.id
+                                WHERE d.id IS NOT NULL
+                                ORDER BY d.department_name";
+        $departmentFilterResult = $conn->query($departmentFilterSql);
+        if ($departmentFilterResult) {
+            while ($departmentRow = $departmentFilterResult->fetch_assoc()) {
+                $departmentFilterOptions[] = $departmentRow;
+            }
+        }
+
+        $semesterFilterOptions = array();
+        $semesterFilterSql = "SELECT DISTINCT semester_id FROM subjects ORDER BY semester_id";
+        $semesterFilterResult = $conn->query($semesterFilterSql);
+        if ($semesterFilterResult) {
+            while ($semesterRow = $semesterFilterResult->fetch_assoc()) {
+                $semesterFilterOptions[] = $semesterRow['semester_id'];
+            }
+        }
+
+        $yearFilterOptions = array();
+        $yearFilterSql = "SELECT DISTINCT year FROM subjects
+                          WHERE year IS NOT NULL AND year <> ''
+                          ORDER BY CAST(SUBSTRING_INDEX(year, '-', 1) AS UNSIGNED) ASC";
+        $yearFilterResult = $conn->query($yearFilterSql);
+        if ($yearFilterResult) {
+            while ($yearRow = $yearFilterResult->fetch_assoc()) {
+                $yearFilterOptions[] = $yearRow['year'];
+            }
+        }
+
         echo "<div class='existing-subjects-container'>";
         echo "<h2>Existing Subjects</h2>";
+        echo "<div class='filters-row'>";
+        echo "<form method='GET' class='existing-subjects-filters'>";
+        echo "<input type='hidden' name='show_subjects' value='1'>";
+        echo "<div class='filter-block'>";
+        echo "<label for='filter_department'>Department</label>";
+        echo "<select name='filter_department' id='filter_department'>";
+        echo "<option value='0'>All Departments</option>";
+        foreach ($departmentFilterOptions as $departmentOption) {
+            $selected = ($filterDepartment === (int)$departmentOption['id']) ? " selected" : "";
+            echo "<option value='" . (int)$departmentOption['id'] . "'" . $selected . ">" . htmlspecialchars($departmentOption['department_name']) . "</option>";
+        }
+        echo "</select>";
+        echo "</div>";
+        echo "<div class='filter-block'>";
+        echo "<label for='filter_semester'>Semester</label>";
+        echo "<select name='filter_semester' id='filter_semester'>";
+        echo "<option value='0'>All Semesters</option>";
+        foreach ($semesterFilterOptions as $semesterOption) {
+            $selected = ($filterSemester === (int)$semesterOption) ? " selected" : "";
+            echo "<option value='" . (int)$semesterOption . "'" . $selected . ">" . (int)$semesterOption . "</option>";
+        }
+        echo "</select>";
+        echo "</div>";
+        echo "<div class='filter-block'>";
+        echo "<label for='filter_year'>Year</label>";
+        echo "<select name='filter_year' id='filter_year'>";
+        echo "<option value=''>All Years</option>";
+        foreach ($yearFilterOptions as $yearOption) {
+            $selected = ($filterYear === $yearOption) ? " selected" : "";
+            echo "<option value='" . htmlspecialchars($yearOption) . "'" . $selected . ">" . htmlspecialchars($yearOption) . "</option>";
+        }
+        echo "</select>";
+        echo "</div>";
+        echo "<div class='filter-actions'>";
+        echo "<button type='submit' id='butt'><i class='fas fa-filter'></i> Apply Filters</button>";
+        echo "<button type='button' id='butt' onclick=\"window.location.href='managesubj.php?show_subjects=1'\"><i class='fas fa-undo'></i> Clear</button>";
+        echo "</div>";
+        echo "</form>";
+        echo "</div>";
         echo "<input type='text' id='search-input' placeholder='Search'>";
         ?>
 <script>
@@ -299,6 +408,23 @@ echo "<div class='field-block'><label for='department_id'><i class='fas fa-build
         $sql = "SELECT s.subject_id, s.subject_name, d.department_name, s.semester_id, s.year 
 FROM subjects s 
 LEFT JOIN departments d ON s.department_id = d.id ";
+        $whereConditions = array();
+
+        if ($filterDepartment > 0) {
+            $whereConditions[] = "s.department_id = " . $filterDepartment;
+        }
+        if ($filterSemester > 0) {
+            $whereConditions[] = "s.semester_id = " . $filterSemester;
+        }
+        if ($filterYear !== '') {
+            $whereConditions[] = "s.year = '" . $conn->real_escape_string($filterYear) . "'";
+        }
+
+        if (!empty($whereConditions)) {
+            $sql .= " WHERE " . implode(" AND ", $whereConditions);
+        }
+
+        $sql .= " ORDER BY CAST(SUBSTRING_INDEX(s.year, '-', 1) AS UNSIGNED) ASC, s.semester_id ASC, s.subject_name ASC";
         $result = $conn->query($sql);
 
         echo "<table border='1' id=\"department-table\" >";
