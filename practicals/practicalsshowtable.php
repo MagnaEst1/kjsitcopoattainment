@@ -70,7 +70,6 @@ if ($result->num_rows > 0) {
 }
 
 echo "<br><br>";
-echo "<button onclick=\"location.href='../user_dashboard.php'\" id=\"butt\">Continue</button>";
 echo " ";
 echo "<button id=\"butt\" onclick=\"history.go(-1);\">Back</button>";
 echo "</div>";

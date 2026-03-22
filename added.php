@@ -48,6 +48,7 @@ echo "<head>
   margin-left: auto;
   margin-right: auto;
   max-width: 78%;
+  position: relative;
 }
 
 .archive-subtitle {
@@ -101,6 +102,31 @@ echo "<head>
   margin-right: 6px;
 }
 
+.archive-status {
+  margin: 10px 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.archive-status.success {
+  background: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #a5d6a7;
+}
+
+.archive-status.info {
+  background: #e3f2fd;
+  color: #0d47a1;
+  border: 1px solid #90caf9;
+}
+
+.archive-status.error {
+  background: #ffebee;
+  color: #b71c1c;
+  border: 1px solid #ef9a9a;
+}
+
 .action-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(200px, 1fr));
@@ -118,9 +144,79 @@ echo "<head>
   margin-right: 8px;
 }
 
+.archive-corner-holder {
+  position: relative;
+  height: 0;
+}
+
+.archive-corner-clear {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  background: #b71c1c;
+  border: none;
+  color: white;
+  height: 44px;
+  width: 44px;
+  padding: 0 12px;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: width 0.25s ease, background 0.2s ease;
+}
+
+.archive-corner-clear:hover,
+.archive-corner-clear:focus-visible {
+  width: 190px;
+  background: #8e1515;
+}
+
+.archive-corner-clear i {
+  flex: 0 0 auto;
+}
+
+.archive-corner-clear span {
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+  transition: max-width 0.25s ease, opacity 0.2s ease, margin-left 0.2s ease;
+}
+
+.archive-corner-clear:hover span,
+.archive-corner-clear:focus-visible span {
+  max-width: 130px;
+  opacity: 1;
+  margin-left: 8px;
+}
+
 @media only screen and (max-width: 900px) {
   .container {
     max-width: 95%;
+  }
+
+  .archive-corner-holder {
+    height: auto;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .archive-corner-clear {
+    position: static;
+    width: auto;
+    padding: 0 14px;
+  }
+
+  .archive-corner-clear span {
+    max-width: 130px;
+    opacity: 1;
+    margin-left: 8px;
   }
 
   .archive-filter select {
@@ -140,13 +236,28 @@ $stmt = $conn->prepare($sql);
 $stmt->bind_param("s", $_COOKIE["username"]);
 $stmt->execute();
 $result = $stmt->get_result();
+$hasArchiveData = $result->num_rows > 0;
 
 // Create a dropdown menu with the user data
 echo "<div class=\"container\">";
 
+$clearStatus = isset($_GET['clear_status']) ? $_GET['clear_status'] : '';
+if ($clearStatus === 'success') {
+  echo "<p class='archive-status success'><i class='fa-solid fa-circle-check'></i> All archive data has been cleared.</p>";
+} elseif ($clearStatus === 'empty') {
+  echo "<p class='archive-status info'><i class='fa-solid fa-circle-info'></i> No archive data found to clear.</p>";
+} elseif ($clearStatus === 'error') {
+  echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Could not clear archive data. Please try again.</p>";
+}
+
 echo "<h2 class=\"userdata\">Archives:</h2>";
 echo "<p class=\"archive-subtitle\"><i class='fa-solid fa-folder-open'></i> Select a saved record to view tables, download report, or continue editing.</p>";
-if ($result->num_rows > 0) {
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+  echo "<div class='archive-corner-holder'>";
+  echo "<a href='clear_all_archives.php?type=theory' class='archive-corner-clear' onclick=\"return confirm('This will permanently clear all your theory archive data. Continue?');\"><i class='fa-solid fa-trash-can'></i><span>Clear All Data</span></a>";
+  echo "</div>";
+}
+if ($hasArchiveData) {
 echo "<form method='post' class='archive-filter'>";
 echo "<select name='id' onchange='this.form.submit()'>";
 
@@ -207,7 +318,7 @@ else {
       
     }
     
-    echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\">Back to Dashboard</button>";
+    echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";
     echo "</div>";
     echo "<br><br>";
     

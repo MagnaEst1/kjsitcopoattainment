@@ -19,12 +19,220 @@
     // Check if user is admin or regular user
     $is_admin = isset($_SESSION['user_role']) && $_SESSION['user_role'] == 'admin';
     $current_username = $_COOKIE['username'];
-    ?>
     
-    <h1>Archives</h1>
-<head><link rel="stylesheet" type="text/css" href="SAT/prac.css"></head>
-<div class="op">
-<form method="post" id ='common-id-form' class="wsatform">
+    echo "<head>
+<link rel=\"stylesheet\" href=\"userdash.css\">
+<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">
+<style>
+.container {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 78%;
+  position: relative;
+}
+
+.archive-subtitle {
+  margin-top: -10px;
+  margin-bottom: 20px;
+  color: #5c5c5c;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.archive-filter {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.archive-filter select {
+  min-width: 380px;
+  max-width: 100%;
+  font-size: 1rem;
+  height: 44px;
+  padding: 0 12px;
+}
+
+.archive-filter .inbutt {
+  min-width: 145px;
+  margin-bottom: 0;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.archive-filter .inbutt i {
+  margin-right: 8px;
+}
+
+.archive-status {
+  margin: 10px 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.archive-status.success {
+  background: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #a5d6a7;
+}
+
+.archive-status.info {
+  background: #e3f2fd;
+  color: #0d47a1;
+  border: 1px solid #90caf9;
+}
+
+.archive-status.error {
+  background: #ffebee;
+  color: #b71c1c;
+  border: 1px solid #ef9a9a;
+}
+
+.archive-actions-title {
+  margin: 16px 0 8px;
+  color: #a50c22;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.action-grid .inbutt {
+  width: 100%;
+  margin: 0;
+  height: 44px;
+  font-size: 0.95rem;
+}
+
+.action-grid .inbutt i {
+  margin-right: 8px;
+}
+
+.archive-corner-holder {
+  position: relative;
+  height: 0;
+}
+
+.archive-corner-clear {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  background: #b71c1c;
+  border: none;
+  color: white;
+  height: 44px;
+  width: 44px;
+  padding: 0 12px;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: width 0.25s ease, background 0.2s ease;
+}
+
+.archive-corner-clear:hover,
+.archive-corner-clear:focus-visible {
+  width: 190px;
+  background: #8e1515;
+}
+
+.archive-corner-clear i {
+  flex: 0 0 auto;
+}
+
+.archive-corner-clear span {
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+  transition: max-width 0.25s ease, opacity 0.2s ease, margin-left 0.2s ease;
+}
+
+.archive-corner-clear:hover span,
+.archive-corner-clear:focus-visible span {
+  max-width: 130px;
+  opacity: 1;
+  margin-left: 8px;
+}
+
+@media only screen and (max-width: 900px) {
+  .container {
+    max-width: 95%;
+  }
+
+  .archive-corner-holder {
+    height: auto;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .archive-corner-clear {
+    position: static;
+    width: auto;
+    padding: 0 14px;
+  }
+
+  .archive-corner-clear span {
+    max-width: 130px;
+    opacity: 1;
+    margin-left: 8px;
+  }
+
+  .archive-filter select {
+    min-width: 100%;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>";
+
+$clearStatus = isset($_GET['clear_status']) ? $_GET['clear_status'] : '';
+if ($clearStatus === 'success') {
+  echo "<p class='archive-status success'><i class='fa-solid fa-circle-check'></i> All indirect archive data has been cleared.</p>";
+} elseif ($clearStatus === 'empty') {
+  echo "<p class='archive-status info'><i class='fa-solid fa-circle-info'></i> No indirect archive data found to clear.</p>";
+} elseif ($clearStatus === 'error') {
+  echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Could not clear indirect archive data. Please try again.</p>";
+}
+
+$removeStatus = isset($_GET['remove_status']) ? $_GET['remove_status'] : '';
+if ($removeStatus === 'success') {
+  echo "<p class='archive-status success'><i class='fa-solid fa-circle-check'></i> Archive record removed successfully.</p>";
+} elseif ($removeStatus === 'error') {
+  echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Could not remove archive record.</p>";
+}
+
+echo "<div class=\"container\">";
+echo "<h2 class=\"userdata\">Archives:</h2>";
+echo "<p class=\"archive-subtitle\"><i class='fa-solid fa-code-compare'></i> Select a saved record to view tables, download report, or continue editing.</p>";
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+  echo "<div class='archive-corner-holder'>";
+  echo "<a href='clear_all_archives.php?type=indirect' class='archive-corner-clear' onclick=\"return confirm('This will permanently clear all your indirect archive data. Continue?');\"><i class='fa-solid fa-trash-can'></i><span>Clear All Data</span></a>";
+  echo "</div>";
+}
+?>
+
+<form method="post" id ='common-id-form' class="archive-filter">
     <?php
     // Database connection settings
 $servername = "localhost";
@@ -69,9 +277,10 @@ $connysuser = new mysqli($servername, $username, $password, $dbname);
         $sql = "SELECT DISTINCT common_id, subject_id FROM indirect";
     }
     $result = $conn->query($sql);
+    $hasArchiveData = $result->num_rows > 0;
     $selectedCommonId = isset($_GET['common_id'])? $_GET['common_id'] : (isset($_POST['common_id'])? explode(',', $_POST['common_id'])[0] : '');
     // Populate the dropdown with unique values
-    if ($result->num_rows > 0) {?>
+    if ($hasArchiveData) {?>
       <select name="common_id" id="common_id" onchange="document.getElementById('common-id-form').submit()">
   <?php
       while($row = $result->fetch_assoc()) {
@@ -97,15 +306,15 @@ if ($subjectResult->num_rows > 0) {
     $year = 'Unknown Year';
 } }?></select>
 
-      <button id="butt" type="submit">Show Table</button><button type="button" id="butt" onclick="window.location.href='../user_dashboard.php'">Back to Dashboard</button><?php
+      <button id="butt" class="inbutt" type="submit"><i class='fa-solid fa-table-list'></i> Show Data</button>
+      </form>
+
+<?php
     } else {
-      echo "<p>No data available</p>";
+      echo "<p><i class='fa-regular fa-folder-open'></i> No archived data available.</p>";
     }
 
-
     ?>
-    
-</form>
 
 <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -130,7 +339,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 $result = $conn->query($sql);
 
 if ($result->num_rows > 0) {
-    echo "<h2>Indirect Table</h2>";
     echo "<table id='tab' border='1'>";
     echo "<th>CO</th><th>Attainment</th></tr>";
     while ($row = $result->fetch_assoc()) {
@@ -139,22 +347,23 @@ if ($result->num_rows > 0) {
         echo "<td>" . htmlspecialchars($row["levels"]) . "</td>";
         echo "</tr>";
     }
-    echo "</table><br>";
-} else {
-    echo "<p>No data found in 'indirect' table.</p>";
-}
-    ?>
-    <?php
-    echo "<button id=\"butt\" onclick='location.href=\"indirectpotablesavedata.php?view&common_id=" . $commonId . "\"'>Show PO table</button>";
-  } else {
-   // echo "No data available";
-  }
+    $poUrl = "indirectpotablesavedata.php?view&common_id=" . rawurlencode($commonId);
+    $removeUrl = "remove_archive_item.php?type=indirect&common_id=" . rawurlencode($commonId) . "&subject_id=" . rawurlencode($subject_id);
 
-$conn->close();
+    echo "</table>";
+    echo "<h3 class='archive-actions-title'><i class='fa-solid fa-screwdriver-wrench'></i> Actions</h3>";
+    echo "<div class='action-grid'>";
+    echo "<button class='inbutt' type='button' onclick='location.href=\"" . $poUrl . "\"'><i class='fa-solid fa-diagram-project'></i> Show PO Table</button>";
+    echo "<button class='inbutt' type='button' onclick=\"if(confirm('Remove this indirect archive record?')){location.href='" . $removeUrl . "';}\"><i class='fa-solid fa-trash'></i> Remove</button>";
+    echo "</div>";
+} else {
+    echo "<p><i class='fa-regular fa-folder-open'></i> No data found in 'indirect' table.</p>";
 }
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    ?>
-    <?php
+
+}
+
+echo "<button id=\"butt\" onclick=\"location.href='user_dashboard.php'\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";
+echo "</div>";
+echo "<br><br>";
   }
 ?>
-</div>
