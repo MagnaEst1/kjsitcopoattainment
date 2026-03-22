@@ -5,8 +5,6 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     header('Location: logout.php');
     exit;
 }else {
-  include 'header.php';
-
   $dbConn = mysqli_connect("localhost", "coporoot", "ouT5sHs4UbBAKG6", "coponew");
   if (!$dbConn) {
     die("Connection failed: " . mysqli_connect_error());
@@ -48,6 +46,8 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
       $departments[] = $deptRow;
     }
   }
+
+  include 'header.php';
 ?> 
 <html>
 <head>

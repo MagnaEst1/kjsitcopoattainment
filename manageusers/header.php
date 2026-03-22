@@ -11,7 +11,8 @@ $rootPrefix = $isManageusersContext ? '../' : '';
       @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 
 body {
-            font-family: "Fira Sans Condensed", sans-serif; margin: 0%;
+      font-family: "Fira Sans Condensed", sans-serif; margin: 0%;
+      padding-bottom: 120px;
         }
         .logos {
     display: flex;
@@ -193,6 +194,62 @@ body {
     height: 50px;
   }
 }
+
+.admin-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  background: #00397a;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  padding: 10px 16px;
+}
+
+.admin-footer-shell {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-footer-left img {
+  width: 140px;
+  height: auto;
+}
+
+.admin-footer-center {
+  text-align: center;
+  flex: 1;
+}
+
+.admin-footer-right {
+  text-align: right;
+}
+
+.admin-footer p {
+  margin: 2px 0;
+  font-size: 0.95rem;
+}
+
+@media only screen and (max-width: 900px) {
+  body {
+    padding-bottom: 170px;
+  }
+
+  .admin-footer-shell {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .admin-footer-right,
+  .admin-footer-center {
+    text-align: center;
+  }
+}
     </style>
 </head>
 <body>
@@ -279,6 +336,22 @@ body {
     <img class="somaiyatrust" src="<?php echo $adminPrefix; ?>somaiyatrust.svg" alt="Logo 2">
   </div>
 </nav>
+
+<footer class="admin-footer">
+  <div class="admin-footer-shell">
+    <div class="admin-footer-left">
+      <img src="<?php echo $rootPrefix; ?>kjsieit-logowhite.svg" alt="KJSIT Logo" />
+    </div>
+    <div class="admin-footer-center">
+      <p>Guided by:- Dr. Namrata Ansari, Dean Academics | Dr. Aarti Sahitya, Faculty COMPS</p>
+      <p>Project Made by:- Chaitanya Katkar Soham Kadam Nayan Dodia Bhavesh Khadke</p>
+    </div>
+    <div class="admin-footer-right">
+      <p>Department of EXTC and COMPS</p>
+      <p>&copy; Copyright 2024 All rights reserved.</p>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html> 

@@ -228,18 +228,18 @@ echo "<div class='field-block'><label for='department_id'><i class='fas fa-build
     for ($i = $yearsToShowBefore; $i > 0; $i--) {
         $year = $currentYear - $i;
         $formattedYear = $year . '-' . substr($year + 1, 2);
-        echo "<option value='$year'>$formattedYear</option>";
+        echo "<option value='$formattedYear'>$formattedYear</option>";
     }
     
     // Current year
     $formattedYear = $currentYear . '-' . substr($currentYear + 1, 2);
-    echo "<option value='$currentYear'>$formattedYear</option>";
+    echo "<option value='$formattedYear'>$formattedYear</option>";
     
     // Loop for the upcoming 2 years
     for ($i = 1; $i <= $yearsToShowAfter; $i++) {
         $year = $currentYear + $i;
         $formattedYear = $year . '-' . substr($year + 1, 2);
-        echo "<option value='$year'>$formattedYear</option>";
+        echo "<option value='$formattedYear'>$formattedYear</option>";
     }
     
     echo "</select></div>";
