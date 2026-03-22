@@ -424,7 +424,11 @@ LEFT JOIN departments d ON s.department_id = d.id ";
             $sql .= " WHERE " . implode(" AND ", $whereConditions);
         }
 
-        $sql .= " ORDER BY CAST(SUBSTRING_INDEX(s.year, '-', 1) AS UNSIGNED) ASC, s.semester_id ASC, s.subject_name ASC";
+        if (empty($whereConditions)) {
+            $sql .= " ORDER BY s.subject_id ASC";
+        } else {
+            $sql .= " ORDER BY CAST(SUBSTRING_INDEX(s.year, '-', 1) AS UNSIGNED) ASC, s.semester_id ASC, s.subject_name ASC";
+        }
         $result = $conn->query($sql);
 
         echo "<table border='1' id=\"department-table\" >";
