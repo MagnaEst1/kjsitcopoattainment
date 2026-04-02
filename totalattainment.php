@@ -267,7 +267,7 @@ $result = $stmt->get_result();
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
         echo "<div class='ta-item'>";
-        echo "<label><input type='checkbox' name='theory_common_id[]' value='" . $row["common_id"] . "' class='theory-checkbox'> " . $row["subject_name"] . " - " . $row["year"] . " - " .$row["common_id"]. " - " . $row["department_name"] . "</label>";
+        echo "<label><input type='checkbox' name='theory_common_id[]' value='" . $row["common_id"] . "' class='theory-checkbox'> " . $row["subject_name"] . " - " . $row["year"] . " - " . $row["department_name"] . "</label>";
         echo "</div>";
     }
 } else {
@@ -312,7 +312,7 @@ if ($result->num_rows > 0) {
             $subject = $subjectData['subject_name'];
             $year = $subjectData['year'];
             echo "<div class='ta-item'>";
-            echo "<label><input type='checkbox' name='practicals_common_id[]' value='" . $row["common_id"] . "' class='practical-checkbox'> " . $subject . " - " . $year . " - " . $row["common_id"] . "</label>";
+            echo "<label><input type='checkbox' name='practicals_common_id[]' value='" . $row["common_id"] . "' class='practical-checkbox'> " . $subject . " - " . $year  . "</label>";
             echo "</div>";
         }
     }
@@ -365,7 +365,7 @@ if ($result->num_rows > 0) {
             $subject = $subjectData['subject_name'];
             $year = $subjectData['year'];
             echo "<div class='ta-item'>";
-            echo "<label><input type='checkbox' name='sat_common_id[]' value='" . $row["common_id"] . "' class='sat-checkbox'> " . $subject . " - " . $year . " - " . $row["common_id"] . "</label>";
+            echo "<label><input type='checkbox' name='sat_common_id[]' value='" . $row["common_id"] . "' class='sat-checkbox'> " . $subject . " - " . $year .  "</label>";
             echo "</div>";
         }
     }
@@ -423,7 +423,7 @@ if ($result->num_rows > 0) {
             $subject = $subjectData['subject_name'];
             $year = $subjectData['year'];
                         echo "<div class='ta-item'>";
-            echo "<label><input type='checkbox' name='indirect_common_id[]' value='" . $row["common_id"] . "' class='indirect-checkbox'> " . $subject . " - " . $year . " - " . $row["common_id"] . "</label>";
+            echo "<label><input type='checkbox' name='indirect_common_id[]' value='" . $row["common_id"] . "' class='indirect-checkbox'> " . $subject . " - " . $year . "</label>";
             echo "</div>";
         }
     }

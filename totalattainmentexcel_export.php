@@ -53,13 +53,25 @@ function determineLevel($percentage, $upperRange, $lowerRange) {
     else return 1;
 }
 
-function applySheetBranding($worksheet, $sheetTitle, $themeColor, $logoPath, $lastColumn) {
+function applySheetBranding($worksheet, $sheetTitle, $themeColor, $logoPath, $lastColumn, $year = null, $department = null) {
     $worksheet->mergeCells("A1:{$lastColumn}1");
     $worksheet->mergeCells("A2:{$lastColumn}2");
-    $worksheet->setCellValue('A1', 'Attainment');
+    $worksheet->mergeCells("A3:{$lastColumn}3");
+    
+    // Add year and department to the title if provided
+    $titleRow1 = 'Attainment';
+    if ($year) {
+        $titleRow1 .= ' - ' . $year;
+    }
+    if ($department) {
+        $titleRow1 .= ' - ' . $department;
+    }
+    
+    $worksheet->setCellValue('A1', $titleRow1);
     $worksheet->setCellValue('A2', $sheetTitle);
+    $worksheet->setCellValue('A3', '');
 
-    $worksheet->getStyle("A1:{$lastColumn}2")->applyFromArray(array(
+    $worksheet->getStyle("A1:{$lastColumn}3")->applyFromArray(array(
         'font' => array(
             'bold' => true,
             'size' => 16,
@@ -77,6 +89,7 @@ function applySheetBranding($worksheet, $sheetTitle, $themeColor, $logoPath, $la
 
     $worksheet->getRowDimension(1)->setRowHeight(30);
     $worksheet->getRowDimension(2)->setRowHeight(22);
+    $worksheet->getRowDimension(3)->setRowHeight(1);
 
     if ($logoPath && file_exists($logoPath)) {
         $drawing = new Drawing();
@@ -268,16 +281,50 @@ function createAttainmentSheet($spreadsheet, $sheetName, $theory_ids, $practical
     $worksheet->setTitle($sheetName);
 
     $lastColumn = 'S';
-    $headerRow = 3;
-    $dataStartRow = 4;
-    $currentRow = $headerRow;
+    $headerRow = 4;
+    $dataStartRow = 5;
+    $currentRow = 3;
 
     global $reportName, $reportEmail;
     $logoPath = __DIR__ . DIRECTORY_SEPARATOR . 'kjsieit-logo.png';
     $themeColor = ($type === 'indirect') ? 'E6D7FF' : 'F8D7C1';
-    applySheetBranding($worksheet, $sheetName, $themeColor, $logoPath, $lastColumn);
+    
+    // Get year and department from first subject
+    $academicYear = null;
+    $department = null;
+    
+    if ($type === 'indirect' && !empty($theory_ids)) {
+        // For indirect, fetch from indirect table (coposave_data) joined with subjects from coponew
+        $first_common_id = trim($theory_ids[0]);
+        $sql = "SELECT s.year, d.department_name FROM indirect i 
+                LEFT JOIN coponew.subjects s ON i.subject_id = s.subject_id 
+                LEFT JOIN coponew.departments d ON s.department_id = d.id 
+                WHERE i.common_id = '$first_common_id' LIMIT 1";
+        $result = $conn->query($sql);
+        if ($result && $result->num_rows > 0) {
+            $row = $result->fetch_assoc();
+            $academicYear = $row['year'];
+            $department = $row['department_name'];
+        }
+    } elseif (!empty($theory_ids)) {
+        // For direct, fetch from user_data/subjects
+        $first_common_id = trim($theory_ids[0]);
+        $sql = "SELECT s.year, d.department_name FROM user_data u 
+                JOIN subjects s ON u.subject_id = s.subject_id 
+                LEFT JOIN departments d ON s.department_id = d.id 
+                WHERE u.common_id = '$first_common_id' LIMIT 1";
+        $result = $connsubj->query($sql);
+        if ($result && $result->num_rows > 0) {
+            $row = $result->fetch_assoc();
+            $academicYear = $row['year'];
+            $department = $row['department_name'];
+        }
+    }
+    
+    applySheetBranding($worksheet, $sheetName, $themeColor, $logoPath, $lastColumn, $academicYear, $department);
     
     // Header
+    $currentRow = $headerRow;
     $worksheet->setCellValue('A' . $currentRow, 'Semester');
     $worksheet->setCellValue('B' . $currentRow, 'Subject');
     $worksheet->setCellValue('C' . $currentRow, 'CO');
@@ -715,13 +762,32 @@ function createTotalAttainmentSheet($spreadsheet, $direct_ids, $indirect_ids, $c
     $worksheet->setTitle('Total Attainment');
 
     $lastColumn = 'S';
-    $headerRow = 3;
-    $dataStartRow = 4;
-    $currentRow = $headerRow;
+    $headerRow = 4;
+    $dataStartRow = 5;
+    $currentRow = 3;
 
     global $reportName, $reportEmail;
     $logoPath = __DIR__ . DIRECTORY_SEPARATOR . 'kjsieit-logo.png';
-    applySheetBranding($worksheet, 'Total Attainment', 'DDE7F3', $logoPath, $lastColumn);
+    
+    // Get year and department from first direct ID if available
+    $academicYear = null;
+    $department = null;
+    
+    if (!empty($direct_ids)) {
+        $first_common_id = trim($direct_ids[0]);
+        $sql = "SELECT s.year, d.department_name FROM user_data u 
+                JOIN subjects s ON u.subject_id = s.subject_id 
+                LEFT JOIN departments d ON s.department_id = d.id 
+                WHERE u.common_id = '$first_common_id' LIMIT 1";
+        $result = $connsubj->query($sql);
+        if ($result && $result->num_rows > 0) {
+            $row = $result->fetch_assoc();
+            $academicYear = $row['year'];
+            $department = $row['department_name'];
+        }
+    }
+    
+    applySheetBranding($worksheet, 'Total Attainment', 'DDE7F3', $logoPath, $lastColumn, $academicYear, $department);
     
     // Combine and match common_ids from direct and indirect
     $combined_data = array();
@@ -809,6 +875,7 @@ function createTotalAttainmentSheet($spreadsheet, $direct_ids, $indirect_ids, $c
     }
     
     // Create sheet header
+    $currentRow = $headerRow;
     $worksheet->setCellValue('A' . $currentRow, 'Semester');
     $worksheet->setCellValue('B' . $currentRow, 'Subject');
     $worksheet->setCellValue('C' . $currentRow, 'CO');
