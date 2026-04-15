@@ -42,7 +42,7 @@
 
         <label for="targetPercentage">Target Percentage:</label>
         <select id="targetPercentage" name="targetPercentage" onchange="storeInputValue('targetPercentage'); ">
-            <?php for ($i = 50; $i <= 100; $i += 10) : ?>
+            <?php for ($i = 35; $i <= 100; $i += 5) : ?>
                 <option value="<?php echo $i; ?>"><?php echo $i; ?>%</option>
             <?php endfor; ?>
         </select><br>
@@ -50,7 +50,7 @@
 
         <label for="upperRange">Upper Range:</label>
         <select id="upperRange" name="upperRange" onchange="storeInputValue('upperRange'); updateLowerRangeOptions(this.value, 'lowerRange');">
-            <?php for ($i = 60; $i <= 100; $i += 10) : ?>
+            <?php for ($i = 40; $i <= 100; $i += 5) : ?>
                 <option value="<?php echo $i; ?>"><?php echo $i; ?>%</option>
             <?php endfor; ?>
         </select><br>
@@ -75,7 +75,7 @@
    function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
     const lowerRangeSelect = document.getElementById(lowerRangeId);
     lowerRangeSelect.innerHTML = ''; // clear existing options
-    for (let j = 50; j < upperRangeValue; j += 10) {
+    for (let j = 35; j < upperRangeValue; j += 5) {
       const option = document.createElement('option');
       option.value = j;
       option.text = j +'%';

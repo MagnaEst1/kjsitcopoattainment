@@ -51,7 +51,7 @@ if (isset($_POST['pattern'])) {
       $html .= '<div class="q'.$i.'" id="targetqloup"><label for="targetValueQ'.$i.'">Target Value for Q'.$i.':</label><input type="hidden" name="num_qsub'. $i. '"value="'. $num_subq .'"><input type="hidden" name="max_marks_'. $i. '"value="'. $max_marks .'">
       <select name="targetValueQ'.$i.'" id="targetValueQ'.$i.'" required onchange="storeInputValue(\'targetValueQ'.$i.'\')" class="targetloupco">
         ';
-    for ($j = 50; $j <= 100; $j += 10) {
+    for ($j = 35; $j <= 100; $j += 5) {
       $html .= '<option value="'.$j.'">'.$j.'</option>';
     }
     $html .= '</select><div style="flex-basis: 100%; height: 1px; background-color: #ccc; margin: 20px 0;"></div>';
@@ -113,14 +113,14 @@ $html .= '</select>';
   $html .=  '<div style="flex-basis: 100%; height: 1px; background-color: #ccc; margin: 20px 0;"></div><label for="upperRangeQ'.$i.'">Upper Range:</label>
       <select name="upperRangeQ'.$i.'" id="upperRangeQ'.$i.'" required onchange="storeInputValue(\'upperRangeQ'.$i.'\'); updateLowerRangeOptions(this.value, \'lowerRangeQ' . $i. '\')" class="targetloupco">
         ';
-    for ($j = 60; $j <= 100; $j += 10) {
+    for ($j = 40; $j <= 100; $j += 5) {
       $html .= '<option value="'.$j.'">'.$j.'</option>';
     }
     $html .= '</select><br>
       <label for="lowerRangeQ'.$i.'">Lower Range:</label>
       <select name="lowerRangeQ'.$i.'" id="lowerRangeQ'.$i.'" required onchange="storeInputValue(\'lowerRangeQ'.$i.'\')" class="targetloupco">
         ';
-    for ($j = 50; $j <= 100; $j += 10) {
+    for ($j = 35; $j <= 100; $j += 5) {
       //$html .= '<option value="'.$j.'">'.$j.'</option>';
      // $html .= '<option value="50">50</option>';
    }

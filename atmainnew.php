@@ -84,7 +84,7 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
   <div class="q<?php echo $i;?>" id="targetqloup">
     <label for="targetValueQ<?php echo $i;?>"><?php echo $labels[$i-1]; ?>:</label>
     <select class="targetloupco" name="targetValueQ<?php echo $i;?>" id="targetValueQ<?php echo $i;?>" required onchange="storeInputValue('targetValueQ<?php echo $i;?>')">
-      <?php for ($j = 50; $j <= 100; $j += 10) {?>
+      <?php for ($j = 35; $j <= 100; $j += 5) {?>
         <option value="<?php echo $j;?>"><?php echo $j;?></option>
       <?php }?>
     </select><br>
@@ -129,7 +129,7 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
 
     <label for="upperRangeQ<?php echo $i;?>">Upper Range:</label>
     <select name="upperRangeQ<?php echo $i;?>" id="upperRangeQ<?php echo $i;?>" required onchange="storeInputValue('upperRangeQ<?php echo $i;?>'); updateLowerRangeOptions(this.value, 'lowerRangeQ<?php echo $i;?>')" class="targetloupco">
-      <?php for ($j = 60; $j <= 100; $j += 10) {?>
+      <?php for ($j = 40; $j <= 100; $j += 5) {?>
         <option value="<?php echo $j;?>"><?php echo $j;?></option>
       <?php }?>
     </select><br>
@@ -150,7 +150,7 @@ for ($i = 1; $i <= $num_questions; $i++) {?>
        function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
     const lowerRangeSelect = document.getElementById(lowerRangeId);
     lowerRangeSelect.innerHTML = ''; // clear existing options
-    for (let j = 50; j < upperRangeValue; j += 10) {
+    for (let j = 35; j < upperRangeValue; j += 5) {
       const option = document.createElement('option');
       option.value = j;
       option.text = j;

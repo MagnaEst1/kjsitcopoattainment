@@ -111,19 +111,19 @@ if (!$conn) {
     <input type="number" id="totalmarks" name="totalmarks" required value="20"><br>
     <label for="target_value">Enter the target value:</label>
     <select name="target_value" id="target_value" required onchange="storeInputValue('target_value')">
-    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
+    <?php for ($i = 35; $i <= 100; $i+=5) { ?>
       <option id="option" value="<?php echo $i; ?>"><?php echo $i; ?></option>
     <?php } ?></select><br>
     <label for="upper_range">Enter the upper range:</label>
     
     <select name="upper_range" id="upper_range" required onchange="storeInputValue('upper_range')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+  <?php for ($i = 40; $i <= 100; $i += 5) { ?>
     <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
   <?php } ?>
 </select><br>
 <label for="lower_range">Enter the lower range:</label>
     <select name="lower_range" id="lower_range" required onchange="storeInputValue('lower_range')">
-  <?php for ($i = 50; $i <= 100; $i += 10) { ?>
+  <?php for ($i = 35; $i <= 100; $i += 5) { ?>
     <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
   <?php } ?>
 </select><br></body><br>

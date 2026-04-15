@@ -64,7 +64,7 @@ if (isset($_COOKIE['pattern'])&& $_COOKIE['pattern']!='Pattern 0') {?>
 function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
     const lowerRangeSelect = document.getElementById(lowerRangeId);
     lowerRangeSelect.innerHTML = ''; // clear existing options
-    for (let j = 50; j < upperRangeValue; j += 10) {
+    for (let j = 35; j < upperRangeValue; j += 5) {
       const option = document.createElement('option');
       option.value = j;
       option.text = j;

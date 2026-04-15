@@ -103,17 +103,17 @@ $common_id =$_COOKIE['common_id'];
     
     <label for="target_value">Enter target value:</label>
     <select name="target_value" id="target_value" required onchange="storeInputValue('target_value')">
-    <?php for ($i = 50; $i <= 100; $i+=10) { ?>
+    <?php for ($i = 35; $i <= 100; $i+=5) { ?>
       <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
     <?php } ?></select><br>
     <label for="upper_range">Enter upper range:</label>
     <select name="upper_range" id="upper_range" required onchange="storeInputValue('upper_range'); updateLowerRangeOptions(this.value, 'lower_range')">
-    <?php for ($i = 60; $i <= 100; $i += 10) { ?>
+    <?php for ($i = 40; $i <= 100; $i += 5) { ?>
     <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
   <?php } ?>
 </select><br><label for="lower_range">Enter lower range:</label>
     <select name="lower_range" id="lower_range" required onchange="storeInputValue('lower_range')">
- <!--- <?php //for ($i = 50; $i <= 100; $i += 10) { ?>
+ <!--- <?php //for ($i = 35; $i <= 100; $i += 5) { ?>
     <option value="<?php //echo $i; ?>"><?php //echo $i; ?></option>
   <?php //} ?>--->
 </select><br><br>
@@ -128,7 +128,7 @@ $common_id =$_COOKIE['common_id'];
      function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
     const lowerRangeSelect = document.getElementById(lowerRangeId);
     lowerRangeSelect.innerHTML = ''; // clear existing options
-    for (let j = 50; j < upperRangeValue; j += 10) {
+    for (let j = 35; j < upperRangeValue; j += 5) {
       const option = document.createElement('option');
       option.value = j;
       option.text = j;

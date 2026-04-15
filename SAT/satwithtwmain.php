@@ -31,7 +31,7 @@
 
         <label for="targetPercentage">Target Percentage:</label>
         <select id="targetPercentage" name="targetPercentage">
-            <?php for ($i = 50; $i <= 100; $i += 10) : ?>
+            <?php for ($i = 35; $i <= 100; $i += 5) : ?>
                 <option value="<?php echo $i; ?>"><?php echo $i; ?>%</option>
             <?php endfor; ?>
         </select>
@@ -39,14 +39,14 @@
 
         <label for="upperRange">Upper Range:</label>
         <select id="upperRange" name="upperRange">
-            <?php for ($i = 50; $i <= 100; $i += 10) : ?>
+            <?php for ($i = 40; $i <= 100; $i += 5) : ?>
                 <option value="<?php echo $i; ?>"><?php echo $i; ?>%</option>
             <?php endfor; ?>
         </select>
         
         <label for="lowerRange">Lower Range:</label>
         <select id="lowerRange" name="lowerRange">
-            <?php for ($i = 50; $i <= 100; $i += 10) : ?>
+            <?php for ($i = 35; $i <= 100; $i += 5) : ?>
                 <option value="<?php echo $i; ?>"><?php echo $i; ?>%</option>
             <?php endfor; ?>
         </select>

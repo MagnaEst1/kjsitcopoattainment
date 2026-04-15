@@ -36,7 +36,7 @@ if (isset($_POST['pattern'])) {
       <label for="targetValueQ'.$i.'">'.$labels[$i-1].':</label>
       <select name="targetValueQ'.$i.'" id="targetValueQ'.$i.'" required onchange="storeInputValue(\'targetValueQ'.$i.'\')" class="targetloupco">
         ';
-    for ($j = 50; $j <= 100; $j += 10) {
+    for ($j = 35; $j <= 100; $j += 5) {
       $html .= '<option value="'.$j.'">'.$j.'</option>';
     }
     $html .= '</select><br>
@@ -114,7 +114,7 @@ if (isset($_POST['pattern'])) {
       <label for="upperRangeQ'.$i.'">Upper Range:</label>
       <select name="upperRangeQ'.$i.'" id="upperRangeQ'.$i.'" required onchange="storeInputValue(\'upperRangeQ'.$i.'\'); updateLowerRangeOptions(this.value, \'lowerRangeQ' . $i. '\')" class="targetloupco">
         ';
-    for ($j = 60; $j <= 100; $j += 10) {
+    for ($j = 40; $j <= 100; $j += 5) {
       $html .= '<option value="'.$j.'">'.$j.'</option>';
     }
     $html .= '</select><br>
