@@ -12,7 +12,7 @@
 }
 
 
-  else{$dashboard = 'Theory';include 'eseheader.php';
+  else{include 'eseheader.php';
     ?>
  <head> <link rel="stylesheet" type="text/css" href="potable.css"></head><style>body{padding: 0;}</style><style>
   #potable {

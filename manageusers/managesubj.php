@@ -180,8 +180,18 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
         $department_id = $_POST["department_id"];
         $semester_id = $_POST["semester_id"];
         $year= $_POST["year"];
-        // Insert subject into the database
-        $sql = "INSERT INTO subjects (subject_name, department_id, semester_id,year) VALUES ('$subject_name', '$department_id', '$semester_id','$year')";
+        $type= $_POST["type"] ?? 'theory';
+        
+        // Determine the correct table based on type
+        $table = 'subjects';
+        if ($type === 'practicals') {
+            $table = 'subjectspracticals';
+        } elseif ($type === 'sat') {
+            $table = 'subjectssat';
+        }
+        
+        // Insert subject into the correct database table
+        $sql = "INSERT INTO $table (subject_name, department_id, semester_id, year) VALUES ('$subject_name', '$department_id', '$semester_id','$year')";
 
         if ($conn->query($sql) === TRUE) {
             
@@ -196,9 +206,10 @@ if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in'] || $_SESSION['user
     // Handle remove subject request
     if (isset($_POST["remove_subject"])) {
         $subject_id = $_POST["subject_id"];
+        $table = isset($_POST["subject_table"]) ? $_POST["subject_table"] : 'subjects';
 
-        // Delete subject from the database
-        $sql = "DELETE FROM subjects WHERE subject_id = '$subject_id'";
+        // Delete subject from the correct table
+        $sql = "DELETE FROM $table WHERE subject_id = '$subject_id'";
 
         if ($conn->query($sql) === TRUE) {
             
@@ -277,6 +288,12 @@ echo "<div class='field-block'><label for='department_id'><i class='fas fa-build
     
     echo "</select></div>";
     
+    echo "<div class='field-block'><label for='type'><i class='fas fa-tag'></i> Type</label><select name='type' id='type' required>";
+    echo "<option value='theory'>Theory</option>";
+    echo "<option value='practicals'>Practicals</option>";
+    echo "<option value='sat'>SAT</option>";
+    echo "</select></div>";
+    
     echo "<button type='submit' name='add_subject' id='butt'>
         <i class='fas fa-plus'></i> Add
       </button>";
@@ -311,7 +328,17 @@ echo "<div class='field-block'><label for='department_id'><i class='fas fa-build
                                 FROM subjects s
                                 LEFT JOIN departments d ON s.department_id = d.id
                                 WHERE d.id IS NOT NULL
-                                ORDER BY d.department_name";
+                                UNION
+                                SELECT DISTINCT d.id, d.department_name
+                                FROM subjectspracticals sp
+                                LEFT JOIN departments d ON sp.department_id = d.id
+                                WHERE d.id IS NOT NULL
+                                UNION
+                                SELECT DISTINCT d.id, d.department_name
+                                FROM subjectssat ss
+                                LEFT JOIN departments d ON ss.department_id = d.id
+                                WHERE d.id IS NOT NULL
+                                ORDER BY department_name";
         $departmentFilterResult = $conn->query($departmentFilterSql);
         if ($departmentFilterResult) {
             while ($departmentRow = $departmentFilterResult->fetch_assoc()) {
@@ -320,7 +347,12 @@ echo "<div class='field-block'><label for='department_id'><i class='fas fa-build
         }
 
         $semesterFilterOptions = array();
-        $semesterFilterSql = "SELECT DISTINCT semester_id FROM subjects ORDER BY semester_id";
+        $semesterFilterSql = "(SELECT DISTINCT semester_id FROM subjects)
+                                UNION
+                                (SELECT DISTINCT semester_id FROM subjectspracticals)
+                                UNION
+                                (SELECT DISTINCT semester_id FROM subjectssat)
+                                ORDER BY semester_id";
         $semesterFilterResult = $conn->query($semesterFilterSql);
         if ($semesterFilterResult) {
             while ($semesterRow = $semesterFilterResult->fetch_assoc()) {
@@ -329,8 +361,11 @@ echo "<div class='field-block'><label for='department_id'><i class='fas fa-build
         }
 
         $yearFilterOptions = array();
-        $yearFilterSql = "SELECT DISTINCT year FROM subjects
-                          WHERE year IS NOT NULL AND year <> ''
+        $yearFilterSql = "(SELECT DISTINCT year FROM subjects WHERE year IS NOT NULL AND year <> '')
+                          UNION
+                          (SELECT DISTINCT year FROM subjectspracticals WHERE year IS NOT NULL AND year <> '')
+                          UNION
+                          (SELECT DISTINCT year FROM subjectssat WHERE year IS NOT NULL AND year <> '')
                           ORDER BY CAST(SUBSTRING_INDEX(year, '-', 1) AS UNSIGNED) ASC";
         $yearFilterResult = $conn->query($yearFilterSql);
         if ($yearFilterResult) {
@@ -404,20 +439,31 @@ echo "<div class='field-block'><label for='department_id'><i class='fas fa-build
     }
 </script>
 <?php
-        // Retrieve subjects from the database only when requested.
-        $sql = "SELECT s.subject_id, s.subject_name, d.department_name, s.semester_id, s.year 
-FROM subjects s 
-LEFT JOIN departments d ON s.department_id = d.id ";
+        // Retrieve subjects from all three tables (theory, practicals, sat)
+        // Wrap UNION in subquery so WHERE filters apply to all combined results
+        $sql = "SELECT * FROM (
+            SELECT s.subject_id, s.subject_name, d.department_name, s.semester_id, s.year, 'theory' as type, 'subjects' as table_name
+            FROM subjects s 
+            LEFT JOIN departments d ON s.department_id = d.id 
+            UNION ALL
+            SELECT sp.subject_id, sp.subject_name, d.department_name, sp.semester_id, sp.year, 'practicals' as type, 'subjectspracticals' as table_name
+            FROM subjectspracticals sp
+            LEFT JOIN departments d ON sp.department_id = d.id
+            UNION ALL
+            SELECT ss.subject_id, ss.subject_name, d.department_name, ss.semester_id, ss.year, 'sat' as type, 'subjectssat' as table_name
+            FROM subjectssat ss
+            LEFT JOIN departments d ON ss.department_id = d.id 
+        ) combined_subjects ";
         $whereConditions = array();
 
         if ($filterDepartment > 0) {
-            $whereConditions[] = "s.department_id = " . $filterDepartment;
+            $whereConditions[] = "d.id = " . $filterDepartment;
         }
         if ($filterSemester > 0) {
-            $whereConditions[] = "s.semester_id = " . $filterSemester;
+            $whereConditions[] = "semester_id = " . $filterSemester;
         }
         if ($filterYear !== '') {
-            $whereConditions[] = "s.year = '" . $conn->real_escape_string($filterYear) . "'";
+            $whereConditions[] = "year = '" . $conn->real_escape_string($filterYear) . "'";
         }
 
         if (!empty($whereConditions)) {
@@ -425,14 +471,14 @@ LEFT JOIN departments d ON s.department_id = d.id ";
         }
 
         if (empty($whereConditions)) {
-            $sql .= " ORDER BY s.subject_id ASC";
+            $sql .= " ORDER BY subject_id ASC";
         } else {
-            $sql .= " ORDER BY CAST(SUBSTRING_INDEX(s.year, '-', 1) AS UNSIGNED) ASC, s.semester_id ASC, s.subject_name ASC";
+            $sql .= " ORDER BY CAST(SUBSTRING_INDEX(year, '-', 1) AS UNSIGNED) ASC, semester_id ASC, subject_name ASC";
         }
         $result = $conn->query($sql);
 
         echo "<table border='1' id=\"department-table\" >";
-        echo "<tr><th>Subject ID</th><th>Subject Name</th><th>Department</th><th>Semester</th><th>Year</th><th>Actions</th></tr>";
+        echo "<tr><th>Subject ID</th><th>Subject Name</th><th>Department</th><th>Semester</th><th>Year</th><th>Type</th><th>Actions</th></tr>";
 
         if ($result->num_rows > 0) {
             // Output data of each row
@@ -443,11 +489,14 @@ LEFT JOIN departments d ON s.department_id = d.id ";
                 echo "<td>" . $row["department_name"] . "</td>";
                 echo "<td>" . $row["semester_id"] . "</td>";
                 echo "<td>" . $row["year"] . "</td>";
+                echo "<td>" . htmlspecialchars($row["type"] ?? 'theory') . "</td>";
                 echo "<td>";
                 echo "<form method='POST'>";
                 echo "<input type='hidden' name='subject_id' value='" . $row["subject_id"] . "'>";
+                echo "<input type='hidden' name='subject_table' value='" . htmlspecialchars($row["table_name"]) . "'>";
                 echo "<form method='POST' style='display:inline;'>";
                 echo "<input type='hidden' name='subject_id' value='" . $row["subject_id"] . "'>";
+                echo "<input type='hidden' name='subject_table' value='" . htmlspecialchars($row["table_name"]) . "'>";
                 echo "<button type='submit' name='remove_subject' id='butt' style='background-color: #e74c3c; color:white; border:none; padding: 5px 10px; cursor:pointer;'>
         <i class='fas fa-trash'></i> Remove
       </button>";
@@ -457,7 +506,7 @@ LEFT JOIN departments d ON s.department_id = d.id ";
                 echo "</tr>";
             }
         } else {
-            echo "<tr><td colspan='6'>No subjects found.</td></tr>";
+            echo "<tr><td colspan='7'>No subjects found.</td></tr>";
         }
         echo "</table>";
         echo "</div>";

@@ -1,8 +1,3 @@
-<script> if (window.history.replaceState) {
-    window.history.replaceState(null, '', window.location.href);
-}
-</script>
-
 <?php
   session_start();// Check if the user is logged in
   
@@ -12,10 +7,67 @@
       exit;
 }
 
+  if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['ajax']) && $_GET['ajax'] === '1') {
+      $commonid = $_GET['commonid'] ?? '';
+      $username = $_COOKIE['username'] ?? '';
+
+      header('Content-Type: application/json');
+
+      if ($commonid === '' || $username === '') {
+          echo json_encode(array('success' => false, 'message' => 'Missing session details.'));
+          exit;
+      }
+
+      $servername = "localhost";
+      $dbUsername = "coporoot";
+      $password = "ouT5sHs4UbBAKG6";
+      $dbname = "coposave_data";
+
+      $saveConn = new mysqli($servername, $dbUsername, $password, $dbname);
+      if ($saveConn->connect_error) {
+          echo json_encode(array('success' => false, 'message' => 'Connection failed'));
+          exit;
+      }
+
+      $data = array();
+      for ($i = 1; $i <= 6; $i++) {
+          $data["CO$i"] = array(
+              "PrevYrAttainment" => $_POST["PrevYrAttainment$i"],
+              "CurrentAttainment" => $_POST["CurrentAttainment$i"],
+              "Reason" => $_POST["Reason$i"]
+          );
+      }
+
+      $sql = "INSERT INTO attainment_data (commonid, username, co, prevyr_attainment, current_attainment, reason) VALUES ";
+      $values = array();
+      foreach ($data as $co => $row) {
+          $values[] = "('$commonid', '$username', '$co', '{$row['PrevYrAttainment']}', '{$row['CurrentAttainment']}', '{$row['Reason']}')";
+      }
+      $sql .= implode(", ", $values);
+      $sql .= " ON DUPLICATE KEY UPDATE username = VALUES(username), prevyr_attainment = VALUES(prevyr_attainment), current_attainment = VALUES(current_attainment), reason = VALUES(reason)";
+
+      if ($saveConn->query($sql)) {
+          echo json_encode(array(
+              'success' => true,
+              'next' => 'potable.php?commonid=' . rawurlencode($commonid)
+          ));
+      } else {
+          echo json_encode(array('success' => false, 'message' => 'Save failed.'));
+      }
+      $saveConn->close();
+      exit;
+  }
+
 
   else{
-    $dashboard = 'Theory';include 'eseheader.php';
+    include 'eseheader.php';
 // Check if the commonid is set in the GET request
+    $showTable = false;
+    $pageMessage = '';
+    $savedData = array();
+    $currentYrAttainment = array();
+    $data = array();
+
 if (isset($_GET['commonid'])) {
     $commonid = $_GET['commonid'];
 
@@ -41,29 +93,37 @@ if (isset($_GET['commonid'])) {
 
     // Check if there are any results
     if ($result->num_rows > 0) {
+        $showTable = true;
         // Initialize an empty array to store the CurrentYr attainment
-        $currentYrAttainment = array();
-
         // Loop through the results and store the CurrentYr attainment in the array
         while($row = $result->fetch_assoc()) {
             $currentYrAttainment[$row["CO"]] = $row["CurrentYr"];
         }
+    }
 
-        // Close the connection
-        
-    } else {
-        echo "No results found";
-        $currentYrAttainment = array();
-        for ($i = 1; $i <= 6; $i++) {
-            $currentYrAttainment["CO$i"] = 0;
+    if ($showTable) {
+        $savedSql = "SELECT co, prevyr_attainment, reason FROM attainment_data WHERE commonid = '$commonid'";
+        $savedResult = $conn->query($savedSql);
+
+        if ($savedResult && $savedResult->num_rows > 0) {
+            while ($savedRow = $savedResult->fetch_assoc()) {
+                $savedData[$savedRow["co"]] = array(
+                    "PrevYrAttainment" => $savedRow["prevyr_attainment"],
+                    "Reason" => $savedRow["reason"]
+                );
+            }
         }
+
+        for ($i = 1; $i <= 6; $i++) {
+            if (!isset($currentYrAttainment["CO$i"])) {
+                $currentYrAttainment["CO$i"] = 0;
+            }
+        }
+    } else {
+        $pageMessage = "No Attainment is calculated before filling the closure table.";
     }
 } else {
-    echo "Commonid is not set";
-    $currentYrAttainment = array();
-    for ($i = 1; $i <= 6; $i++) {
-        $currentYrAttainment["CO$i"] = 0;
-    }
+    $pageMessage = "Commonid is not set";
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -88,10 +148,10 @@ foreach ($data as $co => $row) {
     $values[] = "('$commonid', '$username', '$co', '{$row['PrevYrAttainment']}', '{$row['CurrentAttainment']}', '{$row['Reason']}')";
 }
 $sql .= implode(", ", $values);
-$sql .= " ON DUPLICATE KEY UPDATE prevyr_attainment = VALUES(prevyr_attainment), reason = VALUES(reason)";
+$sql .= " ON DUPLICATE KEY UPDATE username = VALUES(username), prevyr_attainment = VALUES(prevyr_attainment), current_attainment = VALUES(current_attainment), reason = VALUES(reason)";
 $conn->query($sql);
 
-echo "<script>window.location.href='theoryclosurelpsavedata.php?commonid=$commonid';</script>";
+    echo "<script>window.location.href='theoryclosurelpsavedata.php?commonid=$commonid';</script>";
 exit;
 
 }
@@ -112,10 +172,16 @@ $conn->close();
 
    </style><style>body{padding: 0;}</style>
 <body>
+    <script>
+    if (window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.href);
+    }
+    </script>
+    <?php if ($showTable) { ?>
     <h1>Theory Closure Table</h1>
     <div  class="op">
 
-           <form method="post">
+           <form method="post" id="closureForm">
         <table class="tab">
             <tr>
                 <th>CO</th>
@@ -126,9 +192,9 @@ $conn->close();
             <?php for ($i = 1; $i <= 6; $i++) { ?>
             <tr>
                 <td>CO<?= $i ?></td>
-                <td><input type="number" min="0" max="3" step="0.01" name="PrevYrAttainment<?= $i ?>" value="<?php if (isset($data["CO$i"])) echo $data["CO$i"]['PrevYrAttainment']; ?>"></td>
-                <td><input class="attnew" type="number" min="0" max="3" step="0.01" name="CurrentAttainment<?= $i ?>" style="background-color: #f0f0f0;" value="<?php echo number_format($currentYrAttainment["CO$i"], 2); ?>"></td>
-                <td><input type="text" name="Reason<?= $i ?>" value="<?php if (isset($data["CO$i"])) echo $data["CO$i"]['Reason']; ?>"></td>
+                <td><input type="number" min="0" max="3" step="0.01" name="PrevYrAttainment<?= $i ?>" value="<?php echo htmlspecialchars($savedData["CO$i"]["PrevYrAttainment"] ?? ''); ?>"></td>
+                <td><input class="attnew" type="number" min="0" max="3" step="0.01" name="CurrentAttainment<?= $i ?>" style="background-color: #f0f0f0;" value="<?php echo number_format((float)($currentYrAttainment["CO$i"] ?? 0), 2); ?>"></td>
+                <td><input type="text" name="Reason<?= $i ?>" value="<?php echo htmlspecialchars($savedData["CO$i"]["Reason"] ?? ''); ?>"></td>
             </tr>
             <?php } ?>
         </table>
@@ -145,6 +211,33 @@ inputs.forEach(input => {
     e.preventDefault();
   });
 });
+
+const closureForm = document.getElementById('closureForm');
+if (closureForm) {
+    closureForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const formData = new FormData(closureForm);
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', 'theoryclosurelp.php?commonid=<?php echo rawurlencode($commonid ?? ''); ?>&ajax=1', true);
+        xhr.onload = function() {
+            if (xhr.status === 200) {
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    if (response.success && response.next) {
+                        window.location.href = response.next;
+                    } else {
+                        alert(response.message || 'Could not save closure data.');
+                    }
+                } catch (error) {
+                    alert('Could not save closure data.');
+                }
+            } else {
+                alert('Request failed. Returned status of ' + xhr.status);
+            }
+        };
+        xhr.send(formData);
+    });
+}
 </script>
                <?php if (!empty($data)) {
     /*<h2>Submitted Data:</h2>
@@ -164,7 +257,7 @@ inputs.forEach(input => {
         </tr>?>
         <?php }
     </table>*/ ?>
-    <?php }} ?>
+    <?php } ?>
     <?php if (isset($_GET['t'])) {
         ?>
     <script>
@@ -185,6 +278,13 @@ inputs.forEach(input => {
         <?php
     }?>
     </div>
+    <?php } else { ?>
+        <h1>Theory Closure Table</h1>
+        <div class="op">
+            <p><?php echo htmlspecialchars($pageMessage); ?></p>
+            <button id="butt" onclick='window.history.go(-1)'>Back</button>
+        </div>
+    <?php } ?>
    
     </body>
 
@@ -194,3 +294,5 @@ inputs.forEach(input => {
 <?php
 include 'esefooter.php';
 ?>
+
+<?php } ?>

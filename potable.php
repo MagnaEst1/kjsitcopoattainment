@@ -13,7 +13,93 @@
 
 
   else{
-    $dashboard = 'Theory';include 'eseheader.php';
+    include 'eseheader.php';
+
+  $showTable = false;
+  $pageMessage = '';
+  $existingData = array();
+  $commonid = $_GET['commonid'] ?? '';
+
+  $db_host = 'localhost';
+  $db_username = 'coporoot';
+  $db_password = 'ouT5sHs4UbBAKG6';
+  $db_name = 'coposave_data';
+
+  $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
+  if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+  }
+
+  if ($commonid === '') {
+    $pageMessage = 'Commonid is not set';
+  } else {
+    $sourceSql = "SELECT CO FROM coattainment WHERE commonid = '$commonid' AND CO IN ('CO1', 'CO2', 'CO3', 'CO4', 'CO5', 'CO6')";
+    $sourceResult = $conn->query($sourceSql);
+
+    if ($sourceResult && $sourceResult->num_rows > 0) {
+      $showTable = true;
+    } else {
+      $pageMessage = 'No Attainment is calculated before filling the PO table.';
+    }
+  }
+
+  if ($showTable && isset($_POST['submit'])) {
+    for ($j = 1; $j <= 6; $j++) {
+      $co = "CO$j";
+      $po1 = $_POST["po$j"][0];
+      $po2 = $_POST["po$j"][1];
+      $po3 = $_POST["po$j"][2];
+      $po4 = $_POST["po$j"][3];
+      $po5 = $_POST["po$j"][4];
+      $po6 = $_POST["po$j"][5];
+      $po7 = $_POST["po$j"][6];
+      $po8 = $_POST["po$j"][7];
+      $po9 = $_POST["po$j"][8];
+      $po10 = $_POST["po$j"][9];
+      $po11 = $_POST["po$j"][10];
+      $po12 = $_POST["po$j"][11];
+      $pso1 = $_POST["pso$j"][0];
+      $pso2 = $_POST["pso$j"][1];
+      $pso3 = $_POST["pso$j"][2];
+      $sum = $_POST["sum$j"];
+
+      $query = "INSERT INTO co_pso_data (commonid, co, po1, po2, po3, po4, po5, po6, po7, po8, po9, po10, po11, po12, pso1, pso2, pso3, sum)
+            VALUES ('$commonid', '$co', '$po1', '$po2', '$po3', '$po4', '$po5', '$po6', '$po7', '$po8', '$po9', '$po10', '$po11', '$po12', '$pso1', '$pso2', '$pso3', '$sum')
+            ON DUPLICATE KEY UPDATE
+            po1 = '$po1',
+            po2 = '$po2',
+            po3 = '$po3',
+            po4 = '$po4',
+            po5 = '$po5',
+            po6 = '$po6',
+            po7 = '$po7',
+            po8 = '$po8',
+            po9 = '$po9',
+            po10 = '$po10',
+            po11 = '$po11',
+            po12 = '$po12',
+            pso1 = '$pso1',
+            pso2 = '$pso2',
+            pso3 = '$pso3',
+            sum = '$sum'";
+      $conn->query($query);
+    }
+
+    echo "<script>window.location.href='potablesavedata.php?common_id=$commonid';</script>";
+    exit;
+  }
+
+  if ($showTable) {
+    $savedQuery = "SELECT * FROM co_pso_data WHERE commonid = '$commonid'";
+    $savedResult = $conn->query($savedQuery);
+    if ($savedResult && $savedResult->num_rows > 0) {
+      while ($savedRow = $savedResult->fetch_assoc()) {
+        $existingData[$savedRow['co']] = $savedRow;
+      }
+    }
+  }
+
+  $conn->close();
     ?>
     <head> <link rel="stylesheet" type="text/css" href="potable.css"><style>body{padding: 0;}</style></head>
     <style>
@@ -34,7 +120,9 @@
   -webkit-appearance: none;
   margin: 0;
 }
-</style><h1>PO Table</h1>
+</style>
+<?php if ($showTable) { ?>
+<h1>PO Table</h1>
 <div class="op">
 <form method="post" id="potableform" onsubmit="return validateChecksums()">
 <table border="1" id="potable" class="tab">
@@ -51,15 +139,16 @@
   <?php
   $sumArray = array_fill(0, 15, 0); // Initialize an array to store the sum
   for ($j = 1; $j <= 6; $j++) { ?>
+  <?php $coKey = "CO$j"; ?>
   <tr>
     <td>CO<?php echo $j; ?></td>
     <?php for ($i = 1; $i <= 12; $i++) { ?>
-    <td><input type="number" min="0" value="0" step="0.5" oninput="validity.valid||(value='');"  name="po<?php echo $j; ?>[]" id="po_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>); storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
+    <td><input type="number" min="0" value="<?php echo htmlspecialchars((string)($existingData[$coKey]["po$i"] ?? '0')); ?>" step="0.5" oninput="validity.valid||(value='');"  name="po<?php echo $j; ?>[]" id="po_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>); storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
     <?php } ?>
     <?php for ($i = 1; $i <= 3; $i++) { ?>
-    <td><input type="number" min="0"  value="0" step="0.5" oninput="validity.valid||(value='');"  name="pso<?php echo $j; ?>[]" id="pso_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
+    <td><input type="number" min="0"  value="<?php echo htmlspecialchars((string)($existingData[$coKey]["pso$i"] ?? '0')); ?>" step="0.5" oninput="validity.valid||(value='');"  name="pso<?php echo $j; ?>[]" id="pso_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
     <?php } 
-    ?><td><input type="number" min="0"  value="0" step="0.5"  oninput="validity.valid||(value='');"  name="sum<?php echo $j; ?>" id="num_<?php echo $j; ?>" onchange="updateSum(this, 15);checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"><span id="error_<?php echo $j; ?>"></span></td>
+    ?><td><input type="number" min="0"  value="<?php echo htmlspecialchars((string)($existingData[$coKey]["sum"] ?? '0')); ?>" step="0.5"  oninput="validity.valid||(value='');"  name="sum<?php echo $j; ?>" id="num_<?php echo $j; ?>" onchange="updateSum(this, 15);checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"><span id="error_<?php echo $j; ?>"></span></td>
     
 </tr>
   <?php } ?>
@@ -74,6 +163,13 @@
 
 </form>
 <br><button id="butt" onclick='window.history.go(-1)'>Back</button><br>
+<?php } else { ?>
+<h1>PO Table</h1>
+<div class="op">
+  <p><?php echo htmlspecialchars($pageMessage); ?></p>
+  <button id="butt" onclick='window.history.go(-1)'>Back</button>
+</div>
+<?php } ?>
     
 <script>
   setInterval(checkEmptyFields, 1); // Check every 100ms
@@ -158,71 +254,7 @@ function validateChecksums() {
 </script>
 
 <?php
-
-// Configuration
-$db_host = 'localhost';
-$db_username = 'coporoot';
-$db_password = 'ouT5sHs4UbBAKG6';
-$db_name = 'coposave_data';
-
-// Create connection
-$conn = new mysqli($db_host, $db_username, $db_password, $db_name);
-
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
-$commonid = $_GET['commonid'];
-if (isset($_POST['submit'])) {
-    for ($j = 1; $j <= 6; $j++) {
-        $co = "CO$j";
-        $po1 = $_POST["po$j"][0];
-        $po2 = $_POST["po$j"][1];
-        $po3 = $_POST["po$j"][2];
-        $po4 = $_POST["po$j"][3];
-        $po5 = $_POST["po$j"][4];
-        $po6 = $_POST["po$j"][5];
-        $po7 = $_POST["po$j"][6];
-        $po8 = $_POST["po$j"][7];
-        $po9 = $_POST["po$j"][8];
-        $po10 = $_POST["po$j"][9];
-        $po11 = $_POST["po$j"][10];
-        $po12 = $_POST["po$j"][11];
-        $pso1 = $_POST["pso$j"][0];
-        $pso2 = $_POST["pso$j"][1];
-        $pso3 = $_POST["pso$j"][2];
-        $sum = $_POST["sum$j"];
-
-        $query = "INSERT INTO co_pso_data (commonid, co, po1, po2, po3, po4, po5, po6, po7, po8, po9, po10, po11, po12, pso1, pso2, pso3, sum) 
-                   VALUES ('$commonid', '$co', '$po1', '$po2', '$po3', '$po4', '$po5', '$po6', '$po7', '$po8', '$po9', '$po10', '$po11', '$po12', '$pso1', '$pso2', '$pso3', '$sum')
-                   ON DUPLICATE KEY UPDATE 
-                   po1 = '$po1', 
-                   po2 = '$po2', 
-                   po3 = '$po3', 
-                   po4 = '$po4', 
-                   po5 = '$po5', 
-                   po6 = '$po6', 
-                   po7 = '$po7', 
-                   po8 = '$po8', 
-                   po9 = '$po9', 
-                   po10 = '$po10', 
-                   po11 = '$po11', 
-                   po12 = '$po12', 
-                   pso1 = '$pso1', 
-                   pso2 = '$pso2', 
-                   pso3 = '$pso3', 
-                   sum = '$sum'";
-        $conn->query($query);
-    }
-
-            echo "<script>window.location.href='potablesavedata.php?common_id=$commonid';</script>";
-            exit;
-}
-
-// Close the connection
-$conn->close();
-if (isset($_GET['t'])) {
+if ($showTable && isset($_GET['t'])) {
   ?>
   
   <script>
@@ -283,4 +315,5 @@ function updateTotalRow() {
   <?php
 }
 }
-?></div>
+include 'esefooter.php';
+?>

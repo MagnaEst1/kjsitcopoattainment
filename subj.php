@@ -10,6 +10,7 @@
   // Set the cookie
   setcookie('common_id', $common_id, time() + 18000, '/');
   setcookie('pattern', 'Pattern 0', time() + 18000, '/');
+    setcookie('editing_mode', '', time() - 3600, '/');
   if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
       // Redirect to login page if not logged in
       header('Location: login.html');
@@ -163,6 +164,7 @@ function setCookiesAndRedirect() {
     document.cookie = 'department_name=' + getDepartmentName(departmentId) + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'subject_name=' + subject + '; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     document.cookie = 'department_id=' + departmentId +'; expires=Fri, 31 Dec 9999 23:59:59 GMT;';
+    document.cookie = 'editing_mode=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
     window.location.href = 'save_data.php';
 }
 

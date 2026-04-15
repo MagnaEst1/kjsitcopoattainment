@@ -34,7 +34,8 @@ body {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size:20px;
+            font-size: clamp(14px, 1.2vw, 20px);
+            gap: 10px;
             border: none;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             border-bottom: 1px solid #cccccc;
@@ -45,31 +46,38 @@ body {
             margin: 0;
             padding: 0;
             display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
+            flex-wrap: nowrap;
+            justify-content: center;
             align-items: center;
+            gap: 6px;
+            min-width: 0;
+            overflow: hidden;
         }
         .header li {
-            margin-right: 20px;
-            padding-right: 20px;
-            border-right: 2px solid #000000;
+            margin-right: 0;
             padding-right: 10px;
+            border-right: 2px solid #000000;
             font-weight: bold;
             text-align: center; /* Add a vertical line separator */
+            flex: 0 0 auto;
+            min-width: 0;
         }
         
         .header li:last-child {
             border-right: none; /* Remove the vertical line separator for the last item */
         }
         .logo {
-    width: 300;
-    height: 100px;
+            width: clamp(140px, 18vw, 300px);
+            height: auto;
+            max-width: 100%;
+            object-fit: contain;
     
 }
 .somaiyatrust {
-
-    width: 195;
-    height: 50px;
+            width: clamp(90px, 11vw, 195px);
+            height: 3rem;
+            max-width: 100%;
+            object-fit: contain;
 }
         .header a:hover {
     color: #b6212e;
@@ -80,6 +88,7 @@ body {
             color: #333333; /* Dark Gray */
             text-decoration: none;
             position: relative; /* Add this */
+            font-size: clamp(0.65rem, 0.95vw, 1rem);
         }
         .header a::before {
             text-align: center;
@@ -142,24 +151,139 @@ body {
     text-overflow: ellipsis;
 }
 
+.theory-edit-card {
+    margin: 6px 12px 10px 12px;
+    border: 1px solid #e8d8db;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.theory-edit-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.theory-edit-pill.completed {
+    color: #146c43;
+    border-color: #b7e4c7;
+    background: #eaf7ef;
+}
+
+.theory-edit-pill.pending {
+    color: #b02a37;
+    border-color: #f1b5bd;
+    background: #fff1f3;
+}
+
+.theory-edit-message {
+    font-size: 0.88rem;
+    color: #3b3b3b;
+}
+
+.theory-edit-preview {
+    width: 100%;
+    text-align: center;
+    font-size: 0.84rem;
+    color: #4a4a4a;
+}
+
+.theory-edit-skip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cfb1b6;
+    background: #fff;
+    color: #a50c22;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.theory-edit-skip:hover {
+    background: #a50c22;
+    color: #fff;
+    border-color: #a50c22;
+}
+
 @media only screen and (max-width: 1200px) {
     .header-context-value {
         max-width: 130px;
+    }
+
+    .header {
+        font-size: clamp(13px, 1vw, 18px);
     }
 }
 
 @media only screen and (max-width: 900px) {
     .header {
-        flex-direction: column;
-        gap: 10px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 8px;
     }
 
     .header-context-value {
         max-width: 120px;
     }
+
+    .logo {
+        width: clamp(120px, 16vw, 220px);
+        height: auto;
+    }
+
+    .somaiyatrust {
+        width: clamp(80px, 9vw, 150px);
+        height: auto;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .header {
+        padding: 8px 6px;
+        font-size: clamp(12px, 0.95vw, 16px);
+    }
+
+    .header li {
+        padding-right: 8px;
+    }
+
+    .logo {
+        width: clamp(110px, 14vw, 170px);
+        height: auto;
+    }
+
+    .somaiyatrust {
+        width: clamp(72px, 8vw, 120px);
+        height: auto;
+    }
 }
     </style>
 </head>
+<?php
+$current_page = basename($_SERVER['PHP_SELF']);
+$hide_main_menu_pages = array(
+    'theoryclosurelpsavedata.php',
+    'potablesavedata.php',
+    'theorysavedata.php',
+    'indirectsavedata.php',
+    'indirectpotablesavedata.php'
+);
+$show_main_menu = !in_array($current_page, $hide_main_menu_pages, true);
+?>
 <body><?php if(isset($practicals)|| isset($sat)){?>
 <nav class="header animate-slide-up">
     <div class="logos animate-float-in">
@@ -178,7 +302,7 @@ body {
         <img src="kjsieit-logo.svg" alt="Logo" class="logo" onclick="location.href='user_dashboard.php'" style="cursor:pointer;">
     </div>
     <?php if(isset($dashboard)){?> <h1 id="header"><?php echo $dashboard?></h1><?php }?>
-   <?php if(!isset($dashboard) &&!isset($practicals) && !isset($sat) ){?> <ul>
+    <?php if(!isset($dashboard) &&!isset($practicals) && !isset($sat) && $show_main_menu){?> <ul>
         <li><a href="user_dashboard.php" <?php if(basename($_SERVER['PHP_SELF']) == 'user_dashboard.php') echo 'class="active"'; ?>>DASHBOARD</a></li>
         <li><a href="atmainnew.php" <?php if(basename($_SERVER['PHP_SELF']) == 'atmainnew.php') echo 'class="active"'; ?>>TERM TEST 1</a></li>
         <li><a href="at1mainnew.php" <?php if(basename($_SERVER['PHP_SELF']) == 'at1mainnew.php') echo 'class="active"'; ?>>TERM TEST 2</a></li>
@@ -190,14 +314,14 @@ body {
         
         
         <li><a href="coursemain.php" <?php if(basename($_SERVER['PHP_SELF']) == 'coursemain.php') echo 'class="active"'; ?>>COURSE EXIT</a></li>
-        
+         <li><a href="theoryclosurelp.php?commonid=<?php echo urlencode($_COOKIE['common_id'] ?? ''); ?>" <?php if(basename($_SERVER['PHP_SELF']) == 'theoryclosurelp.php') echo 'class="active"'; ?>>CLOSURE TABLE</a></li>
+        <li><a href="potable.php?commonid=<?php echo urlencode($_COOKIE['common_id'] ?? ''); ?>" <?php if(basename($_SERVER['PHP_SELF']) == 'potable.php') echo 'class="active"'; ?>>PO TABLE</a></li>
         <li><a href="logout.php" <?php if(basename($_SERVER['PHP_SELF']) == 'logout.php') echo 'class="active"'; ?>>LOGOUT</a></li>
     </ul><?php }?>
     <div class="logos animate-float-in">
     <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2"> </div>
 </nav>
 <?php
-$current_page = basename($_SERVER['PHP_SELF']);
 $context_pages = array(
     'atmainnew.php',
     'at1mainnew.php',
@@ -205,7 +329,9 @@ $context_pages = array(
     'assgn.php',
     'assgn1.php',
     'eseq.php',
-    'coursemain.php'
+    'coursemain.php',
+    'theoryclosurelp.php',
+    'potable.php'
 );
 
 if (!isset($practicals) && !isset($sat) && in_array($current_page, $context_pages, true)) {
@@ -213,6 +339,176 @@ if (!isset($practicals) && !isset($sat) && in_array($current_page, $context_page
     $theory_year = $_COOKIE['year'] ?? 'N/A';
     $theory_semester = $_COOKIE['semester_id'] ?? 'N/A';
     $theory_subject = $_COOKIE['subject_name'] ?? 'N/A';
+
+    $from_edit = isset($_GET['from_edit']) && $_GET['from_edit'] === '1';
+
+    $theory_field_map = array(
+        'atmainnew.php' => 'TT1',
+        'at1mainnew.php' => 'TT2',
+        'ia.php' => 'IA',
+        'assgn.php' => 'A1',
+        'assgn1.php' => 'A2',
+        'eseq.php' => 'ESE',
+        'coursemain.php' => 'CE'
+    );
+
+    $theory_preview_column_map = array(
+        'atmainnew.php' => 'TT1_Level',
+        'at1mainnew.php' => 'TT2_Level',
+        'ia.php' => 'IA',
+        'assgn.php' => 'Assignment',
+        'assgn1.php' => 'Assignment',
+        'eseq.php' => 'ESE',
+        'coursemain.php' => 'CE'
+    );
+
+    $saved_table_map = array(
+        'theoryclosurelp.php' => 'attainment_data',
+        'potable.php' => 'co_pso_data'
+    );
+
+    $theory_completed = false;
+    $theory_status_text = 'Pending';
+    $theory_message = 'No previous input is available for this section yet. You can start entering details now.';
+    $theory_saved_preview = '';
+    $theory_skip_target = 'user_dashboard.php';
+    $show_theory_status_card = false;
+    $editing_mode_enabled = $from_edit || (isset($_COOKIE['editing_mode']) && $_COOKIE['editing_mode'] === '1');
+
+    $theory_skip_map = array(
+        'atmainnew.php' => 'at1mainnew.php',
+        'at1mainnew.php' => 'ia.php',
+        'ia.php' => 'assgn.php',
+        'assgn.php' => 'assgn1.php',
+        'assgn1.php' => 'eseq.php',
+        'eseq.php' => 'coursemain.php',
+        'coursemain.php' => 'theoryclosurelp.php?commonid=' . urlencode($_COOKIE['common_id'] ?? ''),
+        'theoryclosurelp.php' => 'potable.php?commonid=' . urlencode($_COOKIE['common_id'] ?? ''),
+        'potable.php' => 'user_dashboard.php'
+    );
+    if (isset($theory_skip_map[$current_page])) {
+        $theory_skip_target = $theory_skip_map[$current_page];
+    }
+
+    if ($editing_mode_enabled && isset($theory_field_map[$current_page])) {
+        $edit_username = $_COOKIE['username'] ?? '';
+        $edit_common_id = $_COOKIE['common_id'] ?? '';
+
+        if ($edit_username !== '' && $edit_common_id !== '') {
+            $status_conn = @new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coponew');
+            if (!$status_conn->connect_error) {
+                $status_column = $theory_field_map[$current_page];
+                $status_sql = "SELECT {$status_column} FROM entries WHERE username = ? AND common_id = ? LIMIT 1";
+                $status_stmt = $status_conn->prepare($status_sql);
+                if ($status_stmt) {
+                    $status_stmt->bind_param('ss', $edit_username, $edit_common_id);
+                    $status_stmt->execute();
+                    $status_result = $status_stmt->get_result();
+                    $status_row = $status_result ? $status_result->fetch_assoc() : null;
+                    if ($status_row && isset($status_row[$status_column])) {
+                        $value = $status_row[$status_column];
+                        $theory_completed = !empty($value) && $value !== '0';
+                    }
+                    $status_stmt->close();
+                }
+                $status_conn->close();
+            }
+
+            $preview_conn = @new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coposave_data');
+            if (!$preview_conn->connect_error) {
+                $preview_column = $theory_preview_column_map[$current_page] ?? '';
+                if ($preview_column !== '') {
+                    $preview_sql = "SELECT CO, {$preview_column} AS level_value FROM co_levels WHERE common_id = ? ORDER BY CO";
+                    $preview_stmt = $preview_conn->prepare($preview_sql);
+                    if ($preview_stmt) {
+                        $preview_stmt->bind_param('s', $edit_common_id);
+                        $preview_stmt->execute();
+                        $preview_result = $preview_stmt->get_result();
+                        $preview_parts = array();
+                        while ($preview_result && ($preview_row = $preview_result->fetch_assoc())) {
+                            if ($preview_row['level_value'] !== null && $preview_row['level_value'] !== '') {
+                                $preview_parts[] = $preview_row['CO'] . ': ' . $preview_row['level_value'];
+                            }
+                        }
+                        if (!empty($preview_parts)) {
+                            $theory_saved_preview = implode(' | ', $preview_parts);
+                            // Fallback for flows where entries flag is not updated yet (e.g., ESE).
+                            $theory_completed = true;
+                        }
+                        $preview_stmt->close();
+                    }
+                }
+                $preview_conn->close();
+            }
+        }
+
+        if ($theory_completed) {
+            $theory_status_text = 'Completed';
+            $theory_message = 'Your previous input is already saved. You can update it anytime on this page.';
+        }
+        $show_theory_status_card = true;
+    } elseif ($editing_mode_enabled && isset($saved_table_map[$current_page])) {
+        $edit_common_id = $_COOKIE['common_id'] ?? '';
+        if ($edit_common_id !== '') {
+            $save_status_conn = @new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coposave_data');
+            if (!$save_status_conn->connect_error) {
+                $table_name = $saved_table_map[$current_page];
+                $save_sql = "SELECT 1 FROM {$table_name} WHERE commonid = ? LIMIT 1";
+                $save_stmt = $save_status_conn->prepare($save_sql);
+                if ($save_stmt) {
+                    $save_stmt->bind_param('s', $edit_common_id);
+                    $save_stmt->execute();
+                    $save_result = $save_stmt->get_result();
+                    $theory_completed = $save_result && $save_result->num_rows > 0;
+                    $save_stmt->close();
+                }
+
+                if ($theory_completed && $current_page === 'theoryclosurelp.php') {
+                    $preview_sql = "SELECT co, prevyr_attainment, current_attainment FROM attainment_data WHERE commonid = ? ORDER BY co";
+                    $preview_stmt = $save_status_conn->prepare($preview_sql);
+                    if ($preview_stmt) {
+                        $preview_stmt->bind_param('s', $edit_common_id);
+                        $preview_stmt->execute();
+                        $preview_result = $preview_stmt->get_result();
+                        $preview_parts = array();
+                        while ($preview_result && ($preview_row = $preview_result->fetch_assoc())) {
+                            $preview_parts[] = $preview_row['co'] . ': P=' . $preview_row['prevyr_attainment'] . ', C=' . $preview_row['current_attainment'];
+                        }
+                        if (!empty($preview_parts)) {
+                            $theory_saved_preview = implode(' | ', $preview_parts);
+                        }
+                        $preview_stmt->close();
+                    }
+                }
+
+                if ($theory_completed && $current_page === 'potable.php') {
+                    $preview_sql = "SELECT co, sum FROM co_pso_data WHERE commonid = ? ORDER BY co";
+                    $preview_stmt = $save_status_conn->prepare($preview_sql);
+                    if ($preview_stmt) {
+                        $preview_stmt->bind_param('s', $edit_common_id);
+                        $preview_stmt->execute();
+                        $preview_result = $preview_stmt->get_result();
+                        $preview_parts = array();
+                        while ($preview_result && ($preview_row = $preview_result->fetch_assoc())) {
+                            $preview_parts[] = $preview_row['co'] . ': Sum=' . $preview_row['sum'];
+                        }
+                        if (!empty($preview_parts)) {
+                            $theory_saved_preview = implode(' | ', $preview_parts);
+                        }
+                        $preview_stmt->close();
+                    }
+                }
+
+                $save_status_conn->close();
+            }
+        }
+
+        if ($theory_completed) {
+            $theory_status_text = 'Completed';
+            $theory_message = 'Your previous input is already saved. You can update it anytime on this page.';
+        }
+        $show_theory_status_card = $theory_completed;
+    }
 ?>
 <div class="header-context" aria-label="Current Selection Context">
     <span class="header-context-item"><span class="header-context-label">Dept</span><span class="header-context-value"><?php echo htmlspecialchars($theory_department); ?></span></span>
@@ -220,6 +516,20 @@ if (!isset($practicals) && !isset($sat) && in_array($current_page, $context_page
     <span class="header-context-item"><span class="header-context-label">Sem</span><span class="header-context-value"><?php echo htmlspecialchars($theory_semester); ?></span></span>
     <span class="header-context-item"><span class="header-context-label">Subject</span><span class="header-context-value"><?php echo htmlspecialchars($theory_subject); ?></span></span>
 </div>
+<?php if ($editing_mode_enabled && $show_theory_status_card) { ?>
+<div class="theory-edit-card" aria-label="Theory Edit Status">
+    <span class="theory-edit-pill <?php echo $theory_completed ? 'completed' : 'pending'; ?>">
+        <?php echo htmlspecialchars($theory_status_text); ?>
+    </span>
+    <span class="theory-edit-message"><?php echo htmlspecialchars($theory_message); ?></span>
+    <?php if ($theory_completed) { ?>
+    <a class="theory-edit-skip" href="<?php echo htmlspecialchars($theory_skip_target); ?>">Skip</a>
+    <?php } ?>
+    <?php if ($theory_completed && $theory_saved_preview !== '') { ?>
+    <span class="theory-edit-preview"><?php echo htmlspecialchars($theory_saved_preview); ?></span>
+    <?php } ?>
+</div>
+<?php } ?>
 <?php } ?>
 </body>
 </html> 

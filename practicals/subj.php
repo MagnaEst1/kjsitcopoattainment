@@ -78,7 +78,7 @@ echo "<select name='year' id='year' onchange='this.form.submit()'>";
 echo "<option value=''>Select a year</option>";
 
 // Fetch distinct years based on selected department and semester
-$years_sql = "SELECT DISTINCT year FROM subjects 
+$years_sql = "SELECT DISTINCT year FROM subjectspracticals 
               WHERE department_id='$department_id' AND semester_id='$semester_id'
               ORDER BY CAST(SUBSTRING_INDEX(year, '-', 1) AS UNSIGNED) ASC";
 $years_result = mysqli_query($con, $years_sql);
