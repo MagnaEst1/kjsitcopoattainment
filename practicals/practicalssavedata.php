@@ -356,6 +356,7 @@ if ($subjectResult->num_rows > 0) {
       
     } else {
       echo "<p><i class='fa-regular fa-folder-open'></i> No archived data available.</p>";
+      echo "</form>";
     }
 
     $conn->close();
@@ -448,12 +449,12 @@ $conn->close();
 }
 }
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
-echo "<button onclick=\"location.href='../user_dashboard.php'\" id=\"butt\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";}
+echo "<button type=\"button\" onclick=\"location.href='../user_dashboard.php'\" id=\"butt\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";}
 elseif ($_SERVER["REQUEST_METHOD"] == "POST") {
   if ($hasDisplayData) {
-    echo "<button id=\"butt\" onclick=\"location.href='practicalssavedata.php'\"><i class='fa-solid fa-arrow-left'></i> Back</button>";
+    echo "<button type=\"button\" id=\"butt\" onclick=\"location.href='practicalssavedata.php'\"><i class='fa-solid fa-arrow-left'></i> Back</button>";
   } else {
-    echo "<button onclick=\"location.href='../user_dashboard.php'\" id=\"butt\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";
+    echo "<button type=\"button\" onclick=\"location.href='../user_dashboard.php'\" id=\"butt\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";
   }
 }
 
