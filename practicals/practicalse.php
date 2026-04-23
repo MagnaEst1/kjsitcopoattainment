@@ -68,7 +68,7 @@ foreach ($marksQ1 as $cell) {
         $sum = $cell[0] + $sum;
     }
 }
-$averages['LO1'] = $sum / $count;
+$averages['LO1'] = $count > 0 ? ($sum / $count) : 0;
 
 $count = 0;
 $sum = 0;
@@ -78,7 +78,7 @@ foreach ($marksQ2 as $cell) {
         $sum = $cell[0] + $sum;
     }
 }
-$averages['LO2'] = $sum / $count;
+$averages['LO2'] = $count > 0 ? ($sum / $count) : 0;
 
 $count = 0;
 $sum = 0;
@@ -88,7 +88,7 @@ foreach ($marksQ3 as $cell) {
         $sum = $cell[0] + $sum;
     }
 }
-$averages['LO3'] = $sum / $count;
+$averages['LO3'] = $count > 0 ? ($sum / $count) : 0;
 
 $count = 0;
 $sum = 0;
@@ -98,7 +98,7 @@ foreach ($marksQ4 as $cell) {
         $sum = $cell[0] + $sum;
     }
 }
-$averages['LO4'] = $sum / $count;
+$averages['LO4'] = $count > 0 ? ($sum / $count) : 0;
 
 $count = 0;
 $sum = 0;
@@ -108,7 +108,7 @@ foreach ($marksQ5 as $cell) {
         $sum = $cell[0] + $sum;
     }
 }
-$averages['LO5'] = $sum / $count;
+$averages['LO5'] = $count > 0 ? ($sum / $count) : 0;
 
 $count = 0;
 $sum = 0;
@@ -118,7 +118,7 @@ foreach ($marksQ6 as $cell) {
         $sum = $cell[0] + $sum;
     }
 }
-$averages['LO6'] = $sum / $count;
+$averages['LO6'] = $count > 0 ? ($sum / $count) : 0;
 echo "<h2>LO Levels:</h2>";
 
 foreach ($averages as $co => $average) {

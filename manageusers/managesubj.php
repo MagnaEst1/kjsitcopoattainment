@@ -442,22 +442,22 @@ echo "<div class='field-block'><label for='department_id'><i class='fas fa-build
         // Retrieve subjects from all three tables (theory, practicals, sat)
         // Wrap UNION in subquery so WHERE filters apply to all combined results
         $sql = "SELECT * FROM (
-            SELECT s.subject_id, s.subject_name, d.department_name, s.semester_id, s.year, 'theory' as type, 'subjects' as table_name
+            SELECT s.subject_id, s.subject_name, s.department_id, d.department_name, s.semester_id, s.year, 'theory' as type, 'subjects' as table_name
             FROM subjects s 
             LEFT JOIN departments d ON s.department_id = d.id 
             UNION ALL
-            SELECT sp.subject_id, sp.subject_name, d.department_name, sp.semester_id, sp.year, 'practicals' as type, 'subjectspracticals' as table_name
+            SELECT sp.subject_id, sp.subject_name, sp.department_id, d.department_name, sp.semester_id, sp.year, 'practicals' as type, 'subjectspracticals' as table_name
             FROM subjectspracticals sp
             LEFT JOIN departments d ON sp.department_id = d.id
             UNION ALL
-            SELECT ss.subject_id, ss.subject_name, d.department_name, ss.semester_id, ss.year, 'sat' as type, 'subjectssat' as table_name
+            SELECT ss.subject_id, ss.subject_name, ss.department_id, d.department_name, ss.semester_id, ss.year, 'sat' as type, 'subjectssat' as table_name
             FROM subjectssat ss
             LEFT JOIN departments d ON ss.department_id = d.id 
         ) combined_subjects ";
         $whereConditions = array();
 
         if ($filterDepartment > 0) {
-            $whereConditions[] = "d.id = " . $filterDepartment;
+            $whereConditions[] = "department_id = " . $filterDepartment;
         }
         if ($filterSemester > 0) {
             $whereConditions[] = "semester_id = " . $filterSemester;

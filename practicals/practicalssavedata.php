@@ -323,6 +323,7 @@ $connysuser = new mysqli($servername, $username, $password, $dbname);
 
     // Populate the dropdown with unique values
     if ($hasArchiveData) {
+      $selectedCommonId = $_POST["common_id"] ?? "";
       ?><select name="common_id" id="common_id" onchange="document.getElementById('common-id-form').submit()"><?php
       while($row = $result->fetch_assoc()) {
         $subjectId = $row["subject_id"];
@@ -342,7 +343,7 @@ if ($subjectResult->num_rows > 0) {
 }
           //echo "<option value='" . $row["id"] . "' $selected>"  . $row["subject_id"] . " - " . $rowysuser["year"]. " - "   . $row["department_name"] ." - ". $row["common_id"] . "</option>";
         
-          $selected = $_POST["common_id"] == $row["common_id"] . "," . $row["subject_id"] ? "selected" : "";
+          $selected = $selectedCommonId === ($row["common_id"] . "," . $row["subject_id"]) ? "selected" : "";
           echo "<option value='" . $row["common_id"] . "," . $row["subject_id"] . "' $selected>".   $subject . " - " . $year. " - " .$row["common_id"].  "</option>";
       
          }
@@ -363,8 +364,13 @@ if ($subjectResult->num_rows > 0) {
 <?php
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  $selectedValue = $_POST["common_id"];
-  list($commonId, $subject_id) = explode(",", $selectedValue);
+  $selectedValue = $_POST["common_id"] ?? "";
+  $parts = explode(",", $selectedValue, 2);
+
+  if (count($parts) < 2 || $parts[0] === "" || $parts[1] === "") {
+    echo "<p><i class='fa-solid fa-circle-info'></i> No data available.</p>";
+  } else {
+    list($commonId, $subject_id) = $parts;
 
   // Database connection details
   $servername = "localhost";
@@ -436,6 +442,7 @@ if ($result->num_rows > 0) {
   
 
 $conn->close();
+}
 }
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
 echo "<button onclick=\"location.href='../user_dashboard.php'\" id=\"butt\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";}
