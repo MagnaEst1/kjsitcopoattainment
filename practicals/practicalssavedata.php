@@ -363,6 +363,8 @@ if ($subjectResult->num_rows > 0) {
 
 <?php
 
+$hasDisplayData = false;
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $selectedValue = $_POST["common_id"] ?? "";
   $parts = explode(",", $selectedValue, 2);
@@ -393,6 +395,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $result = $conn->query($sql);
 // Display the table
 if ($result->num_rows > 0) {
+  $hasDisplayData = true;
   $headers = array("", "TW", "Exit", "Orals", "Assignment", "Average");
   $los = array("LO1", "LO2", "LO3", "LO4", "LO5", "LO6", "Average");
   $data = array();
@@ -447,7 +450,11 @@ $conn->close();
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
 echo "<button onclick=\"location.href='../user_dashboard.php'\" id=\"butt\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";}
 elseif ($_SERVER["REQUEST_METHOD"] == "POST") {
-  echo "<button id=\"butt\" onclick=\"location.href='practicalssavedata.php'\"><i class='fa-solid fa-arrow-left'></i> Back</button>";
+  if ($hasDisplayData) {
+    echo "<button id=\"butt\" onclick=\"location.href='practicalssavedata.php'\"><i class='fa-solid fa-arrow-left'></i> Back</button>";
+  } else {
+    echo "<button onclick=\"location.href='../user_dashboard.php'\" id=\"butt\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";
+  }
 }
 
 echo "</div>";
