@@ -204,7 +204,7 @@ mysqli_close($conn);
 }
 else{
     echo "No pattern selected<br>";
-    echo "Choose pattern in TT1 page";
+    echo "Choose pattern on Test 2 page and continue.";
 
 }
 

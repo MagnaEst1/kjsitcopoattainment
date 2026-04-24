@@ -295,7 +295,288 @@ $show_main_menu = !in_array($current_page, $hide_main_menu_pages, true);
 </h1>
   <div class="logos animate-float-in">
     <img class="somaiyatrust" src="../somaiyatrust.svg" alt="Logo 2"> </div>
-</nav><?php } else{ ?>
+</nav>
+<?php
+if (isset($practicals)) {
+    $practical_context_pages = array(
+        'practicalsmain.php',
+        'practicalswmain.php',
+        'practicalsassgn.php',
+        'potable.php'
+    );
+
+    $practical_editing_enabled = isset($_COOKIE['editing_mode']) && $_COOKIE['editing_mode'] === '1';
+    $practical_current_page = basename($_SERVER['PHP_SELF']);
+
+    if ($practical_editing_enabled && in_array($practical_current_page, $practical_context_pages, true)) {
+        $practical_department = $_COOKIE['department_name'] ?? 'N/A';
+        $practical_year = $_COOKIE['year'] ?? 'N/A';
+        $practical_semester = $_COOKIE['semester_id'] ?? 'N/A';
+        $practical_subject = $_COOKIE['subject_name'] ?? 'N/A';
+        $practical_username = $_COOKIE['username'] ?? '';
+        $practical_common_id = $_COOKIE['common_id'] ?? '';
+
+        $tw_completed = false;
+        $exit_completed = false;
+        $orals_completed = false;
+        $assgn_completed = false;
+        $po_completed = false;
+        $practical_preview = '';
+
+        if ($practical_username !== '' && $practical_common_id !== '') {
+            $practical_conn = @new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coposave_data');
+            if (!$practical_conn->connect_error) {
+                $practical_sql = 'SELECT lo1, lo2, lo3, lo4, lo5, lo6, E_LO1, E_LO2, E_LO3, E_LO4, E_LO5, E_LO6, O_LO, Assgn_LO FROM practicals WHERE username = ? AND common_id = ? LIMIT 1';
+                $practical_stmt = $practical_conn->prepare($practical_sql);
+                if ($practical_stmt) {
+                    $practical_stmt->bind_param('ss', $practical_username, $practical_common_id);
+                    $practical_stmt->execute();
+                    $practical_result = $practical_stmt->get_result();
+                    $practical_row = $practical_result ? $practical_result->fetch_assoc() : null;
+
+                    if ($practical_row) {
+                        $tw_preview_parts = array();
+                        $exit_preview_parts = array();
+                        for ($i = 1; $i <= 6; $i++) {
+                            $tw_key = 'lo' . $i;
+                            $exit_key = 'E_LO' . $i;
+                            if ($practical_row[$tw_key] !== null && $practical_row[$tw_key] !== '') {
+                                $tw_preview_parts[] = 'LO' . $i . ': ' . $practical_row[$tw_key];
+                            }
+                            if ($practical_row[$exit_key] !== null && $practical_row[$exit_key] !== '') {
+                                $exit_preview_parts[] = 'LO' . $i . ': ' . $practical_row[$exit_key];
+                            }
+                        }
+
+                        $tw_completed =
+                            $practical_row['lo1'] !== null && $practical_row['lo1'] !== '' &&
+                            $practical_row['lo2'] !== null && $practical_row['lo2'] !== '' &&
+                            $practical_row['lo3'] !== null && $practical_row['lo3'] !== '' &&
+                            $practical_row['lo4'] !== null && $practical_row['lo4'] !== '' &&
+                            $practical_row['lo5'] !== null && $practical_row['lo5'] !== '' &&
+                            $practical_row['lo6'] !== null && $practical_row['lo6'] !== '';
+
+                        $exit_completed =
+                            $practical_row['E_LO1'] !== null && $practical_row['E_LO1'] !== '' &&
+                            $practical_row['E_LO2'] !== null && $practical_row['E_LO2'] !== '' &&
+                            $practical_row['E_LO3'] !== null && $practical_row['E_LO3'] !== '' &&
+                            $practical_row['E_LO4'] !== null && $practical_row['E_LO4'] !== '' &&
+                            $practical_row['E_LO5'] !== null && $practical_row['E_LO5'] !== '' &&
+                            $practical_row['E_LO6'] !== null && $practical_row['E_LO6'] !== '';
+
+                        $orals_completed = $practical_row['O_LO'] !== null;
+                        $assgn_completed = $practical_row['Assgn_LO'] !== null;
+
+                        if ($practical_current_page === 'practicalsmain.php') {
+                            $tw_preview = !empty($tw_preview_parts) ? ('TW ' . implode(' | ', $tw_preview_parts)) : '';
+                            $exit_preview = !empty($exit_preview_parts) ? ('Exit ' . implode(' | ', $exit_preview_parts)) : '';
+                            if ($tw_preview !== '' && $exit_preview !== '') {
+                                $practical_preview = $tw_preview . "\n" . $exit_preview;
+                            } elseif ($tw_preview !== '') {
+                                $practical_preview = $tw_preview;
+                            } elseif ($exit_preview !== '') {
+                                $practical_preview = $exit_preview;
+                            }
+                        } elseif ($practical_current_page === 'practicalswmain.php' && $orals_completed) {
+                            $practical_preview = 'Orals: ' . $practical_row['O_LO'];
+                        } elseif ($practical_current_page === 'practicalsassgn.php' && $assgn_completed) {
+                            $practical_preview = 'Assignment: ' . $practical_row['Assgn_LO'];
+                        }
+                    }
+                    $practical_stmt->close();
+                }
+                $practical_conn->close();
+            }
+
+            $po_conn = @new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coposave_data');
+            if (!$po_conn->connect_error) {
+                $po_sql = 'SELECT 1 FROM co_pso_data WHERE commonid = ? LIMIT 1';
+                $po_stmt = $po_conn->prepare($po_sql);
+                if ($po_stmt) {
+                    $po_stmt->bind_param('s', $practical_common_id);
+                    $po_stmt->execute();
+                    $po_result = $po_stmt->get_result();
+                    $po_completed = $po_result && $po_result->num_rows > 0;
+                    $po_stmt->close();
+                }
+
+                if ($po_completed && $practical_current_page === 'potable.php') {
+                    $po_preview_sql = 'SELECT co, sum FROM co_pso_data WHERE commonid = ? ORDER BY co';
+                    $po_preview_stmt = $po_conn->prepare($po_preview_sql);
+                    if ($po_preview_stmt) {
+                        $po_preview_stmt->bind_param('s', $practical_common_id);
+                        $po_preview_stmt->execute();
+                        $po_preview_result = $po_preview_stmt->get_result();
+                        $po_preview_parts = array();
+                        while ($po_preview_result && ($po_preview_row = $po_preview_result->fetch_assoc())) {
+                            $po_preview_parts[] = $po_preview_row['co'] . ': Sum=' . $po_preview_row['sum'];
+                        }
+                        if (!empty($po_preview_parts)) {
+                            $practical_preview = implode(' | ', $po_preview_parts);
+                        }
+                        $po_preview_stmt->close();
+                    }
+                }
+
+                $po_conn->close();
+            }
+        }
+
+        $practical_completed = false;
+        $practical_skip_target = '../user_dashboard.php';
+
+        if ($practical_current_page === 'practicalsmain.php') {
+            $practical_completed = $tw_completed && $exit_completed;
+
+            if (isset($_GET['withorals'])) {
+                $practical_skip_target = 'practicalswmain.php' . (isset($_GET['withassgn']) ? '?withassgn=true' : '');
+            } elseif (isset($_GET['withassgn'])) {
+                $practical_skip_target = 'practicalsassgn.php';
+            } else {
+                $practical_skip_target = 'potable.php?commonid=' . urlencode($practical_common_id);
+            }
+        } elseif ($practical_current_page === 'practicalswmain.php') {
+            $practical_completed = $orals_completed;
+            $practical_skip_target = isset($_GET['withassgn'])
+                ? 'practicalsassgn.php'
+                : 'potable.php?commonid=' . urlencode($practical_common_id);
+        } elseif ($practical_current_page === 'practicalsassgn.php') {
+            $practical_completed = $assgn_completed;
+            $practical_skip_target = 'potable.php?commonid=' . urlencode($practical_common_id);
+        } elseif ($practical_current_page === 'potable.php') {
+            $practical_completed = $po_completed;
+            $practical_skip_target = '../user_dashboard.php';
+        }
+?>
+<div class="header-context" aria-label="Current Selection Context">
+    <span class="header-context-item"><span class="header-context-label">Dept</span><span class="header-context-value"><?php echo htmlspecialchars($practical_department); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Year</span><span class="header-context-value"><?php echo htmlspecialchars($practical_year); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Sem</span><span class="header-context-value"><?php echo htmlspecialchars($practical_semester); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Subject</span><span class="header-context-value"><?php echo htmlspecialchars($practical_subject); ?></span></span>
+</div>
+<div class="theory-edit-card" aria-label="Practicals Edit Status">
+    <span class="theory-edit-pill <?php echo $practical_completed ? 'completed' : 'pending'; ?>">
+        <?php echo $practical_completed ? 'Completed' : 'Pending'; ?>
+    </span>
+    <span class="theory-edit-message">
+        <?php echo $practical_completed ? 'Your previous input is already saved. You can update it anytime on this page.' : 'No previous input is available for this section yet. You can start entering details now.'; ?>
+    </span>
+    <?php if ($practical_completed) { ?>
+    <a class="theory-edit-skip" href="<?php echo htmlspecialchars($practical_skip_target); ?>">Skip</a>
+    <?php } ?>
+    <?php if ($practical_completed && $practical_preview !== '') { ?>
+    <span class="theory-edit-preview"><?php echo nl2br(htmlspecialchars($practical_preview)); ?></span>
+    <?php } ?>
+</div>
+<?php
+    }
+}
+
+if (isset($sat)) {
+    $sat_context_pages = array(
+        'satmain.php',
+        'potable.php'
+    );
+
+    $sat_editing_enabled = isset($_COOKIE['editing_mode']) && $_COOKIE['editing_mode'] === '1';
+    $sat_current_page = basename($_SERVER['PHP_SELF']);
+
+    if ($sat_editing_enabled && in_array($sat_current_page, $sat_context_pages, true)) {
+        $sat_department = $_COOKIE['department_name'] ?? 'N/A';
+        $sat_year = $_COOKIE['year'] ?? 'N/A';
+        $sat_semester = $_COOKIE['semester_id'] ?? 'N/A';
+        $sat_subject = $_COOKIE['subject_name'] ?? 'N/A';
+        $sat_username = $_COOKIE['username'] ?? '';
+        $sat_common_id = $_COOKIE['common_id'] ?? '';
+
+        $sat_completed = false;
+        $sat_po_completed = false;
+        $sat_preview = '';
+
+        if ($sat_username !== '' && $sat_common_id !== '') {
+            $sat_conn = @new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coposave_data');
+            if (!$sat_conn->connect_error) {
+                $sat_sql = 'SELECT lo1, lo2, lo3, lo4, lo5, lo6 FROM sat WHERE username = ? AND common_id = ? LIMIT 1';
+                $sat_stmt = $sat_conn->prepare($sat_sql);
+                if ($sat_stmt) {
+                    $sat_stmt->bind_param('ss', $sat_username, $sat_common_id);
+                    $sat_stmt->execute();
+                    $sat_result = $sat_stmt->get_result();
+                    $sat_row = $sat_result ? $sat_result->fetch_assoc() : null;
+                    if ($sat_row) {
+                        $sat_completed =
+                            $sat_row['lo1'] !== null && $sat_row['lo1'] !== '' &&
+                            $sat_row['lo2'] !== null && $sat_row['lo2'] !== '' &&
+                            $sat_row['lo3'] !== null && $sat_row['lo3'] !== '' &&
+                            $sat_row['lo4'] !== null && $sat_row['lo4'] !== '' &&
+                            $sat_row['lo5'] !== null && $sat_row['lo5'] !== '' &&
+                            $sat_row['lo6'] !== null && $sat_row['lo6'] !== '';
+
+                        $sat_preview_parts = array();
+                        for ($i = 1; $i <= 6; $i++) {
+                            $key = 'lo' . $i;
+                            if ($sat_row[$key] !== null && $sat_row[$key] !== '') {
+                                $sat_preview_parts[] = 'SO' . $i . ': ' . $sat_row[$key];
+                            }
+                        }
+                        if (!empty($sat_preview_parts) && $sat_current_page === 'satmain.php') {
+                            $sat_preview = implode(' | ', $sat_preview_parts);
+                        }
+                    }
+                    $sat_stmt->close();
+                }
+
+                $sat_po_sql = 'SELECT co, sum FROM co_pso_data WHERE commonid = ? ORDER BY co';
+                $sat_po_stmt = $sat_conn->prepare($sat_po_sql);
+                if ($sat_po_stmt) {
+                    $sat_po_stmt->bind_param('s', $sat_common_id);
+                    $sat_po_stmt->execute();
+                    $sat_po_result = $sat_po_stmt->get_result();
+                    $sat_po_parts = array();
+                    while ($sat_po_result && ($sat_po_row = $sat_po_result->fetch_assoc())) {
+                        $sat_po_parts[] = $sat_po_row['co'] . ': Sum=' . $sat_po_row['sum'];
+                    }
+                    $sat_po_completed = !empty($sat_po_parts);
+                    if ($sat_current_page === 'potable.php' && $sat_po_completed) {
+                        $sat_preview = implode(' | ', $sat_po_parts);
+                    }
+                    $sat_po_stmt->close();
+                }
+
+                $sat_conn->close();
+            }
+        }
+
+        $sat_section_completed = $sat_current_page === 'satmain.php' ? $sat_completed : $sat_po_completed;
+        $sat_skip_target = $sat_current_page === 'satmain.php'
+            ? 'potable.php?commonid=' . urlencode($sat_common_id)
+            : '../user_dashboard.php';
+?>
+<div class="header-context" aria-label="Current Selection Context">
+    <span class="header-context-item"><span class="header-context-label">Dept</span><span class="header-context-value"><?php echo htmlspecialchars($sat_department); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Year</span><span class="header-context-value"><?php echo htmlspecialchars($sat_year); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Sem</span><span class="header-context-value"><?php echo htmlspecialchars($sat_semester); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Subject</span><span class="header-context-value"><?php echo htmlspecialchars($sat_subject); ?></span></span>
+</div>
+<div class="theory-edit-card" aria-label="SAT Edit Status">
+    <span class="theory-edit-pill <?php echo $sat_section_completed ? 'completed' : 'pending'; ?>">
+        <?php echo $sat_section_completed ? 'Completed' : 'Pending'; ?>
+    </span>
+    <span class="theory-edit-message">
+        <?php echo $sat_section_completed ? 'Your previous input is already saved. You can update it anytime on this page.' : 'No previous input is available for this section yet. You can start entering details now.'; ?>
+    </span>
+    <?php if ($sat_section_completed) { ?>
+    <a class="theory-edit-skip" href="<?php echo htmlspecialchars($sat_skip_target); ?>">Skip</a>
+    <?php } ?>
+    <?php if ($sat_section_completed && $sat_preview !== '') { ?>
+    <span class="theory-edit-preview"><?php echo nl2br(htmlspecialchars($sat_preview)); ?></span>
+    <?php } ?>
+</div>
+<?php
+    }
+}
+?>
+<?php } else{ ?>
 
 <nav class="header animate-slide-up">
     <div class="logos animate-float-in">
@@ -322,6 +603,98 @@ $show_main_menu = !in_array($current_page, $hide_main_menu_pages, true);
     <img class="somaiyatrust" src="somaiyatrust.svg" alt="Logo 2"> </div>
 </nav>
 <?php
+$indirect_context_pages = array(
+    'indirect.php',
+    'potableindirect.php'
+);
+
+if (isset($dashboard) && $dashboard === 'Indirect') {
+    $indirect_editing_enabled = isset($_COOKIE['editing_mode']) && $_COOKIE['editing_mode'] === '1';
+    $indirect_current_page = basename($_SERVER['PHP_SELF']);
+
+    if ($indirect_editing_enabled && in_array($indirect_current_page, $indirect_context_pages, true)) {
+        $indirect_department = $_COOKIE['department_name'] ?? 'N/A';
+        $indirect_year = $_COOKIE['year'] ?? 'N/A';
+        $indirect_semester = $_COOKIE['semester_id'] ?? 'N/A';
+        $indirect_subject = $_COOKIE['subject_name'] ?? 'N/A';
+        $indirect_common_id = $_COOKIE['common_id'] ?? '';
+
+        $indirect_completed = false;
+        $indirect_po_completed = false;
+        $indirect_preview = '';
+
+        if ($indirect_common_id !== '') {
+            $indirect_conn = @new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coposave_data');
+            if (!$indirect_conn->connect_error) {
+                $indirect_sql = 'SELECT CO, levels FROM indirect WHERE common_id = ? ORDER BY CO';
+                $indirect_stmt = $indirect_conn->prepare($indirect_sql);
+                if ($indirect_stmt) {
+                    $indirect_stmt->bind_param('s', $indirect_common_id);
+                    $indirect_stmt->execute();
+                    $indirect_result = $indirect_stmt->get_result();
+                    $indirect_parts = array();
+                    while ($indirect_result && ($indirect_row = $indirect_result->fetch_assoc())) {
+                        if ($indirect_row['levels'] !== null && $indirect_row['levels'] !== '') {
+                            $indirect_parts[] = $indirect_row['CO'] . ': ' . $indirect_row['levels'];
+                        }
+                    }
+                    $indirect_completed = !empty($indirect_parts);
+                    if ($indirect_current_page === 'indirect.php' && $indirect_completed) {
+                        $indirect_preview = implode(' | ', $indirect_parts);
+                    }
+                    $indirect_stmt->close();
+                }
+
+                $indirect_po_sql = 'SELECT co, sum FROM co_pso_data WHERE commonid = ? ORDER BY co';
+                $indirect_po_stmt = $indirect_conn->prepare($indirect_po_sql);
+                if ($indirect_po_stmt) {
+                    $indirect_po_stmt->bind_param('s', $indirect_common_id);
+                    $indirect_po_stmt->execute();
+                    $indirect_po_result = $indirect_po_stmt->get_result();
+                    $indirect_po_parts = array();
+                    while ($indirect_po_result && ($indirect_po_row = $indirect_po_result->fetch_assoc())) {
+                        $indirect_po_parts[] = $indirect_po_row['co'] . ': Sum=' . $indirect_po_row['sum'];
+                    }
+                    $indirect_po_completed = !empty($indirect_po_parts);
+                    if ($indirect_current_page === 'potableindirect.php' && $indirect_po_completed) {
+                        $indirect_preview = implode(' | ', $indirect_po_parts);
+                    }
+                    $indirect_po_stmt->close();
+                }
+
+                $indirect_conn->close();
+            }
+        }
+
+        $indirect_section_completed = $indirect_current_page === 'indirect.php' ? $indirect_completed : $indirect_po_completed;
+        $indirect_skip_target = $indirect_current_page === 'indirect.php'
+            ? 'potableindirect.php?commonid=' . urlencode($indirect_common_id)
+            : 'user_dashboard.php';
+?>
+<div class="header-context" aria-label="Current Selection Context">
+    <span class="header-context-item"><span class="header-context-label">Dept</span><span class="header-context-value"><?php echo htmlspecialchars($indirect_department); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Year</span><span class="header-context-value"><?php echo htmlspecialchars($indirect_year); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Sem</span><span class="header-context-value"><?php echo htmlspecialchars($indirect_semester); ?></span></span>
+    <span class="header-context-item"><span class="header-context-label">Subject</span><span class="header-context-value"><?php echo htmlspecialchars($indirect_subject); ?></span></span>
+</div>
+<div class="theory-edit-card" aria-label="Indirect Edit Status">
+    <span class="theory-edit-pill <?php echo $indirect_section_completed ? 'completed' : 'pending'; ?>">
+        <?php echo $indirect_section_completed ? 'Completed' : 'Pending'; ?>
+    </span>
+    <span class="theory-edit-message">
+        <?php echo $indirect_section_completed ? 'Your previous input is already saved. You can update it anytime on this page.' : 'No previous input is available for this section yet. You can start entering details now.'; ?>
+    </span>
+    <?php if ($indirect_section_completed) { ?>
+    <a class="theory-edit-skip" href="<?php echo htmlspecialchars($indirect_skip_target); ?>">Skip</a>
+    <?php } ?>
+    <?php if ($indirect_section_completed && $indirect_preview !== '') { ?>
+    <span class="theory-edit-preview"><?php echo nl2br(htmlspecialchars($indirect_preview)); ?></span>
+    <?php } ?>
+</div>
+<?php
+    }
+}
+
 $context_pages = array(
     'atmainnew.php',
     'at1mainnew.php',
@@ -530,6 +903,111 @@ if (!isset($practicals) && !isset($sat) && in_array($current_page, $context_page
     <?php } ?>
 </div>
 <?php } ?>
+<script>
+(function () {
+    var currentPage = '<?php echo htmlspecialchars($current_page, ENT_QUOTES); ?>';
+    var username = '<?php echo htmlspecialchars($_COOKIE['username'] ?? '', ENT_QUOTES); ?>';
+    var commonId = '<?php echo htmlspecialchars($_COOKIE['common_id'] ?? '', ENT_QUOTES); ?>';
+
+    if (!username || !commonId || !currentPage) {
+        return;
+    }
+
+    var storageKey = 'theoryDraft:' + username + ':' + commonId + ':' + currentPage;
+
+    function restoreDraft() {
+        var raw = localStorage.getItem(storageKey);
+        if (!raw) {
+            return;
+        }
+
+        var data;
+        try {
+            data = JSON.parse(raw);
+        } catch (e) {
+            return;
+        }
+
+        Object.keys(data).forEach(function (fieldName) {
+            var fields = document.querySelectorAll('[name="' + CSS.escape(fieldName) + '"]');
+            if (!fields.length) {
+                return;
+            }
+
+            var first = fields[0];
+            if (first.type === 'radio') {
+                Array.prototype.forEach.call(fields, function (field) {
+                    field.checked = field.value === data[fieldName];
+                });
+                return;
+            }
+
+            if (first.type === 'checkbox') {
+                var storedValues = Array.isArray(data[fieldName]) ? data[fieldName] : [];
+                Array.prototype.forEach.call(fields, function (field) {
+                    field.checked = storedValues.indexOf(field.value) !== -1;
+                });
+                return;
+            }
+
+            first.value = data[fieldName];
+        });
+    }
+
+    function collectDraft() {
+        var payload = {};
+        var fields = document.querySelectorAll('input[name], select[name], textarea[name]');
+
+        Array.prototype.forEach.call(fields, function (field) {
+            if (field.disabled || field.type === 'file' || field.type === 'password' || field.type === 'hidden') {
+                return;
+            }
+
+            var name = field.name;
+            if (!name) {
+                return;
+            }
+
+            if (field.type === 'radio') {
+                if (field.checked) {
+                    payload[name] = field.value;
+                }
+                return;
+            }
+
+            if (field.type === 'checkbox') {
+                if (!payload[name]) {
+                    payload[name] = [];
+                }
+                if (field.checked) {
+                    payload[name].push(field.value);
+                }
+                return;
+            }
+
+            payload[name] = field.value;
+        });
+
+        localStorage.setItem(storageKey, JSON.stringify(payload));
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        restoreDraft();
+
+        document.addEventListener('input', function (event) {
+            if (event.target && event.target.matches('input[name], select[name], textarea[name]')) {
+                collectDraft();
+            }
+        });
+
+        document.addEventListener('change', function (event) {
+            if (event.target && event.target.matches('input[name], select[name], textarea[name]')) {
+                collectDraft();
+            }
+        });
+    });
+})();
+</script>
 <?php } ?>
 </body>
 </html> 

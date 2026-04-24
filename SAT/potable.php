@@ -13,7 +13,7 @@
 
 
   else{
-    $dashboard = 'SAT';include '../eseheader.php';
+    $sat = 'SAT';include '../eseheader.php';
     ?>
     <head> <link rel="stylesheet" type="text/css" href="../potable.css"><style>body{padding: 0;}</style></head>
     <style>
@@ -36,6 +36,33 @@
 }
 </style><h1>PO Table</h1>
 <div class="op">
+<?php
+$commonid = $_GET['commonid'] ?? '';
+
+$db_host = 'localhost';
+$db_username = 'coporoot';
+$db_password = 'ouT5sHs4UbBAKG6';
+$db_name = 'coposave_data';
+
+$conn = new mysqli($db_host, $db_username, $db_password, $db_name);
+if ($conn->connect_error) {
+  die("Connection failed: " . $conn->connect_error);
+}
+
+$existingPoData = array();
+if ($commonid !== '') {
+  $prefillStmt = $conn->prepare("SELECT co, po1, po2, po3, po4, po5, po6, po7, po8, po9, po10, po11, po12, pso1, pso2, pso3, sum FROM co_pso_data WHERE commonid = ?");
+  if ($prefillStmt) {
+    $prefillStmt->bind_param("s", $commonid);
+    $prefillStmt->execute();
+    $prefillResult = $prefillStmt->get_result();
+    while ($prefillResult && ($prefillRow = $prefillResult->fetch_assoc())) {
+      $existingPoData[$prefillRow['co']] = $prefillRow;
+    }
+    $prefillStmt->close();
+  }
+}
+?>
 <form method="post" id="potableform" onsubmit="return validateChecksums()">
 <table border="1" id="potable" class="tab">
   <tr>
@@ -49,24 +76,37 @@
     <th style="width: 10%;">Total Lectures</th>
   </tr>
   <?php
-  $sumArray = array_fill(0, 15, 0); // Initialize an array to store the sum
-  for ($j = 1; $j <= 6; $j++) { ?>
+  $sumArray = array_fill(0, 16, 0); // Column totals for PO1-12, PSO1-3, Total Lectures
+  for ($j = 1; $j <= 6; $j++) {
+    $coKey = "SO$j";
+    $rowData = isset($existingPoData[$coKey]) ? $existingPoData[$coKey] : array();
+  ?>
   <tr>
     <td>SO<?php echo $j; ?></td>
     <?php for ($i = 1; $i <= 12; $i++) { ?>
-    <td><input type="number" min="0" value="0" step="0.5" oninput="validity.valid||(value='');"  name="po<?php echo $j; ?>[]" id="po_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>); storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
+    <?php
+      $value = isset($rowData["po$i"]) && $rowData["po$i"] !== null && $rowData["po$i"] !== '' ? $rowData["po$i"] : 0;
+      $sumArray[$i - 1] += (float)$value;
+    ?>
+    <td><input type="number" min="0" value="<?php echo htmlspecialchars((string)$value); ?>" step="0.5" oninput="validity.valid||(value='');"  name="po<?php echo $j; ?>[]" id="po_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i-1; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>); storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
     <?php } ?>
     <?php for ($i = 1; $i <= 3; $i++) { ?>
-    <td><input type="number" min="0"  value="0" step="0.5" oninput="validity.valid||(value='');"  name="pso<?php echo $j; ?>[]" id="pso_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
-    <?php } 
+    <?php
+      $value = isset($rowData["pso$i"]) && $rowData["pso$i"] !== null && $rowData["pso$i"] !== '' ? $rowData["pso$i"] : 0;
+      $sumArray[$i + 11] += (float)$value;
     ?>
-    <td><input type="number" min="0"  value="0" step="0.5"  oninput="validity.valid||(value='');"  name="sum<?php echo $j; ?>" id="num_<?php echo $j; ?>" onchange="updateSum(this, 15);checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"><span id="error_<?php echo $j; ?>"></span></td>
+    <td><input type="number" min="0"  value="<?php echo htmlspecialchars((string)$value); ?>" step="0.5" oninput="validity.valid||(value='');"  name="pso<?php echo $j; ?>[]" id="pso_<?php echo $j; ?>_<?php echo $i;?>" onchange="updateSum(this, <?php echo $i+11; ?>); checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"></td>
+    <?php } 
+      $rowSum = isset($rowData['sum']) && $rowData['sum'] !== null && $rowData['sum'] !== '' ? $rowData['sum'] : 0;
+      $sumArray[15] += (float)$rowSum;
+    ?>
+    <td><input type="number" min="0"  value="<?php echo htmlspecialchars((string)$rowSum); ?>" step="0.5"  oninput="validity.valid||(value='');"  name="sum<?php echo $j; ?>" id="num_<?php echo $j; ?>" onchange="updateSum(this, 15);checkSum(this.parentNode.parentNode, <?php echo $j; ?>);  storeInputValue(this.id);" onfocus="clearDefaultValue(this);"><span id="error_<?php echo $j; ?>"></span></td>
 </tr>
   <?php } ?>
   <tr id="totalRow">
     <td>Sum</td>
     <?php for ($i = 0; $i < 16; $i++) { ?>
-    <td id="sum_<?php echo $i; ?>">0</td>
+    <td id="sum_<?php echo $i; ?>"><?php echo $sumArray[$i]; ?></td>
     <?php } ?>
   </tr>
 </table> <br>
@@ -94,6 +134,10 @@ function checkEmptyFields() {
   sessionStorage.setItem(id, value);
 }
 window.onload = function() {
+  var editingMode = document.cookie.indexOf('editing_mode=1') !== -1;
+  if (editingMode) {
+    return;
+  }
   var selectFields = document.querySelectorAll('input');
   selectFields.forEach(function(field) {
     var id = field.id;
@@ -156,22 +200,6 @@ function validateChecksums() {
 </script>
 
 <?php
-
-// Configuration
-$db_host = 'localhost';
-$db_username = 'coporoot';
-$db_password = 'ouT5sHs4UbBAKG6';
-$db_name = 'coposave_data';
-
-// Create connection
-$conn = new mysqli($db_host, $db_username, $db_password, $db_name);
-
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
-$commonid = $_GET['commonid'];
 if (isset($_POST['submit'])) {
     for ($j = 1; $j <= 6; $j++) {
         $co = "SO$j";

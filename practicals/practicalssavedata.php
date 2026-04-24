@@ -216,6 +216,15 @@ if ($removeStatus === 'success') {
   echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Could not remove archive record.</p>";
 }
 
+$editStatus = isset($_GET['edit_status']) ? $_GET['edit_status'] : '';
+if ($editStatus === 'missing') {
+  echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Missing archive details for edit.</p>";
+} elseif ($editStatus === 'not_found') {
+  echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Selected practicals archive record was not found.</p>";
+} elseif ($editStatus === 'error') {
+  echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Could not open practicals archive in edit mode.</p>";
+}
+
 echo "<div class=\"container\">";
 echo "<h2 class=\"userdata\">Archives:</h2>";
 echo "<p class=\"archive-subtitle\"><i class='fa-solid fa-folder-open'></i> Select a saved record to view tables, download report, or continue editing.</p>";
@@ -431,6 +440,7 @@ if ($result->num_rows > 0) {
   
     $showFullUrl = "practicalsshowtable.php?common_id=" . rawurlencode($commonId);
     $poUrl = "potablesavedata.php?view&common_id=" . rawurlencode($commonId);
+    $editUrl = "practicalsedit.php?common_id=" . rawurlencode($commonId) . "&subject_id=" . rawurlencode($subject_id);
     $removeUrl = "../remove_archive_item.php?type=pracs&common_id=" . rawurlencode($commonId) . "&subject_id=" . rawurlencode($subject_id);
 
     echo "</table>";
@@ -438,6 +448,7 @@ if ($result->num_rows > 0) {
     echo "<div class='action-grid'>";
     echo "<button class='inbutt' type='button' onclick='location.href=\"" . $showFullUrl . "\"'><i class='fa-solid fa-table'></i> Show Full Table</button>";
     echo "<button class='inbutt' type='button' onclick='location.href=\"" . $poUrl . "\"'><i class='fa-solid fa-diagram-project'></i> Show PO Table</button>";
+    echo "<button class='inbutt' type='button' onclick='location.href=\"" . $editUrl . "\"'><i class='fa-solid fa-pen-to-square'></i> Edit</button>";
     echo "<button class='inbutt' type='button' onclick=\"if(confirm('Remove this practicals archive record?')){location.href='" . $removeUrl . "';}\"><i class='fa-solid fa-trash'></i> Remove</button>";
     echo "</div>";
   } else {

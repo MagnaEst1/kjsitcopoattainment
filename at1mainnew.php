@@ -25,6 +25,14 @@
 <main class="content">
 <h1>Test 2 Attainment</h1>
 <?php 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['tt2_pattern']) && $_POST['tt2_pattern'] !== '') {
+  $selectedPattern = trim($_POST['tt2_pattern']);
+  setcookie('pattern', $selectedPattern, time() + 18000, '/');
+  $_COOKIE['pattern'] = $selectedPattern;
+  header('Location: at1mainnew.php');
+  exit;
+}
+
 if (isset($_COOKIE['pattern'])&& $_COOKIE['pattern']!='Pattern 0') {?>
 <div class="op">
 
@@ -163,8 +171,50 @@ function updateTT1() {
 
 </html>
 <?php }else {
-    echo "No pattern selected<br>";
-    echo "Choose pattern in TT1 page";
+    $tt1Filled = false;
+    $tt1StatusConn = new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coponew');
+    if (!$tt1StatusConn->connect_error && isset($_COOKIE['common_id']) && isset($_COOKIE['username'])) {
+      $tt1Stmt = $tt1StatusConn->prepare('SELECT TT1 FROM entries WHERE common_id = ? AND username = ? LIMIT 1');
+      if ($tt1Stmt) {
+        $tt1Stmt->bind_param('ss', $_COOKIE['common_id'], $_COOKIE['username']);
+        $tt1Stmt->execute();
+        $tt1Result = $tt1Stmt->get_result();
+        $tt1Row = $tt1Result ? $tt1Result->fetch_assoc() : null;
+        if ($tt1Row && !empty($tt1Row['TT1']) && $tt1Row['TT1'] !== '0') {
+          $tt1Filled = true;
+        }
+        $tt1Stmt->close();
+      }
+      $tt1StatusConn->close();
+    }
+
+    echo "<div class='op'>";
+    echo "<p class='archive-status info'><i class='fa-solid fa-circle-info'></i> No pattern selected.</p>";
+    if ($tt1Filled) {
+      echo "<p class='archive-status success'><i class='fa-solid fa-circle-check'></i> TT1 is already filled. Please choose the same pattern again to continue TT2 editing.</p>";
+    } else {
+      echo "<p class='archive-status info'><i class='fa-solid fa-circle-info'></i> Please choose a pattern to continue.</p>";
+    }
+
+    $patternConn = new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coponew');
+    if ($patternConn->connect_error) {
+      echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Could not load pattern list.</p>";
+    } else {
+      $patternResult = $patternConn->query('SELECT id, pattern_labels FROM patterns ORDER BY id');
+      echo "<form method='post' class='archive-filter'>";
+      echo "<select name='tt2_pattern' required>";
+      echo "<option value=''>Select pattern</option>";
+      while ($patternResult && ($patternRow = $patternResult->fetch_assoc())) {
+        echo "<option value='" . htmlspecialchars($patternRow['id'], ENT_QUOTES) . "'>" . htmlspecialchars($patternRow['pattern_labels']) . "</option>";
+      }
+      echo "</select>";
+      echo "<button id='butt' class='inbutt' type='submit'><i class='fa-solid fa-arrow-right'></i> Continue</button>";
+      echo "</form>";
+      $patternConn->close();
+    }
+
+    echo "<button type='button' id='butt' onclick=\"location.href='user_dashboard.php'\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";
+    echo "</div>";
 } }
 
 include 'esefooter.php'; ?>

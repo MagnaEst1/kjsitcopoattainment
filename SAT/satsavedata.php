@@ -212,6 +212,15 @@ if ($removeStatus === 'success') {
   echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Could not remove archive record.</p>";
 }
 
+$editStatus = isset($_GET['edit_status']) ? $_GET['edit_status'] : '';
+if ($editStatus === 'missing') {
+  echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Missing archive details for edit.</p>";
+} elseif ($editStatus === 'not_found') {
+  echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Selected SAT archive record was not found.</p>";
+} elseif ($editStatus === 'error') {
+  echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Could not open SAT archive in edit mode.</p>";
+}
+
 echo "<div class=\"container\">";
 echo "<h2 class=\"userdata\">Archives:</h2>";
 echo "<p class=\"archive-subtitle\"><i class='fa-solid fa-flask'></i> Select a saved record to view tables, download report, or continue editing.</p>";
@@ -291,6 +300,7 @@ if ($subjectResult->num_rows > 0) {
     ?>
 
 <?php
+$hasDisplayData = false;
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $selectedValue = $_POST["common_id"];
   list($commonId, $subject_id) = explode(",", $selectedValue);
@@ -316,6 +326,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $result = $conn->query($sql);
 // Display the table
 if ($result->num_rows > 0) {
+  $hasDisplayData = true;
     $headers = array("", "TW");
     $los = array("SO1", "SO2", "SO3", "SO4", "SO5", "SO6");
     $data = array();
@@ -350,12 +361,14 @@ if ($result->num_rows > 0) {
     }
   
     $poUrl = "potablesavedata.php?view&common_id=" . rawurlencode($commonId);
+    $editUrl = "satedit.php?common_id=" . rawurlencode($commonId) . "&subject_id=" . rawurlencode($subject_id);
     $removeUrl = "../remove_archive_item.php?type=sat&common_id=" . rawurlencode($commonId) . "&subject_id=" . rawurlencode($subject_id);
 
     echo "</table>";
     echo "<h3 class='archive-actions-title'><i class='fa-solid fa-screwdriver-wrench'></i> Actions</h3>";
     echo "<div class='action-grid'>";
     echo "<button class='inbutt' type='button' onclick='location.href=\"" . $poUrl . "\"'><i class='fa-solid fa-diagram-project'></i> Show PO Table</button>";
+    echo "<button class='inbutt' type='button' onclick='location.href=\"" . $editUrl . "\"'><i class='fa-solid fa-pen-to-square'></i> Edit</button>";
     echo "<button class='inbutt' type='button' onclick=\"if(confirm('Remove this SAT archive record?')){location.href='" . $removeUrl . "';}\"><i class='fa-solid fa-trash'></i> Remove</button>";
     echo "</div>";
   } else {
@@ -365,7 +378,15 @@ if ($result->num_rows > 0) {
 $conn->close();
 }
 
-echo "<button id=\"butt\" onclick=\"location.href='../user_dashboard.php'\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+  echo "<button type=\"button\" id=\"butt\" onclick=\"location.href='../user_dashboard.php'\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";
+} else {
+  if ($hasDisplayData) {
+    echo "<button type=\"button\" id=\"butt\" onclick=\"location.href='satsavedata.php'\"><i class='fa-solid fa-arrow-left'></i> Back</button>";
+  } else {
+    echo "<button type=\"button\" id=\"butt\" onclick=\"location.href='../user_dashboard.php'\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";
+  }
+}
 echo "</div>";
 echo "<br><br>";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
