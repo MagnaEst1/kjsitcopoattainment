@@ -15,7 +15,6 @@
         header('Location: login.html');
         exit;
     }
-    
     // Check if user is admin or regular user
     $is_admin = isset($_SESSION['user_role']) && $_SESSION['user_role'] == 'admin';
     $current_username = $_COOKIE['username'];
