@@ -12,6 +12,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['user_role'] == 'admin') {
 ?><!DOCTYPE html>
 <html>
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 	<title>COPO Attainment</title>
 	<style>@import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
@@ -267,23 +268,61 @@ if (isset($_SESSION['logged_in']) && $_SESSION['user_role'] == 'admin') {
     bottom: -500px;
   }.logo1{
     display: flex;
-    width: 100;
-    height: 80px;
+    width: 235px;
+    height: auto;
     position: absolute;
-    top: 0;
-    left: 0;
-    padding-top:20px;
-    padding-left:20px;
+    top: 10px;
+    left: 10px;
     animation: float-in 1s;
 }
 .logo2{
     display: flex;
-    width: 100;
-    height: 80px;
+    width: 195px;
+    height: 50px;
     position: absolute;
-    top: 4px;
-    right: 4px;
+    top: 10px;
+    right: 10px;
     animation: float-in 1s;
+}
+
+@media only screen and (max-width: 760px) {
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+    .logo1 {
+        width: 160px;
+        height: auto;
+        top: 5px;
+        left: 5px;
+    }
+    .logo2 {
+        width: 130px;
+        height: auto;
+        top: 5px;
+        right: 5px;
+    }
+    h1#title1 {
+        font-size: 28px;
+    }
+    .button {
+        font-size: 16px;
+        height: auto;
+        padding: 15px;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    .small { width: 100px !important; height: 100px !important; left: -50px !important; bottom: -50px !important; }
+    .medium { width: 200px !important; height: 200px !important; left: -100px !important; bottom: -100px !important; }
+    .large { width: 300px !important; height: 300px !important; left: -150px !important; bottom: -150px !important; }
+    .xlarge { width: 400px !important; height: 400px !important; left: -200px !important; bottom: -200px !important; }
+    .xxlarge { width: 500px !important; height: 500px !important; left: -250px !important; bottom: -250px !important; }
+
+    .small2 { width: 100px !important; height: 100px !important; right: -50px !important; bottom: -50px !important; }
+    .medium2 { width: 200px !important; height: 200px !important; right: -100px !important; bottom: -100px !important; }
+    .large2 { width: 300px !important; height: 300px !important; right: -150px !important; bottom: -150px !important; }
+    .xlarge2 { width: 400px !important; height: 400px !important; right: -200px !important; bottom: -200px !important; }
+    .xxlarge2 { width: 500px !important; height: 500px !important; right: -250px !important; bottom: -250px !important; }
 }
 	</style>
 </head><img src="kjsieit-logo.svg" class="logo1">
