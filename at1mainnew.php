@@ -2,6 +2,7 @@
 
   session_start();// Check if the user is logged in
   
+  ob_start();
   if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
       // Redirect to login page if not logged in
       header('Location: login.html');
@@ -217,4 +218,4 @@ function updateTT1() {
     echo "</div>";
 } }
 
-include 'esefooter.php'; ?>
+include 'esefooter.php'; ob_end_flush(); ?>

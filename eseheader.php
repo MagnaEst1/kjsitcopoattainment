@@ -5,6 +5,7 @@
 <!-- HTML code -->
 <html><meta name="viewport" content="width=device-width, initial-scale=1" />
 <head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 
@@ -219,6 +220,65 @@ body {
     border-color: #a50c22;
 }
 
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+  padding: 5px;
+}
+
+@media only screen and (max-width: 1050px) {
+  .header {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .header .logos:first-child {
+    order: 1;
+    margin-right: auto;
+  }
+  .header .logos:last-child {
+    order: 2;
+    margin-left: 0;
+  }
+  .hamburger {
+    display: block;
+    order: 3;
+    margin-left: 15px;
+  }
+  .header #header {
+    order: 4;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+  }
+  .header ul {
+    order: 5;
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    padding-bottom: 10px;
+  }
+  .header ul.show {
+    display: flex;
+  }
+  .header li {
+    border-right: none;
+    padding-right: 0;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  .header a {
+    display: block;
+    padding: 10px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 5px;
+    font-size: 14px;
+  }
+}
+
 @media only screen and (max-width: 1200px) {
     .header-context-value {
         max-width: 130px;
@@ -230,11 +290,6 @@ body {
 }
 
 @media only screen and (max-width: 900px) {
-    .header {
-        flex-direction: row;
-        flex-wrap: nowrap;
-        gap: 8px;
-    }
 
     .header-context-value {
         max-width: 120px;
@@ -246,8 +301,8 @@ body {
     }
 
     .somaiyatrust {
-        width: clamp(80px, 9vw, 150px);
-        height: auto;
+        width: auto;
+        height: 45px;
     }
 }
 
@@ -257,18 +312,14 @@ body {
         font-size: clamp(12px, 0.95vw, 16px);
     }
 
-    .header li {
-        padding-right: 8px;
-    }
-
     .logo {
         width: clamp(110px, 14vw, 170px);
         height: auto;
     }
 
     .somaiyatrust {
-        width: clamp(72px, 8vw, 120px);
-        height: auto;
+        width: auto;
+        height: 35px;
     }
 }
     </style>
@@ -583,7 +634,11 @@ if (isset($sat)) {
         <img src="kjsieit-logo.svg" alt="Logo" class="logo" onclick="location.href='user_dashboard.php'" style="cursor:pointer;">
     </div>
     <?php if(isset($dashboard)){?> <h1 id="header"><?php echo $dashboard?></h1><?php }?>
-    <?php if(!isset($dashboard) &&!isset($practicals) && !isset($sat) && $show_main_menu){?> <ul>
+    <?php if(!isset($dashboard) &&!isset($practicals) && !isset($sat) && $show_main_menu){?> 
+    <div class="hamburger animate-float-in" onclick="document.getElementById('nav-menu').classList.toggle('show')">
+      <i class="fas fa-bars"></i>
+    </div>
+    <ul id="nav-menu">
         <li><a href="user_dashboard.php" <?php if(basename($_SERVER['PHP_SELF']) == 'user_dashboard.php') echo 'class="active"'; ?>>DASHBOARD</a></li>
         <li><a href="atmainnew.php" <?php if(basename($_SERVER['PHP_SELF']) == 'atmainnew.php') echo 'class="active"'; ?>>TERM TEST 1</a></li>
         <li><a href="at1mainnew.php" <?php if(basename($_SERVER['PHP_SELF']) == 'at1mainnew.php') echo 'class="active"'; ?>>TERM TEST 2</a></li>
@@ -592,7 +647,6 @@ if (isset($sat)) {
         <li><a href="assgn.php" <?php if(basename($_SERVER['PHP_SELF']) == 'assgn.php') echo 'class="active"'; ?>>ASSIGNMENT 1</a></li>
         <li><a href="assgn1.php" <?php if(basename($_SERVER['PHP_SELF']) == 'assgn1.php') echo 'class="active"'; ?>>ASSIGNMENT 2</a></li>
         <li><a href="eseq.php" <?php if(basename($_SERVER['PHP_SELF']) == 'eseq.php') echo 'class="active"'; ?>>END SEM</a></li>
-        
         
         <li><a href="coursemain.php" <?php if(basename($_SERVER['PHP_SELF']) == 'coursemain.php') echo 'class="active"'; ?>>COURSE EXIT</a></li>
          <li><a href="theoryclosurelp.php?commonid=<?php echo urlencode($_COOKIE['common_id'] ?? ''); ?>" <?php if(basename($_SERVER['PHP_SELF']) == 'theoryclosurelp.php') echo 'class="active"'; ?>>CLOSURE TABLE</a></li>

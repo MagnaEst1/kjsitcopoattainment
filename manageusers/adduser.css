@@ -205,3 +205,27 @@ select {
     justify-content: space-evenly;
     align-items: center;
   }
+
+@media (max-width: 768px) {
+    .container, .add-user-container, .existing-users-container {
+        width: 95%;
+        max-width: none;
+        margin: 20px auto;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+    #department-table {
+        display: block;
+        overflow-x: auto;
+        width: 100%;
+        margin: 10px 0;
+        box-sizing: border-box;
+    }
+    #butt {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+    }
+    .user-form-grid { max-width: 100%; }
+    input[type="text"], input[type="password"] { width: 100%; }
+}

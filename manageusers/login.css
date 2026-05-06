@@ -461,3 +461,43 @@ input[type="submit"]:hover, #butt:hover {
       background-color: #f4f4f4;
     }
   }
+
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto;
+    }
+    .ripple-background {
+        display: none;
+    }
+    .logo1 {
+        height: 50px;
+        padding-top: 10px;
+        padding-left: 10px;
+        width: auto;
+    }
+    .logo2 {
+        height: 50px;
+        top: 10px;
+        right: 10px;
+        width: auto;
+    }
+    .container {
+        width: 90%;
+        max-width: 400px;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    #title {
+        font-size: 40px;
+        text-align: center;
+        margin-top: 60px;
+    }
+    #title1 {
+        font-size: 30px;
+    }
+    input[type="submit"], #butt {
+        width: 100%;
+        margin-left: 0;
+        box-sizing: border-box;
+    }
+}

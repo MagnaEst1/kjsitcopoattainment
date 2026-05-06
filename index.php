@@ -12,6 +12,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['user_role'] == 'admin') {
 ?><!DOCTYPE html>
 <html>
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 	<title>COPO Attainment</title>
 	<style>@import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
@@ -284,6 +285,43 @@ if (isset($_SESSION['logged_in']) && $_SESSION['user_role'] == 'admin') {
     top: 4px;
     right: 4px;
     animation: float-in 1s;
+}
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto;
+    }
+    .ripple-background {
+        display: none;
+    }
+    .logo1 {
+        height: 50px;
+        padding-top: 10px;
+        padding-left: 10px;
+        width: auto;
+    }
+    .logo2 {
+        height: 50px;
+        top: 10px;
+        right: 10px;
+        width: auto;
+    }
+    .container {
+        width: 90%;
+        max-width: 400px;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    #title1 {
+        font-size: 30px;
+    }
+    .button {
+        font-size: 16px;
+        height: auto;
+        padding: 10px;
+        width: 100%;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
 }
 	</style>
 </head><img src="kjsieit-logo.svg" class="logo1">

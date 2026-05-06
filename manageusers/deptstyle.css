@@ -223,3 +223,25 @@ body {
     font-family:"Fira Sans Condensed", sans-serif;
 font-size: 15px;
   }
+
+@media (max-width: 768px) {
+    .glassmorphism-box, .add-dept-box, .remove-dept-box {
+        width: 95%;
+        margin: 20px auto;
+        padding: 15px;
+        box-sizing: border-box;
+        display: block;
+    }
+    #department-table {
+        display: block;
+        overflow-x: auto;
+        width: 100%;
+        margin: 10px 0;
+        box-sizing: border-box;
+    }
+    #butt {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 10px;
+    }
+}

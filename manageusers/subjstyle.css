@@ -197,3 +197,37 @@ body {
 
     animation: float-in 1s; /* add float-in animation */
   }
+
+@media (max-width: 768px) {
+    .container, #box, .remove-dept-box, .add-subject-container, .existing-subjects-container {
+        width: 95%;
+        margin: 20px auto;
+        padding: 15px;
+        box-sizing: border-box;
+        display: block;
+    }
+    #department-table {
+        display: block;
+        overflow-x: auto;
+        width: 100%;
+        margin: 10px 0;
+        box-sizing: border-box;
+    }
+    #butt {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+    }
+    .existing-subjects-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filter-block {
+        width: 100%;
+    }
+    .filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+}

@@ -296,3 +296,24 @@ font-weight: 1000;
   }
   
 }
+
+@media (max-width: 768px) {
+    .container, .existing-patterns-container {
+        width: 95%;
+        margin: 20px auto;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+    .department-table {
+        display: block;
+        overflow-x: auto;
+        width: 100%;
+        margin: 10px 0;
+        box-sizing: border-box;
+    }
+    #butt, #inbutt {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+    }
+}

@@ -269,3 +269,23 @@ h1{
     right: -500px;
     bottom: -500px;
   }
+
+@media (max-width: 768px) {
+    body { overflow-y: auto; }
+    .ripple-background { display: none; }
+    .container {
+        width: 90%;
+        margin: 20px auto;
+        padding: 20px;
+        box-sizing: border-box;
+        display: block;
+    }
+    #butt {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+        font-size: 18px;
+        height: auto;
+        padding: 15px 10px;
+    }
+}

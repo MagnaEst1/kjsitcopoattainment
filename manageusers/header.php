@@ -6,7 +6,9 @@ $rootPrefix = $isManageusersContext ? '../' : '';
 
 <!-- HTML code -->
 <html>
-<head><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 
@@ -175,14 +177,54 @@ body {
   }
 }
 
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+  padding: 5px;
+}
+
 @media only screen and (max-width: 760px) {
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .hamburger {
+    display: block;
+    order: 3;
+    margin-left: 10px;
+  }
+  .header .logos:first-child {
+    order: 1;
+    margin-right: auto;
+  }
+  .header .logos:last-child {
+    order: 2;
+  }
+  .header ul {
+    order: 4;
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    padding-bottom: 10px;
+  }
+  .header ul.show {
+    display: flex;
+  }
   .header li {
     border-right: none;
     padding-right: 0;
+    width: 100%;
   }
-
-  .header ul {
-    gap: 6px 10px;
+  .header a {
+    display: block;
+    padding: 10px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 5px;
   }
 
   .logo {
@@ -190,8 +232,8 @@ body {
   }
 
   .somaiyatrust {
-    width: 195px;
-    height: 50px;
+    width: auto;
+    height: 40px;
   }
 }
 
@@ -264,7 +306,11 @@ body {
     >
   </div>
 
-  <ul>
+  <div class="hamburger animate-float-in" onclick="document.getElementById('nav-menu').classList.toggle('show')">
+    <i class="fas fa-bars"></i>
+  </div>
+
+  <ul id="nav-menu">
     <li>
       <a
         href="<?php echo $adminPrefix; ?>add_user.php"

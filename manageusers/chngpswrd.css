@@ -179,3 +179,17 @@ select {
     width: 100%;
     box-sizing: border-box;
   }
+
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        margin: 20px auto;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+    #butt {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+    }
+}
