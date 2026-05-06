@@ -6,10 +6,7 @@ $rootPrefix = $isManageusersContext ? '../' : '';
 
 <!-- HTML code -->
 <html>
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-    <link rel="stylesheet" href="<?php echo $adminPrefix; ?>responsive.css">
+<head><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed&display=swap');
 
@@ -178,49 +175,14 @@ body {
   }
 }
 
-.hamburger-menu {
-    display: none;
-    font-size: 28px;
-    cursor: pointer;
-    color: #333;
-    padding: 10px;
-}
-
 @media only screen and (max-width: 760px) {
   .header li {
     border-right: none;
     padding-right: 0;
-    width: 100%;
-    border-bottom: 1px solid #ddd;
-    padding: 10px 0;
-  }
-
-  .header li:last-child {
-    border-bottom: none;
   }
 
   .header ul {
-    display: none; /* hidden by default on mobile */
-    flex-direction: column;
-    width: 100%;
-    background: #f8f4f4;
-    position: absolute;
-    top: 70px;
-    left: 0;
-    z-index: 1000;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  }
-
-  .header ul.show {
-    display: flex;
-  }
-
-  .hamburger-menu {
-    display: block;
-    position: absolute;
-    right: 20px;
-    top: 15px;
-    z-index: 1001;
+    gap: 6px 10px;
   }
 
   .logo {
@@ -228,12 +190,8 @@ body {
   }
 
   .somaiyatrust {
-    width: 150px;
-    height: auto;
-  }
-  
-  .header > .logos:last-child {
-      display: none; /* hide second logo on mobile to save space */
+    width: 195px;
+    height: 50px;
   }
 }
 
@@ -242,7 +200,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 9999;
+  z-index: 999;
   background: #00397a;
   border-top: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.2);
@@ -279,36 +237,23 @@ body {
 
 @media only screen and (max-width: 900px) {
   body {
-    padding-bottom: 150px; /* added padding to ensure footer doesn't cover content */
-  }
-
-  .admin-footer {
-    background: rgba(0, 57, 122, 0.95); /* slightly transparent to show overlay */
-    padding: 8px 10px;
+    padding-bottom: 170px;
   }
 
   .admin-footer-shell {
     flex-direction: column;
     text-align: center;
-    gap: 6px;
   }
 
   .admin-footer-right,
   .admin-footer-center {
     text-align: center;
   }
-  
-  .admin-footer-left img {
-      width: 100px;
-  }
-  .admin-footer p {
-      font-size: 0.8rem;
-  }
 }
     </style>
 </head>
 <body>
-<nav class="header animate-slide-up" id="main-header">
+<nav class="header animate-slide-up">
   <div class="logos animate-float-in">
     <img
       src="<?php echo $adminPrefix; ?>kjsieit-logo.svg"
@@ -318,12 +263,8 @@ body {
       style="cursor:pointer;"
     >
   </div>
-  
-  <div class="hamburger-menu" id="hamburger-btn">
-      <i class="fas fa-bars"></i>
-  </div>
 
-  <ul id="nav-links">
+  <ul>
     <li>
       <a
         href="<?php echo $adminPrefix; ?>add_user.php"
@@ -411,13 +352,6 @@ body {
     </div>
   </div>
 </footer>
-
-<script>
-  document.getElementById('hamburger-btn').addEventListener('click', function() {
-      var navLinks = document.getElementById('nav-links');
-      navLinks.classList.toggle('show');
-  });
-</script>
 
 </body>
 </html> 
