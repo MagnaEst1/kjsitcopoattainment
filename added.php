@@ -309,7 +309,7 @@ else {
       echo "<button class=\"inbutt\" onclick='location.href=\"theoryclosurelpsavedata.php?view&commonid=" . $row["common_id"] . "\"'><i class='fa-solid fa-list-check'></i> Closure Table</button>";
       echo "<button class=\"inbutt\" onclick='location.href=\"potablesavedata.php?view&common_id=" . $row["common_id"] . "\"'><i class='fa-solid fa-diagram-project'></i> PO Table</button>";
       echo "<button class=\"inbutt\" onclick='location.href=\"theorysavedata.php?view&common_id=" . $row["common_id"] . "\"'><i class='fa-solid fa-download'></i> Download Excel Sheet</button>";
-      echo "<button class=\"inbutt edit-button\" data-subject=\"" . htmlspecialchars($row["subject_name"], ENT_QUOTES) . "\" data-department=\"" . htmlspecialchars($row["department_name"], ENT_QUOTES) . "\" data-common=\"" . htmlspecialchars($row["common_id"], ENT_QUOTES) . "\" data-subjectid=\"" . htmlspecialchars($row["subject_id"], ENT_QUOTES) . "\"><i class='fa-solid fa-pen-to-square'></i> Edit</button>";
+      echo "<button class=\"inbutt edit-button\" data-subject=\"" . htmlspecialchars($row["subject_name"] ?? '', ENT_QUOTES) . "\" data-department=\"" . htmlspecialchars($row["department_name"] ?? '', ENT_QUOTES) . "\" data-common=\"" . htmlspecialchars($row["common_id"] ?? '', ENT_QUOTES) . "\" data-subjectid=\"" . htmlspecialchars($row["subject_id"] ?? '', ENT_QUOTES) . "\" data-year=\"" . htmlspecialchars($row["year"] ?? '', ENT_QUOTES) . "\" data-semester=\"" . htmlspecialchars($row["semester_id"] ?? '', ENT_QUOTES) . "\"><i class='fa-solid fa-pen-to-square'></i> Edit</button>";
       echo "<button class=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'><i class='fa-solid fa-trash'></i> Remove</button>";
       echo "</div>";
       echo "</td>"; 
@@ -327,13 +327,15 @@ else {
   }
 ?>
 <script>
-  function setCookies(subjectName, departmentName, commonId, subject_id) {
-    document.cookie = 'subject_name=' + subjectName;
-    document.cookie = 'department_name=' + departmentName;
-    document.cookie = 'common_id=' + commonId;
-
-    document.cookie = 'subject_id=' +subject_id;
-    location.href = 'atmainnew.php'; // redirect to edit entry page
+  function setCookies(subjectName, departmentName, commonId, subject_id, year, semester) {
+    document.cookie = 'subject_name=' + subjectName + '; path=/';
+    document.cookie = 'department_name=' + departmentName + '; path=/';
+    document.cookie = 'common_id=' + commonId + '; path=/';
+    document.cookie = 'subject_id=' + subject_id + '; path=/';
+    if (year) document.cookie = 'year=' + year + '; path=/';
+    if (semester) document.cookie = 'semester_id=' + semester + '; path=/';
+    document.cookie = 'editing_mode=1; path=/';
+    location.href = 'atmainnew.php?from_edit=1'; // redirect to edit entry page
   }
 
   document.addEventListener('DOMContentLoaded', function() {
@@ -344,7 +346,9 @@ else {
         var departmentName = this.dataset.department;
         var commonId = this.dataset.common;
         var subject_id = this.dataset.subjectid;
-        setCookies(subjectName, departmentName, commonId, subject_id);
+        var year = this.dataset.year;
+        var semester = this.dataset.semester;
+        setCookies(subjectName, departmentName, commonId, subject_id, year, semester);
       });
     }
   });
