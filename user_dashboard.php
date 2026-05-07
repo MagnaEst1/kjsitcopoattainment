@@ -64,7 +64,6 @@ echo "<h3 class=\"dash-title\">Practicals</h3>";
 echo "<div class=\"dash-action\"><span class=\"dash-label\">New Attainment</span><button class=\"butt\" onclick=\"sessionStorage.clear(); location.href='practicals/subj.php'\"><i class='fas fa-plus'></i> Add</button></div>";
 echo "<div class=\"dash-action\"><span class=\"dash-label\">Archives</span><button class=\"butt\" onclick=\"location.href='practicals/practicalssavedata.php'\"><i class='fas fa-folder-open'></i> Show</button></div>";
 echo "</div>";
-
 echo "<div class=\"dash-card\">";
 echo "<h3 class=\"dash-title\">SAT</h3>";
 echo "<div class=\"dash-action\"><span class=\"dash-label\">New Attainment</span><button class=\"butt\" onclick=\"sessionStorage.clear(); location.href='SAT/subj.php'\"><i class='fas fa-plus'></i> Add</button></div>";
@@ -93,6 +92,7 @@ $conn->close();
   }
   ?></div> 
 <?php  include 'esefooter.php';?>
+
 
 
 
