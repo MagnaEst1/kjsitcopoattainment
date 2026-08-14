@@ -11,7 +11,41 @@
 
 
   else{
-    include 'eseheader.php';?>
+    include 'eseheader.php';
+    $conn = new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coponew');
+    if ($conn->connect_error) {
+      die("Connection failed: " . $conn->connect_error);
+    }
+
+    $common_id = $_COOKIE['common_id'] ?? '';
+    
+    // Determine the default pattern:
+    // If cookie is set and not 'Pattern 0', use it. Otherwise, use the first pattern in the database.
+    $default_pattern = '';
+    if (isset($_COOKIE['pattern']) && $_COOKIE['pattern'] != 'Pattern 0') {
+      $default_pattern = $_COOKIE['pattern'];
+    } else {
+      $pattern_result = $conn->query("SELECT id FROM patterns ORDER BY id LIMIT 1");
+      if ($pattern_result && $row = $pattern_result->fetch_assoc()) {
+        $default_pattern = $row['id'];
+      }
+    }
+
+    $tt1Filled = false;
+    if (isset($_COOKIE['common_id']) && isset($_COOKIE['username'])) {
+      $tt1Stmt = $conn->prepare('SELECT TT1 FROM entries WHERE common_id = ? AND username = ? LIMIT 1');
+      if ($tt1Stmt) {
+        $tt1Stmt->bind_param('ss', $_COOKIE['common_id'], $_COOKIE['username']);
+        $tt1Stmt->execute();
+        $tt1Result = $tt1Stmt->get_result();
+        $tt1Row = $tt1Result ? $tt1Result->fetch_assoc() : null;
+        if ($tt1Row && !empty($tt1Row['TT1']) && $tt1Row['TT1'] !== '0') {
+          $tt1Filled = true;
+        }
+        $tt1Stmt->close();
+      }
+    }
+?>
     <!DOCTYPE html>
 <html>
 <head>
@@ -21,30 +55,69 @@
 
   <title>Test 2 Attainment</title>
 
+  <style>
+  .archive-status {
+    margin: 10px 0 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-block;
+  }
+  .archive-status.success {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #a5d6a7;
+  }
+  .archive-status.info {
+    background: #e3f2fd;
+    color: #0d47a1;
+    border: 1px solid #90caf9;
+  }
+  </style>
 </head>
 <body>
 <main class="content">
 <h1>Test 2 Attainment</h1>
-<?php 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['tt2_pattern']) && $_POST['tt2_pattern'] !== '') {
-  $selectedPattern = trim($_POST['tt2_pattern']);
-  setcookie('pattern', $selectedPattern, time() + 18000, '/');
-  $_COOKIE['pattern'] = $selectedPattern;
-  header('Location: at1mainnew.php');
-  exit;
-}
-
-if (isset($_COOKIE['pattern'])&& $_COOKIE['pattern']!='Pattern 0') {?>
 <div class="op">
+<?php
+    if ($tt1Filled) {
+      echo "<p class='archive-status success' style='font-size: 0.85em; margin: 5px 0;'>";
+      echo "<i class='fa-solid fa-circle-check'></i> Default pattern applied. ";
+      echo "<button type='button' onclick='togglePatternSelection()' style='background: none; border: none; color: #1b5e20; text-decoration: underline; font-weight: bold; cursor: pointer; font-size: 1em; padding: 0; margin-left: 10px;'>Change</button>";
+      echo "</p>";
+    } else {
+      echo "<p class='archive-status info' style='font-size: 0.85em; margin: 5px 0;'>";
+      echo "<i class='fa-solid fa-circle-info'></i> Please choose a pattern to continue. ";
+      echo "<button type='button' onclick='togglePatternSelection()' style='background: none; border: none; color: #0d47a1; text-decoration: underline; font-weight: bold; cursor: pointer; font-size: 1em; padding: 0; margin-left: 10px;'>Change</button>";
+      echo "</p>";
+    }
+?>
 
 <form method="post" action="at1.php" enctype="multipart/form-data" id="atForm">
+  
+  <div id="pattern-selection-container" style="display: none; margin-top: 10px; margin-bottom: 20px;">
+    <label for="pattern">Select Test Pattern:</label>
+    <select name="pattern" id="pattern" onchange="changePattern(this.value)">
+      <?php
+      $query = "SELECT * FROM patterns";
+      $result = $conn->query($query);
+      while ($row = $result->fetch_assoc()) {
+        $pattern_id = $row['id'];
+        $pattern_labels = $row['pattern_labels'];
+        $selected = ($pattern_id == $default_pattern) ? 'selected' : '';
+        echo "<option value='$pattern_id' $selected>$pattern_labels</option>";
+      }
+      ?>
+    </select>
+  </div>
+
   <input type="file" name="excel_file" accept=".xlsx" class="inputfile" required>
   <a class="format-btn" href="./copoformats/Theory/tt.xlsx">Format</a>
 
   <h2>Target Values (Percentages):</h2>
   <div class="ques" id='ques'>
 
-</div><br><br>
+  </div><br><br>
 <input type="hidden" name="common_id" value="<?php echo $common_id; ?>">
 <input type="submit" id="butt" onclick="updateTT1()" value="Calculate Attainment Level">
 <input type="submit" id="butt" value="Save" onclick="updateTT1()">
@@ -56,7 +129,28 @@ if (isset($_COOKIE['pattern'])&& $_COOKIE['pattern']!='Pattern 0') {?>
   </div>
   
   <script>
-   function showQuestions(pattern, callback) {
+function togglePatternSelection() {
+  var container = document.getElementById('pattern-selection-container');
+  if (container.style.display === 'none') {
+    container.style.display = 'block';
+  } else {
+    container.style.display = 'none';
+  }
+}
+
+function changePattern(patternValue) {
+  document.cookie = "pattern=" + encodeURIComponent(patternValue) + "; path=/; max-age=18000";
+  showQuestions(patternValue, function() {
+    var upperRangeSelects = document.querySelectorAll('select[name^="upperRangeQ"]');
+    upperRangeSelects.forEach(function(upperRangeSelect) {
+      var upperRangeValue = upperRangeSelect.value;
+      var lowerRangeId = 'lowerRangeQ' + upperRangeSelect.id.replace('upperRangeQ', '');
+      updateLowerRangeOptions(upperRangeValue, lowerRangeId);
+    });
+  });
+}
+
+function showQuestions(pattern, callback) {
   var xhr = new XMLHttpRequest();
   xhr.open('POST', 'get_qpattern.php?tt2=true', true);
   xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
@@ -66,12 +160,13 @@ if (isset($_COOKIE['pattern'])&& $_COOKIE['pattern']!='Pattern 0') {?>
     if (xhr.status === 200) {
       var response = xhr.responseText;
       document.getElementById('ques').innerHTML = response;
-      callback(); // Call the callback function
+      if (callback) callback(); // Call the callback function
     }
   }
 }
 function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
     const lowerRangeSelect = document.getElementById(lowerRangeId);
+    if (!lowerRangeSelect) return;
     lowerRangeSelect.innerHTML = ''; // clear existing options
     for (let j = 35; j < upperRangeValue; j += 5) {
       const option = document.createElement('option');
@@ -82,38 +177,45 @@ function updateLowerRangeOptions(upperRangeValue, lowerRangeId) {
   }
 
 window.onload = function() {
+  var selectedPattern = '<?php echo $default_pattern; ?>';
+  // Ensure cookie matches the default pattern on load
+  document.cookie = "pattern=" + encodeURIComponent(selectedPattern) + "; path=/; max-age=18000";
   
-  var selectedPattern = '<?php echo $_COOKIE['pattern']; ?>';
+  // Set the dropdown value to match selectedPattern
+  var patternSelect = document.getElementById('pattern');
+  if (patternSelect) {
+    patternSelect.value = selectedPattern;
+  }
+  
   console.log(selectedPattern);
   showQuestions(selectedPattern, function() {
     var selectFields = document.querySelectorAll('select');
     selectFields.forEach(function(field) {
       var id = field.id;
+      if (id === 'pattern') return; // Skip pattern select dropdown
       var storedValue = sessionStorage.getItem(id);
       if (storedValue) {
         field.value = storedValue;
       }
     });
     // Get the upper range values and update the lower range options
-  var upperRangeSelects = document.querySelectorAll('select[name^="upperRangeQ"]');
-  upperRangeSelects.forEach(function(upperRangeSelect) {
-    var upperRangeValue = upperRangeSelect.value;
-    var lowerRangeId = 'lowerRangeQ' + upperRangeSelect.id.replace('upperRangeQ', '');
-    updateLowerRangeOptions(upperRangeValue, lowerRangeId);
+    var upperRangeSelects = document.querySelectorAll('select[name^="upperRangeQ"]');
+    upperRangeSelects.forEach(function(upperRangeSelect) {
+      var upperRangeValue = upperRangeSelect.value;
+      var lowerRangeId = 'lowerRangeQ' + upperRangeSelect.id.replace('upperRangeQ', '');
+      updateLowerRangeOptions(upperRangeValue, lowerRangeId);
+    });
+    var selectFields = document.querySelectorAll('select');
+    selectFields.forEach(function(field) {
+      var id = field.id;
+      if (id === 'pattern') return; // Skip pattern select dropdown
+      var storedValue = sessionStorage.getItem(id);
+      if (storedValue) {
+        field.value = storedValue;
+      }
+    });
   });
-  var selectFields = document.querySelectorAll('select');
-  selectFields.forEach(function(field) {
-    var id = field.id;
-    var storedValue = sessionStorage.getItem(id);
-    if (storedValue) {
-      field.value = storedValue;
-    }
-  });
-  });
-  
-   
 }
-
   </script>
 
 <script>
@@ -140,26 +242,11 @@ function storeInputValue(id) {
   var value = document.getElementById(id).value;
   sessionStorage.setItem(id, value);
 }
-
-/*window.onload = function() {
-    
-    var selectedPattern = '<?php //echo $_COOKIE['pattern']; ?>';
-    console.log(selectedPattern);
-    showQuestions(selectedPattern);
-  var selectFields = document.querySelectorAll('select');
-  selectFields.forEach(function(field) {
-    var id = field.id;
-    var storedValue = sessionStorage.getItem(id);
-    if (storedValue) {
-      field.value = storedValue;
-    }
-  });
-}*/
 </script>
 
 <script>
 function updateTT1() {
-  const idValue = '<?php echo $_COOKIE['common_id'];?>';// Replace with the actual ID of the row you want to update
+  const idValue = '<?php echo $_COOKIE['common_id'] ?? '';?>';// Replace with the actual ID of the row you want to update
   const xhr = new XMLHttpRequest();
   xhr.open("POST", "update_tt2.php", true);
   xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
@@ -171,53 +258,9 @@ function updateTT1() {
 </body>
 
 </html>
-<?php }else {
-    $tt1Filled = false;
-    $tt1StatusConn = new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coponew');
-    if (!$tt1StatusConn->connect_error && isset($_COOKIE['common_id']) && isset($_COOKIE['username'])) {
-      $tt1Stmt = $tt1StatusConn->prepare('SELECT TT1 FROM entries WHERE common_id = ? AND username = ? LIMIT 1');
-      if ($tt1Stmt) {
-        $tt1Stmt->bind_param('ss', $_COOKIE['common_id'], $_COOKIE['username']);
-        $tt1Stmt->execute();
-        $tt1Result = $tt1Stmt->get_result();
-        $tt1Row = $tt1Result ? $tt1Result->fetch_assoc() : null;
-        if ($tt1Row && !empty($tt1Row['TT1']) && $tt1Row['TT1'] !== '0') {
-          $tt1Filled = true;
-        }
-        $tt1Stmt->close();
-      }
-      $tt1StatusConn->close();
-    }
-
-    echo "<div class='op'>";
-    echo "<p class='archive-status info'><i class='fa-solid fa-circle-info'></i> No pattern selected.</p>";
-    if ($tt1Filled) {
-      echo "<p class='archive-status success'><i class='fa-solid fa-circle-check'></i> TT1 is already filled. Please choose the same pattern again to continue TT2 editing.</p>";
-    } else {
-      echo "<p class='archive-status info'><i class='fa-solid fa-circle-info'></i> Please choose a pattern to continue.</p>";
-    }
-
-    $patternConn = new mysqli('localhost', 'coporoot', 'ouT5sHs4UbBAKG6', 'coponew');
-    if ($patternConn->connect_error) {
-      echo "<p class='archive-status error'><i class='fa-solid fa-triangle-exclamation'></i> Could not load pattern list.</p>";
-    } else {
-      $patternResult = $patternConn->query('SELECT id, pattern_labels FROM patterns ORDER BY id');
-      echo "<form method='post' class='archive-filter'>";
-      echo "<select name='tt2_pattern' required>";
-      echo "<option value=''>Select pattern</option>";
-      while ($patternResult && ($patternRow = $patternResult->fetch_assoc())) {
-        echo "<option value='" . htmlspecialchars($patternRow['id'], ENT_QUOTES) . "'>" . htmlspecialchars($patternRow['pattern_labels']) . "</option>";
-      }
-      echo "</select>";
-      echo "<button id='butt' class='inbutt' type='submit'><i class='fa-solid fa-arrow-right'></i> Continue</button>";
-      echo "</form>";
-      $patternConn->close();
-    }
-
-    echo "<button type='button' id='butt' onclick=\"location.href='user_dashboard.php'\"><i class='fa-solid fa-arrow-left'></i> Back to Dashboard</button>";
-    echo "</div>";
-} }
-
-
-
-include 'esefooter.php'; ob_end_flush(); ?>
+<?php 
+  $conn->close();
+} 
+include 'esefooter.php'; 
+ob_end_flush(); 
+?>

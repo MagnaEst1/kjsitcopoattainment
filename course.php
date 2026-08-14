@@ -56,73 +56,62 @@ $marksQ6 = $worksheet->rangeToArray('H2:H'. $worksheet->getHighestRow());
 $numStudents = $worksheet->getHighestRow()-1;
 // ... (rest of your code)
 
-// Calculate the average for each question
-// Calculate the average for each question
+// Map columns to checked COs and compute their averages
+$selected_co = isset($_POST['co']) ? $_POST['co'] : array('CO1', 'CO2', 'CO3', 'CO4', 'CO5', 'CO6');
+
 $averages = array();
 
-$count = 0;
-$sum = 0;
-foreach ($marksQ1 as $cell) {
-    if (isset($cell[0]) ) {
-        $count++;
-        $sum = $cell[0] + $sum;
+if (in_array('CO1', $selected_co)) {
+    $count = 0; $sum = 0;
+    foreach ($marksQ1 as $cell) {
+        if (isset($cell[0])) { $count++; $sum += $cell[0]; }
     }
+    if ($count > 0) $averages['CO1'] = $sum / $count;
 }
-$averages['CO1'] = $sum / $count;
 
-$count = 0;
-$sum = 0;
-foreach ($marksQ2 as $cell) {
-    if (isset($cell[0]) ) {
-        $count++;
-        $sum = $cell[0] + $sum;
+if (in_array('CO2', $selected_co)) {
+    $count = 0; $sum = 0;
+    foreach ($marksQ2 as $cell) {
+        if (isset($cell[0])) { $count++; $sum += $cell[0]; }
     }
+    if ($count > 0) $averages['CO2'] = $sum / $count;
 }
-$averages['CO2'] = $sum / $count;
 
-$count = 0;
-$sum = 0;
-foreach ($marksQ3 as $cell) {
-    if (isset($cell[0]) ) {
-        $count++;
-        $sum = $cell[0] + $sum;
+if (in_array('CO3', $selected_co)) {
+    $count = 0; $sum = 0;
+    foreach ($marksQ3 as $cell) {
+        if (isset($cell[0])) { $count++; $sum += $cell[0]; }
     }
+    if ($count > 0) $averages['CO3'] = $sum / $count;
 }
-$averages['CO3'] = $sum / $count;
 
-$count = 0;
-$sum = 0;
-foreach ($marksQ4 as $cell) {
-    if (isset($cell[0]) ) {
-        $count++;
-        $sum = $cell[0] + $sum;
+if (in_array('CO4', $selected_co)) {
+    $count = 0; $sum = 0;
+    foreach ($marksQ4 as $cell) {
+        if (isset($cell[0])) { $count++; $sum += $cell[0]; }
     }
+    if ($count > 0) $averages['CO4'] = $sum / $count;
 }
-$averages['CO4'] = $sum / $count;
 
-$count = 0;
-$sum = 0;
-foreach ($marksQ5 as $cell) {
-    if (isset($cell[0]) ) {
-        $count++;
-        $sum = $cell[0] + $sum;
+if (in_array('CO5', $selected_co)) {
+    $count = 0; $sum = 0;
+    foreach ($marksQ5 as $cell) {
+        if (isset($cell[0])) { $count++; $sum += $cell[0]; }
     }
+    if ($count > 0) $averages['CO5'] = $sum / $count;
 }
-$averages['CO5'] = $sum / $count;
 
-$count = 0;
-$sum = 0;
-foreach ($marksQ6 as $cell) {
-    if (isset($cell[0]) ) {
-        $count++;
-        $sum = $cell[0] + $sum;
+if (in_array('CO6', $selected_co)) {
+    $count = 0; $sum = 0;
+    foreach ($marksQ6 as $cell) {
+        if (isset($cell[0])) { $count++; $sum += $cell[0]; }
     }
+    if ($count > 0) $averages['CO6'] = $sum / $count;
 }
-$averages['CO6'] = $sum / $count;
+
 echo "<h2>CO Levels:</h2>";
-
 foreach ($averages as $co => $average) {
-    echo "$co: $average<br>";
+    echo "$co: " . number_format($average, 4) . "<br>";
 }
 
 // Update the CE column in the database
