@@ -144,6 +144,13 @@ echo "<head>
   margin-right: 8px;
 }
 
+.action-grid .remove-button {
+  background-color: #a50c22;
+  color: #fff;
+}
+
+
+
 .archive-corner-holder {
   position: relative;
   height: 0;
@@ -310,7 +317,7 @@ else {
       echo "<button class=\"inbutt\" onclick='location.href=\"potablesavedata.php?view&common_id=" . $row["common_id"] . "\"'><i class='fa-solid fa-diagram-project'></i> PO Table</button>";
       echo "<button class=\"inbutt\" onclick='location.href=\"theorysavedata.php?view&common_id=" . $row["common_id"] . "\"'><i class='fa-solid fa-download'></i> Download Excel Sheet</button>";
       echo "<button class=\"inbutt edit-button\" data-subject=\"" . htmlspecialchars($row["subject_name"] ?? '', ENT_QUOTES) . "\" data-department=\"" . htmlspecialchars($row["department_name"] ?? '', ENT_QUOTES) . "\" data-common=\"" . htmlspecialchars($row["common_id"] ?? '', ENT_QUOTES) . "\" data-subjectid=\"" . htmlspecialchars($row["subject_id"] ?? '', ENT_QUOTES) . "\" data-year=\"" . htmlspecialchars($row["year"] ?? '', ENT_QUOTES) . "\" data-semester=\"" . htmlspecialchars($row["semester_id"] ?? '', ENT_QUOTES) . "\"><i class='fa-solid fa-pen-to-square'></i> Edit</button>";
-      echo "<button class=\"inbutt\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'><i class='fa-solid fa-trash'></i> Remove</button>";
+      echo "<button class=\"inbutt remove-button\" onclick='location.href=\"remove_entry.php?id=" . $row["id"] . "\"'><i class='fa-solid fa-trash'></i> Remove</button>";
       echo "</div>";
       echo "</td>"; 
       echo "</tr>";

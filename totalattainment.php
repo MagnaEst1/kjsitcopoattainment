@@ -137,6 +137,17 @@ echo '<style>
     font-size: 1rem;
 }
 
+.ta-common-id-badge {
+    margin-left: auto;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: #a50c22;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 .ta-empty {
     color: #5c5c5c;
     font-size: 0.95rem;
@@ -243,9 +254,10 @@ if (!$departments_result) {
 <?php
 // ========== THEORY SECTION ==========
 echo "<section class='ta-card'><div class='ta-section-head'><h3>Theory (Direct) Section</h3><button type='button' class='ta-mini-btn' data-target='theory-checkbox'>Select All</button></div><div class='ta-items'>";
-$sql = "SELECT id, common_id, s.subject_name, s.year, department_name, datetime 
+$sql = "SELECT u.id, u.common_id, s.subject_name, s.year, COALESCE(NULLIF(usr.name, ''), u.username) AS user_full_name, u.department_name, u.datetime
         FROM user_data u 
         JOIN subjects s ON u.subject_id = s.subject_id 
+        LEFT JOIN users usr ON usr.username = u.username
         WHERE 1";
 
 // Add username filter for regular users
@@ -267,7 +279,7 @@ $result = $stmt->get_result();
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
         echo "<div class='ta-item'>";
-        echo "<label><input type='checkbox' name='theory_common_id[]' value='" . $row["common_id"] . "' class='theory-checkbox'> " . $row["subject_name"] . " - " . $row["year"] . " - " . $row["department_name"] . "</label>";
+        echo "<label><input type='checkbox' name='theory_common_id[]' value='" . htmlspecialchars($row["common_id"], ENT_QUOTES, 'UTF-8') . "' class='theory-checkbox'> " . htmlspecialchars($row["subject_name"], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row["year"], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row["department_name"], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row["user_full_name"], ENT_QUOTES, 'UTF-8') . "<span class='ta-common-id-badge'>ID: " . htmlspecialchars($row["common_id"], ENT_QUOTES, 'UTF-8') . "</span></label>";
         echo "</div>";
     }
 } else {
@@ -279,9 +291,15 @@ echo "</div></section>";
 echo "<section class='ta-card'><div class='ta-section-head'><h3>Practicals Section</h3><button type='button' class='ta-mini-btn' data-target='practical-checkbox'>Select All</button></div><div class='ta-items'>";
 $connsavedata = new mysqli($servername, $username, $password, "coposave_data");
 
-$sql = "SELECT DISTINCT common_id, subject_id, datetime FROM practicals";
+$sql = "SELECT DISTINCT p.common_id, p.subject_id, p.datetime,
+               COALESCE(NULLIF(usr.name, ''), p.username, '') AS user_full_name,
+               COALESCE(user_department.department_name, record_department.department_name, '') AS department_name
+        FROM practicals p
+        LEFT JOIN coponew.users usr ON usr.username = p.username
+        LEFT JOIN coponew.departments user_department ON user_department.id = usr.department_id
+        LEFT JOIN coponew.departments record_department ON record_department.id = p.department_id";
 if (!$effective_is_admin) {
-    $sql .= " WHERE username = '" . $connsavedata->real_escape_string($current_username) . "'";
+    $sql .= " WHERE p.username = '" . $connsavedata->real_escape_string($current_username) . "'";
 }
 $result = $connsavedata->query($sql);
 
@@ -312,7 +330,7 @@ if ($result->num_rows > 0) {
             $subject = $subjectData['subject_name'];
             $year = $subjectData['year'];
             echo "<div class='ta-item'>";
-            echo "<label><input type='checkbox' name='practicals_common_id[]' value='" . $row["common_id"] . "' class='practical-checkbox'> " . $subject . " - " . $year  . "</label>";
+            echo "<label><input type='checkbox' name='practicals_common_id[]' value='" . htmlspecialchars($row["common_id"], ENT_QUOTES, 'UTF-8') . "' class='practical-checkbox'> " . htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($year, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row["department_name"], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row["user_full_name"], ENT_QUOTES, 'UTF-8') . "<span class='ta-common-id-badge'>ID: " . htmlspecialchars($row["common_id"], ENT_QUOTES, 'UTF-8') . "</span></label>";
             echo "</div>";
         }
     }
@@ -330,9 +348,15 @@ if ($connsavedata2->connect_error) {
     die("Connection failed: " . $connsavedata2->connect_error);
 }
 
-$sql = "SELECT DISTINCT common_id, subject_id, datetime FROM sat";
+$sql = "SELECT DISTINCT sat.common_id, sat.subject_id, sat.datetime,
+               COALESCE(NULLIF(usr.name, ''), sat.username, '') AS user_full_name,
+               COALESCE(user_department.department_name, record_department.department_name, '') AS department_name
+        FROM sat
+        LEFT JOIN coponew.users usr ON usr.username = sat.username
+        LEFT JOIN coponew.departments user_department ON user_department.id = usr.department_id
+        LEFT JOIN coponew.departments record_department ON record_department.id = sat.department_id";
 if (!$effective_is_admin) {
-    $sql .= " WHERE username = '" . $connsavedata2->real_escape_string($current_username) . "'";
+    $sql .= " WHERE sat.username = '" . $connsavedata2->real_escape_string($current_username) . "'";
 }
 $result = $connsavedata2->query($sql);
 
@@ -365,7 +389,7 @@ if ($result->num_rows > 0) {
             $subject = $subjectData['subject_name'];
             $year = $subjectData['year'];
             echo "<div class='ta-item'>";
-            echo "<label><input type='checkbox' name='sat_common_id[]' value='" . $row["common_id"] . "' class='sat-checkbox'> " . $subject . " - " . $year .  "</label>";
+            echo "<label><input type='checkbox' name='sat_common_id[]' value='" . htmlspecialchars($row["common_id"], ENT_QUOTES, 'UTF-8') . "' class='sat-checkbox'> " . htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($year, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row["department_name"], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row["user_full_name"], ENT_QUOTES, 'UTF-8') . "<span class='ta-common-id-badge'>ID: " . htmlspecialchars($row["common_id"], ENT_QUOTES, 'UTF-8') . "</span></label>";
             echo "</div>";
         }
     }
@@ -383,14 +407,20 @@ if (!$effective_is_admin) {
     while ($entry_row = $entries_result->fetch_assoc()) {
         $user_common_ids[] = "'" . $connsavedata->real_escape_string($entry_row['common_id']) . "'";
     }
-    
-    if (count($user_common_ids) > 0) {
-        $sql = "SELECT DISTINCT common_id, subject_id FROM indirect WHERE common_id IN (" . implode(',', $user_common_ids) . ")";
-    } else {
-        $sql = "SELECT DISTINCT common_id, subject_id FROM indirect WHERE 1=0";
-    }
-} else {
-    $sql = "SELECT DISTINCT common_id, subject_id FROM indirect";
+}
+
+$sql = "SELECT DISTINCT i.common_id, i.subject_id,
+                   COALESCE(NULLIF(usr.name, ''), e.username, '') AS user_full_name,
+                   COALESCE(user_department.department_name, entry_department.department_name, '') AS department_name
+            FROM indirect i
+            LEFT JOIN coponew.entries e ON e.common_id = i.common_id
+            LEFT JOIN coponew.users usr ON usr.username = e.username
+            LEFT JOIN coponew.departments user_department ON user_department.id = usr.department_id
+            LEFT JOIN coponew.departments entry_department ON entry_department.id = e.department_id";
+if (!$effective_is_admin) {
+    $sql .= count($user_common_ids) > 0
+        ? " WHERE i.common_id IN (" . implode(',', $user_common_ids) . ")"
+        : " WHERE 1=0";
 }
 $result = $connsavedata->query($sql);
 
@@ -423,7 +453,7 @@ if ($result->num_rows > 0) {
             $subject = $subjectData['subject_name'];
             $year = $subjectData['year'];
                         echo "<div class='ta-item'>";
-            echo "<label><input type='checkbox' name='indirect_common_id[]' value='" . $row["common_id"] . "' class='indirect-checkbox'> " . $subject . " - " . $year . "</label>";
+            echo "<label><input type='checkbox' name='indirect_common_id[]' value='" . htmlspecialchars($row["common_id"], ENT_QUOTES, 'UTF-8') . "' class='indirect-checkbox'> " . htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($year, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row["department_name"], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row["user_full_name"], ENT_QUOTES, 'UTF-8') . "<span class='ta-common-id-badge'>ID: " . htmlspecialchars($row["common_id"], ENT_QUOTES, 'UTF-8') . "</span></label>";
             echo "</div>";
         }
     }
